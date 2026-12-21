@@ -1,0 +1,16 @@
+{
+  "name": "MFG_V02_DATA_R3_DELIVERY.zip",
+  "engineering": "e6faecf9a5e15a6de78abb959dbe5b3a8450d40d",
+  "size": 10903,
+  "sha256": "9022867cf2d1d0c3e876ae52e3a6dbcc9702515895608080cdf74a5c833d296e",
+  "parts": {
+    "part000.b64": [
+      6000,
+      "979a90614b09d1ed5f8a87dab9b6f4f8f5d011c6c9203ca028420f274e6bdcce"
+    ],
+    "part001.b64": [
+      4903,
+      "6b83bfc844678f6db067b7e383b07d6b1658d7d1a01781944bdc9838a9c9159c"
+    ]
+  }
+}
