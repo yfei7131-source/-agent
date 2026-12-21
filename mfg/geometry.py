@@ -1,9 +1,9 @@
 """Positive RS-274X, decimal Excellon and a restricted KiCad 8 profile."""
 
-import itertools, math
+import itertools
+import math
 import sexpdata
 from shapely.geometry import Point, LineString, box, Polygon
-from shapely.affinity import rotate
 from .files import number, require, read_text
 
 

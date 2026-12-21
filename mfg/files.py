@@ -1,4 +1,8 @@
-import csv, io, json, math, zipfile
+import csv
+import io
+import json
+import math
+import zipfile
 from pathlib import PurePosixPath
 from defusedxml.ElementTree import fromstring
 from openpyxl import load_workbook

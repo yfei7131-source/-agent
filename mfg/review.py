@@ -1,5 +1,18 @@
-import hashlib, json, math, itertools, time
+import hashlib
+import json
+import math
+import itertools
+import time
 from pathlib import Path
+from typing import Protocol
+
+
+class BoardExchange(Protocol):
+    """Reserved for ODB++ / IPC-2581. No active adapters."""
+
+    def read(self, data: bytes) -> dict: ...
+
+
 from shapely.ops import unary_union
 from .files import sheet, number, safe, require
 from .geometry import board, drill, gerber, distance, matrix, register
@@ -85,7 +98,18 @@ def review(files, previous=None, policy=None):
     require(conf.get("schema") == 1 and not conf.get("panel"), "仅单板 schema 1")
     meta = [conf[k] for k in ("board", "revision", "variant")]
     policy = policy or DEMO
-    require("DEMO" in policy["source"])
+    require(
+        "DEMO" in policy["source"]
+        and policy["version"]
+        and set(policy["rules"]) == set(DEMO["rules"])
+    )
+    for name, (op, limit, unit) in policy["rules"].items():
+        require(
+            op == DEMO["rules"][name][0]
+            and unit == DEMO["rules"][name][2]
+            and number(limit) >= 0
+        )
+    require(all(type(k) == str and k.strip() and len(k) < 100 for k in meta))
     tol = number(policy["tolerance"])
     require(0 <= tol < 0.01)
     rows = []
@@ -432,7 +456,7 @@ def review(files, previous=None, policy=None):
                 m = at_center(p, layers.get(mask, []))
                 if m and m["shape"] != "draw":
                     masks.append(dict(m, id=p["id"], fileId=m["id"]))
-                    if ok:
+                    if ok and m["geom"].buffer(tol).covers(p["geom"]):
                         verified.add(p["id"])
                     record(
                         "maskExpose",
@@ -483,6 +507,7 @@ def review(files, previous=None, policy=None):
                 t = (
                     number(t)
                     if isinstance(t, (int, float))
+                    and not isinstance(t, bool)
                     and not conf.get("step")
                     and 0 < t <= 1
                     else None
@@ -496,7 +521,19 @@ def review(files, previous=None, policy=None):
                             p for p in targets if p["geom"].covers(o["core"].centroid)
                         ]
                         key = hits[0]["id"] if len(hits) == 1 else None
-                        if not key:
+                        if len(hits) > 1:
+                            for hit in hits:
+                                verified.discard(hit["id"])
+                            record(
+                                "ambiguous",
+                                o["id"],
+                                None,
+                                o["xy"],
+                                src,
+                                "跨焊盘归属不唯一",
+                                status="BLOCKED",
+                            )
+                        elif not key:
                             record(
                                 "extra" if role == foil else "pasteExtra",
                                 role + "@" + str(o["xy"]),
@@ -562,6 +599,7 @@ def review(files, previous=None, policy=None):
                     remain = g.copy()
                     for i, w in enumerate(sorted(matched, key=lambda q: q["xy"]), 1):
                         oid = key + "#" + str(i)
+                        objects[w["id"]]["windowKey"] = oid
                         if actual and remain:
                             nearest = min(
                                 remain, key=lambda q: math.dist(w["xy"], q["xy"])
@@ -622,6 +660,20 @@ def review(files, previous=None, policy=None):
     for r in DFM + SMT:
         if not any(x["rule"] == r for x in rows):
             record(r, "scope", src=["pcb"], status="N/A", note="该支持域无适用对象")
+    # Track and flash indices are local to a file. Do not infer closure across reordered sources.
+    for r in rows:
+        tokens = r["object"].split("+")
+        ids = [
+            objects[t]["source"]
+            for t in tokens
+            if t in objects and "source" in objects[t]
+        ]
+        if ids:
+            r["identity"] = ids
+        if r["rule"] == "bridge":
+            r["identity"] = [
+                objects[t].get("windowKey", t) for t in tokens if t in objects
+            ]
     from .reports import npi
 
     result = dict(

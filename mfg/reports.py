@@ -1,11 +1,11 @@
 from io import BytesIO, StringIO
-import json, csv
+import json
+import csv
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from docx import Document
 from docx.shared import Pt
 from docx.enum.section import WD_ORIENT
-from .files import require
 
 NOTICE = "DEMO 工程辅助 · 禁止制造放行 · 文件评审不代表实物验证"
 FLOW = [
@@ -99,6 +99,15 @@ def npi(result, previous):
             issues.append(dict(prior, 状态="不可比", 复验版=rev))
             continue
         missing = any(result["inventory"][s]["status"] != "OK" for s in r["source"])
+        if prior:
+            missing = missing or any(
+                result["inventory"][s]["status"] != "OK" for s in prior["证据"]
+            )
+            missing = missing or set(prior["证据"]) != set(r["source"])
+            missing = missing or (
+                prior.get("原件定位") is not None
+                and prior["原件定位"] != r.get("identity")
+            )
         if (
             r["status"] in ("UNKNOWN", "BLOCKED", "N/A")
             or missing
@@ -118,6 +127,7 @@ def npi(result, previous):
         issues.append(
             dict(
                 ID=key,
+                原件定位=r.get("identity"),
                 状态=state,
                 严重度="待核" if state == "不可比" else "高",
                 工序=phase,

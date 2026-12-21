@@ -1,5 +1,8 @@
-import re, subprocess, zipfile, sys, io
-from pathlib import Path
+import re
+import subprocess
+import zipfile
+import sys
+import io
 
 
 def check(name, data):
@@ -41,6 +44,6 @@ if __name__ == "__main__":
             .split("\0")[:-1]
         )
         for path in files:
-            b = Path(path).read_bytes()
+            b = subprocess.check_output(["git", "show", ":" + path])
             check(path, b)
         print("stage scanned", len(files))

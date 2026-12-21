@@ -1,5 +1,5 @@
-from pathlib import Path
-import json, sys
+import json
+import sys
 from .review import review, load, ROOT
 from .reports import export
 

@@ -1,6 +1,7 @@
 """Synthetic design source, independent of the reader and oracle."""
 
-import csv, json
+import csv
+import json
 from pathlib import Path
 from openpyxl import Workbook
 from uuid import uuid5, NAMESPACE_OID
@@ -51,7 +52,7 @@ def make(rev):
         (5, 4, 10, 4, width, 1),
         (5, 4.25 if bad else 4.6, 10, 4.25 if bad else 4.6, 0.2, 2),
         (0.2 if bad else 1, 8, 0.2 if bad else 1, 11, 0.2, 1),
-        (3, 19 if bad else 18, 5, 19 if bad else 18, 0.2, 1),
+        (3, 18.9 if bad else 18, 5, 18.9 if bad else 18, 0.2, 1),
     ]
     for i, (x, y, X, Y, w, n) in enumerate(tracks, 1):
         pcb.append(
