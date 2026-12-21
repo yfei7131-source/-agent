@@ -1,0 +1,511 @@
+{
+  "commands": [
+    {
+      "command": "npm.cmd run check",
+      "cwd": "web",
+      "exit": 0,
+      "seconds": 0.594,
+      "expected": "TypeScript zero errors",
+      "actual": "PASS"
+    },
+    {
+      "command": "npm.cmd run build",
+      "cwd": "web",
+      "exit": 0,
+      "seconds": 1.265,
+      "expected": "Vite production assets",
+      "actual": "PASS"
+    },
+    {
+      "command": "python.exe -m mfg",
+      "cwd": ".",
+      "exit": 0,
+      "seconds": 1.953,
+      "expected": "A through D to editable reports",
+      "actual": "PASS"
+    },
+    {
+      "command": "python.exe -m pytest -q tests --junitxml=runtime/junit.xml",
+      "cwd": ".",
+      "exit": 0,
+      "seconds": 34.766,
+      "expected": "All assertions, including headless Chrome desktop, 390px, restart and legacy",
+      "actual": "PASS"
+    }
+  ],
+  "pytest": {
+    "total": 77,
+    "passed": 77
+  },
+  "cases": [
+    {
+      "test": "tests.test_browser.test_workspace[1440]",
+      "status": "passed",
+      "seconds": 8.665,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_browser.test_workspace[390]",
+      "status": "passed",
+      "seconds": 3.336,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_browser.test_legacy",
+      "status": "passed",
+      "seconds": 5.295,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_actual_boundary[width/T1]",
+      "status": "passed",
+      "seconds": 0.091,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_actual_boundary[spacing/T1+T2]",
+      "status": "passed",
+      "seconds": 0.09,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_actual_boundary[edge/T3]",
+      "status": "passed",
+      "seconds": 0.087,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_actual_boundary[drill/H1.1]",
+      "status": "passed",
+      "seconds": 0.081,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_actual_boundary[ring/H1.1]",
+      "status": "passed",
+      "seconds": 0.081,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_actual_boundary[mask/R1.1+R1.2]",
+      "status": "passed",
+      "seconds": 0.073,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_actual_boundary[assembly/R1+R2]",
+      "status": "passed",
+      "seconds": 0.088,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_actual_boundary[fid/F1+T4]",
+      "status": "passed",
+      "seconds": 0.087,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_lost_foil",
+      "status": "passed",
+      "seconds": 0.128,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_unsupported",
+      "status": "passed",
+      "seconds": 0.14,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_all_stencil",
+      "status": "passed",
+      "seconds": 0.304,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_mixed_artwork",
+      "status": "passed",
+      "seconds": 0.067,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_extended.test_mock_protocol",
+      "status": "passed",
+      "seconds": 0.005,
+      "kind": "mock"
+    },
+    {
+      "test": "tests.test_platform.test_inputs[pdf-p1]",
+      "status": "passed",
+      "seconds": 0.024,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_inputs[docx-\\u6bb5\\u843d1]",
+      "status": "passed",
+      "seconds": 0.144,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_inputs[txt-L1]",
+      "status": "passed",
+      "seconds": 0.001,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_inputs[md-L1]",
+      "status": "passed",
+      "seconds": 0.001,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_inputs[json-L1]",
+      "status": "passed",
+      "seconds": 0.001,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_inputs[csv-L2]",
+      "status": "passed",
+      "seconds": 0.001,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_inputs[xlsx-Sheet!A2:B2]",
+      "status": "passed",
+      "seconds": 0.048,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_scan",
+      "status": "passed",
+      "seconds": 0.002,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_clean",
+      "status": "passed",
+      "seconds": 0.002,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_attacks",
+      "status": "passed",
+      "seconds": 0.082,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_origin",
+      "status": "passed",
+      "seconds": 0.018,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_api",
+      "status": "passed",
+      "seconds": 5.845,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_timeout",
+      "status": "passed",
+      "seconds": 0.029,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_platform.test_mock",
+      "status": "passed",
+      "seconds": 0.163,
+      "kind": "mock"
+    },
+    {
+      "test": "tests.test_platform.test_mock_refuse_followup",
+      "status": "passed",
+      "seconds": 0.004,
+      "kind": "mock"
+    },
+    {
+      "test": "tests.test_platform.test_mock_cancel",
+      "status": "passed",
+      "seconds": 0.002,
+      "kind": "mock"
+    },
+    {
+      "test": "tests.test_platform.test_model_limits",
+      "status": "passed",
+      "seconds": 0.005,
+      "kind": "mock"
+    },
+    {
+      "test": "tests.test_review.test_four",
+      "status": "passed",
+      "seconds": 3.039,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_limits[width]",
+      "status": "passed",
+      "seconds": 0.014,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_limits[spacing]",
+      "status": "passed",
+      "seconds": 0.014,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_limits[edge]",
+      "status": "passed",
+      "seconds": 0.061,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_limits[drill]",
+      "status": "passed",
+      "seconds": 0.062,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_limits[ring]",
+      "status": "passed",
+      "seconds": 0.062,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_limits[mask]",
+      "status": "passed",
+      "seconds": 0.062,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_limits[assembly]",
+      "status": "passed",
+      "seconds": 0.015,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_limits[fid]",
+      "status": "passed",
+      "seconds": 0.015,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[pcb-A]",
+      "status": "passed",
+      "seconds": 0.071,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[FCu-A]",
+      "status": "passed",
+      "seconds": 0.093,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[FPaste-A]",
+      "status": "passed",
+      "seconds": 0.118,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[FFoil-A]",
+      "status": "passed",
+      "seconds": 0.119,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[FMask-A]",
+      "status": "passed",
+      "seconds": 0.114,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[profile-A]",
+      "status": "passed",
+      "seconds": 0.119,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[drill-B]",
+      "status": "passed",
+      "seconds": 0.149,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[bom-A]",
+      "status": "passed",
+      "seconds": 0.124,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[bom-B]",
+      "status": "passed",
+      "seconds": 0.159,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[BPos-A]",
+      "status": "passed",
+      "seconds": 0.119,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_bad_files[BPos-B]",
+      "status": "passed",
+      "seconds": 0.157,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-R1 R2,2-R1 R2,1-qty]",
+      "status": "passed",
+      "seconds": 0.063,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-R1 R2-R1 R1-duplicate]",
+      "status": "passed",
+      "seconds": 0.157,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-R1 R2-R1-bom]",
+      "status": "passed",
+      "seconds": 0.064,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-R1 R2-R1 R2 R9-bom]",
+      "status": "passed",
+      "seconds": 0.062,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-R1 R2-R1 R2 H1-bom]",
+      "status": "passed",
+      "seconds": 0.061,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-0402-CUSTOM-package]",
+      "status": "passed",
+      "seconds": 0.063,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-R-ALT-R0-part]",
+      "status": "passed",
+      "seconds": 0.063,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-yes-no-dnp]",
+      "status": "passed",
+      "seconds": 0.062,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-P40-P42-identity]",
+      "status": "passed",
+      "seconds": 0.062,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-,A,-,B,-identity]",
+      "status": "passed",
+      "seconds": 0.064,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[bom-STD-DVT-identity]",
+      "status": "passed",
+      "seconds": 0.063,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[FPos-,F,-,B,-side]",
+      "status": "passed",
+      "seconds": 0.062,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_difference[FPos-,0,F,-,45,F,-angle]",
+      "status": "passed",
+      "seconds": 0.062,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_registration",
+      "status": "passed",
+      "seconds": 0.082,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_pick",
+      "status": "passed",
+      "seconds": 0.171,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_foil[missing-R1.2-1]",
+      "status": "passed",
+      "seconds": 0.15,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_foil[extra-FFoil@[30.0, 20.0]-1]",
+      "status": "passed",
+      "seconds": 0.149,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_foil[shift-R1.1#1-0.1]",
+      "status": "passed",
+      "seconds": 0.16,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_foil[bridge-FFoil2+FFoil3-0.04]",
+      "status": "passed",
+      "seconds": 0.159,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_foil[coverage-R1.1-0.15]",
+      "status": "passed",
+      "seconds": 0.151,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_foil[areaRatio-R1.1#1-0.27272727272727276]",
+      "status": "passed",
+      "seconds": 0.155,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_foil[aspect-R1.1#1-1]",
+      "status": "passed",
+      "seconds": 0.151,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_foil[volume-R1.1#1-0.0012]",
+      "status": "passed",
+      "seconds": 0.154,
+      "kind": "local"
+    },
+    {
+      "test": "tests.test_review.test_gaps",
+      "status": "passed",
+      "seconds": 0.275,
+      "kind": "local"
+    }
+  ],
+  "blocked": [
+    {
+      "test": "authorized live multi-turn SSE with proposed function, result and cancellation",
+      "reason": "MFG_BASE_URL, MFG_MODEL and MFG_API_KEY absent during preflight; no authorized endpoint supplied"
+    }
+  ],
+  "not_run": []
+}
