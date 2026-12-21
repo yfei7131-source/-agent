@@ -1,0 +1,20 @@
+{
+  "task": "MFG-V02-DATA-R45",
+  "contract": "07570065b8ab755a48d82021da014acbe2a6b8f9",
+  "baseline": "2321ab094181b8bdd273fd4bd005bec91e27ab28",
+  "engineering": "df281c5abb4254828aa474c5e3612dd3a5b22568",
+  "source_count": 34,
+  "members": 36,
+  "file": "MFG_V02_DATA_R45_DELIVERY.zip",
+  "encoding": "binary",
+  "parts": [
+    {
+      "order": 1,
+      "name": "MFG_V02_DATA_R45_DELIVERY.zip",
+      "bytes": 70499,
+      "sha256": "8334e8ed4af6832d57a10dc59ec32fb9c7e763240cdc76b5c919199463fb1b1c"
+    }
+  ],
+  "bytes": 70499,
+  "sha256": "8334e8ed4af6832d57a10dc59ec32fb9c7e763240cdc76b5c919199463fb1b1c"
+}
