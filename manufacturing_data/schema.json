@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "evidence",
+      "family",
+      "hash",
+      "locator",
+      "project",
+      "reviewer",
+      "rights",
+      "rule",
+      "schema",
+      "score",
+      "source",
+      "status",
+      "version"
+    ],
+    "properties": {
+      "evidence": {
+        "type": "string",
+        "minLength": 1
+      },
+      "family": {
+        "type": "string",
+        "minLength": 1
+      },
+      "hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "type": "string"
+      },
+      "locator": {
+        "type": "string",
+        "minLength": 1
+      },
+      "project": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reviewer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "rights": {
+        "type": "object",
+        "required": [
+          "discover",
+          "download",
+          "index",
+          "redistribute",
+          "train"
+        ],
+        "additionalProperties": {
+          "type": "object",
+          "required": [
+            "allowed",
+            "evidence"
+          ],
+          "properties": {
+            "allowed": {
+              "type": "boolean"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "rule": {
+        "type": "object",
+        "required": [
+          "condition",
+          "id",
+          "unit",
+          "value"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "mm",
+              "count"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "condition": {
+            "type": "string"
+          }
+        }
+      },
+      "schema": {
+        "const": "0.2.0"
+      },
+      "score": {
+        "type": "number"
+      },
+      "source": {
+        "type": "string",
+        "minLength": 1
+      },
+      "status": {
+        "enum": [
+          "reviewed",
+          "candidate",
+          "conflict"
+        ]
+      },
+      "version": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
