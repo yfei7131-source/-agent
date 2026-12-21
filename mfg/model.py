@@ -133,10 +133,16 @@ def context(history, text):
     ]
 
 
-async def run(provider, messages, result, docs, cancel):
+async def run(provider, messages, result, docs, cancel, confirm_next=None):
     steps = 0
     async with asyncio.timeout(180):
         while not cancel.is_set():
+            if steps and confirm_next is not None:
+                request, future = confirm_next(messages)
+                yield request
+                if not await asyncio.wait_for(future, 60) or cancel.is_set():
+                    yield dict(kind="progress", text="已停止后续外发")
+                    return
             calls = {}
             answer = ""
             async with asyncio.timeout(60):

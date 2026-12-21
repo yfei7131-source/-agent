@@ -343,11 +343,30 @@ def scope(p, c, q):
 
 
 @app.post("/api/{p}/scope/{c}")
-def consent(p: str, c: str, q: Prompt):
-    return scope(p, c, q)[1]
+async def consent(p: str, c: str, q: Prompt):
+    plan = scope(p, c, q)[1]
+    token = uuid.uuid4().hex
+    tickets[p, c] = (token, plan["token"])
+    return dict(plan, token=token)
 
 
 active = {}
+tickets = {}
+pending = {}
+
+
+class Decision(BaseModel):
+    nonce: str
+    allow: bool = Field(strict=True)
+
+
+@app.post("/api/{p}/approve/{c}")
+async def approve(p: str, c: str, decision: Decision):
+    token, future = pending.get((p, c), (None, None))
+    if token != decision.nonce or future is None or future.done():
+        raise HTTPException(403, "授权已过期")
+    future.set_result(decision.allow)
+    return True
 
 
 @app.post("/api/{p}/stop/{c}")
@@ -365,11 +384,24 @@ async def ask(p: str, c: str, q: Prompt):
     chat, plan = scope(p, c, q)
     if not plan["ready"]:
         raise HTTPException(503, "缺少可信端点、模型或密钥。离线工具可用。")
-    if q.token != plan["token"]:
+    if tickets.pop((p, c), None) != (q.token, plan["token"]):
         raise HTTPException(403, "请逐次核对发送范围")
     if (p, c) in active:
         raise HTTPException(409, "会话正在运行")
     event = asyncio.Event()
+
+    def confirm_next(messages):
+        token = uuid.uuid4().hex
+        future = asyncio.get_running_loop().create_future()
+        pending[p, c] = (token, future)
+        return dict(
+            kind="consent",
+            nonce=token,
+            endpoint=plan["endpoint"],
+            model=plan["model"],
+            scope=plan["scope"],
+            messages=messages,
+        ), future
 
     async def stream():
         active[p, c] = (event, asyncio.current_task())
@@ -381,6 +413,7 @@ async def ask(p: str, c: str, q: Prompt):
                 store.latest(p),
                 store.items(p, "doc"),
                 event,
+                confirm_next,
             ):
                 if chunk["kind"] == "text":
                     answer += chunk["text"]
@@ -397,6 +430,7 @@ async def ask(p: str, c: str, q: Prompt):
             )
         finally:
             active.pop((p, c), None)
+            pending.pop((p, c), None)
             if answer and not event.is_set():
                 chat["messages"].extend(
                     [

@@ -17,10 +17,15 @@ def check(name, data):
         )
         or "/" not in name
     ), name
-    if name.endswith(".xlsx"):
+    if name.endswith((".xlsx", ".docx")):
         assert name.startswith("samples/")
         with zipfile.ZipFile(io.BytesIO(data)) as z:
-            data = b"\n".join(z.read(p) for p in z.namelist())
+            assert all(
+                p.endswith((".xml", ".rels", "thumbnail.jpeg")) for p in z.namelist()
+            ), name
+            data = b"\n".join(
+                z.read(p) for p in z.namelist() if not p.endswith(".jpeg")
+            )
     s = data.decode("utf8")
     if re.search(
         r"gh[pousr]_[a-zA-Z0-9]{24}|github_pat_\w{25}|sk-[A-Za-z0-9_-]{24}|-----BEGIN \w+ PRIVATE KEY|(?i:[a-z]:[\\/]Users[\\/]|MFG_API_KEY=[^\s#]{6})",

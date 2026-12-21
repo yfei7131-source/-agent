@@ -351,7 +351,19 @@ function Workbench({
         const d = JSON.parse(line);
         if (d.kind === "text") stream((s) => s + d.text);
         else if (d.kind === "error") throw Error(d.text);
-        else log((t) => [...t, d]);
+        else if (d.kind === "consent") {
+          const allow = confirm(
+            "再次发送至 " +
+              d.endpoint +
+              " / " +
+              d.model +
+              "\n" +
+              d.scope +
+              "\n" +
+              show(d.messages),
+          );
+          await get("approve/" + id, { nonce: d.nonce, allow });
+        } else log((t) => [...t, d]);
       }
     }
     await refresh();
@@ -550,7 +562,9 @@ function Workbench({
                   <div className="row wrapping">
                     <h2>
                       {r.coverage.parsed}/{r.coverage.expected} 份资料　
-                      {r.rows.filter((x: Obj) => x.status === "FAIL").length}{" "}
+                      {
+                        r.rows.filter((x: Obj) => x.status === "FAIL").length
+                      }{" "}
                       项异常
                     </h2>
                     <span className="badge">DEMO · 禁止放行</span>

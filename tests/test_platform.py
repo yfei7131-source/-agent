@@ -233,13 +233,51 @@ def test_mock(client, monkeypatch):
     for i in range(2):
         plan = c.post(a + "/scope/" + id, json=q).json()
         assert len(plan["messages"]) == 2 + 2 * i
-        res = c.post(a + "/ask/" + id, json={**q, "token": plan["token"]})
+        from concurrent.futures import ThreadPoolExecutor
+        import time
+
+        with ThreadPoolExecutor(1) as pool:
+            task = pool.submit(
+                c.post, a + "/ask/" + id, json={**q, "token": plan["token"]}
+            )
+            key = (a.split("/")[-1], id)
+            for _ in range(100):
+                if key in api.pending:
+                    break
+                time.sleep(0.01)
+            grant = dict(nonce=api.pending[key][0], allow=True)
+            assert c.post(b + "/approve/" + id, json=grant).status_code == 403
+            assert c.post(a + "/approve/" + id, json=grant).status_code == 200
+            res = task.result(5)
         assert "合成" in res.text and '"tool"' in res.text
         assert (
             c.post(a + "/ask/" + id, json={**q, "token": plan["token"]}).status_code
             == 403
         )
     assert len(c.get(a + "/state").json()["chats"][0]["messages"]) == 4
+
+
+def test_mock_refuse_followup():
+    async def test():
+        event = asyncio.Event()
+        mock = Mock()
+
+        def deny(messages):
+            assert "private" not in json.dumps(messages)
+            future = asyncio.get_running_loop().create_future()
+            future.set_result(False)
+            return dict(kind="consent"), future
+
+        observed = [
+            d
+            async for d in model.run(
+                mock, [], None, [dict(chunks=[dict(text="SPI private")])], event, deny
+            )
+        ]
+        assert mock.count == 1 and observed[-2]["kind"] == "consent"
+        assert observed[1]["result"][0]["text"] == "SPI private"
+
+    asyncio.run(test())
 
 
 def test_mock_cancel():
