@@ -118,6 +118,12 @@ def test_all_stencil():
     )
 
 
+def test_mixed_artwork():
+    f = sample("C")
+    f["FFoil.gbr"] = sample("B")["FFoil.gbr"]
+    assert review(f)["inventory"]["FFoil"]["status"] == "BLOCKED"
+
+
 def test_mock_protocol(monkeypatch):
     # OpenAI wire format through httpx transport, no network
     monkeypatch.setenv("MFG_BASE_URL", "http://localhost:9988/v1")

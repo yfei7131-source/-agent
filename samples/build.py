@@ -258,7 +258,17 @@ def make(rev):
             ],
         )
         link(s + "Pos", name, [-1, 0, 40, 0, 1, 0] if s == "B" else I, p, (0, 1, 2))
+    pin_artwork(project, folder)
     save("project.json", json.dumps(project, ensure_ascii=False, indent=2))
+
+
+def pin_artwork(project, folder):
+    from hashlib import sha256
+
+    for entry in project["files"].values():
+        path = folder / entry["name"]
+        if path.suffix in (".gbr", ".drl"):
+            entry["sha256"] = sha256(path.read_bytes()).hexdigest()
 
 
 if __name__ == "__main__":

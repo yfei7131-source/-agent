@@ -178,6 +178,11 @@ def review(files, previous=None, policy=None):
                 else:
                     items, details = gerber(data, spec, role)
                 info.update(details, count=len(items))
+                if role != "bom" and not role.endswith("Pos"):
+                    require(
+                        spec.get("sha256") == info["sha256"],
+                        "图层或钻孔缺版本摘要或内容不一致",
+                    )
                 if role != "bom":
                     info.update(matrix=spec["matrix"], controls=spec["controls"])
                     info["residuals"] = register(spec, items)
@@ -351,6 +356,9 @@ def review(files, previous=None, policy=None):
                 and unary_union([o["core"] for o in paths]).equals(outline.boundary)
             ):
                 record("profile", "shape", 1, src=["profile", "pcb"])
+                inventory["profile"].update(
+                    status="BLOCKED", error="外形与原生板不一致"
+                )
                 layers.pop("profile")
         for t in tracks:
             record("width", t["id"], t["w"], t["xy"], ["pcb"], raw=t["source"])

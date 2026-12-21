@@ -89,7 +89,8 @@
           10
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "ff3a349f81ca12953c1e8c5822e4e8691827ed15e01a92ce5af2d684f9466dbc"
     },
     "FMask": {
       "name": "FMask.gbr",
@@ -123,7 +124,8 @@
           10
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "b9bfe77ea41a5438d26d65bbdf9e672e24a192c785b12220be8a04b167206633"
     },
     "FPaste": {
       "name": "FPaste.gbr",
@@ -157,7 +159,8 @@
           15
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "14b5b2ed259f620ce676189c86bcc40d0ff143f1c6d9c5cef3cf476c7f4a9de0"
     },
     "FFoil": {
       "name": "FFoil.gbr",
@@ -191,7 +194,8 @@
           15
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "14b5b2ed259f620ce676189c86bcc40d0ff143f1c6d9c5cef3cf476c7f4a9de0"
     },
     "BCu": {
       "name": "BCu.gbr",
@@ -225,7 +229,8 @@
           22
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "0084179c3dc9a6bdf81086763fca9e9785ecb867c889ee18eda8db09d9a70691"
     },
     "BMask": {
       "name": "BMask.gbr",
@@ -259,7 +264,8 @@
           22
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "e263fb204dbbafd8f84f5f0b30508f7cd3b0af392ec4be47fdc32cd8076c80dc"
     },
     "BPaste": {
       "name": "BPaste.gbr",
@@ -293,7 +299,8 @@
           22
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "f959e029cb7c404149c87b162322d310ef73806f9240015c4fa91752ebf65c49"
     },
     "BFoil": {
       "name": "BFoil.gbr",
@@ -327,7 +334,8 @@
           22
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "f959e029cb7c404149c87b162322d310ef73806f9240015c4fa91752ebf65c49"
     },
     "profile": {
       "name": "profile.gbr",
@@ -361,7 +369,8 @@
           30
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "e3cdc03f5e3ffbc24b53280f001ee0ddfd0991c05e2ffa289859623904f35e4b"
     },
     "drill": {
       "name": "holes.drl",
@@ -395,7 +404,8 @@
           16
         ]
       ],
-      "revision": "A"
+      "revision": "A",
+      "sha256": "6a99f85dfbaa89ef58fbba4a7f91b29fe957beab0a6ea5e25927a66bad449202"
     },
     "bom": {
       "name": "bom.csv",
