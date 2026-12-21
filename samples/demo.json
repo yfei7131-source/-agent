@@ -1,0 +1,7 @@
+{
+ "source":"DEMO · synthetic lab only · not a production specification","version":"LAB-1","tolerance":0.00001,
+ "rules":{
+ "width":[">=",0.15,"mm"],"spacing":[">=",0.2,"mm"],"edge":[">=",0.25,"mm"],"drill":[">=",0.3,"mm"],"ring":[">=",0.15,"mm"],"mask":[">=",0.1,"mm"],"assembly":[">=",0.5,"mm"],"fid":[">=",1,"mm"],
+ "position":["<=",0.05,"mm"],"angle":["<=",1,"deg"],"missing":["=",0,"count"],"extra":["=",0,"count"],"shift":["<=",0.05,"mm"],"bridge":[">=",0.08,"mm"],"coverage":[">=",0.7,"fraction"],"areaRatio":[">=",0.6,"ratio"],"aspect":[">=",1.5,"ratio"],"volume":[">=",0.005,"mm³"]
+ }
+}

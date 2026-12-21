@@ -1,0 +1,9 @@
+{
+ "basis":"Hand dimensions in mm. Tolerance 0.00001 mm, ratios and volume 0.00001. A and C have zero failures. B adds all listed defects. D repeats width only. Never interpret as process capability.",
+ "limits":{"width":0.15,"spacing":0.2,"edge":0.25,"drill":0.3,"ring":0.15,"mask":0.1,"assembly":0.5,"fid":1},
+ "B":{"width/T1":0.1,"spacing/T1+T2":0.1,"edge/T3":0.1,"drill/H1.1":0.2,"ring/H1.1":0.1,"mask/R1.1+R1.2":0.05,"assembly/R1+R2":0.25,"fid/F1+T4":0.5},
+ "D":{"width/T1":0.1},
+ "stencil":{"pad":[0.4,0.2],"foil":0.1,"areaRatio":0.6666666666666666,"aspect":2,"volume":0.008,"QFNcoverage":0.8},
+ "registration":{"matrix":[0,-1,30,1,0,0],"holdout":[12,25],"expected":[5,12],"max":0.01},
+ "units":"mm, deg, mm³; identity A/C, width-only D; A-C-D all 7 placements including DNP exclusion and 4 drill features"
+}

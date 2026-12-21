@@ -1,0 +1,5 @@
+board,revision,variant,refs,qty,package,part,dnp
+P40,A,STD,R1 R2,2,0402,R-ALT,no
+P40,A,STD,"C1,C2,C3",3,CHIP,C,no
+P40,A,STD,U1,1,QFN,Q,no
+P40,A,STD,D1,1,LED,L,yes

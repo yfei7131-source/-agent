@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+httpx
+shapely
+sexpdata
+openpyxl
+python-docx
+pypdf
+defusedxml
+python-multipart
+pytest
+psutil
+playwright
+ruff
