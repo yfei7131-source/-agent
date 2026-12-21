@@ -1,0 +1,16 @@
+{
+  "R2": "USER_CONFIRMED_RUNNING_UNTOUCHED",
+  "R3": "ISOLATED_CLOUD_SESSION_FINISHED_PARTIAL",
+  "release": "dc3ca3a6b96e1bf2a33bee1f387e1521fee270f7",
+  "engineering": "e6faecf9a5e15a6de78abb959dbe5b3a8450d40d",
+  "archive": "4ae8ba77db4fd80087c0e6fcc0f444bf998378fb",
+  "remote": "REMOTE_VERIFIED",
+  "files": 9,
+  "parts": 2,
+  "bytes": 10903,
+  "sha256": "9022867cf2d1d0c3e876ae52e3a6dbcc9702515895608080cdf74a5c833d296e",
+  "replay": "keyword and TF-IDF each 6/6 hits and citations, 3/3 abstentions; 18/18 controls; synthetic only",
+  "live": "BLOCKED_DNS",
+  "integration": "NOT_RUN",
+  "training": false
+}
