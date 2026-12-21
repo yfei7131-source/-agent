@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ω-Agent · 制造工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:flex;height:100dvh;color:#202323;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}button,input,textarea{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer;padding:8px 12px;border-radius:10px;text-align:left}button:hover,.active{background:#e7e9e9}aside{width:255px;flex:none;background:#f6f7f7;padding:19px 14px;display:flex;flex-direction:column;gap:5px}b{font-size:19px;letter-spacing:-.5px}aside b{padding:0 12px 20px}small{color:#747b7b;font-size:13px;margin:17px 12px 4px}#history{overflow:auto;flex:1}#history button{width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px}input{width:100%;padding:9px 12px}main{flex:1;min-width:0;display:flex;flex-direction:column}header,nav{display:flex;align-items:center;gap:8px}header{padding:13px 22px}header span,nav span{margin-left:auto;color:#677;font-size:13px}header span:before{content:'●';color:#37967d;margin-right:7px}section{flex:1;overflow:auto;display:flex;flex-direction:column}article,footer{width:min(760px,92%);margin:0 auto}article{padding:30px 0}article.empty{margin:auto;text-align:center}h1{font-size:30px;letter-spacing:-1px;margin:8px 0}p{color:#687171;margin:6px 0 24px}.chip{border:1px solid #dedfdf;margin:4px;font-size:14px}.user{background:#f2f3f3;border-radius:19px;padding:11px 18px;margin:16px 0 24px auto;width:fit-content;max-width:85%}.answer,.user{white-space:pre-wrap;overflow-wrap:anywhere}.answer{margin:0 0 30px;padding-left:36px;position:relative}.answer:before{content:'Ω';position:absolute;left:0;font:bold 22px Georgia}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}td,th{border-bottom:1px solid #e6e8e8;padding:9px;text-align:right}td:first-child,th:first-child{text-align:left;width:44%}footer{padding:10px 0 18px}form{border:1px solid #dadede;border-radius:23px;padding:12px;box-shadow:0 4px 18px #1522220b}textarea{width:100%;resize:none;outline:none;padding:5px 9px}#send{background:#191b1b;color:white;border-radius:50%;width:38px;height:38px;text-align:center;padding:0;font-size:22px}#file{overflow-wrap:anywhere;color:#176953}#menu{display:none}@media(max-width:760px){aside{display:none}aside.open{display:flex;position:absolute;inset:0 auto 0 0;z-index:3;box-shadow:5px 0 20px #0002}#menu{display:block}header{padding:10px}h1{font-size:24px}td,th{padding:6px 2px}}
+</style>
+<aside><b>Ω-Agent</b><button id="newChat">＋　新建对话</button><input id="search" placeholder="搜索对话" aria-label="搜索对话"><small>工作区</small><button id="sample">▤　停机分析示例</button><small>最近对话</small><div id="history"></div><button id="clearAll">清除本机记录</button></aside>
+<main><header><button id="menu" aria-label="菜单">☰</button><b>制造工作台</b><span>本地分析</span></header>
+<section><article></article></section>
+<footer><form><div id="file"></div><textarea rows="2" placeholder="上传 CSV，或输入「按原因汇总停机时间」" aria-label="消息"></textarea>
+<nav><input type="file" hidden accept=".csv" id="upload"><button type="button" id="attach">＋ 上传 CSV</button><span>停机分析</span><button id="send" aria-label="发送">↑</button></nav></form></footer></main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), log=$('article'), input=$('textarea'), key='omega.dt.v1'
+let chats=[],current=null,rows=[],version=0
+try{chats=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function add(parent,tag,label,cls='',action){
+ const el=document.createElement(tag)
+ el.textContent=label;el.className=cls
+ if(action){el.type='button';el.onclick=action}
+ parent.append(el);return el
+}
+function parse(raw){
+ const data=[];let row=[],cell='',quoted=false
+ for(let i=0;i<=raw.length;i++){
+  const c=raw[i]??'\n'
+  if(c==='"'){
+   if(quoted&&raw[i+1]==='"'){cell+='"';i++}
+   else quoted=!quoted
+  }else if(!quoted&&[',','\n','\r'].includes(c)){
+   row.push(cell.trim());cell=''
+   if(c!==','){if(row.some(Boolean))data.push(row);row=[]}
+  }else cell+=c
+ }
+ if(quoted||data.length<2)throw Error('请检查引号，至少需要一条数据。')
+ const head=data.shift(),idx=['设备','原因','停机分钟'].map(k=>head.indexOf(k))
+ if(idx.includes(-1)||new Set(head).size!==head.length)throw Error('请使用 UTF-8 CSV，表头为 设备,原因,停机分钟，列名不可重复。')
+ return data.map((line,i)=>{
+  const [machine,cause,time]=idx.map(j=>line[j])
+  if(line.length!==head.length||!machine||!cause||!/^\d+(\.\d{1,2})?$/.test(time)||+time>1e8)throw Error('第 '+(i+1)+' 条数据无效，请检查列数、设备、原因及非负分钟数（最多两位小数）。')
+  return [machine,cause,Math.round(+time*100)]
+ })
+}
+function report(q){
+ const dim=/原因|异常|故障/.test(q)?1:0,group=new Map()
+ let total=0
+ for(const row of rows){
+  const k=row[dim],t=row[2]
+  group.set(k,(group.get(k)||0)+t);total+=t
+ }
+ const sorted=[...group].sort((a,b)=>b[1]-a[1])
+ const table=[ [dim?'原因':'设备','停机（分钟）','占比'],...sorted.map(([k,v])=>[k,String(v/100),total?(100*v/total).toFixed(1)+'%':'—'])]
+ return {text:'共 '+rows.length+' 条记录，累计停机 '+total/100+' 分钟。'+(total?'\n停机时间最长的'+table[0][0]+'为「'+sorted[0][0]+'」，共 '+sorted[0][1]/100+' 分钟。':''),table}
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(chats))}catch{alert('浏览器存储不可用，请导出报告。')}
+}
+function sidebar(){
+ const box=$('#history');box.replaceChildren()
+ chats.filter(c=>c.title.includes($('#search').value)).forEach(c=>add(box,'button',c.title,c===current?'active':'',()=>select(c)))
+}
+function select(c){
+ version++;current=c;rows=[];input.value='';$('#file').replaceChildren();$('aside').classList.remove('open');render()
+}
+function render(){
+ sidebar();log.replaceChildren();log.className=current?'':'empty'
+ if(!current){
+  add(log,'b','Ω')
+  add(log,'h1','今天想分析什么？')
+  add(log,'p','导入停机记录，查看哪些设备和原因占用时间最多。')
+  add(log,'button','查看示例分析','chip',demo)
+  add(log,'button','查看 CSV 格式','chip',()=>send('查看 CSV 格式'))
+  return
+ }
+ for(const m of current.messages){
+  const box=add(log,'div',m.text,m.user?'user':'answer')
+  if(m.table){
+   const t=add(box,'table','')
+   m.table.slice(0,21).forEach((line,i)=>{const tr=add(t,'tr','');line.forEach(v=>add(tr,i?'td':'th',v))})
+   if(m.table.length>21)add(box,'small','仅展示前 20 项')
+   add(box,'button','↓ 导出完整报告','chip',()=>{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([m.text+'\n\n'+m.table.map(r=>r.join('\t')).join('\n')],{type:'text/plain;charset=utf-8'}))
+    a.download='停机分析.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+   })
+  }
+ }
+ $('section').scrollTop=$('section').scrollHeight
+}
+function send(q){
+ if(!q)return
+ if(!current){current={title:q,messages:[]};chats.unshift(current)}
+ const answer=/格式|模板/.test(q)?{text:'保存为 UTF-8 编码的 CSV 文件，示例内容如下\n\n设备,原因,停机分钟\n设备A,换线,12.5\n设备B,缺料,8'}:
+ !rows.length?{text:'请先上传停机 CSV 或打开示例。历史对话只保存结果，重新计算需要再次上传。'}:
+ /设备|原因|汇总|分析|停机|故障|异常/.test(q)?report(q):{text:'当前离线版支持「按设备汇总」和「按原因汇总」。'}
+ current.messages.push({user:true,text:q},answer);input.value='';save();render()
+}
+function showFile(name){
+ const box=$('#file');box.replaceChildren()
+ add(box,'button',name+' · '+rows.length+' 条  ×','chip',()=>{rows=[];box.replaceChildren()})
+}
+function demo(){
+ select(null);rows=parse('设备,原因,停机分钟\n贴片机 A,换线,18\n贴片机 B,缺料,12\n印刷机,清洁,8\n贴片机 A,缺料,10')
+ showFile('示例数据');send('示例 · 按设备汇总停机时间')
+}
+$('#upload').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ const token=++version;e.target.value='';rows=[];$('#file').textContent='读取中…'
+ try{
+  if(f.size>1e6)throw Error('文件上限为 1 MB。')
+  const raw=await f.text();if(token!==version)return
+  rows=parse(raw);showFile(f.name);input.value='按设备汇总停机时间';input.focus()
+ }catch(err){if(token===version)$('#file').textContent=err.message}
+}
+$('#attach').onclick=()=>$('#upload').click()
+$('#sample').onclick=demo
+$('#newChat').onclick=()=>select(null)
+$('#search').oninput=sidebar
+$('#clearAll').onclick=()=>{if(confirm('删除本机所有对话？')){chats=[];save();select(null)}}
+$('#menu').onclick=()=>$('aside').classList.toggle('open')
+$('main').addEventListener('click',e=>{if(e.target!==$('#menu'))$('aside').classList.remove('open')})
+$('form').onsubmit=e=>{e.preventDefault();send(input.value.trim())}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}}
+render()
+</script></html>
