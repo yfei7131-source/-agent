@@ -1,0 +1,23 @@
+{
+  "task": "MFG-V02-DATA-R45",
+  "status": "SUBMITTED_USER_CONFIRMED / WAIT_DELIVERY",
+  "date": "2026-12-21",
+  "executor": "local Codex second independent window",
+  "R2": {
+    "status": "USER_CONFIRMED_PARALLEL / WAIT_DELIVERY",
+    "observed_commit": "695cd5c344abe7849aee32666215d496e3688b32"
+  },
+  "R4": "SUPERSEDED_NOT_SUBMITTED",
+  "R5": "INHERITED_IN_R45",
+  "contract": "07570065b8ab755a48d82021da014acbe2a6b8f9",
+  "release": "127caa4dd7ac58db828330c4a66b46a6fe21f707",
+  "baseline": "2321ab094181b8bdd273fd4bd005bec91e27ab28",
+  "engineering_baseline": "e6faecf9a5e15a6de78abb959dbe5b3a8450d40d",
+  "inherit_all_history": true,
+  "no_redispatch": true,
+  "no_modify_R2": true,
+  "remote_R45_engineering": "NOT_OBSERVED",
+  "remote_R45_archive": "NOT_OBSERVED",
+  "local_execution": "USER_CONFIRMED_SUBMISSION_NOT_INDEPENDENTLY_OBSERVED",
+  "next": "WAIT_BOTH_DELIVERIES; independently verify engineering and archive before acceptance"
+}
