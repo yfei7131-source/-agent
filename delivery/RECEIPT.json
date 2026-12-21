@@ -1,0 +1,14 @@
+{
+  "bytes": 327397,
+  "engineering": "a04f157662a70e489c1c1a8283876aae26b0a4bb",
+  "parts": [
+    {
+      "bytes": 327397,
+      "order": 1,
+      "path": "delivery/OMEGA_AGENT_MANUFACTURING_V0.2_DELIVERY.zip",
+      "sha256": "34ad4acfb6d8285e84f2fa8e11d2ad05c2d7c3a6093dec802181a7d7959121ad"
+    }
+  ],
+  "sha256": "34ad4acfb6d8285e84f2fa8e11d2ad05c2d7c3a6093dec802181a7d7959121ad",
+  "zip": "OMEGA_AGENT_MANUFACTURING_V0.2_DELIVERY.zip"
+}
