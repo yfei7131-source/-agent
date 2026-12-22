@@ -1,0 +1,5 @@
+# Ω-Agent Manufacturing · R6 中央独验 · 2026-12-22
+杨飞批准后续 R7-01～06。R6 PARTIAL，限定接收，系统联合集成，发布 HOLD，制造放行禁止。联合检查2项完全通过、3项部分，整体无批准权重。执行器自述为接替会话，原手动提交及替换授权未独立追认。
+工程 192401f0c9133b90df6a2b14b47c1a1a33257674 树 4ef2ed452d345133d3ef4802b09ceb436e9013c7。归档 86f52ed3922c558e68d57162bb1dabb420895258 下 delivery/r6/。附件与远端原包 cmp 相同，503543 B，SHA256 1fc5a832d1cf613cd35651209a4f98621b587a4f1178a8b12d5bb096694871b3。CRC 212，双清单210/211，209文件逐件重算 Git Blob 与长度匹配远端树。无独立逐源二次下载声明。
+Linux Python 3.12.16 锁安装、npm ci/check/build。pytest tests 首轮146过1败5错，Windows peak_wset 和 Chrome 缺失及端口连带。临时换用 ru_maxrss×1024、无头 Chromium 后152过，原源码不改。manufacturing_data 下 unittest test45 32、verify.py 18，scripts/r6_gates.py 18。Windows最终版干净安装未独验。qualification.py 无关有效0/446，合成正例及撤回通过，真实已审正例缺失。执行方133来源中已核0，未读私库。
+scripts/field_inputs.py 与 python -m integration --authorized 使用 boards.json 固定原件，Sofle两版各15行四格式。KiCad 10.0.8 pcbnew 依位号、焊盘号和最近坐标一对一复核1494个，最大偏差5.242e-7 mm，各95板框段、双铜层。旧铺铜警告，连通、完整叠层和人工未证。每版3通过、1几何失败、2待审、6未知、3阻断。真实模型成功和取消均0/1。保留旧反例。
