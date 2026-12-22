@@ -1,3 +1,37 @@
+# Ω-Agent Manufacturing · MFG-V02-R6
+
+**PARTIAL · 仅工程辅助，禁止制造放行。** [六项实测和失败记录](docs/R6_RESULTS.md) · [适用引用契约](docs/R6_LINKS.md) · [逐项运行证据](evidence/r6/)。
+
+## Windows 启动
+
+在独立可写目录解压。建议使用已装 CPython 3.12.16、3.14.6、uv 0.13.7、Node 26.15.0、npm 11.21.3 和本机 Chrome。本轮按原锁安装，首次使用需合规软件源或已填充的项目下载缓存。无需模型与私库即可运行公开样例。启动工作台前关闭同端口测试。只绑定回环 127.0.0.1，单用户受信本机使用。
+
+1. 执行 `.\start.cmd`，在 [本机工作台](http://127.0.0.1:8765/) 打开「原板复验」。选择 `samples/r6/control.kicad_pcb`，点「开始评审」。这份小型合成标尺演示定位、复核备注、改版历史和四种下载。P40 四版在「板级评审」按 A、B、C、D 顺序操作。人工备注不改变数值和状态。
+2. 命令行运行 `.\.venv\Scripts\python.exe -B -m integration` 生成离线标尺报告。先运行 `.\install.cmd` 可单独装依赖。每次在 runtime 下新建 r6 时间戳目录，保留几何与评审 JSON、XLSX、DOCX、CSV、Markdown。含真实材料的目录留在本机，勿上传。服务历史保存在 runtime/local.db。
+3. 停止工作台后执行 `.\r6-check.cmd`。需要 Windows 的 py 3.14 启动器、Chrome 和空闲的 8765 端口。原 77、32、18 项与新增 75 项分别核对，另含 18 个发布探针。日志与逐例结果写在 runtime。离线安装先将自己的 uv 和 npm 下载缓存复制到 .cache/uv、.cache/npm，设 UV_OFFLINE=true、npm_config_offline=true，不复制虚拟环境或 node_modules。详细命令和归档凭证见下文。
+
+## 同一真实设计的改版复验
+
+只接受已核对版本与摘要的原件，详见 [boards.json](evidence/r6/boards.json)。本次已授权资料保存在工程外。只有已获准下载和在本机处理上述设计时，才可在 PowerShell 进行以下步骤。先将 $folder 设为获准的外置目录，内有 prior.kicad_pcb、Sofle.kicad_pcb 和边界样本 KB2040.brd。没有原件时，可在第一条命令加 `--acquire`，沿用现有 gh 认证，逐项核对许可证指纹、Git Blob 和 SHA256。默认不联网，不覆盖异版。
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts/field_inputs.py $folder
+.\.venv\Scripts\python.exe -B -m integration --authorized $folder
+```
+
+也可在工作台同一项目先后导入 prior.kicad_pcb、Sofle.kicad_pcb。后版显示保留、增加和移除的对象。原板数据不做版本号改写。工作台不接收未登记的 20171130 板，不支持 Eagle 转换。范围内的 20240108 工程包仍走原入口。
+
+- 已获准使用 R45 私库时，将 $snapshot 指向外置、只读、无并发写入的 v1 快照。第二条命令可追加 `--snapshot $snapshot`，以 live 项目隔离运行。另用 `.\.venv\Scripts\python.exe -B scripts/compare.py $snapshot` 对照 CLI 与 SQLite。浏览器端须由操作者在进程中绑定 MFG_R6_PROJECT 和 MFG_R6_SNAPSHOT，数据库内项目 ID 必须与工作台项目完全相同。严禁把 live 资料映射到任意工作台项目。
+- 选配的 r6-grants.json 仅由独立审核者在快照旁维护。每项含 key、identity、reviewer、until、approved、conflict、software、data，按 integration/links.py 的 Grant 定义。旧报告每次查看或导出重新核验。导出的静态文件需由管理者召回。无批准时仅有待核候选与计算值。
+- R6 模型默认关闭。仅在本机端点已获准且无新增费用时，设置本进程的 MFG_R6_LOCAL=1、MFG_BASE_URL=http://127.0.0.1:端口/v1 和 MFG_MODEL。无需密钥。用 `-m integration --model` 运行成功轨迹，另加 `--cancel` 运行中途取消。也可在原板复验选择已授权本机模型。模型收到固定任务、白名单和执行确认，无文件路径、正文或工程数值。单步 60 秒、总 180 秒、最多 8 步，未完整结束时不得认定成功。线下可切回离线计算，模拟证据不替代真实模型。
+- 工程提交见 ENGINEERING_COMMIT.txt。用 `.\.venv\Scripts\python.exe -B scripts/verify_r6.py $zip $receipt` 从已解包的工程目录复核原始包及包外回执。MANIFEST.json 包括载荷，SHA256SUMS 再覆盖 MANIFEST 本身。归档位于 archive/mfg-v02-r6 的 delivery/r6/，中央验收另记。
+
+---
+
+## R2 历史使用说明
+
+以下原版说明限 R2 功能与早期交付记录。旧交付命令不得用于 R6，R6 的权限、适用范围、运行和验收以本页上方为准。
+
 # Ω 制造工作台 V0.2
 
 **MFG-V02-R2 · PARTIAL · 仅供工程辅助，禁止制造放行。** 自制 P40 双面板和全部数值规则均为 DEMO。文件比对不能证明钢网、焊点或产品的实物质量。真实模型的多轮流式工具调用及取消尚缺授权端点。最终验收归用户。

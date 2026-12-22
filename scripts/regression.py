@@ -122,6 +122,11 @@ def main():
                 and set(ref["r45"]) == set(results["r45"])
                 and r3["checks"] == ref["r3"]["checks"]
             )
+    run(
+        "gates",
+        py + ["scripts/r6_gates.py"],
+        "15 manifest/path, 2 identity and 1 chat interruption probes",
+    )
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )

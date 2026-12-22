@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22T12:48:34+0800",
+ "date": "2026-12-22T12:56:32+0800",
  "type": "real design",
  "model": "offline",
  "runs": [
@@ -11,19 +11,19 @@
      "state": "tool",
      "step": "parse",
      "args": "{}",
-     "ms": 329.0
+     "ms": 328.0
     },
     {
      "state": "tool",
      "step": "calculate",
      "args": "{}",
-     "ms": 15.0
+     "ms": 0.0
     },
     {
      "state": "tool",
      "step": "retrieve",
      "args": "{}",
-     "ms": 735.0
+     "ms": 766.0
     },
     {
      "state": "tool",
@@ -159,8 +159,8 @@
     ]
    ],
    "release": false,
-   "seconds": 1.297,
-   "rss_high_water": 99188736
+   "seconds": 1.328,
+   "rss_high_water": 99622912
   },
   {
    "version": "Sofle",
@@ -182,7 +182,7 @@
      "state": "tool",
      "step": "retrieve",
      "args": "{}",
-     "ms": 703.0
+     "ms": 734.0
     },
     {
      "state": "tool",
@@ -194,7 +194,7 @@
      "state": "tool",
      "step": "report",
      "args": "{}",
-     "ms": 110.0
+     "ms": 63.0
     },
     {
      "state": "complete",
@@ -215,7 +215,7 @@
     "limit": "Raw identifiers, layer declarations, outline, nets, holes, tracks and pad positions only. Complex pad geometry, stack materials and zone fills not certified.",
     "reports": {
      "xlsx": {
-      "bytes": 14899,
+      "bytes": 14898,
       "row_ids": 15
      },
      "docx": {
@@ -352,8 +352,8 @@
     ]
    ],
    "release": false,
-   "seconds": 1.407,
-   "rss_high_water": 100900864
+   "seconds": 1.375,
+   "rss_high_water": 101380096
   }
  ]
 }

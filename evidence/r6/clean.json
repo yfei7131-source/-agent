@@ -1,0 +1,11 @@
+{
+  "revision": "9609e8ccbd5f85f5acb2ed05369e0d72fbd78026",
+  "seeded_download_cache": true,
+  "install_seconds": 15.969,
+  "startup_seconds": 7.5,
+  "command": "install.cmd && start.cmd",
+  "install_exit": 0,
+  "expected": "fresh venv and npm ci, local HTML and empty project list",
+  "actual": "HTTP 200 HTML + API; test process stopped after probe",
+  "exit": 0
+}

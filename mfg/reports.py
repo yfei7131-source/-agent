@@ -126,25 +126,25 @@ def npi(result, previous):
         i, fix = action(r["rule"], r["note"])
         phase, ctq, effect, owner, method = FLOW[i]
         issues.append(
-            dict(
-                ID=key,
-                原件定位=r.get("identity"),
-                状态=state,
-                严重度="待核" if state == "不可比" else "高",
-                工序=phase,
-                依据=r["version"] + " " + r["rule"],
-                证据=r["source"],
-                对象=r["object"],
-                位置=r["xy"],
-                值=r["value"],
-                判据=f"{r['op']} {r['limit']} {r['unit']}",
-                影响=effect,
-                建议=fix,
-                角色=owner,
-                验证=method,
-                初版=prior["初版"] if prior else rev,
-                复验版=rev,
-            )
+            {
+                "ID": key,
+                "原件定位": r.get("identity"),
+                "状态": state,
+                "严重度": "待核" if state == "不可比" else "高",
+                "工序": phase,
+                "依据": r["version"] + " " + r["rule"],
+                "证据": r["source"],
+                "对象": r["object"],
+                "位置": r["xy"],
+                "值": r["value"],
+                "判据": f"{r['op']} {r['limit']} {r['unit']}",
+                "影响": effect,
+                "建议": fix,
+                "角色": owner,
+                "验证": method,
+                "初版": prior["初版"] if prior else rev,
+                "复验版": rev,
+            }
         )
     gaps = [
         "结构与装配公差",
@@ -154,17 +154,17 @@ def npi(result, previous):
     ]
     tables = {
         "齐套表": [
-            dict(
-                资料=k,
-                版本=rev,
-                状态=v["status"],
-                对象数=v["count"],
-                证据=v.get("sha256", "缺失"),
-                说明=v.get("error", ""),
-            )
+            {
+                "资料": k,
+                "版本": rev,
+                "状态": v["status"],
+                "对象数": v["count"],
+                "证据": v.get("sha256", "缺失"),
+                "说明": v.get("error", ""),
+            }
             for k, v in result["inventory"].items()
         ]
-        + [dict(资料=g, 版本=rev, 状态="待补") for g in gaps]
+        + [{"资料": g, "版本": rev, "状态": "待补"} for g in gaps]
     }
     changes = []
     if previous:
@@ -172,15 +172,15 @@ def npi(result, previous):
             prior = previous["inventory"].get(k, {})
             if prior.get("sha256") != v.get("sha256"):
                 changes.append(
-                    dict(
-                        文件=k,
-                        旧版=previous["meta"][1],
-                        新版=rev,
-                        原哈希=prior.get("sha256"),
-                        新哈希=v.get("sha256"),
-                    )
+                    {
+                        "文件": k,
+                        "旧版": previous["meta"][1],
+                        "新版": rev,
+                        "原哈希": prior.get("sha256"),
+                        "新哈希": v.get("sha256"),
+                    }
                 )
-    tables["工程变更"] = changes or [dict(说明="无前版或无文件变化")]
+    tables["工程变更"] = changes or [{"说明": "无前版或无文件变化"}]
     for name in [
         "工艺流程",
         "关键质量特性",
@@ -191,13 +191,13 @@ def npi(result, previous):
     ]:
         items = []
         for j, (phase, ctq, effect, role, method) in enumerate(FLOW, 1):
-            item = dict(
-                步骤=j,
-                工序=phase,
-                特性=ctq,
-                责任角色=role,
-                问题ID=[i["ID"] for i in issues if i["工序"] == phase],
-            )
+            item = {
+                "步骤": j,
+                "工序": phase,
+                "特性": ctq,
+                "责任角色": role,
+                "问题ID": [i["ID"] for i in issues if i["工序"] == phase],
+            }
             if name == "PFMEA草案":
                 item.update(
                     潜在后果=effect, 根因="待调查", 评分="未评估", 预防检测=method
@@ -211,26 +211,37 @@ def npi(result, previous):
                 )
             items.append(item)
         tables[name] = items
-    tables["问题追踪"] = issues or [dict(ID="无已检出问题", 状态="仍需补证")]
+    tables["问题追踪"] = issues or [{"ID": "无已检出问题", "状态": "仍需补证"}]
     tables["准入建议"] = [
-        dict(阶段=stage, 建议="BLOCKED · 补证后人工评审", 缺口=gaps, 问题数=len(issues))
+        {
+            "阶段": stage,
+            "建议": "BLOCKED · 补证后人工评审",
+            "缺口": gaps,
+            "问题数": len(issues),
+        }
         for stage in ("EVT", "DVT", "PVT", "MP")
     ]
     tables["检查明细"] = result["rows"]
-    tables["对象索引"] = [dict(ID=k, 几何=v) for k, v in result["objects"].items()] or [
-        dict(ID="缺失")
-    ]
+    tables["对象索引"] = [
+        {"ID": k, "几何": v} for k, v in result["objects"].items()
+    ] or [{"ID": "缺失"}]
     tables["规则"] = [
-        dict(
-            规则=k,
-            判据=v,
-            来源=result["policy"]["source"],
-            版次=result["policy"]["version"],
-            公差=result["policy"]["tolerance"],
-        )
+        {
+            "规则": k,
+            "判据": v,
+            "来源": result["policy"]["source"],
+            "版次": result["policy"]["version"],
+            "公差": result["policy"]["tolerance"],
+        }
         for k, v in result["policy"]["rules"].items()
     ]
-    return dict(issues=issues, tables=tables, gate="BLOCKED", notice=NOTICE, gaps=gaps)
+    return {
+        "issues": issues,
+        "tables": tables,
+        "gate": "BLOCKED",
+        "notice": NOTICE,
+        "gaps": gaps,
+    }
 
 
 def clean(v):

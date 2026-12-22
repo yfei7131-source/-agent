@@ -6,8 +6,9 @@ import sqlite3
 import sys
 import uuid
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
+import httpx
 import psutil
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import JSONResponse, Response, StreamingResponse
@@ -129,7 +130,7 @@ def project(p):
 
 @app.exception_handler(ValueError)
 async def bad(req, exc):
-    return JSONResponse(dict(detail="参数、文件名或数据格式无效"), status_code=422)
+    return JSONResponse({"detail": "参数、文件名或数据格式无效"}, status_code=422)
 
 
 slots = asyncio.Semaphore(1)
@@ -177,36 +178,36 @@ class Named(BaseModel):
 
 @app.get("/api/projects")
 def projects():
-    return dict(projects=store.items("", "project"), config=settings())
+    return {"projects": store.items("", "project"), "config": settings()}
 
 
 @app.post("/api/projects")
 def create(q: Named):
-    return dict(id=store.put("", "project", q.model_dump()))
+    return {"id": store.put("", "project", q.model_dump())}
 
 
 @app.get("/api/{p}/state")
 def state(p: str):
     project(p)
-    return dict(
-        chats=store.items(p, "chat"),
-        docs=[
+    return {
+        "chats": store.items(p, "chat"),
+        "docs": [
             {k: v for k, v in d.items() if k != "chunks"} for d in store.items(p, "doc")
         ],
-        reviews=[
-            dict(id=i, meta=json.loads(m))
+        "reviews": [
+            {"id": i, "meta": json.loads(m)}
             for i, m in store.query(
                 "SELECT id,json_extract(body,'$.meta') FROM items WHERE project=? AND kind='review' ORDER BY rowid DESC",
                 (p,),
             )
         ],
-    )
+    }
 
 
 @app.post("/api/{p}/chat")
 def newchat(p: str):
     project(p)
-    return dict(id=store.put(p, "chat", dict(messages=[])))
+    return {"id": store.put(p, "chat", {"messages": []})}
 
 
 @app.get("/api/{p}/review/{id}")
@@ -227,14 +228,14 @@ async def sequential(p, data):
     prev = store.latest(p)
     result = await worker(
         "review",
-        dict(
-            files={k: base64.b64encode(v).decode() for k, v in data.items()},
-            prev={k: prev[k] for k in ("meta", "issues", "policy", "inventory")}
+        {
+            "files": {k: base64.b64encode(v).decode() for k, v in data.items()},
+            "prev": {k: prev[k] for k in ("meta", "issues", "policy", "inventory")}
             if prev
             else None,
-        ),
+        },
     )
-    return dict(id=store.put(p, "review", result))
+    return {"id": store.put(p, "review", result)}
 
 
 @app.post("/api/{p}/demo/{v}")
@@ -243,7 +244,7 @@ async def demo(p: str, v: Literal["A", "B", "C", "D"]):
 
 
 @app.post("/api/{p}/board")
-async def board_upload(p: str, files: list[UploadFile] = File(...)):
+async def board_upload(p: str, files: Annotated[list[UploadFile], File()]):
     project(p)
     if len(files) > 32:
         raise HTTPException(413)
@@ -298,15 +299,15 @@ async def ingest(
         raise HTTPException(413)
     d = await worker(
         "inspect",
-        dict(
-            name=name,
-            data=base64.b64encode(data).decode(),
-            encoding=encoding,
-            mapping=json.loads(mapping),
-            unit=unit,
-        ),
+        {
+            "name": name,
+            "data": base64.b64encode(data).decode(),
+            "encoding": encoding,
+            "mapping": json.loads(mapping),
+            "unit": unit,
+        },
     )
-    return dict(id=store.put(p, "doc", dict(name=name, sha256=digest(data), **d)))
+    return {"id": store.put(p, "doc", dict(name=name, sha256=digest(data), **d))}
 
 
 @app.get("/api/{p}/docs/{id}")
@@ -398,14 +399,14 @@ async def ask(p: str, c: str, q: Prompt):
         token = uuid.uuid4().hex
         future = asyncio.get_running_loop().create_future()
         pending[p, c] = (token, future)
-        return dict(
-            kind="consent",
-            nonce=token,
-            endpoint=plan["endpoint"],
-            model=plan["model"],
-            scope=plan["scope"],
-            messages=messages,
-        ), future
+        return {
+            "kind": "consent",
+            "nonce": token,
+            "endpoint": plan["endpoint"],
+            "model": plan["model"],
+            "scope": plan["scope"],
+            "messages": messages,
+        }, future
 
     async def stream():
         active[p, c] = (event, asyncio.current_task())
@@ -425,10 +426,23 @@ async def ask(p: str, c: str, q: Prompt):
         except asyncio.CancelledError:
             event.set()
             raise
-        except Exception:
+        except (
+            httpx.HTTPError,
+            OSError,
+            ValueError,
+            KeyError,
+            IndexError,
+            TypeError,
+            RuntimeError,
+            AttributeError,
+        ):
+            event.set()
             yield (
                 json.dumps(
-                    dict(kind="error", text="端点错误、超时或调用未通过白名单，请重试")
+                    {
+                        "kind": "error",
+                        "text": "端点错误、超时或调用未通过白名单，请重试",
+                    }
                 )
                 + "\n"
             )
@@ -438,8 +452,8 @@ async def ask(p: str, c: str, q: Prompt):
             if answer and not event.is_set():
                 chat["messages"].extend(
                     [
-                        dict(role="user", content=q.text),
-                        dict(role="assistant", content=answer),
+                        {"role": "user", "content": q.text},
+                        {"role": "assistant", "content": answer},
                     ]
                 )
                 store.put(p, "chat", chat, c)

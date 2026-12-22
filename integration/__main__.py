@@ -37,6 +37,22 @@ def verify(result, files):
     return {k: {"bytes": len(v), "row_ids": len(expected)} for k, v in files.items()}
 
 
+def source_bytes(path: Path, version: str) -> bytes:
+    if not path.is_file() or path.is_symlink() or path.stat().st_size > 8_000_000:
+        raise ValueError("invalid input")
+    raw = path.read_bytes()
+    if version != "control":
+        import hashlib
+
+        approved = json.loads((ROOT / "evidence/r6/boards.json").read_bytes())
+        if (
+            version not in ("prior", "Sofle")
+            or hashlib.sha256(raw).hexdigest() != approved[version]["sha256"]
+        ):
+            raise ValueError("raw identity differs from approved revision")
+    return raw
+
+
 async def main():
     p = argparse.ArgumentParser()
     p.add_argument(
@@ -64,12 +80,16 @@ async def main():
     for version in ["prior", "Sofle"] if args.authorized else ["control"]:
         start = time.monotonic()
         source = (args.authorized or ROOT / "samples/r6") / (version + ".kicad_pcb")
-        s = Session(project, source.read_bytes(), previous, catalog)
+        s = Session(project, source_bytes(source, version), previous, catalog)
         trace = []
         stop = asyncio.Event()
         async for e in plan(Controller(project, s.step), project, provider, stop):
             trace.append(e)
-            if args.cancel and e.get("step") == "calculate":
+            if (
+                args.cancel
+                and e.get("step")
+                and sum(x.get("state") == "tool" for x in trace) == 2
+            ):
                 stop.set()
         if args.cancel:
             assert (
