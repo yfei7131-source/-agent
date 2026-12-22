@@ -1,0 +1,27 @@
+# Ω-Agent Manufacturing 研发基线
+
+核查日为 2026-12-22（北京时间）。本文记录当日交付快照与启动环境，后续变更见 [PLAN.md](PLAN.md) 与 [DECISIONS.md](DECISIONS.md)。
+
+## 来源与边界
+
+用户提供的 AGENTS.md 指令明确项目为“关于agent开发”。工作区根目录起初没有 Git 元数据，两个交付包也未附本地提交历史。远端[默认分支核查提交](https://github.com/yfei7131-source/-agent/commit/521f432751dce8299c3c91eb862b37e96ba7e436)与两份交付版本不同。[远端 Issue 检索](https://github.com/yfei7131-source/-agent/issues?q=is%3Aissue)当日未返回结果，已知缺口仍按交付证据记录。沿用[冻结数据基线](https://github.com/yfei7131-source/-agent/blob/2321ab094181b8bdd273fd4bd005bec91e27ab28/governance/DATA_BASELINE_V1.md)，保留项目隔离、人工审核和禁止自动制造放行的要求。
+
+## 已有能力与缺口
+
+| 交付快照（2026-12-22 核查） | 已有能力 | 仍缺什么 |
+|---|---|---|
+| [R2 软件工程](https://github.com/yfei7131-source/-agent/tree/a04f157662a70e489c1c1a8283876aae26b0a4bb) | [评审和导出](https://github.com/yfei7131-source/-agent/blob/a04f157662a70e489c1c1a8283876aae26b0a4bb/docs/ENGINEERING.md)支持限定格式的双面板、钢网和 NPI 报告。FastAPI 与 React 工作台可检索项目文档。 | [交付方测试记录](https://github.com/yfei7131-source/-agent/blob/a04f157662a70e489c1c1a8283876aae26b0a4bb/evidence/README.md)覆盖合成板，真实模型端到端验证受阻。初始环境缺少 Shapely、sexpdata、defusedxml、pytest 和 Ruff，完整回归待复跑。 |
+| [DATA-R45 数据工程](https://github.com/yfei7131-source/-agent/tree/df281c5abb4254828aa474c5e3612dd3a5b22568/manufacturing_data) | [数据库与检索](https://github.com/yfei7131-source/-agent/blob/df281c5abb4254828aa474c5e3612dd3a5b22568/manufacturing_data/R45.md)提供迁移、授权检查、撤回及离线测试。 | 交付包不含私有运行库。[适配器](https://github.com/yfei7131-source/-agent/blob/df281c5abb4254828aa474c5e3612dd3a5b22568/manufacturing_data/cli45.py)仅以模拟行验证，实际跨模块联调和工厂现场验证待做。 |
+
+## 风险最高的未知项
+
+真实评审行能否始终绑定到同项目、适用且授权有效的证据，尤其在资料改版或撤回之后？首先用实际评审输出核对来源、定位和修订版，再用跨项目、过期、撤回及无证据情况验证拒绝行为。规则版本与资料修订版须分开处理。任何检索结果都不能覆盖工程计算或自动批准生产。
+
+## 原件核对
+
+2026-12-22 对附件执行 SHA-256，分别以包内 MANIFEST.json 为逐文件复验依据。此处仅确认上传副本，未独立重组远端归档。
+
+- `upload/MFG_V02_DATA_R45_DELIVERY.zip`  `8334e8ed4af6832d57a10dc59ec32fb9c7e763240cdc76b5c919199463fb1b1c`
+- `upload/OMEGA_AGENT_MANUFACTURING_V0.2_DELIVERY.zip`  `34ad4acfb6d8285e84f2fa8e11d2ad05c2d7c3a6093dec802181a7d7959121ad`
+
+[适配器固定的历史 R2](https://github.com/yfei7131-source/-agent/commit/695cd5c344abe7849aee32666215d496e3688b32) 与本轮交付的 R2 提交不同。引用差异只说明需要兼容性测试，尚不能判定接口失效。
