@@ -1,0 +1,45 @@
+{
+  "prior": {},
+  "Sofle": {
+    "SofleKeyboard-B_Cu.gbl": {
+      "blob": "04c7b428f48b241cf90d3ea5de15a885926fbeb5",
+      "bytes": 602687,
+      "sha256": "a0a0195cfcd77754cb5baeae405d055e56e48738db018d74062d82eeb6348a64"
+    },
+    "SofleKeyboard-B_Mask.gbs": {
+      "blob": "2d1c7c42fed33ef9e38ea3781b0626244f8b0c65",
+      "bytes": 156095,
+      "sha256": "9b58569e612e08ea137d1be11db90d2efd08a09a8ebc62f14a478187e96206af"
+    },
+    "SofleKeyboard-B_SilkS.gbo": {
+      "blob": "ebd60aefc8864719064be97711c53cccc6cab9d6",
+      "bytes": 145134,
+      "sha256": "4b54815cd41979310c050a3cee8c86213c365ebf4950febc53391cdc7403930f"
+    },
+    "SofleKeyboard-Edge_Cuts.gm1": {
+      "blob": "8182e88635c1732cf653b2c0dea1436192da37ad",
+      "bytes": 1750,
+      "sha256": "c46b2e78deda00bbee3237d3143df95f960031383ac4e2141b3680e4a888c918"
+    },
+    "SofleKeyboard-F_Cu.gtl": {
+      "blob": "4f92d638bc46836ca2381e5145f4ced108b8bd51",
+      "bytes": 607847,
+      "sha256": "8bf43d5bfb6c1f425ef1f5fe7f965221565513e03c303755ece5f9024da0824a"
+    },
+    "SofleKeyboard-F_Mask.gts": {
+      "blob": "d7aeaf55485510c7dff267251016bad84045b7e0",
+      "bytes": 167008,
+      "sha256": "52bf559540d31b62f00f664c7a90abd316c22947d6b8fc3d7fb0f86c9b083c43"
+    },
+    "SofleKeyboard-F_SilkS.gto": {
+      "blob": "44110f1cf50f910b180ef01518845c930fb90a10",
+      "bytes": 128074,
+      "sha256": "2e78dfe57aff011e64b3ee0273a507955056549110dfd25c872d51a4c7aaa7f9"
+    },
+    "SofleKeyboard.drl": {
+      "blob": "c1c12ec45915d13ea6a974f7f4897196c1490c4e",
+      "bytes": 7718,
+      "sha256": "0d4ba9f8fe422dc72d27a3e03d47442f32c5bc0e7a714ec0843ca6f8a098acd6"
+    }
+  }
+}

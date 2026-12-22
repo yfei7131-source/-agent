@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-22T14:18:06+0800",
+  "command": "python -B scripts/qualification.py",
+  "syntheticP40": {
+    "files": 56,
+    "transitions": {
+      "A": {},
+      "B": {
+        "\u65b0\u589e": 17
+      },
+      "C": {
+        "\u5019\u9009\u89e3\u51b3": 17
+      },
+      "D": {
+        "\u5019\u9009\u89e3\u51b3": 16,
+        "\u56de\u5f52": 1
+      }
+    },
+    "DFM": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 0,
+      "TN": 831
+    },
+    "stencil": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 0,
+      "TN": 432
+    }
+  },
+  "central": {
+    "rows": 446,
+    "status": {
+      "PASS": 429,
+      "FAIL": 17
+    },
+    "before_pending": 446,
+    "effective": 0,
+    "releases": 0
+  },
+  "seconds": 0.172
+}

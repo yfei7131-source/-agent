@@ -147,6 +147,7 @@ def evaluate(
     fields = (
         *asdict(key).values(),
         *asdict(doc.identity).values(),
+        doc.kind,
         doc.reviewer,
         grant.reviewer,
     )
@@ -157,6 +158,12 @@ def evaluate(
         for x in fields
     ):
         return Verdict("条件缺失")
+    if (
+        doc.reviewer.strip().casefold() == grant.reviewer.strip().casefold()
+        or not re.fullmatch(r"L[1-9]\d{0,7}", doc.identity.locator)
+        or not re.fullmatch("[0-9a-f]{64}", doc.identity.digest)
+    ):
+        return Verdict("复核人未独立或行号、摘要无效")
     if (
         grant.key != key
         or doc.project != key.project
