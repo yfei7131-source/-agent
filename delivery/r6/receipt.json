@@ -1,0 +1,22 @@
+{
+  "baseline": "2321ab094181b8bdd273fd4bd005bec91e27ab28",
+  "bytes": 503543,
+  "contract": "f0ddbcc4bc0f5bddc6504230c9f1babc602402e5",
+  "encoding": "binary",
+  "engineering": "192401f0c9133b90df6a2b14b47c1a1a33257674",
+  "engineering_tree": "4ef2ed452d345133d3ef4802b09ceb436e9013c7",
+  "members": 212,
+  "parts": [
+    {
+      "blob": "7811a0e706c8c9cead899e35d5beb1c64e2235aa",
+      "bytes": 503543,
+      "order": 1,
+      "path": "delivery/r6/MFG_V02_R6_DELIVERY.zip",
+      "sha256": "1fc5a832d1cf613cd35651209a4f98621b587a4f1178a8b12d5bb096694871b3"
+    }
+  ],
+  "sha256": "1fc5a832d1cf613cd35651209a4f98621b587a4f1178a8b12d5bb096694871b3",
+  "source_count": 209,
+  "task": "MFG-V02-R6",
+  "zip": "MFG_V02_R6_DELIVERY.zip"
+}
