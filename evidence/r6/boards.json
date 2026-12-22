@@ -1,0 +1,59 @@
+{
+ "Sofle": {
+  "repo": "josefadamcik/SofleKeyboard",
+  "path": "Sofle_v1/PCB/SofleKeyboard.kicad_pcb",
+  "license": "MIT",
+  "rev": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+  "blob": "98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+  "license_sha256": "adf1ae4f6308dd0123cf505333f04b5adab16753b076d279dcb6b8a660fc213d",
+  "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+  "size": 1173304,
+  "R2_rejected": "ValueError",
+  "R45": {
+   "format": "kicad-20171130",
+   "packages": 87,
+   "nets": 59,
+   "tracks": 1697,
+   "outline": 95,
+   "fingerprint": "e4bc53113f071e2a5d5ac3e1dfdfcaf11992684d918c2a0c86835c18d91c44fb"
+  }
+ },
+ "KB2040": {
+  "repo": "adafruit/Adafruit-KB2040-PCB",
+  "path": "Adafruit KB2040.brd",
+  "license": "CC BY-SA 3.0",
+  "rev": "b4160dcf4385ef2cc30e9652489328321720ee4b",
+  "blob": "36d88318fe59772bd38074545f19757248a9c8ad",
+  "license_sha256": "075dad5e5fc96c27014fabc269f4f5732909cffd178a486f546d982b6cf86b74",
+  "sha256": "6fef1dc137e3ef2e2870be4618694b680f8ff729eb24d1f40409ea2decb6d083",
+  "size": 1105914,
+  "R2_rejected": "AssertionError",
+  "R45": {
+   "format": "eagle-9.6.2",
+   "packages": 47,
+   "nets": 49,
+   "tracks": 544,
+   "outline": 4,
+   "fingerprint": "b464c0cb408ce77cb231646d7cab2b37e69da3ac626d9de2c996744e33819d50"
+  }
+ },
+ "prior": {
+  "repo": "josefadamcik/SofleKeyboard",
+  "path": "PCB/SofleKeyboard.kicad_pcb",
+  "license": "MIT",
+  "rev": "b6e29d175789286c9074263842a9c832a8b0a57a",
+  "blob": "9fbe27f9bc36dc82f53c2bf99213a71c1b8f86a0",
+  "license_sha256": "adf1ae4f6308dd0123cf505333f04b5adab16753b076d279dcb6b8a660fc213d",
+  "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+  "size": 1174504,
+  "R2_rejected": "ValueError",
+  "R45": {
+   "format": "kicad-20171130",
+   "packages": 87,
+   "nets": 59,
+   "tracks": 1703,
+   "outline": 95,
+   "fingerprint": "cf2bfec26b265c5219e067e61d4c52672868537d3ccf65a61fca15b5158f0c73"
+  }
+ }
+}
