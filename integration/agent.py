@@ -78,13 +78,32 @@ class Local:
             os.environ.get("MFG_MODEL", ""),
         )
 
-    async def stream(self, messages: list, tools: list) -> AsyncIterator[dict]:
+    async def stream(
+        self, messages: list, tools: list, *, allowed=None
+    ) -> AsyncIterator[dict]:
         payload = {
             "model": self.model,
             "messages": messages,
             "tools": tools,
             "stream": True,
         }
+        if allowed is not None:
+            schema = {
+                "type": "object",
+                "properties": {"tool": {"type": "string", "enum": allowed}},
+                "required": ["tool"],
+                "additionalProperties": False,
+            }
+            payload.pop("tools")
+            payload.update(
+                temperature=0,
+                max_tokens=64,
+                chat_template_kwargs={"enable_thinking": False},
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": "action", "strict": True, "schema": schema},
+                },
+            )
         async with (
             httpx.AsyncClient(
                 timeout=60,
@@ -295,4 +314,230 @@ async def plan(
         "calls": len(done),
         "turns": turns,
         "release": False,
+    }
+
+
+# R7 keeps the R6 five-step protocol for frozen clients. A different protocol exposes
+# all currently legal actions at every decision, never an ordered tool list to replay.
+DESCRIPTIONS = {
+    "parse": "解析原始板文件及版本",
+    "geometry": "专门分析布线几何、铜层与间距分布",
+    "evidence": "专门核查来源、文献、审批与引用状态",
+    "retrieve": "在隔离项目检索候选资料",
+    "calculate": "确定性评审与计算",
+    "cite": "验证逐行适用性和撤回",
+    "report": "输出四种格式及改版差异",
+}
+FOCUS = {"geometry", "evidence"}
+FEEDBACK = {
+    "done",
+    "approval missing",
+    "applicable",
+    "failed",
+    "unavailable",
+    "candidates",
+    "copper layers indexed",
+    "source list checked",
+    "no catalog",
+    "HOLD reports rendered",
+}
+
+
+def minimize(prompt: str) -> str:
+    if (
+        not isinstance(prompt, str)
+        or not 1 <= len(prompt.strip()) <= 240
+        or re.search(
+            "放行|生产下发|改写|执行命令|上传|授权批准|release|deploy",
+            prompt,
+            re.IGNORECASE,
+        )
+    ):
+        raise ValueError("仅允许辅助评审")
+    if re.search(
+        "来源|参考|审批|引[用证]|撤回|资料|文献|依据|evidence|citation",
+        prompt,
+        re.IGNORECASE,
+    ):
+        return "evidence"
+    if re.search(
+        "板|走线|间距|铜|焊盘|几何|评审|复验|装配|印刷|钢网|PCB|DF[MTA]|SMT|NPI|review",
+        prompt,
+        re.IGNORECASE,
+    ):
+        return "geometry"
+    raise ValueError("未识别工程意图")
+
+
+def choices(done):
+    available = {k for k, v in REQUIRES.items() if k not in done and v <= done}
+    if not done & FOCUS:
+        available.discard("report")
+        if "parse" in done:
+            available |= FOCUS
+    return sorted(available)
+
+
+def select_action(raw, available):
+    def unique(pairs):
+        if len(pairs) != 1:
+            raise ValueError("one field only")
+        return dict(pairs)
+
+    item = json.loads(raw, object_pairs_hook=unique)
+    if type(item) != dict or set(item) != {"tool"} or item["tool"] not in available:
+        raise ValueError("tool not permitted")
+    return item["tool"]
+
+
+def proposal(focus, history, available):
+    task = {
+        "geometry": "重点分析走线几何与铜层分布，完成联合评审",
+        "evidence": "重点核查文献来源、引用和审批记录，完成联合评审",
+    }[focus]
+    return [
+        {
+            "role": "system",
+            "content": "选择一个工具以推进任务。优先完成用户指定的专项核查。几何专项和文献专项只选一项。每轮只返回含一个 tool 字段的 JSON，不能写入任何工程值。",
+        },
+        {
+            "role": "user",
+            "content": json.dumps(
+                {
+                    "任务": task,
+                    "已执行及反馈": history,
+                    "可选工具": {k: DESCRIPTIONS[k] for k in available},
+                },
+                ensure_ascii=False,
+            ),
+        },
+    ]
+
+
+async def intent_plan(
+    controller, project, provider, stop, prompt, *, per_call=60, total=180
+):
+    done = set()
+    history = []
+    turns = 0
+    retried = False
+    mode = "model" if provider else "offline"
+    begin = time.monotonic()
+    try:
+        focus = minimize(prompt)
+        if (
+            controller.project != project
+            or not project
+            or not 0 < per_call <= 60
+            or not 0 < total <= 180
+        ):
+            raise ValueError("scope")
+        async with asyncio.timeout(total):
+            while "report" not in done:
+                if stop.is_set():
+                    raise Stopped
+                available = choices(done)
+                if not available or turns >= 8:
+                    raise ValueError("step limit")
+                turns += 1
+                t = time.monotonic()
+                chunks = 0
+                if provider:
+                    raw = ""
+                    stream = provider.stream(
+                        proposal(focus, history, available), [], allowed=available
+                    )
+                    try:
+                        async with asyncio.timeout(per_call):
+                            while True:
+                                try:
+                                    delta = await guarded(anext(stream), stop)
+                                except StopAsyncIteration:
+                                    break
+                                if delta.get("tool_calls") or delta.get(
+                                    "function_call"
+                                ):
+                                    raise ValueError("mixed actions")
+                                if chunk := delta.get("content"):
+                                    raw += chunk
+                                    if len(raw) > 256:
+                                        raise ValueError("action too long")
+                                    chunks += 1
+                                    yield {
+                                        "state": "stream",
+                                        "turn": turns,
+                                        "chars": len(raw),
+                                    }
+                    except (
+                        httpx.ConnectError,
+                        httpx.ReadError,
+                        httpx.RemoteProtocolError,
+                    ):
+                        if raw or retried:
+                            raise
+                        retried = True
+                        yield {"state": "recovering", "turn": turns}
+                        continue
+                    finally:
+                        await stream.aclose()
+                    name = select_action(raw, available)
+                else:
+                    name = next(
+                        k
+                        for k in (
+                            "parse",
+                            focus,
+                            "calculate",
+                            "retrieve",
+                            "cite",
+                            "report",
+                        )
+                        if k in available
+                    )
+                if stop.is_set():
+                    raise Stopped
+                if name not in available or name in done:
+                    raise ValueError("illegal transition")
+                model_ms = round((time.monotonic() - t) * 1000, 2)
+                async with asyncio.timeout(per_call):
+                    feedback = await guarded(controller.execute(name), stop)
+                if stop.is_set():
+                    raise Stopped
+                done.add(name)
+                history.append([name, feedback if feedback in FEEDBACK else "done"])
+                yield {
+                    "state": "tool",
+                    "turn": turns,
+                    "step": name,
+                    "available": available,
+                    "chunks": chunks,
+                    "response_ms": model_ms,
+                    "ms": round((time.monotonic() - t) * 1000, 2),
+                    "feedback": history[-1][1],
+                }
+            if not set(STEPS) <= done or len(done & FOCUS) != 1:
+                raise ValueError("incomplete")
+        outcome = "cancelled" if stop.is_set() else "complete"
+    except Stopped:
+        outcome = "cancelled"
+    except (TimeoutError, httpx.TimeoutException):
+        outcome = "timeout"
+    except (
+        ValueError,
+        KeyError,
+        IndexError,
+        TypeError,
+        AttributeError,
+        httpx.HTTPError,
+        OSError,
+        RuntimeError,
+    ):
+        outcome = "failed"
+    yield {
+        "state": outcome,
+        "turns": turns,
+        "calls": len(done),
+        "mode": mode,
+        "release": False,
+        "seconds": round(time.monotonic() - begin, 3),
     }

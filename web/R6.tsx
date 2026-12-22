@@ -10,13 +10,16 @@ type Check = {
   rule: string;
   status: string;
   note: string;
+  fix?: string;
+  ecn?: string;
+  detail?: { window?: number[]; unit?: string; source?: string[] };
   value: number | null;
   unit: string;
   xy: Point | null;
   locator: string;
   evidence: string;
   review?: string;
-  limit: number | null;
+  limit: number | number[] | null;
   citation?: { source: string; location: string };
 };
 type Candidate = {
@@ -47,9 +50,12 @@ const statusNames: Record<string, string> = {
   UNKNOWN: "缺证",
   REVIEW: "待复核",
   BLOCKED: "阻断",
+  CONFLICT: "冲突",
 };
 const stage: Record<string, string> = {
   parse: "原件解析",
+  geometry: "铜层分析",
+  evidence: "来源盘点",
   calculate: "设计自检",
   retrieve: "资料检索",
   cite: "引用核对",
@@ -57,6 +63,23 @@ const stage: Record<string, string> = {
 };
 const label: Record<string, string> = {
   width: "线宽",
+  clearance: "异网铜距",
+  assembly: "装配一致性",
+  access: "探针可达性",
+  inventory: "齐套检查",
+  ratio: "面积比",
+  volume: "名义锡膏体积",
+  bridge: "钢网桥宽",
+  peak: "板温峰值",
+  tal: "液相线以上时间",
+  ramp: "最大升温速率",
+  oxygen: "氮气残氧",
+  speed: "印刷速度",
+  line_force: "刮刀线压力",
+  separation: "脱模速度",
+  spi_area: "SPI 面积",
+  spi_volume: "SPI 体积",
+  spi_height: "SPI 高度",
   "via-drill": "过孔孔径",
   "via-size": "过孔外径",
   ring: "名义孔环",
@@ -125,6 +148,10 @@ function Outline({ r, row }: { r: Report; row: Check }) {
 }
 export function R6({ p }: { p: string }) {
   const path = "/api/" + p + "/r6";
+  const [instruction, setInstruction] =
+    useState("分析走线间距，完成联合评审与改版复验");
+  const [steps, setSteps] = useState<string[]>([]);
+  const [filter, setFilter] = useState("全部");
   const [history, historyTo] = useState<RecordId[]>([]);
   const [r, setReport] = useState<Report>(),
     [key, setKey] = useState("");
@@ -176,6 +203,9 @@ export function R6({ p }: { p: string }) {
     cancel.current = controller;
     const data = new FormData();
     data.set("file", file);
+    data.set("instruction", instruction.trim());
+    setSteps([]);
+    setFilter("全部");
     fail("");
     working(true);
     show("正在核对文件摘要");
@@ -198,8 +228,10 @@ export function R6({ p }: { p: string }) {
         buffer = lines.pop() || "";
         for (const line of lines) {
           const ev = JSON.parse(line);
-          if (ev.step) show(stage[ev.step] + "已执行");
-          else if (ev.state === "stream")
+          if (ev.step) {
+            show(stage[ev.step] + "已执行");
+            setSteps((xs) => [...xs, stage[ev.step]]);
+          } else if (ev.state === "stream")
             show("模型响应中 · 第 " + ev.turn + " 轮");
           else if (ev.state === "complete" && ev.id) {
             await load();
@@ -230,9 +262,32 @@ export function R6({ p }: { p: string }) {
   return (
     <div className="r6">
       <h1>原板复验</h1>
-      <p>
-        限登记的 Sofle v1 两版原件和 R6 合成标尺。仅设计自检，禁止制造放行。
-      </p>
+      <p>Sofle v1 两版原件与合成标尺 · 工程辅助 · 禁止制造放行</p>
+      <div className="r7-intent">
+        <label htmlFor="r7-task">评审指令</label>
+        <input
+          id="r7-task"
+          maxLength={240}
+          disabled={busy}
+          value={instruction}
+          onChange={(e) => setInstruction(e.target.value)}
+        />
+        <button
+          disabled={busy}
+          onClick={() => setInstruction("检查走线间距和铜层分布")}
+        >
+          几何专项
+        </button>
+        <button
+          disabled={busy}
+          onClick={() => setInstruction("核查引用来源与撤回记录")}
+        >
+          引用专项
+        </button>
+      </div>
+      <small>
+        本机模型只接收意图类别、可用工具和执行状态。离线模式按确定性流程计算。
+      </small>
       <div className="r6-bar">
         <label className="r6-pick">
           <FileUp />
@@ -255,7 +310,11 @@ export function R6({ p }: { p: string }) {
           <option value="offline">离线计算</option>
           <option value="local">已授权本机模型</option>
         </select>
-        <button className="primary" disabled={busy || !file} onClick={run}>
+        <button
+          className="primary"
+          disabled={busy || !file || !instruction.trim()}
+          onClick={run}
+        >
           开始评审
         </button>
         {busy && (
@@ -272,6 +331,11 @@ export function R6({ p }: { p: string }) {
       <small data-testid="r6-progress" aria-live="polite">
         {message}
       </small>
+      {steps.length > 0 && (
+        <p className="r7-steps" aria-label="执行记录">
+          {steps.join(" → ")}
+        </p>
+      )}
       {error && (
         <p className="warn" role="alert">
           {error}
@@ -283,7 +347,11 @@ export function R6({ p }: { p: string }) {
             <select
               aria-label="复验历史"
               value={key}
-              onChange={(e) => open(e.target.value).catch(problem)}
+              onChange={(e) => {
+                setFilter("全部");
+                setSteps([]);
+                open(e.target.value).catch(problem);
+              }}
               disabled={busy}
             >
               {history.map((h, i) => (
@@ -319,40 +387,72 @@ export function R6({ p }: { p: string }) {
                 : "与前版原件一致"}{" "}
             · 有效引用 {r.effective}/{r.rows.length}
           </p>
+          <div className="r7-tabs">
+            {["全部", ...new Set(r.rows.map((x) => x.domain))].map((k) => (
+              <button
+                key={k}
+                aria-pressed={filter === k}
+                onClick={() => {
+                  setFilter(k);
+                  const i =
+                    k === "全部" ? 0 : r.rows.findIndex((x) => x.domain === k);
+                  focus(i);
+                  edit(r.rows[i].review || "");
+                }}
+              >
+                {k === "stencil" ? "钢网" : k}{" "}
+                {r.rows.filter((x) => k === "全部" || x.domain === k).length}
+              </button>
+            ))}
+          </div>
           <div className="r6-grid">
             <div className="r6-rows">
-              {r.rows.map((item, i) => (
-                <button
-                  className={"r6-check" + (i === index ? " chosen" : "")}
-                  key={item.id}
-                  onClick={() => {
-                    focus(i);
-                    edit(item.review || "");
-                  }}
-                >
-                  <span>
-                    {item.domain === "stencil" ? "钢网" : item.domain}
-                  </span>
-                  <b>{label[item.rule] || item.rule}</b>
-                  <span
-                    className={
-                      item.status === "FAIL" || item.status === "BLOCKED"
-                        ? "r6-stop"
-                        : ""
-                    }
-                  >
-                    {statusNames[item.status]}
-                  </span>
-                </button>
-              ))}
+              {r.rows.map(
+                (item, i) =>
+                  (filter === "全部" || filter === item.domain) && (
+                    <button
+                      className={"r6-check" + (i === index ? " chosen" : "")}
+                      key={item.id}
+                      onClick={() => {
+                        focus(i);
+                        edit(item.review || "");
+                      }}
+                    >
+                      <span>
+                        {item.domain === "stencil" ? "钢网" : item.domain}
+                      </span>
+                      <b>{label[item.rule] || item.rule}</b>
+                      <span
+                        className={
+                          item.status === "FAIL" || item.status === "BLOCKED"
+                            ? "r6-stop"
+                            : ""
+                        }
+                      >
+                        {statusNames[item.status]}
+                      </span>
+                    </button>
+                  ),
+              )}
             </div>
             <section>
               <h2>
-                {label[row.rule]} ·{" "}
+                {label[row.rule] || row.rule} ·{" "}
                 {row.value == null ? "待核" : row.value + " " + row.unit}
               </h2>
               <Outline r={r} row={row} />
               <p>{row.note}</p>
+              {row.detail?.window && (
+                <p>
+                  候选区间 {row.detail.window.join(" – ")} {row.detail.unit}
+                </p>
+              )}
+              {row.fix && (
+                <div className="r7-action">
+                  <b>改版 · {row.ecn}</b>
+                  <p>{row.fix}</p>
+                </div>
+              )}
               <small>证据 · {row.evidence}</small>
               {row.citation && (
                 <p>

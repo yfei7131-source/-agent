@@ -140,3 +140,52 @@
     overflow-x: auto;
   }
 }
+.r7-intent,
+.r7-tabs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0 10px;
+}
+.r7-intent label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.r7-intent input {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+}
+.r7-intent button,
+.r7-tabs button {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.r7-tabs [aria-pressed="true"] {
+  background: #1a514c;
+  color: white;
+  border-color: #1a514c;
+}
+.r7-steps {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.r7-action {
+  border-left: 3px solid #388679;
+  padding: 4px 12px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.r7-action p {
+  margin-bottom: 0;
+}

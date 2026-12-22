@@ -4,11 +4,12 @@ import asyncio
 import json
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from integration.agent import Controller, Local, plan
+from integration.agent import Controller, Local, intent_plan, minimize, plan
+from integration.joint import Joint
 from integration.session import Session, catalog_for, check_links, payload
 
 
@@ -47,7 +48,12 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
         return summaries(p)
 
     @app.post("/api/{p}/r6")
-    async def run(p: str, file: UploadFile, use_model: bool = False):
+    async def run(
+        p: str,
+        file: UploadFile,
+        use_model: bool = False,
+        instruction: str = Form("", max_length=240),
+    ):
         project(p)
         if p in active:
             raise HTTPException(409, "本项目已有评审")
@@ -60,10 +66,13 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
         if use_model and not engine:
             raise HTTPException(409, "未启用获准本机端点，请选离线")
         try:
-            session = Session(p, source, catalog=catalog_for(p), worker=worker)
+            if instruction:
+                minimize(instruction)
+            cls = Joint if instruction else Session
+            session = cls(p, source, catalog=catalog_for(p), worker=worker)
         except ValueError as exc:
             raise HTTPException(
-                422, "文件摘要不在 R6 授权清单。20240108 工程包请使用板级评审"
+                422, "请核对本地评审意图或已登记原件。20240108 工程包请使用板级评审"
             ) from exc
         if p in active:
             raise HTTPException(409, "本项目已有评审")
@@ -82,9 +91,13 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
                     )
                     if prior:
                         session.previous = store.get(p, "r6", prior["id"])
-                    async for event in plan(
-                        Controller(p, session.step), p, engine, stop
-                    ):
+                    ctl = Controller(p, session.step)
+                    stream = (
+                        intent_plan(ctl, p, engine, stop, instruction)
+                        if instruction
+                        else plan(ctl, p, engine, stop)
+                    )
+                    async for event in stream:
                         if event["state"] == "complete" and not stop.is_set():
                             event["id"] = store.put(p, "r6", session.result)
                         yield json.dumps(event) + "\n"

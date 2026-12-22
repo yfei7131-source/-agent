@@ -545,6 +545,7 @@ function Workbench({
                   <button
                     className="outlineBtn"
                     key={v}
+                    disabled={!!busy}
                     onClick={() =>
                       task("正在复算 " + v, async () =>
                         refresh((await get("demo/" + v[0], {})).id),

@@ -65,7 +65,15 @@ def cases(tag, folders):
     dst = "runtime/" + tag + ".xml"
     run(
         tag,
-        py + ["-m", "pytest", "-q", *folders, "--junitxml=" + dst],
+        py
+        + [
+            "-m",
+            "pytest",
+            "-q",
+            *([] if os.name == "nt" else ["--capture=sys"]),
+            *folders,
+            "--junitxml=" + dst,
+        ],
         "all pass, zero skips",
     )
     actual = {}
@@ -127,12 +135,18 @@ def main():
         py + ["scripts/r6_gates.py"],
         "15 manifest/path, 2 identity and 1 chat interruption probes",
     )
+    if (ROOT / "tests/r7").is_dir():
+        additions = cases("r7", ["tests/r7"])
+        assert additions and not additions & (names | new)
+        reference = ROOT / "evidence/r7/windows.json"
+        if reference.is_file():
+            assert additions == set(json.loads(reference.read_bytes())["r7"])
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )
     print(
         "PASS",
-        {k: len(v) for k, v in results.items() if k in ("r2", "r45", "r6")},
+        {k: len(v) for k, v in results.items() if k in ("r2", "r45", "r6", "r7")},
         "history",
         len(r3["checks"]),
     )

@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T14:32:07.8074393+08:00",
+  "command": "python -B -m pytest -q tests/r7/test_joint.py --tb=short",
+  "exit": 2,
+  "failure": "E   ModuleNotFoundError: No module named 'integration.joint'"
+}

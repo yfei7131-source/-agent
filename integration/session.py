@@ -118,7 +118,14 @@ def check_links(
                         tuple(result["meta"]),
                         row,
                         domain,
-                        "native-design-only",
+                        (
+                            "native-design-only"
+                            if row["version"] != "joint-1"
+                            else "joint-1/"
+                            + result["sha256"]
+                            + "/"
+                            + str(result.get("observation"))
+                        ),
                     )
                     matches = [g for g in grants if g.key == key]
                     if len(matches) != 1:
@@ -171,7 +178,7 @@ def payload(r: dict) -> dict:
             "对象": x["object"],
             "设计值": x["value"],
             "单位": x["unit"],
-            "设计下限": x["limit"],
+            "判定限值": x["limit"],
             "status": x["status"],
             "板坐标 mm": x["xy"],
             "原件位置": x["locator"],
@@ -180,7 +187,12 @@ def payload(r: dict) -> dict:
             "边界": x["note"],
             "复核备注": x.get("review", "待人工复核"),
             "判据": x["version"],
-            "改版": r["diff"]["state"],
+            "改版": "不可比"
+            if x.get("invalidated")
+            else x.get("ecn", r["diff"]["state"]),
+            "整改": x.get("fix"),
+            "计算依据": x.get("detail"),
+            "工程版本": r["meta"],
             "门禁": "BLOCKED",
         }
         for x in r["rows"]

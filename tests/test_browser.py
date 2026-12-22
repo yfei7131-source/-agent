@@ -1,6 +1,7 @@
 """Headless only. Dedicated DB and browser contexts. Fails on an occupied port."""
 
 import os
+import tempfile
 import sys
 import subprocess
 import socket
@@ -39,25 +40,52 @@ def service(tmp_path_factory):
             except OSError:
                 pass
             time.sleep(0.15)
-        proc.terminate()
+        shutdown(proc)
         raise RuntimeError("server startup")
 
-    p = launch()
-    with sync_playwright() as w:
-        browser = w.chromium.launch(
-            channel="chrome", headless=True, args=["--disable-background-networking"]
-        )
-        try:
-            yield browser
-            p.communicate(b"quit\n", timeout=15)
-            p = launch()
-            page = browser.new_page()
-            page.goto(BASE)
-            expect(page.get_by_text("P40 / B / STD")).to_be_visible()
-            page.close()
-        finally:
-            browser.close()
-            p.communicate(b"quit\n", timeout=15)
+    def shutdown(proc):
+        if proc.poll() is None:
+            try:
+                proc.communicate(b"quit\n", timeout=15)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
+
+    # Windows-backed WSL directories can retain complete .crdownload files but fail the open-file rename.
+    use_ram = sys.platform == "linux" and os.access("/dev/shm", os.W_OK)
+    downloads = (
+        tempfile.TemporaryDirectory(prefix="MFG_V02_R7-", dir="/dev/shm")
+        if use_ram
+        else None
+    )
+    p = None
+    try:
+        p = launch()
+        with sync_playwright() as w:
+            path = os.getenv("MFG_TEST_BROWSER")
+            options = {"executable_path": path} if path else {}
+            if not path and sys.platform == "win32":
+                options = {"channel": "chrome"}
+            if downloads:
+                options["downloads_path"] = downloads.name
+            browser = w.chromium.launch(
+                **options, headless=True, args=["--disable-background-networking"]
+            )
+            try:
+                yield browser
+                shutdown(p)
+                p = launch()
+                page = browser.new_page()
+                page.goto(BASE)
+                expect(page.get_by_text("P40 / B / STD")).to_be_visible()
+                page.close()
+            finally:
+                browser.close()
+    finally:
+        if p is not None:
+            shutdown(p)
+        if downloads:
+            downloads.cleanup()
 
 
 @pytest.mark.parametrize("width", [1440, 390])

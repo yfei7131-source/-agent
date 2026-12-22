@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T14:39:31.8156195+08:00",
+  "command": "python -B -m pytest -q tests/r7/test_platform7.py --tb=short",
+  "exit": 1,
+  "failure": "AssertionError, owned server returncode None after browser boot failed"
+}

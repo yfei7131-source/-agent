@@ -15,6 +15,17 @@ from mfg.geometry import matrix, register
 GOLD = json.loads((ROOT / "samples/gold.json").read_text())
 
 
+def peak_rss():
+    import sys
+
+    if sys.platform == "win32":
+        return psutil.Process().memory_info().peak_wset
+    import resource
+
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak if sys.platform == "darwin" else peak * 1024
+
+
 def sample(v="A"):
     return load(ROOT / "samples" / v)
 
@@ -106,7 +117,7 @@ def test_four(tmp_path):
             dict(
                 revision=v,
                 seconds=time.perf_counter() - start,
-                peak_process_bytes=psutil.Process().memory_info().peak_wset,
+                peak_process_bytes=peak_rss(),
             )
         )
         assert r["coverage"]["parsed"] == 14 and r["gate"] == "BLOCKED"
