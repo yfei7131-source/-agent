@@ -1,0 +1,11 @@
+[
+ ["SMT","钢网开口","s","§S1"],
+ ["SMT","stencil aperture","s","§S1"],
+ ["SMT","reflow temperature",null,null],
+ ["DFM","铜到板边","d","§D1"],
+ ["DFM","copper setback","d","§D1"],
+ ["DFM","microvia diameter",null,null],
+ ["NPI","首件检查","n","§N1"],
+ ["NPI","first article","n","§N1"],
+ ["NPI","volume forecast",null,null]
+]

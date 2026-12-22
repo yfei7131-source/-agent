@@ -1,0 +1,12 @@
+BEGIN IMMEDIATE;
+DROP TRIGGER invalidate;
+DROP TABLE checkpoint;
+DROP TABLE event;
+DROP TABLE label;
+DROP TABLE candidate;
+DROP TABLE relation;
+DROP TABLE object;
+DROP TABLE evidence;
+DROP TABLE source;
+PRAGMA user_version=0;
+COMMIT;

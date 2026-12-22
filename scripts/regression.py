@@ -1,0 +1,137 @@
+"""Offline R6 gate. Run with installed .venv, npm and Python 3.14 launcher."""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from xml.etree import ElementTree
+
+import psutil
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "manufacturing_data"
+OUT = ROOT / "runtime"
+OUT.mkdir(exist_ok=True)
+env = os.environ.copy()
+env.update(
+    PYTHONUTF8="1", npm_config_offline="true", npm_config_cache=str(ROOT / ".cache/npm")
+)
+results = {"commands": [], "date": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+py = [sys.executable, "-B"]
+py45 = ["py", "-3.14", "-B"] if os.name == "nt" else ["python3.14", "-B"]
+
+
+def run(tag, cmd, expected, cwd=ROOT):
+    start = time.monotonic()
+    path = OUT / (tag + ".log")
+    peak = 0
+    with path.open("wb") as log:
+        proc = subprocess.Popen(
+            cmd, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, env=env
+        )
+        root = psutil.Process(proc.pid)
+        while proc.poll() is None:
+            try:
+                peak = max(
+                    peak,
+                    sum(
+                        p.memory_info().rss
+                        for p in [root] + root.children(recursive=True)
+                    ),
+                )
+            except psutil.NoSuchProcess:
+                pass
+            time.sleep(0.06)
+    info = {
+        "command": " ".join([Path(cmd[0]).name, *cmd[1:]]),
+        "cwd": cwd.relative_to(ROOT).as_posix(),
+        "expected": expected,
+        "exit": proc.returncode,
+        "seconds": round(time.monotonic() - start, 3),
+        "sampled_tree_rss": peak,
+    }
+    results["commands"].append(info)
+    print(tag, info, flush=True)
+    if proc.returncode:
+        raise SystemExit("See runtime/" + tag + ".log")
+    return path.read_text(encoding="utf8", errors="replace")
+
+
+def cases(tag, folders):
+    dst = "runtime/" + tag + ".xml"
+    run(
+        tag,
+        py + ["-m", "pytest", "-q", *folders, "--junitxml=" + dst],
+        "all pass, zero skips",
+    )
+    actual = {}
+    for t in ElementTree.parse(ROOT / dst).iter("testcase"):
+        name = t.get("classname") + "." + t.get("name")
+        assert name not in actual and not any(
+            t.find(k) is not None for k in ("failure", "error", "skipped")
+        ), name
+        actual[name] = float(t.get("time"))
+    results[tag] = actual
+    return set(actual)
+
+
+def main():
+    npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
+    for step in ("check", "build"):
+        run(step, [npm, "run", step], "TypeScript/Vite exit 0", ROOT / "web")
+    run("demo", py + ["-m", "mfg"], "P40 four revisions and editable reports")
+    names = cases(
+        "r2",
+        [
+            "tests/" + p
+            for p in (
+                "test_browser.py",
+                "test_review.py",
+                "test_extended.py",
+                "test_platform.py",
+            )
+        ],
+    )
+    expected = {
+        c["test"]
+        for c in json.loads((ROOT / "evidence/run.json").read_bytes())["cases"]
+    }
+    assert len(names) == 77 and names == expected, names ^ expected
+    r45 = run("r45", py45 + ["-m", "unittest", "-v", "test45"], "32/32", DATA)
+    results["r45"] = re.findall(r"^(test_\w+) .*? \.\.\. ok\s*$", r45, re.MULTILINE)
+    assert (
+        len(results["r45"]) == 32
+        and "Ran 32 tests" in r45
+        and r45.strip().endswith("OK")
+    )
+    r3 = json.loads(run("r3", py45 + ["verify.py"], "18/18", DATA))
+    assert len(r3["checks"]) == 18 and all(r3["checks"].values()) and not r3["failures"]
+    results["r3"] = r3
+    if (ROOT / "tests/integration").is_dir():
+        new = cases("r6", ["tests/integration"])
+        assert new and not new & names
+        frozen = ROOT / "evidence/r6/final.json"
+        if frozen.exists():
+            ref = json.loads(frozen.read_bytes())
+            assert (
+                set(ref["r6"]) == new
+                and set(ref["r45"]) == set(results["r45"])
+                and r3["checks"] == ref["r3"]["checks"]
+            )
+    (OUT / "regression.json").write_text(
+        json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
+    )
+    print(
+        "PASS",
+        {k: len(v) for k, v in results.items() if k in ("r2", "r45", "r6")},
+        "history",
+        len(r3["checks"]),
+    )
+
+
+if __name__ == "__main__":
+    main()

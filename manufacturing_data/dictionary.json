@@ -1,0 +1,443 @@
+{
+  "schema": "0.2.45",
+  "tables": {
+    "source": [
+      {
+        "name": "project",
+        "type": "TEXT",
+        "pk": 1
+      },
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": 2
+      },
+      {
+        "name": "family",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "domain",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "publisher",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "region",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "language",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "url",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "version",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "locator",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "collected",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "rights",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "kind",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "applicability",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "unit",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "hash_scope",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "sha256",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "revision",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "state",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "reviewer",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "etag",
+        "type": "TEXT",
+        "pk": 0
+      }
+    ],
+    "object": [
+      {
+        "name": "project",
+        "type": "TEXT",
+        "pk": 1
+      },
+      {
+        "name": "library",
+        "type": "TEXT",
+        "pk": 2
+      },
+      {
+        "name": "oid",
+        "type": "TEXT",
+        "pk": 3
+      },
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "payload",
+        "type": "TEXT",
+        "pk": 0
+      }
+    ],
+    "evidence": [
+      {
+        "name": "project",
+        "type": "TEXT",
+        "pk": 1
+      },
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": 2
+      },
+      {
+        "name": "body",
+        "type": "TEXT",
+        "pk": 0
+      }
+    ],
+    "event": [
+      {
+        "name": "seq",
+        "type": "INTEGER",
+        "pk": 1
+      },
+      {
+        "name": "project",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "at",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "action",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "previous",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "current",
+        "type": "TEXT",
+        "pk": 0
+      }
+    ],
+    "candidate": [
+      {
+        "name": "project",
+        "type": "TEXT",
+        "pk": 1
+      },
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": 2
+      },
+      {
+        "name": "cid",
+        "type": "TEXT",
+        "pk": 3
+      },
+      {
+        "name": "payload",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "reviewer",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "bound",
+        "type": "TEXT",
+        "pk": 0
+      }
+    ],
+    "relation": [
+      {
+        "name": "project",
+        "type": "TEXT",
+        "pk": 1
+      },
+      {
+        "name": "library",
+        "type": "TEXT",
+        "pk": 2
+      },
+      {
+        "name": "oid",
+        "type": "TEXT",
+        "pk": 3
+      },
+      {
+        "name": "related_lib",
+        "type": "TEXT",
+        "pk": 4
+      },
+      {
+        "name": "related_id",
+        "type": "TEXT",
+        "pk": 5
+      }
+    ],
+    "checkpoint": [
+      {
+        "name": "project",
+        "type": "TEXT",
+        "pk": 1
+      },
+      {
+        "name": "batch",
+        "type": "TEXT",
+        "pk": 2
+      },
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": 3
+      },
+      {
+        "name": "outcome",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "at",
+        "type": "TEXT",
+        "pk": 0
+      }
+    ],
+    "label": [
+      {
+        "name": "project",
+        "type": "TEXT",
+        "pk": 1
+      },
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": 2
+      },
+      {
+        "name": "qid",
+        "type": "TEXT",
+        "pk": 3
+      },
+      {
+        "name": "question",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "answer",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "feedback",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "split",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "reviewer",
+        "type": "TEXT",
+        "pk": 0
+      },
+      {
+        "name": "bound",
+        "type": "TEXT",
+        "pk": 0
+      }
+    ]
+  },
+  "required_payload": {
+    "DFM": [
+      "layer",
+      "geometry",
+      "process",
+      "capability",
+      "boundary",
+      "measurement"
+    ],
+    "SMT": [
+      "material",
+      "step",
+      "equipment",
+      "window",
+      "unit",
+      "defect",
+      "verification"
+    ],
+    "NPI": [
+      "board",
+      "version",
+      "variant",
+      "change",
+      "stage",
+      "required",
+      "open"
+    ],
+    "stencil": [
+      "pad",
+      "aperture",
+      "thickness",
+      "assumptions",
+      "ratio",
+      "spi"
+    ],
+    "github": [
+      "repo",
+      "rev",
+      "license",
+      "pushed",
+      "archived",
+      "testing",
+      "fit",
+      "limit"
+    ],
+    "part": [
+      "maker",
+      "mpn",
+      "package",
+      "revision",
+      "land",
+      "assembly"
+    ],
+    "quality": [
+      "failure",
+      "characteristic",
+      "metric",
+      "sample",
+      "control"
+    ],
+    "machine": [
+      "maker",
+      "model",
+      "configuration",
+      "capability",
+      "anomaly",
+      "repair"
+    ],
+    "case": [
+      "anonymous",
+      "conditions",
+      "observation",
+      "hypothesis",
+      "cause",
+      "action",
+      "retest",
+      "status",
+      "links"
+    ]
+  },
+  "rights": [
+    "discover",
+    "download",
+    "index",
+    "derive",
+    "commercial",
+    "redistribute",
+    "train"
+  ],
+  "rights_value": {
+    "allowed": "boolean, no grant by default",
+    "evidence": "source or license path"
+  },
+  "dimensions": {
+    "family": "one DOI, controlled ID, design or canonical document path",
+    "project": "project partition key",
+    "version": "publication/commit",
+    "locator": "original document path or parsed paragraph range",
+    "revision": "SHA256 stable metadata + content hash",
+    "sha256": "see hash_scope",
+    "state": "index pending limited reviewed withdrawn",
+    "reviewer": "null until human review",
+    "unit": "raw unit or explicit no threshold",
+    "kind": "research, tool, manufacturer, standard, catalog, design, software, synthetic or production",
+    "bound": "review binding SHA256",
+    "previous": "prior revision or null",
+    "current": "current revision or null",
+    "links": "library/object IDs"
+  },
+  "unknown": null,
+  "transport": "UTF-8 JSON Lines",
+  "snapshot": {
+    "schema": "0.2.45",
+    "source": "source row",
+    "objects": "list of library,oid,payload",
+    "body": "authorized UTF-8 only"
+  }
+}

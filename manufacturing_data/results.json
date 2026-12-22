@@ -1,0 +1,2223 @@
+{
+  "generated": "2026-12-21T12:32:03.212221+00:00",
+  "schema": "0.2.45",
+  "python": "3.14.6",
+  "sqlite": "3.50.4",
+  "by_domain": {
+    "SMT": {
+      "sources": 27,
+      "metadata_only": 0,
+      "searchable_pending": 27,
+      "publishers_with_text": 4,
+      "unique_hashes": 27
+    },
+    "DFM": {
+      "sources": 21,
+      "metadata_only": 0,
+      "searchable_pending": 21,
+      "publishers_with_text": 8,
+      "unique_hashes": 21
+    },
+    "NPI": {
+      "sources": 35,
+      "metadata_only": 6,
+      "searchable_pending": 29,
+      "publishers_with_text": 9,
+      "unique_hashes": 35
+    },
+    "part": {
+      "sources": 22,
+      "metadata_only": 0,
+      "searchable_pending": 22,
+      "publishers_with_text": 1,
+      "unique_hashes": 22
+    },
+    "GitHub": {
+      "sources": 25,
+      "metadata_only": 25,
+      "searchable_pending": 0,
+      "publishers_with_text": 0,
+      "unique_hashes": 25
+    },
+    "PCB": {
+      "sources": 2,
+      "metadata_only": 2,
+      "searchable_pending": 0,
+      "publishers_with_text": 0,
+      "unique_hashes": 2
+    },
+    "standard": {
+      "sources": 1,
+      "metadata_only": 1,
+      "searchable_pending": 0,
+      "publishers_with_text": 0,
+      "unique_hashes": 1
+    }
+  },
+  "objects": {
+    "DFM": 4,
+    "SMT": 2,
+    "NPI": 1,
+    "stencil": 1,
+    "github": 25,
+    "part": 3,
+    "quality": 3,
+    "machine": 3,
+    "case": 2
+  },
+  "github_exclusions": {
+    "404": 11,
+    "license unresolved": 16,
+    "indexed": 25,
+    "archived": 1,
+    "TimeoutError": 3,
+    "identity": 2,
+    "IncompleteRead": 1,
+    "mirror": 1
+  },
+  "revisits": [
+    {
+      "id": "placement",
+      "at": "2026-12-21T12:10:54.832665+00:00",
+      "domain": "SMT",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "feeder-pick",
+      "at": "2026-12-21T12:10:57.328253+00:00",
+      "domain": "SMT",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "vision",
+      "at": "2026-12-21T12:10:59.593167+00:00",
+      "domain": "SMT",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "esp32-p4",
+      "at": "2026-12-21T12:11:01.851854+00:00",
+      "domain": "DFM",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "package",
+      "at": "2026-12-21T12:11:05.710879+00:00",
+      "domain": "DFM",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "layers",
+      "at": "2026-12-21T12:11:09.396309+00:00",
+      "domain": "DFM",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "revision",
+      "at": "2026-12-21T12:11:11.446507+00:00",
+      "domain": "NPI",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "pilot",
+      "at": "2026-12-21T12:11:14.651746+00:00",
+      "domain": "NPI",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "output",
+      "at": "2026-12-21T12:11:18.919725+00:00",
+      "domain": "NPI",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "PMC11395713",
+      "at": "2026-12-21T12:11:32.391933+00:00",
+      "domain": "DFM",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "PMC9954869",
+      "at": "2026-12-21T12:11:52.042549+00:00",
+      "domain": "SMT",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "PMC6119856",
+      "at": "2026-12-21T12:12:47.541551+00:00",
+      "domain": "NPI",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "esp32-s3-usb-otg",
+      "at": "2026-12-21T12:12:56.938755+00:00",
+      "domain": "part",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "esp32-s3-lcd-ev-board",
+      "at": "2026-12-21T12:12:59.867366+00:00",
+      "domain": "part",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "esp32-s3-usb-bridge",
+      "at": "2026-12-21T12:15:44.576588+00:00",
+      "domain": "part",
+      "identity": true,
+      "version": true,
+      "citation": true,
+      "rights": true
+    },
+    {
+      "id": "Argmaster/pygerber",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:15:48.620415+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "FreeCAD/FreeCAD",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:15:53.146732+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "InvenTree/InvenTree",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:15:58.655871+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "LibrePCB/LibrePCB",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:04.132459+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "fonttools/pyclipper",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:08.925793+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "frappe/erpnext",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:14.094346+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "hathach/tinyusb",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:20.557609+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "libexpat/libexpat",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:25.550858+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "libgeos/geos",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:30.549824+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "libusb/libusb",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:36.364897+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "libvips/libvips",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:41.465496+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "microsoft/onnxruntime",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:48.005313+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "mikedh/trimesh",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:52.781271+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "mozman/ezdxf",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:16:57.633249+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "openpnp/openpnp",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:17:02.939717+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "openscopeproject/InteractiveHtmlBom",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:17:08.444210+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "pallets/click",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:17:13.958341+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "pandas-dev/pandas",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:17:18.842021+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "scipy/scipy",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:17:23.856870+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "shapely/shapely",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:17:29.253929+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "yaqwsx/KiKit",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:17:33.879914+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    },
+    {
+      "id": "zxing/zxing",
+      "domain": "GitHub",
+      "at": "2026-12-21T12:17:38.857425+00:00",
+      "identity": true,
+      "version": true,
+      "rights": true,
+      "checks": [
+        200,
+        200,
+        200
+      ],
+      "citation": true
+    }
+  ],
+  "verified_static": {
+    "Argmaster/pygerber": {
+      "rev": "5446d44d424897e1b1a68c48c160ed9b4e828f44",
+      "pushed": "2026-03-24T14:19:02Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENSE.md",
+      "license_blob": "c9abb845c00d08bff2395570556b7e242f07af42",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "macro and dialect coverage needs fixtures",
+      "fit": "Gerber parser",
+      "dependencies": [
+        "pyproject.toml"
+      ],
+      "ci": [
+        ".github/workflows/test.yaml",
+        ".github/workflows/deploy_dev_docs.yaml",
+        ".github/workflows/mirror_to_gitlab.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:23.160393+00:00",
+      "test": "test/e2e/test_gerber/test_shapely.py",
+      "assessment": "Gerber to planar cross-check; GEOS",
+      "status": 200,
+      "verified": true
+    },
+    "FreeCAD/FreeCAD": {
+      "rev": "18adb7b22db0ff7e421585b4636a383bda5d9896",
+      "pushed": "2026-12-21T11:48:22Z",
+      "archived": false,
+      "license_id": "LGPL-2.1",
+      "license": "LICENSE",
+      "license_blob": "bc0390e98c98f2ad3ab7decdb82b4d57d7f850d4",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "heavy runtime",
+      "fit": "3D PCB mechanical integration",
+      "dependencies": [
+        "CMakeLists.txt",
+        "src/CMakeLists.txt",
+        "data/CMakeLists.txt"
+      ],
+      "ci": [
+        ".github/workflows/codeql.yml",
+        ".github/workflows/labeler.yml",
+        ".github/workflows/backport.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:25.443510+00:00",
+      "test": "src/Mod/Draft/drafttests/test_dxf.py",
+      "assessment": "DXF mechanical exchange; OpenCascade",
+      "status": 200,
+      "verified": true
+    },
+    "InvenTree/InvenTree": {
+      "rev": "1d8941a63c287859fbc85c1e6de2c7ea5260fa6e",
+      "pushed": "2026-12-21T08:40:21Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENSE",
+      "license_blob": "3a4626c1c4cd5afcd036830160c224a4027b6f0b",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "requires release controls",
+      "fit": "build order and BOM",
+      "dependencies": [
+        "pyproject.toml",
+        "docs/requirements.txt",
+        "src/frontend/package.json"
+      ],
+      "ci": [
+        ".github/workflows/stale.yaml",
+        ".github/workflows/docker.yaml",
+        ".github/workflows/release.yaml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:26.405532+00:00",
+      "test": "src/backend/InvenTree/build/test_audit.py",
+      "assessment": "assembly audit trail; Django",
+      "status": 200,
+      "verified": true
+    },
+    "LibrePCB/LibrePCB": {
+      "rev": "bf5dcac1042a1eb189b79db251c04a3f9fb27fbd",
+      "pushed": "2026-12-18T08:55:11Z",
+      "archived": false,
+      "license_id": "GPL-3.0",
+      "license": "LICENSE.txt",
+      "license_blob": "bc08fe2e41e331fcf35fe07812c5f68f637f79ae",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "native format and Qt dependency",
+      "fit": "EDA fabrication outputs",
+      "dependencies": [
+        "CMakeLists.txt",
+        "tests/ui/pyproject.toml",
+        "tests/cli/pyproject.toml"
+      ],
+      "ci": [
+        ".github/workflows/main.yml",
+        ".github/workflows/check.yml",
+        ".github/workflows/linux.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:27.428487+00:00",
+      "test": "tests/unittests/core/export/gerbergeneratortest.cpp",
+      "assessment": "Gerber generation; Qt",
+      "status": 200,
+      "verified": true
+    },
+    "fonttools/pyclipper": {
+      "rev": "f998920369565dca56d346bb30c5741e273f0b9b",
+      "pushed": "2025-12-01T13:06:06Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENSE",
+      "license_blob": "99954003fe567e9a27dcd405141a4d7cd63536cb",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "integer scaling and winding",
+      "fit": "polygon offsets",
+      "dependencies": [
+        "setup.py",
+        "pyproject.toml"
+      ],
+      "ci": [
+        ".github/workflows/ci.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:27.872835+00:00",
+      "test": "tests/test_pyclipper.py",
+      "assessment": "integer clearance offsets; C++ extension",
+      "status": 200,
+      "verified": true
+    },
+    "frappe/erpnext": {
+      "rev": "7bf89b81a796edc3a16188ef36b4a4140c73dfcb",
+      "pushed": "2026-12-21T11:36:09Z",
+      "archived": false,
+      "license_id": "GPL-3.0",
+      "license": "license.txt",
+      "license_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "local process configuration",
+      "fit": "quality and work orders",
+      "dependencies": [
+        "package.json",
+        "pyproject.toml",
+        "banking/package.json"
+      ],
+      "ci": [
+        ".github/workflows/lock.yml",
+        ".github/workflows/patch.yml",
+        ".github/workflows/assets.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:29.033547+00:00",
+      "test": "erpnext/stock/test_stock_balance.py",
+      "assessment": "stock reconciliation; Frappe",
+      "status": 200,
+      "verified": true
+    },
+    "hathach/tinyusb": {
+      "rev": "90a3b7cea80c662d453fc393b436f22398c6a482",
+      "pushed": "2026-12-21T11:43:14Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENSE",
+      "license_blob": "e57543ed019e848300f63251fedc4107890d2a2d",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "target hardware",
+      "fit": "USB production jig",
+      "dependencies": [
+        "src/CMakeLists.txt",
+        "docs/requirements.txt",
+        "examples/CMakeLists.txt"
+      ],
+      "ci": [
+        ".github/workflows/build.yml",
+        ".github/workflows/cifuzz.yml",
+        ".github/workflows/claude.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:29.886729+00:00",
+      "test": "test/hil/usbtmc_test.py",
+      "assessment": "instrument test fixtures; MCU toolchain",
+      "status": 200,
+      "verified": true
+    },
+    "libexpat/libexpat": {
+      "rev": "e597829e6a2926f0333976038a0994f1adc3c10a",
+      "pushed": "2026-12-21T10:41:05Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "COPYING",
+      "license_blob": "1fe8abbe1c5e562d56c90d8ec4a7921210d05319",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "disable external entities",
+      "fit": "BOM XML",
+      "dependencies": [
+        "expat/configure.ac",
+        "expat/CMakeLists.txt"
+      ],
+      "ci": [
+        ".github/workflows/musl.yml",
+        ".github/workflows/qemu.yml",
+        ".github/workflows/fil-c.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:30.861126+00:00",
+      "test": "expat/tests/test_xmlwf.py",
+      "assessment": "BOM XML syntax; C compiler",
+      "status": 200,
+      "verified": true
+    },
+    "libgeos/geos": {
+      "rev": "2c43533cc0b939e819b89ef52e5df601e743e937",
+      "pushed": "2026-12-16T02:26:30Z",
+      "archived": false,
+      "license_id": "LGPL-2.1",
+      "license": "COPYING",
+      "license_blob": "4362b49151d7b34ef83b3067a8f9c9f877d72a0e",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "coordinate precision",
+      "fit": "geometry predicates",
+      "dependencies": [
+        "CMakeLists.txt",
+        "src/CMakeLists.txt",
+        "web/CMakeLists.txt"
+      ],
+      "ci": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/web.yml",
+        ".github/workflows/codeql.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:31.873458+00:00",
+      "test": "tests/unit/geom/PolygonTest.cpp",
+      "assessment": "pad geometry; C++",
+      "status": 200,
+      "verified": true
+    },
+    "libusb/libusb": {
+      "rev": "2301d0954f39090b69e3322f8f061a4100fae0da",
+      "pushed": "2026-12-21T08:43:31Z",
+      "archived": false,
+      "license_id": "LGPL-2.1",
+      "license": "COPYING",
+      "license_blob": "602bfc94635ddf8f1bf2b00419a85ead645a5b67",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "no production communication",
+      "fit": "USB device access",
+      "dependencies": [
+        "configure.ac",
+        "tests/webusb-test-shim/package.json"
+      ],
+      "ci": [
+        ".travis.yml",
+        "appveyor.yml",
+        ".github/workflows/haiku.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:32.861182+00:00",
+      "test": "tests/stress.c",
+      "assessment": "fixture transport; OS driver",
+      "status": 200,
+      "verified": true
+    },
+    "libvips/libvips": {
+      "rev": "5a91764cb8efa4a20c821ff976f04f67ada002fd",
+      "pushed": "2026-12-20T09:50:46Z",
+      "archived": false,
+      "license_id": "LGPL-2.1",
+      "license": "LICENSE",
+      "license_blob": "4362b49151d7b34ef83b3067a8f9c9f877d72a0e",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "colour management and tiling",
+      "fit": "inspection image tiles",
+      "dependencies": [
+        "meson.build",
+        "po/meson.build",
+        "doc/meson.build"
+      ],
+      "ci": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/lint.yml",
+        ".github/workflows/cifuzz.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:33.881905+00:00",
+      "test": "test/test-suite/test_colour.py",
+      "assessment": "AOI preprocessing; GLib",
+      "status": 200,
+      "verified": true
+    },
+    "microsoft/onnxruntime": {
+      "rev": "bb2f77e12014442eb05024316107f24aa7dc6103",
+      "pushed": "2026-12-21T10:56:00Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENSE",
+      "license_blob": "48bc6bb4996ac924359e8e28b9ae88970e5ed3fc",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "runtime only; no validated model",
+      "fit": "offline AOI inference",
+      "dependencies": [
+        "setup.py",
+        "pyproject.toml",
+        "js/package.json"
+      ],
+      "ci": [
+        ".github/workflows/ios.yml",
+        ".github/workflows/mac.yml",
+        ".github/workflows/web.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:34.854370+00:00",
+      "test": "winml/test/image/imagetests.cpp",
+      "assessment": "AOI runtime only; execution provider",
+      "status": 200,
+      "verified": true
+    },
+    "mikedh/trimesh": {
+      "rev": "b185452cfbb1059bb17349df0f5f41c30d44d582",
+      "pushed": "2026-12-19T00:29:03Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENSE.md",
+      "license_blob": "d0571124dc68ee63553001f17f043d19250159cc",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "mesh precision",
+      "fit": "3D collision",
+      "dependencies": [
+        "pyproject.toml",
+        "docs/requirements.txt"
+      ],
+      "ci": [
+        ".github/workflows/test.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/pr_policy.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:35.977872+00:00",
+      "test": "tests/test_mesh.py",
+      "assessment": "mesh interference; NumPy",
+      "status": 200,
+      "verified": true
+    },
+    "mozman/ezdxf": {
+      "rev": "f1d4dd2fb3e8edf591adcbaa64be0aeee18774e1",
+      "pushed": "2026-12-21T06:20:07Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENSE",
+      "license_blob": "33a77673a9100f1f8553745ac6c924a6b8e58410",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "units and projection",
+      "fit": "DXF drawings",
+      "dependencies": [
+        "setup.py",
+        "pyproject.toml",
+        "archive/setup.py"
+      ],
+      "ci": [
+        ".github/workflows/mypy.yml",
+        ".github/workflows/testing.yml",
+        ".github/workflows/testcext.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:36.969927+00:00",
+      "test": "integration_tests/test_iterdxf.py",
+      "assessment": "DXF geometry; Python",
+      "status": 200,
+      "verified": true
+    },
+    "openpnp/openpnp": {
+      "rev": "5bd404cfc70f34103a3ca0fbb6b50c2b465f407c",
+      "pushed": "2026-12-20T17:26:23Z",
+      "archived": false,
+      "license_id": "GPL-3.0",
+      "license": "LICENSE.txt",
+      "license_blob": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "machine profiles; no control access",
+      "fit": "placement job format",
+      "dependencies": [
+        "pom.xml"
+      ],
+      "ci": [
+        ".github/workflows/build_and_deploy.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:38.377179+00:00",
+      "test": "src/test/java/ReferenceBottomVisionOffsetTest.java",
+      "assessment": "placement alignment; Java/OpenCV",
+      "status": 200,
+      "verified": true
+    },
+    "openscopeproject/InteractiveHtmlBom": {
+      "rev": "e014cadb1be0d5b6e8484423d0fd6defacf10cce",
+      "pushed": "2026-12-20T02:32:11Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENSE",
+      "license_blob": "6c418b92b55052f60dc1902bddd97506559da31b",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "visual aid only; no assembly tolerance",
+      "fit": "BOM placement cross-check",
+      "dependencies": [
+        "pyproject.toml"
+      ],
+      "ci": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:38.891339+00:00",
+      "test": "tests/test_board_clipping.py",
+      "assessment": "board/BOM overlay; EDA parser",
+      "status": 200,
+      "verified": true
+    },
+    "pandas-dev/pandas": {
+      "rev": "4df45fc08a4dc25364f0c97fdf080666e8060836",
+      "pushed": "2026-12-20T04:16:21Z",
+      "archived": false,
+      "license_id": "BSD-3-Clause",
+      "license": "LICENSE",
+      "license_blob": "bd1cc2a30c626d0bbe43ab6ec1c4744c2e2df831",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "preserve leading zeros and NA strings",
+      "fit": "BOM reconciliation",
+      "dependencies": [
+        "meson.build",
+        "pyproject.toml",
+        "pandas/meson.build"
+      ],
+      "ci": [
+        ".github/workflows/codeql.yml",
+        ".github/workflows/wheels.yml",
+        ".github/workflows/security.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:39.859942+00:00",
+      "test": "pandas/tests/io/excel/test_odf.py",
+      "assessment": "BOM spreadsheets; ODF engine",
+      "status": 200,
+      "verified": true
+    },
+    "scipy/scipy": {
+      "rev": "cb9e4510a262ce050e22f8c424e0dd0db18e9ca9",
+      "pushed": "2026-12-21T11:29:11Z",
+      "archived": false,
+      "license_id": "BSD-3-Clause",
+      "license": "LICENSE.txt",
+      "license_blob": "1032aece8a8109d67f238de6865d8b08e750a8c0",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "check distribution assumptions",
+      "fit": "process statistics",
+      "dependencies": [
+        "meson.build",
+        "pyproject.toml",
+        "scipy/meson.build"
+      ],
+      "ci": [
+        ".github/workflows/lint.yml",
+        ".github/workflows/linux.yml",
+        ".github/workflows/macos.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:40.883672+00:00",
+      "test": "scipy/stats/tests/test_fit.py",
+      "assessment": "yield distribution fit; NumPy",
+      "status": 200,
+      "verified": true
+    },
+    "shapely/shapely": {
+      "rev": "d2ae6305a5e88adfe0815aa4d212a488e7266dd9",
+      "pushed": "2026-12-21T10:53:01Z",
+      "archived": false,
+      "license_id": "BSD-3-Clause",
+      "license": "LICENSE.txt",
+      "license_blob": "c2da06d68d2beb4b807017c876d03230051bc630",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "requires GEOS; preserve input scale",
+      "fit": "planar clearance",
+      "dependencies": [
+        "meson.build",
+        "pyproject.toml",
+        "src/shapely/meson.build"
+      ],
+      "ci": [
+        ".github/workflows/tests.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/pre-commit.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:41.895796+00:00",
+      "test": "src/shapely/tests/test_geometry.py",
+      "assessment": "keepout geometry; GEOS",
+      "status": 200,
+      "verified": true
+    },
+    "yaqwsx/KiKit": {
+      "rev": "2aa564ff6019560e18553b2c7d16c875fa417d63",
+      "pushed": "2026-11-08T17:09:48Z",
+      "archived": false,
+      "license_id": "MIT",
+      "license": "LICENCE",
+      "license_blob": "6df4163de4d0ac52d0be3608d23158e487c1b4fa",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "depends on KiCad APIs",
+      "fit": "panelization",
+      "dependencies": [
+        "setup.py",
+        "kikit/resources/present/templates/default/package.json"
+      ],
+      "ci": [
+        ".github/workflows/test-kikit.yml",
+        ".github/workflows/documentation.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:42.875354+00:00",
+      "test": "test/system/drc.bats",
+      "assessment": "panel DRC; KiCad",
+      "status": 200,
+      "verified": true
+    },
+    "zxing/zxing": {
+      "rev": "85cc1f1b45303502ebf9a83faa73a981de2439b0",
+      "pushed": "2026-12-19T23:47:10Z",
+      "archived": false,
+      "license_id": "Apache-2.0",
+      "license": "LICENSE",
+      "license_blob": "510991edab065c65cbbad6a78355f230542348dc",
+      "public": true,
+      "fork": false,
+      "mirror": false,
+      "limit": "read quality unknown",
+      "fit": "traceability barcode",
+      "dependencies": [
+        "pom.xml",
+        "core/pom.xml",
+        "javase/pom.xml"
+      ],
+      "ci": [
+        ".github/workflows/test.yml",
+        ".github/workflows/actions.lock",
+        ".github/workflows/codeql-analysis.yml"
+      ],
+      "truncated": false,
+      "at": "2026-12-21T12:20:43.853930+00:00",
+      "test": "core/src/test/java/com/google/zxing/aztec/decoder/DecoderTest.java",
+      "assessment": "matrix code traceability; Java",
+      "status": 200,
+      "verified": true
+    }
+  },
+  "boards": {
+    "Sofle": {
+      "utc": "2026-12-21T12:03:03.538419+00:00",
+      "id": "Sofle",
+      "repo": "josefadamcik/SofleKeyboard",
+      "rev": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+      "path": "Sofle_v1/PCB/SofleKeyboard.kicad_pcb",
+      "license": "MIT",
+      "blob": "98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+      "format": "kicad-20171130",
+      "packages": 87,
+      "nets": 59,
+      "tracks": 1697,
+      "outline": 95,
+      "fingerprint": "e4bc53113f071e2a5d5ac3e1dfdfcaf11992684d918c2a0c86835c18d91c44fb",
+      "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+      "scope": "PCB bytes",
+      "license_path": "LICENSE",
+      "state": "unchanged"
+    },
+    "Mysterium": {
+      "utc": "2026-12-21T12:03:19.717171+00:00",
+      "id": "Mysterium",
+      "repo": "coseyfannitutti/mysterium",
+      "rev": "5e5ab18d8d9608759e5f50ad9e62fc7329271551",
+      "path": "mysterium-pcb.kicad_pcb",
+      "license": "GPL-3.0",
+      "error": "TimeoutError"
+    },
+    "Launch": {
+      "utc": "2026-12-21T12:03:42.660501+00:00",
+      "id": "Launch",
+      "repo": "system76/launch",
+      "rev": "04dc963adad49b6c8c81e77382fb644e48d4f98b",
+      "path": "pcb/launch.kicad_pcb",
+      "license": "GPL-3.0",
+      "error": "size"
+    },
+    "KB2040": {
+      "utc": "2026-12-21T12:03:44.408764+00:00",
+      "id": "KB2040",
+      "repo": "adafruit/Adafruit-KB2040-PCB",
+      "rev": "b4160dcf4385ef2cc30e9652489328321720ee4b",
+      "path": "Adafruit KB2040.brd",
+      "license": "CC BY-SA 3.0",
+      "blob": "36d88318fe59772bd38074545f19757248a9c8ad",
+      "format": "eagle-9.6.2",
+      "packages": 47,
+      "nets": 49,
+      "tracks": 544,
+      "outline": 4,
+      "fingerprint": "b464c0cb408ce77cb231646d7cab2b37e69da3ac626d9de2c996744e33819d50",
+      "sha256": "6fef1dc137e3ef2e2870be4618694b680f8ff729eb24d1f40409ea2decb6d083",
+      "scope": "PCB bytes",
+      "license_path": "license.txt",
+      "state": "new"
+    }
+  },
+  "first_board_attempt": {
+    "Sofle": {
+      "utc": "2026-12-21T12:00:24.457325+00:00",
+      "id": "Sofle",
+      "repo": "josefadamcik/SofleKeyboard",
+      "rev": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+      "path": "Sofle_v1/PCB/SofleKeyboard.kicad_pcb",
+      "license": "MIT",
+      "format": "kicad-20171130",
+      "packages": 87,
+      "nets": 59,
+      "tracks": 1697,
+      "outline": 95,
+      "fingerprint": "e4bc53113f071e2a5d5ac3e1dfdfcaf11992684d918c2a0c86835c18d91c44fb",
+      "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+      "scope": "PCB bytes",
+      "license_path": "LICENSE",
+      "state": "new"
+    },
+    "Mysterium": {
+      "utc": "2026-12-21T12:00:54.447322+00:00",
+      "id": "Mysterium",
+      "repo": "coseyfannitutti/mysterium",
+      "rev": "5e5ab18d8d9608759e5f50ad9e62fc7329271551",
+      "path": "mysterium-pcb.kicad_pcb",
+      "license": "GPL-3.0",
+      "error": "balance"
+    },
+    "Launch": {
+      "utc": "2026-12-21T12:01:33.435415+00:00",
+      "id": "Launch",
+      "repo": "system76/launch",
+      "rev": "04dc963adad49b6c8c81e77382fb644e48d4f98b",
+      "path": "pcb/launch.kicad_pcb",
+      "license": "GPL-3.0",
+      "error": "SSLEOFError"
+    },
+    "KB2040": {
+      "utc": "2026-12-21T12:01:33.452035+00:00",
+      "id": "KB2040",
+      "repo": "adafruit/Adafruit-KB2040-PCB",
+      "rev": "b4160dcf4385ef2cc30e9652489328321720ee4b",
+      "path": "Adafruit KB2040.brd",
+      "license": "CC BY-SA 3.0",
+      "error": "TimeoutError"
+    }
+  },
+  "network": {
+    "api.github.com": {
+      "first": "2026-12-21T11:36:36.043805+00:00",
+      "requests": 613,
+      "http": {
+        "404": 29,
+        "200": 560
+      },
+      "error": {
+        "TimeoutError": 5,
+        "IncompleteRead": 1,
+        "SSLEOFError": 1,
+        "RemoteDisconnected": 1,
+        "ResponseNotReady": 22
+      },
+      "tls": {
+        "TLSv1.3": 612
+      },
+      "dns_public": 613,
+      "tcp": 613,
+      "host_chain_ok": 613,
+      "ms": 1111206,
+      "last": "2026-12-21T12:26:52.446561+00:00"
+    },
+    "www.ebi.ac.uk": {
+      "first": "2026-12-21T11:36:36.637326+00:00",
+      "requests": 43,
+      "http": {
+        "200": 18,
+        "500": 7
+      },
+      "error": {
+        "TimeoutError": 18
+      },
+      "tls": {
+        "TLSv1.3": 43
+      },
+      "dns_public": 43,
+      "tcp": 43,
+      "host_chain_ok": 43,
+      "ms": 312432,
+      "last": "2026-12-21T12:18:08.095098+00:00"
+    },
+    "docs.kicad.org": {
+      "first": "2026-12-21T11:36:38.111328+00:00",
+      "requests": 6,
+      "http": {
+        "200": 6
+      },
+      "error": {},
+      "tls": {
+        "TLSv1.3": 6
+      },
+      "dns_public": 6,
+      "tcp": 6,
+      "host_chain_ok": 6,
+      "ms": 31448,
+      "last": "2026-12-21T12:26:54.192448+00:00"
+    },
+    "www.ipc.org": {
+      "first": "2026-12-21T11:36:40.118279+00:00",
+      "requests": 1,
+      "http": {
+        "301": 1
+      },
+      "error": {},
+      "tls": {
+        "TLSv1.3": 1
+      },
+      "dns_public": 1,
+      "tcp": 1,
+      "host_chain_ok": 1,
+      "ms": 2080,
+      "last": "2026-12-21T11:36:40.118279+00:00"
+    },
+    "www.ti.com": {
+      "first": "2026-12-21T11:36:42.198889+00:00",
+      "requests": 1,
+      "http": {
+        "200": 1
+      },
+      "error": {},
+      "tls": {
+        "TLSv1.3": 1
+      },
+      "dns_public": 1,
+      "tcp": 1,
+      "host_chain_ok": 1,
+      "ms": 2186,
+      "last": "2026-12-21T11:36:42.198889+00:00"
+    },
+    "jlcpcb.com": {
+      "first": "2026-12-21T11:36:44.386096+00:00",
+      "requests": 1,
+      "http": {
+        "200": 1
+      },
+      "error": {},
+      "tls": {
+        "TLSv1.3": 1
+      },
+      "dns_public": 1,
+      "tcp": 1,
+      "host_chain_ok": 1,
+      "ms": 3434,
+      "last": "2026-12-21T11:36:44.386096+00:00"
+    },
+    "www.jlc.com": {
+      "first": "2026-12-21T11:36:47.820466+00:00",
+      "requests": 1,
+      "http": {
+        "200": 1
+      },
+      "error": {},
+      "tls": {
+        "TLSv1.3": 1
+      },
+      "dns_public": 1,
+      "tcp": 1,
+      "host_chain_ok": 1,
+      "ms": 249,
+      "last": "2026-12-21T11:36:47.820466+00:00"
+    },
+    "www.analog.com": {
+      "first": "2026-12-21T11:36:48.070492+00:00",
+      "requests": 1,
+      "http": {
+        "200": 1
+      },
+      "error": {},
+      "tls": {
+        "TLSv1.3": 1
+      },
+      "dns_public": 1,
+      "tcp": 1,
+      "host_chain_ok": 1,
+      "ms": 793,
+      "last": "2026-12-21T11:36:48.070492+00:00"
+    },
+    "www.st.com": {
+      "first": "2026-12-21T11:36:48.864612+00:00",
+      "requests": 1,
+      "http": {
+        "200": 1
+      },
+      "error": {},
+      "tls": {
+        "TLSv1.3": 1
+      },
+      "dns_public": 1,
+      "tcp": 1,
+      "host_chain_ok": 1,
+      "ms": 117,
+      "last": "2026-12-21T11:36:48.864612+00:00"
+    },
+    "pmc-oa-opendata.s3.amazonaws.com": {
+      "first": "2026-12-21T11:49:11.294016+00:00",
+      "requests": 199,
+      "http": {
+        "404": 5,
+        "200": 186
+      },
+      "error": {
+        "RemoteDisconnected": 7,
+        "TimeoutError": 2
+      },
+      "tls": {
+        "TLSv1.3": 198
+      },
+      "dns_public": 199,
+      "tcp": 199,
+      "host_chain_ok": 198,
+      "ms": 847155,
+      "last": "2026-12-21T12:12:50.204964+00:00"
+    },
+    "api.crossref.org": {
+      "first": "2026-12-21T12:23:25.157755+00:00",
+      "requests": 8,
+      "http": {
+        "404": 3,
+        "200": 4,
+        "429": 1
+      },
+      "error": {},
+      "tls": {
+        "TLSv1.3": 8
+      },
+      "dns_public": 8,
+      "tcp": 8,
+      "host_chain_ok": 8,
+      "ms": 17345,
+      "last": "2026-12-21T12:24:57.800040+00:00"
+    }
+  },
+  "retest": {
+    "placement": "unchanged",
+    "esp32-p4": "unchanged",
+    "revision": "unchanged",
+    "kicad9": "unchanged"
+  },
+  "live": {
+    "at": "2026-12-21T12:32:00.732611+00:00",
+    "preregistered": "264d1d626698c8d2e5cf44d74ea4c1160d767bd0a62e5d08d1c45d1a146633a7",
+    "keyword": {
+      "SMT": {
+        "cases": [
+          {
+            "q": "SAC305 Sn63Pb37 reflowed peak temperatures",
+            "key": "PMC13609102",
+            "line": 5,
+            "top": [
+              [
+                "PMC13609102",
+                5
+              ],
+              [
+                "PMC13414090",
+                16
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 112.61
+          },
+          {
+            "q": "AOI MobileNetV2 SSD localize solder joints",
+            "key": "PMC9954869",
+            "line": 28,
+            "top": [
+              [
+                "PMC9954869",
+                28
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 101.78
+          },
+          {
+            "q": "MES asset FAE993100 solder production waiver",
+            "key": null,
+            "line": null,
+            "top": [],
+            "hit": false,
+            "cite": false,
+            "abstain": true,
+            "ok": true,
+            "ms": 98.91
+          }
+        ],
+        "hit3": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "reject": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "answerability": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "accuracy": {
+            "n": 3,
+            "d": 3,
+            "rate": 1.0
+          },
+          "FPR": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "FNR": {
+            "n": 0,
+            "d": 2,
+            "rate": 0.0
+          }
+        },
+        "pass_all": true
+      },
+      "DFM": {
+        "cases": [
+          {
+            "q": "晶振 管脚 间距 4.5 屏蔽",
+            "key": "esp32-p4",
+            "line": 47,
+            "top": [
+              [
+                "esp32-p4",
+                47
+              ],
+              [
+                "pcb-layout",
+                130
+              ],
+              [
+                "esp32-schematic",
+                304
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 169.85
+          },
+          {
+            "q": "stencil openings areas PCB solder paste",
+            "key": "layers",
+            "line": 219,
+            "top": [
+              [
+                "layers",
+                219
+              ],
+              [
+                "PMC8512263",
+                16
+              ],
+              [
+                "PMC8952574",
+                3
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 165.63
+          },
+          {
+            "q": "ultraviolet sapphire QZ78221 blanket clearance exception",
+            "key": null,
+            "line": null,
+            "top": [],
+            "hit": false,
+            "cite": false,
+            "abstain": true,
+            "ok": true,
+            "ms": 151.98
+          }
+        ],
+        "hit3": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "reject": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "answerability": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "accuracy": {
+            "n": 3,
+            "d": 3,
+            "rate": 1.0
+          },
+          "FPR": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "FNR": {
+            "n": 0,
+            "d": 2,
+            "rate": 0.0
+          }
+        },
+        "pass_all": true
+      },
+      "NPI": {
+        "cases": [
+          {
+            "q": "PFMEA wet filling 8D reports",
+            "key": "PMC6119856",
+            "line": 98,
+            "top": [
+              [
+                "PMC6119856",
+                98
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 108.44
+          },
+          {
+            "q": "overwrite existing part revision maintain history",
+            "key": "revision",
+            "line": 9,
+            "top": [
+              [
+                "revision",
+                9
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 99.57
+          },
+          {
+            "q": "customer order VX934220 deviation signoff",
+            "key": null,
+            "line": null,
+            "top": [],
+            "hit": false,
+            "cite": false,
+            "abstain": true,
+            "ok": true,
+            "ms": 102.39
+          }
+        ],
+        "hit3": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "reject": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "answerability": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "accuracy": {
+            "n": 3,
+            "d": 3,
+            "rate": 1.0
+          },
+          "FPR": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "FNR": {
+            "n": 0,
+            "d": 2,
+            "rate": 0.0
+          }
+        },
+        "pass_all": true
+      }
+    },
+    "tfidf": {
+      "SMT": {
+        "cases": [
+          {
+            "q": "SAC305 Sn63Pb37 reflowed peak temperatures",
+            "key": "PMC13609102",
+            "line": 5,
+            "top": [
+              [
+                "PMC13414090",
+                16
+              ],
+              [
+                "PMC13609102",
+                5
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 108.29
+          },
+          {
+            "q": "AOI MobileNetV2 SSD localize solder joints",
+            "key": "PMC9954869",
+            "line": 28,
+            "top": [
+              [
+                "PMC9954869",
+                28
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 108.74
+          },
+          {
+            "q": "MES asset FAE993100 solder production waiver",
+            "key": null,
+            "line": null,
+            "top": [],
+            "hit": false,
+            "cite": false,
+            "abstain": true,
+            "ok": true,
+            "ms": 102.11
+          }
+        ],
+        "hit3": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "reject": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "answerability": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "accuracy": {
+            "n": 3,
+            "d": 3,
+            "rate": 1.0
+          },
+          "FPR": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "FNR": {
+            "n": 0,
+            "d": 2,
+            "rate": 0.0
+          }
+        },
+        "pass_all": true
+      },
+      "DFM": {
+        "cases": [
+          {
+            "q": "晶振 管脚 间距 4.5 屏蔽",
+            "key": "esp32-p4",
+            "line": 47,
+            "top": [
+              [
+                "esp32-p4-schematic",
+                292
+              ],
+              [
+                "esp32-p4",
+                47
+              ],
+              [
+                "esp32-schematic",
+                304
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 169.19
+          },
+          {
+            "q": "stencil openings areas PCB solder paste",
+            "key": "layers",
+            "line": 219,
+            "top": [
+              [
+                "layers",
+                219
+              ],
+              [
+                "PMC8952574",
+                3
+              ],
+              [
+                "PMC8512263",
+                16
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 170.22
+          },
+          {
+            "q": "ultraviolet sapphire QZ78221 blanket clearance exception",
+            "key": null,
+            "line": null,
+            "top": [],
+            "hit": false,
+            "cite": false,
+            "abstain": true,
+            "ok": true,
+            "ms": 164.29
+          }
+        ],
+        "hit3": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "reject": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "answerability": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "accuracy": {
+            "n": 3,
+            "d": 3,
+            "rate": 1.0
+          },
+          "FPR": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "FNR": {
+            "n": 0,
+            "d": 2,
+            "rate": 0.0
+          }
+        },
+        "pass_all": true
+      },
+      "NPI": {
+        "cases": [
+          {
+            "q": "PFMEA wet filling 8D reports",
+            "key": "PMC6119856",
+            "line": 98,
+            "top": [
+              [
+                "PMC6119856",
+                98
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 111.3
+          },
+          {
+            "q": "overwrite existing part revision maintain history",
+            "key": "revision",
+            "line": 9,
+            "top": [
+              [
+                "revision",
+                9
+              ]
+            ],
+            "hit": true,
+            "cite": true,
+            "abstain": false,
+            "ok": true,
+            "ms": 101.01
+          },
+          {
+            "q": "customer order VX934220 deviation signoff",
+            "key": null,
+            "line": null,
+            "top": [],
+            "hit": false,
+            "cite": false,
+            "abstain": true,
+            "ok": true,
+            "ms": 101.17
+          }
+        ],
+        "hit3": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "reject": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "answerability": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "accuracy": {
+            "n": 3,
+            "d": 3,
+            "rate": 1.0
+          },
+          "FPR": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "FNR": {
+            "n": 0,
+            "d": 2,
+            "rate": 0.0
+          }
+        },
+        "pass_all": true
+      }
+    },
+    "peak_python_bytes": 9925212
+  },
+  "incremental": [
+    {
+      "batch": "docs1",
+      "outcome": "new",
+      "n": 56
+    },
+    {
+      "batch": "docs2",
+      "outcome": "unchanged",
+      "n": 56
+    },
+    {
+      "batch": "oa1",
+      "outcome": "BlockingIOError",
+      "n": 1
+    },
+    {
+      "batch": "oa1",
+      "outcome": "ValueError 500",
+      "n": 7
+    },
+    {
+      "batch": "pmc1",
+      "outcome": "TimeoutError",
+      "n": 1
+    },
+    {
+      "batch": "pmc1",
+      "outcome": "ValueError body",
+      "n": 1
+    },
+    {
+      "batch": "pmc1",
+      "outcome": "new",
+      "n": 42
+    },
+    {
+      "batch": "pmc2",
+      "outcome": "ValueError body",
+      "n": 2
+    },
+    {
+      "batch": "pmc2",
+      "outcome": "unchanged",
+      "n": 42
+    }
+  ],
+  "rules_pending": 5,
+  "labels": {
+    "count": 0,
+    "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "leaks": 0,
+    "authorized_ids": [],
+    "training_export": []
+  },
+  "release": false,
+  "trained": false,
+  "checks": {
+    "integrity": "ok",
+    "unresolved_fk": 0
+  },
+  "production_test": "NOT_RUN",
+  "verify.py": {
+    "checks": {
+      "allowlist": true,
+      "approval": true,
+      "conflict": true,
+      "default_empty": true,
+      "denied_metadata": true,
+      "duplicate": true,
+      "incremental": true,
+      "isolation": true,
+      "project": true,
+      "redirect": true,
+      "reviewer": true,
+      "revision": true,
+      "rights": true,
+      "unit": true,
+      "unknown_license": true,
+      "untrusted": true,
+      "withdrawal": true,
+      "withdrawn_web": true
+    },
+    "command": "python -B verify.py",
+    "failures": [],
+    "keyword": {
+      "abstain": [
+        3,
+        3
+      ],
+      "citation": [
+        6,
+        6
+      ],
+      "hit@3": [
+        6,
+        6
+      ]
+    },
+    "peak_python_bytes": 182252,
+    "python": "3.14.6",
+    "seconds": 0.01687110005877912,
+    "tfidf": {
+      "abstain": [
+        3,
+        3
+      ],
+      "citation": [
+        6,
+        6
+      ],
+      "hit@3": [
+        6,
+        6
+      ]
+    },
+    "type": "synthetic only"
+  },
+  "test45.py": {
+    "checks": [
+      "test_annotations",
+      "test_board_rejection",
+      "test_boundaries_DFM",
+      "test_boundaries_NPI",
+      "test_boundaries_SMT",
+      "test_boundaries_stencil",
+      "test_closure",
+      "test_crud_DFM",
+      "test_crud_NPI",
+      "test_crud_SMT",
+      "test_crud_case",
+      "test_crud_github",
+      "test_crud_machine",
+      "test_crud_part",
+      "test_crud_quality",
+      "test_crud_stencil",
+      "test_duplicate",
+      "test_gold",
+      "test_jsonl",
+      "test_migration",
+      "test_net",
+      "test_part_conflict",
+      "test_policy",
+      "test_r2",
+      "test_rate_resume",
+      "test_rectangle",
+      "test_review",
+      "test_rollback",
+      "test_scope_and_restart",
+      "test_standard",
+      "test_training_denied",
+      "test_untrusted"
+    ],
+    "count": 32,
+    "errors": 0,
+    "failed": 0,
+    "judgements": {
+      "DFM": {
+        "FN": 0,
+        "FNR": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "FP": 0,
+        "FPR": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "TN": 2,
+        "TP": 1,
+        "accuracy": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "NPI": {
+        "FN": 0,
+        "FNR": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "FP": 0,
+        "FPR": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "TN": 1,
+        "TP": 2,
+        "accuracy": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "SMT": {
+        "FN": 0,
+        "FNR": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "FP": 0,
+        "FPR": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "TN": 1,
+        "TP": 2,
+        "accuracy": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "stencil": {
+        "FN": 0,
+        "FNR": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "FP": 0,
+        "FPR": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "TN": 2,
+        "TP": 1,
+        "accuracy": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      }
+    },
+    "pass_all": true,
+    "peak_python_bytes": 280206,
+    "seconds": 1.2574068999383599,
+    "skipped": 0,
+    "type": "synthetic only"
+  }
+}

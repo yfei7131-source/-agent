@@ -13,7 +13,17 @@ def check(name, data):
     ), name
     assert (
         name.startswith(
-            ("samples/", "scripts/", "tests/", "web/", "mfg/", "evidence/", "docs/")
+            (
+                "manufacturing_data/",
+                "integration/",
+                "samples/",
+                "scripts/",
+                "tests/",
+                "web/",
+                "mfg/",
+                "evidence/",
+                "docs/",
+            )
         )
         or "/" not in name
     ), name

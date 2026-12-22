@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "criterion": "both methods: 6/6 source and exact parsed line in top 3, 3/3 abstain; synthetic judgement 100% per domain; exclude all held families from training and validation",
+  "items": [
+    [
+      "SMT",
+      "SAC305 Sn63Pb37 reflowed peak temperatures",
+      "PMC13609102",
+      5,
+      "Sn63Pb37"
+    ],
+    [
+      "SMT",
+      "AOI MobileNetV2 SSD localize solder joints",
+      "PMC9954869",
+      28,
+      "MobileNetV2"
+    ],
+    [
+      "SMT",
+      "MES asset FAE993100 solder production waiver",
+      null,
+      null,
+      null
+    ],
+    [
+      "DFM",
+      "晶振 管脚 间距 4.5 屏蔽",
+      "esp32-p4",
+      47,
+      "4.5 mm"
+    ],
+    [
+      "DFM",
+      "stencil openings areas PCB solder paste",
+      "layers",
+      219,
+      "stencil openings"
+    ],
+    [
+      "DFM",
+      "ultraviolet sapphire QZ78221 blanket clearance exception",
+      null,
+      null,
+      null
+    ],
+    [
+      "NPI",
+      "PFMEA wet filling 8D reports",
+      "PMC6119856",
+      98,
+      "8D reports"
+    ],
+    [
+      "NPI",
+      "overwrite existing part revision maintain history",
+      "revision",
+      9,
+      "overwrite"
+    ],
+    [
+      "NPI",
+      "customer order VX934220 deviation signoff",
+      null,
+      null,
+      null
+    ]
+  ]
+}
