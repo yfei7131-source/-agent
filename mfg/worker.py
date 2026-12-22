@@ -1,11 +1,12 @@
 """Bounded subprocess. Only internal operations, no user paths."""
 
+import base64
 import json
 import sys
-import base64
-from .review import review
+
 from .files import inspect
 from .reports import export
+from .review import review
 
 
 def main():
@@ -13,7 +14,11 @@ def main():
     if op == "export":
         sys.stdout.buffer.write(export(*p))
         return
-    if op == "review":
+    if op == "parse5":
+        from integration.native import parse
+
+        result = parse(base64.b64decode(p, validate=True))
+    elif op == "review":
         files = {name: base64.b64decode(b) for name, b in p["files"].items()}
         result = review(files, p["prev"])
     elif op == "inspect":

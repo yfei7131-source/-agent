@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import "./style.css";
+import { R6 } from "./R6";
 type Obj = Record<string, any>;
 const rules: Record<string, string> = {
   width: "铜线宽",
@@ -249,7 +250,7 @@ function Workbench({
       working("");
     }
   }
-  async function open(id: string) {
+  async function open(id: string, navigate = true) {
     const x = await get("review/" + id);
     result(x);
     setRid(id);
@@ -257,8 +258,10 @@ function Workbench({
     filterTo("");
     toggle(false);
     view(x.rows.find((row: Obj) => row.status === "FAIL") ?? x.rows[0]);
-    tabTo("板级评审");
-    leftTo(false);
+    if (navigate) {
+      tabTo("板级评审");
+      leftTo(false);
+    }
   }
   async function refresh(id?: string) {
     const d = await get("state");
@@ -268,6 +271,7 @@ function Workbench({
       await open(
         d.reviews.find((v: Obj) => v.id === localStorage["r" + p])?.id ??
           d.reviews[0].id,
+        false,
       );
   }
   useEffect(() => {
@@ -382,7 +386,7 @@ function Workbench({
     document.body.classList.toggle("dark");
     localStorage.dark = document.body.classList.contains("dark") ? "1" : "0";
   };
-  const texts = ["板级评审", "NPI 试产", "知识库", "对话"];
+  const texts = ["板级评审", "原板复验", "NPI 试产", "知识库", "对话"];
   return (
     <div className="layout">
       {(left || right) && (
@@ -519,6 +523,7 @@ function Workbench({
           </div>
         )}
         <article>
+          {tab === "原板复验" && <R6 p={p} key={p} />}
           {tab === "板级评审" && (
             <>
               <div className="row flex-wrap justify-between">

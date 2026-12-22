@@ -1,20 +1,24 @@
-import psutil
 import asyncio
-import sqlite3
-import json
-import uuid
-import sys
 import base64
+import json
 import os
+import sqlite3
+import sys
+import uuid
 from pathlib import Path
 from typing import Literal
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
-from fastapi.responses import Response, StreamingResponse, JSONResponse
+
+import psutil
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from .model import Keyword, Query, settings, OpenAI, run, context
-from .review import load, ROOT, digest
+
+from integration.routes import register
+
 from .files import safe
+from .model import Keyword, OpenAI, Query, context, run, settings
+from .review import ROOT, digest, load
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 DB = ROOT / "runtime" / "local.db"
@@ -453,6 +457,8 @@ def legacy():
         },
     )
 
+
+register(app, store, project, worker, review_lock)
 
 if (ROOT / "web/dist").exists():
     app.mount("/", StaticFiles(directory=ROOT / "web/dist", html=True))

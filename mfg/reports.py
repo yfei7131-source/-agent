@@ -1,11 +1,12 @@
-from io import BytesIO, StringIO
-import json
 import csv
+import json
+from io import BytesIO, StringIO
+
+from docx import Document
+from docx.enum.section import WD_ORIENT
+from docx.shared import Pt
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
-from docx import Document
-from docx.shared import Pt
-from docx.enum.section import WD_ORIENT
 
 NOTICE = "DEMO 工程辅助 · 禁止制造放行 · 文件评审不代表实物验证"
 FLOW = [
@@ -249,7 +250,11 @@ def export(result, kind):
     rows = result.get("rows", [])
     n = sum(r["status"] in ("FAIL", "PASS") for r in rows)
     info = (
-        NOTICE
+        (
+            "原生设计辅助评审 · 禁止制造放行 · 未核实物"
+            if result.get("native")
+            else NOTICE
+        )
         + " | "
         + " / ".join(result["meta"])
         + f" | mm · 有效 {n} · 剔除或待核 {len(rows) - n} | "

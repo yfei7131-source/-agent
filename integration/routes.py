@@ -1,0 +1,136 @@
+"""Protected by the R2 origin, size and local-header middleware."""
+
+import asyncio
+import json
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi.responses import Response, StreamingResponse
+from pydantic import BaseModel, ConfigDict, Field
+
+from integration.agent import Controller, Local, plan
+from integration.session import Session, catalog_for, check_links, payload
+
+
+class Note(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    row: str = Field(min_length=1, max_length=160)
+    note: str = Field(min_length=1, max_length=500)
+
+
+def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
+    active: dict[str, asyncio.Event] = {}
+
+    def summaries(p):
+        project(p)
+        items = store.query(
+            """SELECT id,json_extract(body,'$.meta') FROM items
+                WHERE project=? AND kind='r6' ORDER BY rowid DESC""",
+            (p,),
+        )
+        return [{"id": i, "meta": json.loads(meta)} for i, meta in items]
+
+    def load(p, key):
+        project(p)
+        result = store.get(p, "r6", key)
+        was = result["effective"], result["candidates"]
+        check_links(result, catalog_for(p))
+        if was != (result["effective"], result["candidates"]):
+            store.query(
+                "UPDATE items SET body=? WHERE project=? AND kind='r6' AND id=?",
+                (json.dumps(result, ensure_ascii=False), p, key),
+            )
+        return result
+
+    @app.get("/api/{p}/r6")
+    async def history(p: str):
+        return summaries(p)
+
+    @app.post("/api/{p}/r6")
+    async def run(p: str, file: UploadFile, use_model: bool = False):
+        project(p)
+        if p in active:
+            raise HTTPException(409, "本项目已有评审")
+        source = await file.read(8_000_001)
+        if len(source) > 8_000_000 or not (file.filename or "").lower().endswith(
+            ".kicad_pcb"
+        ):
+            raise HTTPException(422, "只接受登记的 KiCad 原件")
+        engine = Local.configured() if use_model else None
+        if use_model and not engine:
+            raise HTTPException(409, "未启用获准本机端点，请选离线")
+        try:
+            session = Session(p, source, catalog=catalog_for(p), worker=worker)
+        except ValueError as exc:
+            raise HTTPException(
+                422, "文件摘要不在 R6 授权清单。20240108 工程包请使用板级评审"
+            ) from exc
+        if p in active:
+            raise HTTPException(409, "本项目已有评审")
+        stop = active[p] = asyncio.Event()
+
+        async def events():
+            try:
+                async with lock:
+                    prior = next(
+                        (
+                            x
+                            for x in summaries(p)
+                            if x["meta"][::2] == session.meta[::2]
+                        ),
+                        None,
+                    )
+                    if prior:
+                        session.previous = store.get(p, "r6", prior["id"])
+                    async for event in plan(
+                        Controller(p, session.step), p, engine, stop
+                    ):
+                        if event["state"] == "complete" and not stop.is_set():
+                            event["id"] = store.put(p, "r6", session.result)
+                        yield json.dumps(event) + "\n"
+            except HTTPException:
+                yield json.dumps({"state": "failed", "release": False}) + "\n"
+            finally:
+                stop.set()
+                active.pop(p, None)
+
+        return StreamingResponse(events(), media_type="application/x-ndjson")
+
+    @app.post("/api/{p}/r6/stop")
+    async def cancel(p: str):
+        project(p)
+        if p in active:
+            active[p].set()
+        return {"stopped": p in active}
+
+    @app.get("/api/{p}/r6/{key}")
+    async def detail(p: str, key: str):
+        result = load(p, key)
+        return {k: v for k, v in result.items() if k != "signature"}
+
+    @app.post("/api/{p}/r6/{key}/note")
+    async def annotate(p: str, key: str, body: Note):
+        result = load(p, key)
+        for row in result["rows"]:
+            if row["id"] == body.row:
+                row["review"] = body.note
+                store.query(
+                    "UPDATE items SET body=? WHERE project=? AND kind='r6' AND id=?",
+                    (json.dumps(result, ensure_ascii=False), p, key),
+                )
+                return {"release": False}
+        raise HTTPException(404, "缺少评审行")
+
+    @app.get("/api/{p}/r6/{key}/{kind}")
+    async def download(p: str, key: str, kind: Literal["xlsx", "docx", "csv", "md"]):
+        result = load(p, key)
+        data = await worker("export", [payload(result), kind])
+        if result["effective"] and load(p, key)["effective"] != result["effective"]:
+            raise HTTPException(409, "引用失效，请重新查看")
+        return Response(
+            data,
+            media_type="application/octet-stream",
+            headers={
+                "Content-Disposition": f'attachment; filename="R6-{key[:8]}.{kind}"'
+            },
+        )

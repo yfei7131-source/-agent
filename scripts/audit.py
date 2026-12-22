@@ -1,15 +1,15 @@
+import io
 import re
 import subprocess
-import zipfile
 import sys
-import io
+import zipfile
 
 
 def check(name, data):
     assert not re.search(
         r"(^|/)(?:\.env(?!\.example$)|node_modules|\.venv|uploads|runtime|__pycache__|\.git/|dist/)|\.(zip|pem|db|sqlite|log|pyc)$",
         name,
-        re.I,
+        re.IGNORECASE,
     ), name
     assert (
         name.startswith(
