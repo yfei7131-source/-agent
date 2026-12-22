@@ -22,6 +22,7 @@ def test_r7_specialties(service, width):
     focus = "几何专项" if width == 1440 else "引用专项"
     page.get_by_role("button", name=focus, exact=True).click()
     page.locator("#r6-file").set_input_files(ROOT / "samples/r6/control.kicad_pcb")
+    page.get_by_label("载入合成工艺数据", exact=False).check()
     page.get_by_role("button", name="开始评审", exact=True).click()
     expect(page.get_by_test_id("r6-progress")).to_contain_text("已完成", timeout=30000)
     expect(page.locator(".r7-steps")).to_contain_text(
@@ -33,4 +34,8 @@ def test_r7_specialties(service, width):
     assert not errors and page.evaluate(
         "document.documentElement.scrollWidth<=innerWidth"
     )
+    page.locator(".r7-tabs button").filter(has_text="钢网").click()
+    page.locator(".r6-check").filter(has_text="面积比").click()
+    expect(page.locator(".r6-grid section")).to_contain_text("0.6666666667")
+    expect(page.locator(".r6-grid section")).to_contain_text("0.65 – 0.75")
     page.close()

@@ -1,6 +1,7 @@
 """Protected by the R2 origin, size and local-header middleware."""
 
 import asyncio
+import hashlib
 import json
 from typing import Literal
 
@@ -10,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from integration.agent import Controller, Local, intent_plan, minimize, plan
 from integration.joint import Joint
+from integration.observations import bound
 from integration.session import Session, catalog_for, check_links, payload
 
 
@@ -52,6 +54,7 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
         p: str,
         file: UploadFile,
         use_model: bool = False,
+        fixture: bool = Form(False),
         instruction: str = Form("", max_length=240),
     ):
         project(p)
@@ -70,9 +73,15 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
                 minimize(instruction)
             cls = Joint if instruction else Session
             session = cls(p, source, catalog=catalog_for(p), worker=worker)
-        except ValueError as exc:
+            if instruction:
+                session.packet = bound(
+                    [p, *session.meta], hashlib.sha256(source).hexdigest(), fixture
+                )
+            elif fixture:
+                raise ValueError("fixture needs a scoped task")
+        except (ValueError, OSError, TypeError, RecursionError) as exc:
             raise HTTPException(
-                422, "请核对本地评审意图或已登记原件。20240108 工程包请使用板级评审"
+                422, "请核对指令、原件摘要和观测范围。合成数据仅限 control 标尺。"
             ) from exc
         if p in active:
             raise HTTPException(409, "本项目已有评审")

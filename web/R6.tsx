@@ -148,6 +148,7 @@ function Outline({ r, row }: { r: Report; row: Check }) {
 }
 export function R6({ p }: { p: string }) {
   const path = "/api/" + p + "/r6";
+  const [fixture, setFixture] = useState(false);
   const [instruction, setInstruction] =
     useState("分析走线间距，完成联合评审与改版复验");
   const [steps, setSteps] = useState<string[]>([]);
@@ -204,6 +205,7 @@ export function R6({ p }: { p: string }) {
     const data = new FormData();
     data.set("file", file);
     data.set("instruction", instruction.trim());
+    data.set("fixture", String(fixture));
     setSteps([]);
     setFilter("全部");
     fail("");
@@ -297,7 +299,10 @@ export function R6({ p }: { p: string }) {
             type="file"
             accept=".kicad_pcb"
             disabled={busy}
-            onChange={(e) => selectFile(e.target.files?.[0])}
+            onChange={(e) => {
+              selectFile(e.target.files?.[0]);
+              setFixture(false);
+            }}
           />
         </label>
         <span>{file?.name || "KiCad 20171130"}</span>
@@ -328,6 +333,15 @@ export function R6({ p }: { p: string }) {
           </button>
         )}
       </div>
+      <label className="r7-demonstration">
+        <input
+          type="checkbox"
+          disabled={busy}
+          checked={fixture}
+          onChange={(e) => setFixture(e.target.checked)}
+        />
+        载入合成工艺数据（仅限 control 标尺）
+      </label>
       <small data-testid="r6-progress" aria-live="polite">
         {message}
       </small>
@@ -367,6 +381,9 @@ export function R6({ p }: { p: string }) {
               </a>
             ))}
           </div>
+          {r.meta[2] === "synthetic" && (
+            <p className="warn">合成演示 · 所有工艺窗口和观测仅用于软件测试</p>
+          )}
           <div className="r6-stats">
             {Object.entries(types).map(([k, name]) => (
               <div key={k}>
@@ -438,7 +455,9 @@ export function R6({ p }: { p: string }) {
             <section>
               <h2>
                 {label[row.rule] || row.rule} ·{" "}
-                {row.value == null ? "待核" : row.value + " " + row.unit}
+                {row.value == null
+                  ? "待核"
+                  : Number(row.value.toPrecision(10)) + " " + row.unit}
               </h2>
               <Outline r={r} row={row} />
               <p>{row.note}</p>

@@ -189,3 +189,11 @@
 .r7-action p {
   margin-bottom: 0;
 }
+.r7-demonstration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0;
+}

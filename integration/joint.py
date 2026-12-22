@@ -8,6 +8,7 @@ from shapely import LineString, STRtree, distance
 from shapely.ops import nearest_points
 
 from integration.native import signature
+from integration.observations import validate
 from integration.process import assess, number, present, stencil, thermal
 from integration.registration import BoardID, native_index
 from integration.session import FORMATS, Session, check_links, payload
@@ -241,13 +242,8 @@ class Joint(Session):
     def integrate(self):
         r = self.result
         p = self.packet
-        if p and (
-            p["scope"] != self.scope.scope()
-            or p["sha256"] != r["sha256"]
-            or p["type"] != ("fixture" if self.meta[-1] == "synthetic" else "field")
-            or not present(p.get("source"))
-        ):
-            raise ValueError("unbound observation")
+        if p:
+            validate(p, self.scope.scope(), r["sha256"])
 
         def add(
             domain,

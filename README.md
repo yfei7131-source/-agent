@@ -1,4 +1,18 @@
-# Ω-Agent Manufacturing · MFG-V02-R6
+# Ω-Agent Manufacturing · MFG-V02-R7
+
+**PARTIAL · HOLD**。本机工程辅助，不得制造放行。中央验收待管理窗口独立处理。
+
+[运行与输入](docs/R7_RUN.md) · [六项实测、反例及恢复条件](docs/R7_RESULTS.md) · [原始计量与脱敏证据](evidence/r7/)
+
+Windows 解压后运行 `install.cmd` 和 `start.cmd`。Linux 执行 `sh install.sh` 和 `sh start.sh`。打开 [本机工作台](http://127.0.0.1:8765/)，在「原板复验」中选择 `samples/r6/control.kicad_pcb`，可明确勾选合成工艺演示。输入「检查走线间距」或「核查引用与撤回」，查看问题、坐标、整改和改版记录。停止服务后用 `r7-check.cmd` 或 Linux 的 `.venv/bin/python -B scripts/regression.py` 复验。
+
+默认无模型、无私库也可运行。命令行入口为项目虚拟环境中的 `python -B -m integration.run7`。授权的真板路径、人工适用批准、实际钢网与观测由操作员提供，禁止用合成数据补全真实验收。获准本机 Qwen3 可通过 `scripts/local7.py` 启动，权重、真实原件和私库均不随公开包分发。
+
+---
+
+## R6 冻结版兼容说明
+
+以下保留历史入口和该版本的验证边界。R7 运行以顶部手册为准。
 
 **PARTIAL · 仅工程辅助，禁止制造放行。** [六项实测和失败记录](docs/R6_RESULTS.md) · [适用引用契约](docs/R6_LINKS.md) · [逐项运行证据](evidence/r6/)。
 
