@@ -26,5 +26,6 @@
  "tab_width_mm": 3,
  "contact_mm": 0.65,
  "standoff_mm": 0.4,
+ "shoe_x_mm":[115,141],
  "pin_mm": 1.6
 }

@@ -53,7 +53,7 @@ def solid(layers, name):
     )
 
 
-def recheck(layers, name):
+def recheck(layers, name, ext="step"):
     from OCP.Bnd import Bnd_Box
     from OCP.BRepBndLib import BRepBndLib
     from OCP.BRepCheck import BRepCheck_Analyzer
@@ -66,13 +66,24 @@ def recheck(layers, name):
     from OCP.TopAbs import TopAbs_IN, TopAbs_OUT, TopAbs_SOLID
     from OCP.TopExp import TopExp_Explorer
 
-    reader = STEPControl_Reader()
-    require(
-        reader.ReadFile(str(name.with_suffix(".step"))) == IFSelect_RetDone
-        and reader.TransferRoots() == 1,
-        "STEP import",
-    )
-    shape = reader.OneShape()
+    if ext == "brep":
+        from OCP.BRep import BRep_Builder
+        from OCP.BRepTools import BRepTools
+        from OCP.TopoDS import TopoDS_Shape
+
+        shape = TopoDS_Shape()
+        require(
+            BRepTools.Read_s(shape, str(name.with_suffix(".brep")), BRep_Builder()),
+            "BREP import",
+        )
+    else:
+        reader = STEPControl_Reader()
+        require(
+            reader.ReadFile(str(name.with_suffix(".step"))) == IFSelect_RetDone
+            and reader.TransferRoots() == 1,
+            "STEP import",
+        )
+        shape = reader.OneShape()
     exp = TopExp_Explorer(shape, TopAbs_SOLID)
     require(exp.More() and BRepCheck_Analyzer(shape).IsValid(), "invalid solid")
     body = exp.Current()
@@ -84,7 +95,9 @@ def recheck(layers, name):
     require(math.isclose(props.Mass(), expected, abs_tol=1e-5, rel_tol=1e-9), "volume")
     b = Bnd_Box()
     BRepBndLib.AddOptimal_s(shape, b, False, False)
-    x, y, m, n = layers[0][0].bounds
+    from shapely import union_all
+
+    x, y, m, n = union_all([p for p, _, _ in layers]).bounds
     error = max(
         abs(a - v)
         for a, v in zip(
@@ -96,7 +109,14 @@ def recheck(layers, name):
                 b.GetYMax(),
                 b.GetZMax(),
             ),
-            (x, y, 0, m, n, sum(h for p, z, h in layers)),
+            (
+                x,
+                y,
+                min(z for _, z, _ in layers),
+                m,
+                n,
+                max(z + h for _, z, h in layers),
+            ),
             strict=True,
         )
     )
