@@ -1,0 +1,24 @@
+{
+  "baseline": "134fd73027f7dfd47b8a06e678e5df7cc6dbcf8c",
+  "bytes": 2946010,
+  "contract": "f2f4d17094486073359c6bf0db8acbad90818c3e",
+  "contract_blob": "3b55af3d1f711727477e721ce9904801fa627255",
+  "encoding": "binary",
+  "engineering": "e67ef4737f0824e924c5b9f458adef9a3b828c87",
+  "engineering_tree": "0935ad222fb9fe83870b47c66120c0f77e45dbbe",
+  "members": 442,
+  "parts": [
+    {
+      "blob": "b94f558af4291da7dbd0794e1645b0bd57c2d933",
+      "bytes": 2946010,
+      "order": 1,
+      "path": "delivery/r10/MFG_V02_R10_DELIVERY.zip",
+      "sha256": "a47de0daa102c0928766ea112d323e6f21ac37a9a92277c4eee6bf42eeba1951"
+    }
+  ],
+  "revision": "R10-R1",
+  "sha256": "a47de0daa102c0928766ea112d323e6f21ac37a9a92277c4eee6bf42eeba1951",
+  "source_count": 439,
+  "task": "MFG-V02-R10",
+  "zip": "MFG_V02_R10_DELIVERY.zip"
+}
