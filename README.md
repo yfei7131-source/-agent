@@ -1,3 +1,13 @@
+# Ω-Agent Manufacturing · R9-R1
+
+**PARTIAL / HOLD** · 本地工程复核，禁止制造放行。[运行与复验](docs/R9_RUN.md) · [14 项实测与缺证](docs/R9_RESULTS.md) · [模型和费用边界](docs/R9_MODELS.md) · [真板设计候选](samples/r9/design/) · [执行记录](evidence/r9/)
+
+Windows 运行 install.cmd 和 start.cmd，Linux 运行 sh install.sh 和 sh start.sh。[工作台](http://127.0.0.1:8765/) 支持原板指令、问题定位、改版和四种报告。[设置](http://127.0.0.1:8765/#models) 用于显式切换与合成探针。本版默认离线，旧文档中的任意模型环境地址不再生效。在线生成因缺可核验零费保障受阻。
+
+---
+
+以下为历史版本说明。
+
 # Ω-Agent Manufacturing · MFG-V02-R7
 
 **PARTIAL · HOLD**。本机工程辅助，不得制造放行。中央验收待管理窗口独立处理。

@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-23T14:59:52+0800",
+ "tested": "4a3446c79d66b855c1e29ed862bb7b18f8a7f119",
+ "gate": "HOLD",
+ "central": "PENDING",
+ "production": false,
+ "win_install": [
+  {
+   "task": "install.cmd offline",
+   "exit": 0,
+   "seconds": 10.688
+  },
+  {
+   "task": "start.cmd, GET / and /api/projects then stop owned process",
+   "http": [
+    200,
+    200
+   ],
+   "success": true,
+   "seconds": 9.875
+  },
+  {
+   "task": "r7-check.cmd without external data or models",
+   "exit": 0,
+   "seconds": 125.031
+  }
+ ],
+ "linux_boot": [
+  "installed 26",
+  "start.sh fresh UI/API 200/200 free 1.83",
+  "offline 143",
+  "field 180"
+ ],
+ "lockfiles": [
+  "requirements.lock",
+  "web/package-lock.json",
+  "scripts/cad9.lock",
+  "scripts/vision9.lock"
+ ],
+ "regression": {
+  "history": [
+   77,
+   32,
+   18,
+   75,
+   18,
+   124,
+   155
+  ],
+  "increment": 158,
+  "names_equal": true,
+  "skipped": 0
+ },
+ "model": {
+  "official": {
+   "deepseek": [
+    0,
+    0
+   ],
+   "qwen": [
+    0,
+    0
+   ]
+  },
+  "billing": "BLOCKED no trusted account verifier or live credential; no probes",
+  "local": "Qwen3-1.7B-Q8_0",
+  "untested": "independent blind retrieval, field visual recognition, official model/provider usage, actual thermal and board kit"
+ },
+ "failures": [
+  "R8 watch cases in red.json",
+  "Missing provider module -> added",
+  "Binding tests 22 failed / 30 then passed",
+  "OCP 8.0.1 Bnd_Box.Get Limits binding unsupported; used six independent axes",
+  "Initial 1.8 mm half-window and nearest bridges blocked by board support and pads; derived port per pad and searched clear support directions",
+  "First abnormal shutdown observed Windows venv child socket still listening. Close own process tree and recheck.",
+  "11 added reads failed because DOCX split space in XY column title. Explicit parse and 11/11 pass."
+ ],
+ "external_steps": "KiCad 9.0.9, OCP 8.0.1, both authorized project paths only, external files never included",
+ "resources": "Seconds and sampled tree RSS by command in windows.json/linux.json. Python allocator peaks only for internal comparison. Wall clock costs of supplemental runs overlap no other writer. Uninstrumented costs N/A."
+}

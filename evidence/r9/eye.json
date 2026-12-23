@@ -1,0 +1,106 @@
+{
+ "eye": {
+  "scope": [
+   "MIT",
+   "FourThirdsEye",
+   "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "IMX294"
+  ],
+  "bom": 104,
+  "placed": 104,
+  "paired": 0,
+  "release": false,
+  "translation_hypothesis": {
+   "mm": [
+    -45.8,
+    -28.5
+   ],
+   "controls": 3,
+   "all_CPL_matched": 104,
+   "independent_drills_matched": 840,
+   "status": "candidate only"
+  },
+  "tool": "9.0.9-9.0.9~ubuntu24.04.1",
+  "pads": 976,
+  "layers": 4,
+  "footprints": 119,
+  "drill": {
+   "eda": 840,
+   "drill": 840,
+   "matched": 0,
+   "miss": 840,
+   "extra": 840
+  },
+  "flash_counts_only": {
+   "B_Cu.gbr": 1088,
+   "B_Mask.gbr": 256,
+   "B_Paste.gbr": 252,
+   "B_Silkscreen.gbr": 0,
+   "Edge_Cuts.gbr": 0,
+   "F_Cu.gbr": 1330,
+   "F_Mask.gbr": 81,
+   "F_Paste.gbr": 68,
+   "F_Silkscreen.gbr": 0,
+   "In1_Cu.gbr": 836,
+   "In2_Cu.gbr": 836
+  },
+  "reasons": {
+   "xy": 104
+  },
+  "same_revision": "BLOCKED",
+  "stencil": "BLOCKED",
+  "gates": "No approved offsets, paste is not foil, require independent ECN"
+ },
+ "eye-old": {
+  "scope": [
+   "MIT",
+   "FourThirdsEye",
+   "51efb00326964772021db846d4a05b9d427dce64",
+   "IMX294"
+  ],
+  "bom": 101,
+  "placed": 101,
+  "paired": 101,
+  "release": false,
+  "translation_hypothesis": {
+   "mm": [
+    0.0,
+    0.0
+   ],
+   "controls": 3,
+   "all_CPL_matched": 101,
+   "independent_drills_matched": 241,
+   "status": "candidate only"
+  },
+  "tool": "9.0.9-9.0.9~ubuntu24.04.1",
+  "pads": 542,
+  "layers": 4,
+  "footprints": 116,
+  "drill": {
+   "eda": 241,
+   "drill": 241,
+   "matched": 241,
+   "miss": 0,
+   "extra": 0
+  },
+  "flash_counts_only": {
+   "B_Cu.gbr": 489,
+   "B_Mask.gbr": 256,
+   "B_Paste.gbr": 252,
+   "B_Silkscreen.gbr": 0,
+   "Edge_Cuts.gbr": 0,
+   "F_Cu.gbr": 321,
+   "F_Mask.gbr": 88,
+   "F_Paste.gbr": 75,
+   "F_Silkscreen.gbr": 0,
+   "In1_Cu.gbr": 237,
+   "In2_Cu.gbr": 237
+  },
+  "reasons": {},
+  "same_revision": "BLOCKED",
+  "stencil": "BLOCKED",
+  "gates": "No approved offsets, paste is not foil, require independent ECN"
+ },
+ "seconds": 0.5310000000026776,
+ "date": "2026-12-23T14:48:15+0800"
+}
