@@ -31,6 +31,7 @@ KEYS = {
     "foil",
     "limits",
     "uncertainty",
+    "resolution",
     "trials",
     "profile",
 }
@@ -40,6 +41,7 @@ def validate(packet, scope, digest):
     if (
         not isinstance(packet, dict)
         or set(packet) - KEYS
+        or not isinstance(packet.get("resolution", {}), dict)
         or packet.get("scope") != scope
         or packet.get("sha256") != digest
         or not present(packet.get("source"))

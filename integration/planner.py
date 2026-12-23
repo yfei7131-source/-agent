@@ -93,7 +93,9 @@ OBJECT = {
 }
 
 
-def bind(key, value, role, source):
+def bind(key, value, role, source, strict=False):
+    if type(strict) is not bool or strict and role not in ("lower", "upper"):
+        raise ValueError("operator")
     return {
         "object": OBJECT.get(key, "deposit"),
         "process": METRIC[key],
@@ -103,6 +105,7 @@ def bind(key, value, role, source):
         "role": role,
         "source": source,
         "negated": False,
+        "strict": strict,
     }
 
 
@@ -121,16 +124,20 @@ def interpret(text):
     spi = False
     last = None
     seen = set()
+    spans = []
+    cursor = 0
     for index, clause in enumerate(
         re.split(
-            r"然后|接着|并且?|顺带|以及|[、,。;和与及]|但(?:是)?|(?=只(?:查|检|核|看|分析|复))",
+            r"然后|接着|并且?|顺带|以及|[、,。;和与及]|但(?:是)?|(?=(?:只|仅)(?:查|检|核|看|分析|复))",
             s,
         )
     ):
         if not clause:
             continue
+        start = s.index(clause, cursor)
+        cursor = start + len(clause)
         if re.search(
-            "不要|无需|不必|不需要|不检查|不查|不看|不核|不复|别|跳过|排除|取消|不要再",
+            "不用|不要|无需|不必|不需要|不检查|不查|不看|不核|不复|别|跳过|排除|取消|不要再",
             clause,
         ):
             neg = True
@@ -150,12 +157,29 @@ def interpret(text):
                 missing.add("spi_metric")
         if found or is_spi:
             spi = is_spi or any(k.startswith("spi_") for k in found)
+        spans.append(
+            {
+                "index": index,
+                "start": start,
+                "end": cursor,
+                "negated": neg,
+                "goals": sorted(found),
+            }
+        )
         if neg:
             excluded.extend(sorted(found))
             last = None
             continue
-        if not found and last and re.match("目标|设定|实测|观察|上限|下限", clause):
+        if (
+            not found
+            and last
+            and re.match(
+                "目标|设定|实测|观察|上限|下限|至少|至多|不超过|不低于|不小于|不大于|大于|小于|少于|[<>≤≥]",
+                clause,
+            )
+        ):
             found = {last}
+            spans[-1]["goals"] = [last]
         if not found and not is_spi:
             if re.search("pcb|dfm|几何|联合评审|原板|焊盘|板上", clause):
                 if not goals:
@@ -180,7 +204,7 @@ def interpret(text):
         if not re.search(r"\d", rem):
             continue
         if re.search(
-            "均为|分别|范围|高于|低于|超过(?!.*不超过)|[<>](?!=)|或|约|以上|以下",
+            "均为|分别|范围|(?<!不)高于|(?<!不)低于|或|约|以上|以下|不等于|[<>]=?[<>]|不大于等于|不小于等于",
             rem.replace("不超过", ""),
         ):
             missing.add("quantity")
@@ -192,6 +216,9 @@ def interpret(text):
             )
             continue
         raw, unit = pairs[0].groups()
+        if len(raw) > 16 or re.match(r"[a-z%/]", rem[pairs[0].end() :]):
+            missing.add("quantity")
+            continue
         value = Decimal(raw)
         keys = []
         if unit in ("ppm", "%"):
@@ -235,17 +262,29 @@ def interpret(text):
         ):
             missing.add("quantity")
             continue
+        rem = (
+            rem.replace("小于等于", "≤")
+            .replace("大于等于", "≥")
+            .replace("不小于", "≥")
+            .replace("不大于", "≤")
+            .replace("不低于", "≥")
+            .replace("不高于", "≤")
+            .replace("不超过", "≤")
+        )
+        strict = bool(re.search(r"小于|少于|大于|超过|[<>](?!=)", rem))
         roles = [
             k
             for k, pattern in {
                 "observation": "实测|观测|测得|读数|当前",
-                "upper": r"上限|不超过|≤|<=",
-                "lower": r"下限|不低于|≥|>=",
+                "upper": r"上限|至多|≤|<|小于|少于",
+                "lower": r"下限|至少|≥|>|大于|超过",
                 "setting": "设定|设置",
                 "target": "目标|期望",
             }.items()
             if re.search(pattern, rem)
         ]
+        if "target" in roles and ("lower" in roles or "upper" in roles):
+            roles.remove("target")
         role = roles[0] if roles else "target"
         if (
             len(roles) > 1
@@ -258,9 +297,32 @@ def interpret(text):
         seen.add((key, role))
         if role in ("target", "setting") or key not in params:
             params[key] = float(value)
-        bindings.append(bind(key, float(value), role, f"instruction[{index}]"))
+        bindings.append(bind(key, float(value), role, f"instruction[{index}]", strict))
     if not goals and not missing:
         return reject()
+    for key in params:
+        by_role = {x["role"]: x for x in bindings if x["quantity"] == key}
+        lo, hi = by_role.get("lower"), by_role.get("upper")
+        target = by_role.get("target") or by_role.get("setting")
+        if (
+            lo
+            and hi
+            and (
+                lo["value"] > hi["value"]
+                or lo["value"] == hi["value"]
+                and (lo["strict"] or hi["strict"])
+            )
+        ):
+            missing.add("quantity")
+        if target:
+            n = target["value"]
+            if (
+                lo
+                and (n < lo["value"] or lo["strict"] and n == lo["value"])
+                or hi
+                and (n > hi["value"] or hi["strict"] and n == hi["value"])
+            ):
+                missing.add("quantity")
     if goals.intersection(excluded):
         missing.add("quantity")
     tasks = {"geometry" for k in goals - PROCESS - {"evidence"}}
@@ -281,6 +343,7 @@ def interpret(text):
         "action": "clarify" if missing else "plan",
         "goals": sorted(goals),
         "bindings": bindings,
+        "spans": spans,
         "excluded": excluded,
         "params": params,
         "units": {k: UNITS[k] for k in params},

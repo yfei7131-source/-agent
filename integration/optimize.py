@@ -1,5 +1,7 @@
 """Only optimize quantities supported by measured windows. No inverse thermal guess."""
 
+from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN, Decimal
+
 from integration.process import UNITS, number, present, thermal
 
 GROUPS = {
@@ -132,32 +134,83 @@ def select_run(packet, zones):
     )
 
 
-def constrain(c, bindings):
+def constrain(c, bindings, resolution=None):
     if not bindings:
         return c
     c = dict(c, requests=bindings)
     if "band" not in c:
         return c
-    a, b = c["band"]
+    if c["state"] == "BLOCKED":
+        return c
+    grid = resolution is not None
+    if (
+        (grid and (not number(resolution) or not 1e-9 <= resolution <= 1e9))
+        or not grid
+        and any(t["strict"] for t in bindings)
+    ):
+        return dict(
+            c,
+            state="BLOCKED",
+            after=None,
+            delta=None,
+            reason="measurement resolution required",
+        )
+
+    def dec(n):
+        return Decimal(str(n))
+
+    q = dec(resolution) if grid else Decimal(1)
+
+    def lattice(x, mode):
+        return (x / q).to_integral_value(rounding=mode) * q
+
+    a, b = map(dec, c["band"])
+    if grid:
+        a, b = lattice(a, ROUND_CEILING), lattice(b, ROUND_FLOOR)
+        c["resolution"] = resolution
+    # Without a measurement step, inherited closed requests refer to the
+    # nominal setting. With a step, apply uncertainty to both measured limits.
+    u = dec(c["uncertainty"]) if grid else 0
     target = None
     role = None
     for req in bindings:
-        x = req["value"]
+        x = dec(req["value"])
         if req["role"] == "upper":
+            x -= u
+            if grid:
+                x = (
+                    lattice(x, ROUND_CEILING) - q
+                    if req["strict"]
+                    else lattice(x, ROUND_FLOOR)
+                )
             b = min(b, x)
         elif req["role"] == "lower":
+            x += u
+            if grid:
+                x = (
+                    lattice(x, ROUND_FLOOR) + q
+                    if req["strict"]
+                    else lattice(x, ROUND_CEILING)
+                )
             a = max(a, x)
         elif req["role"] in ("target", "setting"):
             target = x
             role = req["role"]
-    c.update(feasible=[a, b] if a <= b else None, after=None, delta=None)
-    if a > b or target is not None and not a <= target <= b:
+    c.update(feasible=[float(a), float(b)] if a <= b else None, after=None, delta=None)
+    if (
+        a > b
+        or target is not None
+        and (not a <= target <= b or grid and target % q != 0)
+    ):
         return dict(c, state="INFEASIBLE", reason="hard request outside safe band")
     if all(t["role"] == "observation" for t in bindings):
         return dict(
             c, state="OBSERVED", reason="unverified observation; trace unchanged"
         )
-    y = target if target is not None else min(max(c["before"], a), b)
+    before = dec(c["before"])
+    if grid:
+        before = lattice(before, ROUND_HALF_EVEN)
+    y = float(target if target is not None else min(max(before, a), b))
     return dict(
         c,
         state=role.upper() if role else "LIMIT",
@@ -181,7 +234,7 @@ def optimize_packet(packet, plan):
         if (
             r["role"] not in ("target", "setting", "observation", "upper", "lower")
             or not number(r["value"])
-            or bind(k, r["value"], r["role"], r["source"]) != r
+            or bind(k, r["value"], r["role"], r["source"], r["strict"]) != r
             or r["process"] not in goals
         ):
             raise ValueError("scope")
@@ -209,7 +262,7 @@ def optimize_packet(packet, plan):
                 delta=None,
                 reason="zone mismatch or missing curve",
             )
-        checks.append(constrain(c, bound.get(k)))
+        checks.append(constrain(c, bound.get(k), packet.get("resolution", {}).get(k)))
     for k in ("purity_pct", "foil_mm"):
         if k in bound or (k == "purity_pct" and "purity" in goals):
             checks.append(
