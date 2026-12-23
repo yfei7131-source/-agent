@@ -100,7 +100,7 @@ def inputs(folder):
     return data
 
 
-def run(home, bundle):
+def run(home, bundle, full=None):
     spec = json.loads((ROOT / "evidence/r9/vision-source.json").read_bytes())
     check_bundle(bundle)
     for name in (MODEL, PROJ):
@@ -112,10 +112,13 @@ def run(home, bundle):
                 != spec["spec"][name]
             ):
                 raise ValueError("identity")
-    if psutil.virtual_memory().available < 4 * 1024**3:
+    if (
+        psutil.virtual_memory().available < 3.1 * 1024**3
+        or psutil.swap_memory().free < 3 * 1024**3
+    ):
         raise MemoryError()
-    out = ROOT / "runtime/vision9"
-    data = inputs(out)
+    out = ROOT / ("runtime/vision10" if full else "runtime/vision9")
+    data = full.inputs(out) if full else inputs(out)
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -220,7 +223,9 @@ def run(home, bundle):
                     },
                     {
                         "type": "text",
-                        "text": "Read the top width dimension in mm. Reply with only its integer digits, or NONE if no numeric dimension is shown.",
+                        "text": full.PROMPT
+                        if full
+                        else "Read the top width dimension in mm. Reply with only its integer digits, or NONE if no numeric dimension is shown.",
                     },
                 ]
                 reply = client.post(
@@ -229,7 +234,7 @@ def run(home, bundle):
                         "model": "Qwen3-VL-2B",
                         "messages": [{"role": "user", "content": content}],
                         "temperature": 0,
-                        "max_tokens": 12,
+                        "max_tokens": 96 if full else 12,
                         "logprobs": True,
                         "top_logprobs": 1,
                         "chat_template_kwargs": {"enable_thinking": False},
@@ -243,6 +248,19 @@ def run(home, bundle):
 
                 probs = (choice.get("logprobs") or {}).get("content") or []
                 prob = min((math.exp(x["logprob"]) for x in probs), default=None)
+                if full:
+                    result.append(
+                        dict(
+                            meta,
+                            prediction=prediction[:200],
+                            **full.grade(meta, prediction, prob),
+                            minimum_token_probability=prob,
+                            review=True,
+                            usage=obj.get("usage"),
+                            seconds=time.monotonic() - t,
+                        )
+                    )
+                    continue
                 result.append(
                     dict(
                         meta,

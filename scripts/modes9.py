@@ -83,6 +83,7 @@ def test(mode):
                     def click(name, page=page):
                         page.get_by_role("button", name=name, exact=True).click()
 
+                    expect(page.get_by_test_id("models9")).to_contain_text("本轮费用")
                     click("云端")
                     click("应用并清除旧凭据")
                     page.locator("input[type=password]").fill("fake-only-ui")
@@ -105,6 +106,15 @@ def test(mode):
                     )
                     click("撤销本机凭据")
                     expect(page.get_by_test_id("models9")).to_contain_text("未配置")
+                    page.get_by_label("官方模型").select_option("qwen-flash-2025-07-28")
+                    page.get_by_label("北京工作空间").fill("llm-virtual")
+                    click("应用并清除旧凭据")
+                    expect(page.get_by_test_id("models9")).to_contain_text("未配置")
+                    page.locator("input[type=password]").fill("virtual-only")
+                    click("保存或替换")
+                    expect(page.get_by_test_id("models9")).to_contain_text("已临时配置")
+                    click("工具复验")
+                    expect(page.get_by_role("status")).to_contain_text("已拦截")
                     click("本地")
                     click("应用并清除旧凭据")
                     expect(page.get_by_test_id("models9")).to_contain_text(
@@ -135,6 +145,7 @@ def test(mode):
         "external_browser_requests": len(leaks),
         "stop": "abnormal, port free",
         "account": "none",
+        "cost_ui": ["deepseek", "qwen"],
         "cost_gate": "BLOCKED",
         "seconds": time.monotonic() - t,
     }

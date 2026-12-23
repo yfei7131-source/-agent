@@ -1,0 +1,233 @@
+{
+ "date": "2026-12-23",
+ "kits": {
+  "openmicro": {
+   "files": 338,
+   "search": {
+    "kicad_pcb$": 1,
+    "gerber": 15,
+    "[.]drl$": 2,
+    "pos.*csv": 3,
+    "bom.*csv": 3,
+    "stencil": 0,
+    "ecn": 0,
+    "paste": 2,
+    "v2/.*kicad_pcb$": 0
+   }
+  }
+ },
+ "files": [
+  {
+   "path": "LICENSE",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 1067,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/0a02c488caccc2eebd0fe9a51ac35bcb619752a2",
+   "sha256": "012e15816c29384b546aae74cf5bd4adc7788eac1334f7185fc1c01b6735430b",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant"
+  },
+  {
+   "path": "hw/v1/pcb/openmicro.kicad_pcb",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 1087011,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/0782101cd1a3c9972c5cc36c765d1129cc8fa7a8",
+   "sha256": "5ba5c7aeb26893f1d54fb18e9e2920b6a0ee2538c8337b140d8424caf3d007cf",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant"
+  },
+  {
+   "path": "hw/v1/fab/openmicro-bom.csv",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 1363,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/0a059d0c3fc8ab6e006fc6a0c9ac16a05059eaaa",
+   "sha256": "234b13c12b7fec4cbda2da223e136b22db9b6bd6b3aaa763adb2d3082b3ff422",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant",
+   "lines": 20
+  },
+  {
+   "path": "hw/v1/fab/openmicro-pos-all.csv",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 7632,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/e9a0c5af407d000bdddca80d938ffc21080755ba",
+   "sha256": "57f45ae2396bbf1933fc6110e5b02bd9b3fa47ae1e701700864c29feb43b6936",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant",
+   "lines": 89
+  },
+  {
+   "path": "hw/v1/fab/gerbers/openmicro-F_Paste.gtp",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 2082,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/a6d0a8292647f78d0e8692a57be6fed901468405",
+   "sha256": "0e400e36037b092ea2f42dc93b03116122b20275cf96177fa8b5038cb4f2270d",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant"
+  },
+  {
+   "path": "hw/v1/fab/gerbers/openmicro-B_Paste.gbp",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 6866,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/997c9905782e17dd211c7511e9e77805976df66a",
+   "sha256": "5b7abc8e81e41e0a714872fd4c191cb423829c5f3a9de123df02b53fa3551594",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant"
+  },
+  {
+   "path": "hw/v1/fab/gerbers/openmicro-PTH.drl",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 5394,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/1e6e5cc74dbb3211ae9a8e2bb2f3cd502125ef24",
+   "sha256": "840789da6611baaf81c254b1833e45e9044ebd4b37552f42a257eb35cd948103",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant"
+  },
+  {
+   "path": "hw/v1/fab/gerbers/openmicro-NPTH.drl",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 703,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/7b5d72e31bad447b7def2366edef126e8eef7183",
+   "sha256": "25b6aa3919e921bb57ce7c3f505840492da104a5c1f38bb210a86d3aa49500c4",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant"
+  },
+  {
+   "path": "hw/v2/README.md",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 5450,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/2114a828c5c332561bc8f7ed4fa14f452f93a6a5",
+   "sha256": "ec9849ded946d636fcc5be1358d8efda9e158d3ef629355f52e82842704c9fb9",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant"
+  },
+  {
+   "path": "hw/v2/out/openmicro2-bom.csv",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 2312,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/a93bc3f5c9af33620111b03effe678688b1c9928",
+   "sha256": "48ab935995bc48551526d51a0907a0b28cb8e8dce5c65172a3f9cd87a74278d5",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant",
+   "lines": 35
+  },
+  {
+   "path": "hw/v2/out/openmicro2-pos-all.csv",
+   "author": "Tony Huang",
+   "revision": "4bf5b014fef3102a13c4a204820f92d37f9ede8e",
+   "license": "MIT",
+   "bytes": 10680,
+   "url": "https://api.github.com/repos/conol-ai/openmicrokbd/git/blobs/0827412d8d34de3fdd54a0a9628794feb0cefa00",
+   "sha256": "4615edd6a08065a395b16d5da41096649d570d1f82b15e32e2197c48e69a8463",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant",
+   "lines": 134
+  },
+  {
+   "name": "Sofle",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "blob": "98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+   "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false,
+   "author": "Josef Adamcik and contributors",
+   "adaptation": "MIT notice in samples/r9/design, no original board included"
+  },
+  {
+   "name": "prior",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/9fbe27f9bc36dc82f53c2bf99213a71c1b8f86a0",
+   "version": "b6e29d175789286c9074263842a9c832a8b0a57a",
+   "blob": "9fbe27f9bc36dc82f53c2bf99213a71c1b8f86a0",
+   "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false,
+   "author": "Josef Adamcik and contributors",
+   "adaptation": "MIT notice in samples/r9/design, no original board included"
+  },
+  {
+   "path": "src/pcbnew/pcbnew.adoc",
+   "author": "KiCad Team, Jean-Pierre Charras, Fabrizio Tappero and contributors",
+   "revision": "28032ed940afc8b813c83a852f60482268c4d853",
+   "license": "CC BY 3.0 or later",
+   "bytes": 1649,
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/3f229e6882e4a032c3af8bd4365e205ee6557025",
+   "sha256": "0e88a8e51c7c221483f10d0cb94d972c3c8bad48132f7188a3f271a893b73fc3",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant",
+   "lines": []
+  },
+  {
+   "path": "src/pcbnew/pcbnew_create_and_modify_board.adoc",
+   "author": "KiCad Team, Jean-Pierre Charras, Fabrizio Tappero and contributors",
+   "revision": "28032ed940afc8b813c83a852f60482268c4d853",
+   "license": "CC BY 3.0 or later",
+   "bytes": 10220,
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/fec9e68351bde8dea1dec7b7a4d157f2e4f697fd",
+   "sha256": "9cb8e13495069afe6e1649f0564975b21edaa3c7aa5446d0146db3dbd4e41784",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant",
+   "lines": []
+  },
+  {
+   "path": "src/pcbnew/pcbnew_fabrication_files.adoc",
+   "author": "KiCad Team, Jean-Pierre Charras, Fabrizio Tappero and contributors",
+   "revision": "28032ed940afc8b813c83a852f60482268c4d853",
+   "license": "CC BY 3.0 or later",
+   "bytes": 9633,
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/74dd78c8356e406cee9ee27ca08c80c831b62b87",
+   "sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+   "redistributed": false,
+   "rights": "attribution and license notice required, metadata only",
+   "review": "candidate only; no independent grant",
+   "lines": [
+    87,
+    91,
+    98,
+    99,
+    138,
+    155,
+    158,
+    191,
+    193
+   ]
+  }
+ ],
+ "decision": "openmicrokbd v2 not routed at this revision, paste layers are not physical stencil inspection, no signed ECN established. No substitute across products.",
+ "verified_complete": 0,
+ "grants": 0
+}

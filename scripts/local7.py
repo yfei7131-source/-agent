@@ -49,9 +49,17 @@ def main():
         "--authorized", type=Path, help="run field qualification instead of the UI"
     )
     parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--semantic", action="store_true")
     args = parser.parse_args()
     if os.name != "nt":
         raise SystemExit("registered inference distribution is Windows x64 only")
+    import psutil
+
+    if (
+        psutil.virtual_memory().available < 2700 * 1024**2
+        or psutil.swap_memory().free < 3 * 1024**3
+    ):
+        raise MemoryError("inference headroom")
     home = args.bundle.absolute()
     check_bundle(home)
     with socket.socket() as sock:
@@ -125,8 +133,6 @@ def main():
     )
     import threading
 
-    import psutil
-
     def guard():
         server = psutil.Process(proc.pid)
         while proc.poll() is None:
@@ -161,7 +167,7 @@ def main():
         )
         if args.authorized:
             target = [
-                "scripts/live_model.py",
+                "scripts/lead10.py" if args.semantic else "scripts/live_model.py",
                 "--authorized",
                 str(args.authorized.resolve()),
             ]

@@ -153,6 +153,12 @@ def main():
         record = ROOT / "evidence/r9/windows.json"
         if record.exists():
             assert r9 == set(json.loads(record.read_bytes())["r9"])
+    r10 = cases("r10", ["tests/r10"])
+    if len(r10) < 170 or r10 & (names | new | additions | latest | r9):
+        raise ValueError("incomplete R10 batch")
+    record = ROOT / "evidence/r10/windows.json"
+    if record.exists() and r10 != set(json.loads(record.read_bytes())["r10"]):
+        raise ValueError("R10 test identity")
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )
@@ -161,7 +167,7 @@ def main():
         {
             k: len(v)
             for k, v in results.items()
-            if k in ("r2", "r45", "r6", "r7", "r8", "r9")
+            if k in ("r2", "r45", "r6", "r7", "r8", "r9", "r10")
         },
         "history",
         len(r3["checks"]),

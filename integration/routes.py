@@ -80,14 +80,14 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
         if use_model and not engine:
             raise HTTPException(409, "未启用获准本机端点，请选离线")
         try:
-            if instruction:
+            if instruction and not engine:
                 workflow = interpret(instruction)
                 if workflow["action"] != "plan":
                     raise HTTPException(422, " / ".join(workflow["questions"]))
             cls = Joint if instruction else Session
             session = cls(p, source, catalog=catalog_for(p), worker=worker)
             if instruction:
-                session.plan = workflow
+                session.plan = None if engine else workflow
                 session.packet = bound(
                     [p, *session.meta], hashlib.sha256(source).hexdigest(), fixture
                 )
@@ -114,7 +114,12 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
                     )
                     if prior:
                         session.previous = store.get(p, "r6", prior["id"])
-                    ctl = Controller(p, session.step, structured=bool(instruction))
+                    ctl = Controller(
+                        p,
+                        session.step,
+                        structured=bool(instruction),
+                        semantic_sink=lambda plan: setattr(session, "plan", plan),
+                    )
                     stream = (
                         intent_plan(ctl, p, engine, stop, instruction)
                         if instruction

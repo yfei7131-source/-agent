@@ -16,7 +16,9 @@ from integration.report_check import verify_reports
 from integration.session import ROOT
 
 
-async def case(session, engine, prompt, *, cancel=False, per_call=60, output=None):
+async def case(
+    session, engine, prompt, *, cancel=False, per_call=60, output=None, semantic=False
+):
     stop = asyncio.Event()
     events = []
     before = []
@@ -27,9 +29,14 @@ async def case(session, engine, prompt, *, cancel=False, per_call=60, output=Non
         calls.append(name)
         return await session.step(name)
 
-    session.plan = interpret(prompt)
+    session.plan = {"goals": []} if semantic and engine else interpret(prompt)
     flow = intent_plan(
-        Controller(session.project, execute, structured=True),
+        Controller(
+            session.project,
+            execute,
+            structured=True,
+            semantic_sink=(lambda p: setattr(session, "plan", p)) if semantic else None,
+        ),
         session.project,
         engine,
         stop,

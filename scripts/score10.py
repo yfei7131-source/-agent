@@ -36,13 +36,13 @@ def score(path):
         if role:
             ok = ok and [x["role"] for x in p["bindings"]] == [role]
         rows.append([i, kind, ok, text not in old])
-    return dict(
-        rows=rows,
-        passed=sum(r[2] for r in rows),
-        unique=[sum(r[2] and r[3] for r in rows), sum(r[3] for r in rows)],
-        seconds=time.monotonic() - tic,
-        strict=interpret("残氧小于100ppm"),
-    )
+    return {
+        "rows": rows,
+        "passed": sum(r[2] for r in rows),
+        "unique": [sum(r[2] and r[3] for r in rows), sum(r[3] for r in rows)],
+        "seconds": time.monotonic() - tic,
+        "strict": interpret("残氧小于100ppm"),
+    }
 
 
 if __name__ == "__main__":

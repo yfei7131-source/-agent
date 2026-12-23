@@ -16,7 +16,7 @@ from integration.providers import MODELS, fixed
 ROUND = "MFG-V02-R10"
 PRICE = "2026-12-23.1"
 CAP = {"deepseek": 10_000_000, "qwen": 10_000_000, "all": 20_000_000}
-ROOT = Path("D:/") / "MFG_V02_R10"
+ROOT = (Path("D:/") if os.name == "nt" else Path("/mnt") / "d") / "MFG_V02_R10"
 HOME = ROOT / "billing"
 
 
@@ -113,6 +113,7 @@ class Book:
         return b
 
     def _initialize(self):
+        require(not self.live)  # runtime cannot provision or replace a live round
         require(not self.witness.exists() and not self.home.exists())
         self.home.mkdir()
         data = encode(
@@ -142,7 +143,7 @@ class Book:
             )
             if self.live:
                 require(
-                    os.name == "nt"
+                    (os.name == "nt" or not write)
                     and self.home == HOME.absolute()
                     and not HOME.is_junction()
                     and not ROOT.is_junction()
@@ -153,11 +154,15 @@ class Book:
                     and lock["contract"] == "f2f4d17094486073359c6bf0db8acbad90818c3e"
                 )
             with closing(
-                sqlite3.connect(self.db.as_uri() + "?mode=rw", uri=True, timeout=3)
+                sqlite3.connect(
+                    self.db.as_uri() + ("?mode=rw" if write else "?mode=ro"),
+                    uri=True,
+                    timeout=3,
+                )
             ) as c:
                 c.execute("PRAGMA trusted_schema=OFF")
                 c.execute("PRAGMA synchronous=FULL")
-                c.execute("BEGIN IMMEDIATE")
+                c.execute("BEGIN IMMEDIATE" if write else "BEGIN")
                 (row,) = c.execute("SELECT body FROM book").fetchall()
                 data = row[0]
                 require(sha(data).encode() == self.witness.read_bytes())
@@ -402,7 +407,8 @@ class Controller:
             if self.book.live:
                 lock = json.loads((ROOT / "task.lock").read_bytes())
                 require(
-                    lock["status"] == "running"
+                    os.name == "nt"
+                    and lock["status"] == "running"
                     and (ROOT / "work").resolve() == Path(__file__).resolve().parents[1]
                 )
                 # Independently reviewed short-lived attestation, bound to this vault generation.

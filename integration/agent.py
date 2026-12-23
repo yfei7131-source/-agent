@@ -1,4 +1,4 @@
-"""Only local, explicitly enabled tool proposing model. No file, user or document data sent."""
+"""Only local, explicitly enabled tool proposing model. Only a scoped instruction to the verified local model."""
 
 import asyncio
 import json
@@ -53,6 +53,7 @@ class Controller:
     project: str
     execute: Callable[[str], Awaitable[object]]
     structured: bool = False
+    semantic_sink: Callable | None = None
 
 
 class Local:
@@ -96,7 +97,7 @@ class Local:
         )
 
     async def stream(
-        self, messages: list, tools: list, *, allowed=None
+        self, messages: list, tools: list, *, allowed=None, proposal_schema=None
     ) -> AsyncIterator[dict]:
         if self.transport is None:
             self.check_peer()
@@ -121,6 +122,21 @@ class Local:
                 response_format={
                     "type": "json_schema",
                     "json_schema": {"name": "action", "strict": True, "schema": schema},
+                },
+            )
+        if proposal_schema is not None:
+            payload.pop("tools", None)
+            payload.update(
+                temperature=0,
+                max_tokens=256,
+                chat_template_kwargs={"enable_thinking": False},
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "scope",
+                        "strict": True,
+                        "schema": proposal_schema,
+                    },
                 },
             )
         async with (
@@ -464,7 +480,51 @@ async def intent_plan(
     mode = "model" if provider else "offline"
     begin = time.monotonic()
     try:
-        workflow = interpret(prompt) if controller.structured else None
+        if (
+            controller.project != project
+            or not project
+            or not 0 < per_call <= 60
+            or not 0 < total <= 180
+        ):
+            raise ValueError("scope")
+        if controller.semantic_sink and provider and controller.structured:
+            from integration.semantic10 import messages, schema, validate
+
+            if stop.is_set():
+                raise Stopped
+            if not isinstance(provider, Local):
+                raise ValueError("local only")
+            raw = ""
+            try:
+                question = messages(prompt)
+            except ValueError:
+                from integration.planner import reject
+
+                workflow = reject()
+            else:
+                stream = provider.stream(question, [], proposal_schema=schema())
+                try:
+                    async with asyncio.timeout(min(per_call, total)):
+                        while True:
+                            try:
+                                part = await guarded(anext(stream), stop)
+                            except StopAsyncIteration:
+                                break
+                            if part.get("tool_calls") or part.get("function_call"):
+                                raise ValueError("semantic only")
+                            raw += part.get("content") or ""
+                            if len(raw) > 2048:
+                                raise ValueError("length")
+                            yield {"state": "stream", "turn": 0, "chars": len(raw)}
+                finally:
+                    await stream.aclose()
+                workflow = validate(prompt, raw)
+            controller.semantic_sink(workflow)
+            total -= time.monotonic() - begin
+            if total <= 0:
+                raise TimeoutError()
+        else:
+            workflow = interpret(prompt) if controller.structured else None
         if workflow and workflow["action"] != "plan":
             yield {
                 "state": workflow["action"],
