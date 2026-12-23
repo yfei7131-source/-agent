@@ -287,6 +287,15 @@ def register(app, verify_cost=None):
 
     app.state.mfg_mode = mode
 
+    @app.get("/api/r9/health")
+    async def health(request: Request):
+        return {
+            "mode": mode(request),
+            "offline": True,
+            "engineering": "blocked" if mode(request) == "cloud" else "local",
+            "release": False,
+        }
+
     @app.get("/api/r9/settings")
     async def enter(request: Request):
         if (
@@ -331,6 +340,7 @@ def register(app, verify_cost=None):
             result = {}
             if op == "select" and set(data) == {"mode", "model", "workspace"}:
                 v.select(**data)
+                v.nonce = secrets.token_urlsafe(32)
             elif op == "replace" and set(data) == {"credential"}:
                 v.replace(data.pop("credential"))
             elif data:

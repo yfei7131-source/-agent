@@ -1,0 +1,18 @@
+{
+  "scale": 0.93,
+  "bridge_mm": 0.06,
+  "foil_mm": 0.12,
+  "margin_mm": 6,
+  "support_mm": 0.35,
+  "clearance_mm": 0.65,
+  "base_mm": 3,
+  "pocket_mm": 0.8,
+  "delta_C": 180,
+  "cte_board": 16,
+  "cte_tool": 19,
+  "placement_mm": 0.1,
+  "pin_hole_radius": 1.8,
+  "closure_mm": 0.001,
+  "assumption": "All process inputs synthetic, not a real stencil or qualified carrier. HOLD.",
+  "oversize_mm": 0.12
+}

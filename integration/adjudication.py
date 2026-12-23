@@ -37,6 +37,22 @@ def ledger(result):
         "microgap_mm": math.dist(*ends) if len(ends) == 2 else None,
         "missing": gaps,
         "closed": 0,
+        "manual_closed": [],
+        "release": False,
+        "confusion_matrix": None,
+        "dispositions": [
+            {
+                "id": x["id"],
+                "object": x["object"],
+                "state": x["state"],
+                "action": x["action"],
+                "locator": x["locator"],
+                "xy": x["xy"],
+                "human_approval": None,
+            }
+            for x in gaps
+            if x["state"] in ("UNKNOWN", "BLOCKED")
+        ],
     }
 
 

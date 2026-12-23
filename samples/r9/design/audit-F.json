@@ -1,0 +1,651 @@
+{
+ "side": "F",
+ "count": 68,
+ "min_bridge": 0.4102100000000064,
+ "rows": [
+  {
+   "id": "F:module[34].pad[0]",
+   "area_mm2": 0.6277487445000007,
+   "area_ratio": 1.5818303571428527,
+   "volume_mm3": 0.07532984934000009
+  },
+  {
+   "id": "F:module[34].pad[1]",
+   "area_mm2": 0.6277487445000007,
+   "area_ratio": 1.5818303571428527,
+   "volume_mm3": 0.07532984934000009
+  },
+  {
+   "id": "F:module[40].pad[0]",
+   "area_mm2": 0.6277487444999924,
+   "area_ratio": 1.5818303571428451,
+   "volume_mm3": 0.07532984933999909
+  },
+  {
+   "id": "F:module[40].pad[1]",
+   "area_mm2": 0.6277487444999924,
+   "area_ratio": 1.5818303571428451,
+   "volume_mm3": 0.07532984933999909
+  },
+  {
+   "id": "F:module[41].pad[0]",
+   "area_mm2": 0.6277487444999924,
+   "area_ratio": 1.5818303571428451,
+   "volume_mm3": 0.07532984933999909
+  },
+  {
+   "id": "F:module[41].pad[1]",
+   "area_mm2": 0.6277487444999924,
+   "area_ratio": 1.5818303571428451,
+   "volume_mm3": 0.07532984933999909
+  },
+  {
+   "id": "F:module[42].pad[0]",
+   "area_mm2": 0.6277487444999924,
+   "area_ratio": 1.5818303571428451,
+   "volume_mm3": 0.07532984933999909
+  },
+  {
+   "id": "F:module[42].pad[1]",
+   "area_mm2": 0.6277487444999924,
+   "area_ratio": 1.5818303571428451,
+   "volume_mm3": 0.07532984933999909
+  },
+  {
+   "id": "F:module[43].pad[0]",
+   "area_mm2": 0.6277487444999924,
+   "area_ratio": 1.5818303571428451,
+   "volume_mm3": 0.07532984933999909
+  },
+  {
+   "id": "F:module[43].pad[1]",
+   "area_mm2": 0.6277487444999924,
+   "area_ratio": 1.5818303571428451,
+   "volume_mm3": 0.07532984933999909
+  },
+  {
+   "id": "F:module[52].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[52].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[53].pad[15]",
+   "area_mm2": 3.4596000000000244,
+   "area_ratio": 3.8750000000000138,
+   "volume_mm3": 0.4151520000000029
+  },
+  {
+   "id": "F:module[53].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[54].pad[15]",
+   "area_mm2": 3.4595999999999845,
+   "area_ratio": 3.874999999999991,
+   "volume_mm3": 0.41515199999999813
+  },
+  {
+   "id": "F:module[54].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[55].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[55].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[56].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[56].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[57].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[57].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[58].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[58].pad[16]",
+   "area_mm2": 3.1136400000000353,
+   "area_ratio": 3.671052631578968,
+   "volume_mm3": 0.3736368000000042
+  },
+  {
+   "id": "F:module[59].pad[15]",
+   "area_mm2": 3.4596000000000244,
+   "area_ratio": 3.8750000000000138,
+   "volume_mm3": 0.4151520000000029
+  },
+  {
+   "id": "F:module[59].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[60].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[60].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[61].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[61].pad[16]",
+   "area_mm2": 3.1136400000000353,
+   "area_ratio": 3.671052631578968,
+   "volume_mm3": 0.3736368000000042
+  },
+  {
+   "id": "F:module[62].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[62].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[63].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[63].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[64].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[64].pad[16]",
+   "area_mm2": 3.1136400000000353,
+   "area_ratio": 3.671052631578968,
+   "volume_mm3": 0.3736368000000042
+  },
+  {
+   "id": "F:module[65].pad[15]",
+   "area_mm2": 3.4596000000000244,
+   "area_ratio": 3.8750000000000138,
+   "volume_mm3": 0.4151520000000029
+  },
+  {
+   "id": "F:module[65].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[66].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[66].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[67].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[67].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[68].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[68].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[69].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[69].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[70].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[70].pad[16]",
+   "area_mm2": 3.1136400000000353,
+   "area_ratio": 3.671052631578968,
+   "volume_mm3": 0.3736368000000042
+  },
+  {
+   "id": "F:module[71].pad[15]",
+   "area_mm2": 3.4596000000000506,
+   "area_ratio": 3.8750000000000284,
+   "volume_mm3": 0.41515200000000607
+  },
+  {
+   "id": "F:module[71].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[72].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[72].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[73].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[73].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[74].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[74].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[75].pad[15]",
+   "area_mm2": 3.4596000000000244,
+   "area_ratio": 3.8750000000000138,
+   "volume_mm3": 0.4151520000000029
+  },
+  {
+   "id": "F:module[75].pad[16]",
+   "area_mm2": 3.1136400000000113,
+   "area_ratio": 3.6710526315789545,
+   "volume_mm3": 0.3736368000000013
+  },
+  {
+   "id": "F:module[76].pad[15]",
+   "area_mm2": 3.459600001484967,
+   "area_ratio": 3.875000000831635,
+   "volume_mm3": 0.415152000178196
+  },
+  {
+   "id": "F:module[76].pad[16]",
+   "area_mm2": 3.1136400000478552,
+   "area_ratio": 3.6710526316121572,
+   "volume_mm3": 0.3736368000057426
+  },
+  {
+   "id": "F:module[77].pad[15]",
+   "area_mm2": 3.4595999993339572,
+   "area_ratio": 3.8749999996269926,
+   "volume_mm3": 0.41515199992007484
+  },
+  {
+   "id": "F:module[77].pad[16]",
+   "area_mm2": 3.113640000079222,
+   "area_ratio": 3.6710526316149013,
+   "volume_mm3": 0.37363680000950666
+  },
+  {
+   "id": "F:module[78].pad[15]",
+   "area_mm2": 3.4596000000000244,
+   "area_ratio": 3.8750000000000138,
+   "volume_mm3": 0.4151520000000029
+  },
+  {
+   "id": "F:module[78].pad[16]",
+   "area_mm2": 3.1136400000000353,
+   "area_ratio": 3.671052631578968,
+   "volume_mm3": 0.3736368000000042
+  },
+  {
+   "id": "F:module[79].pad[15]",
+   "area_mm2": 3.4595999999999716,
+   "area_ratio": 3.8749999999999845,
+   "volume_mm3": 0.4151519999999966
+  },
+  {
+   "id": "F:module[79].pad[16]",
+   "area_mm2": 3.1136400000000353,
+   "area_ratio": 3.671052631578968,
+   "volume_mm3": 0.3736368000000042
+  },
+  {
+   "id": "F:module[80].pad[15]",
+   "area_mm2": 3.459599999999998,
+   "area_ratio": 3.8749999999999987,
+   "volume_mm3": 0.41515199999999974
+  },
+  {
+   "id": "F:module[80].pad[16]",
+   "area_mm2": 3.1136399999999873,
+   "area_ratio": 3.671052631578941,
+   "volume_mm3": 0.37363679999999844
+  }
+ ],
+ "rejected": [
+  {
+   "id": "F:module[52].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[52].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[53].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[53].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[54].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[54].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[55].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[55].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[56].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[56].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[57].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[57].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[58].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[58].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[59].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[59].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[60].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[60].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[61].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[61].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[62].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[62].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[63].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[63].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[64].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[64].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[65].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[65].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[66].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[66].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[67].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[67].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[68].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[68].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[69].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[69].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[70].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[70].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[71].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[71].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[72].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[72].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[73].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[73].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[74].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[74].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[75].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[75].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[76].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[76].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[77].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[77].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[78].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[78].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[79].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[79].pad[3]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[80].pad[0]",
+   "reason": "custom"
+  },
+  {
+   "id": "F:module[80].pad[3]",
+   "reason": "custom"
+  }
+ ],
+ "status": "PARTIAL_HOLD",
+ "material_verified": false
+}

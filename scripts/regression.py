@@ -147,13 +147,22 @@ def main():
     if ref8.is_file():
         assert latest == set(json.loads(ref8.read_bytes())["r8"])
     if (ROOT / "tests/r9").is_dir():
-        assert cases("r9", ["tests/r9"])
+        r9 = cases("r9", ["tests/r9"])
+        if len(r9) < 158:
+            raise ValueError("incomplete R9 batch")
+        record = ROOT / "evidence/r9/windows.json"
+        if record.exists():
+            assert r9 == set(json.loads(record.read_bytes())["r9"])
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )
     print(
         "PASS",
-        {k: len(v) for k, v in results.items() if k in ("r2", "r45", "r6", "r7", "r8")},
+        {
+            k: len(v)
+            for k, v in results.items()
+            if k in ("r2", "r45", "r6", "r7", "r8", "r9")
+        },
         "history",
         len(r3["checks"]),
     )

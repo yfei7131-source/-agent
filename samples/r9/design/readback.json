@@ -1,0 +1,92 @@
+{
+ "author": "Josef Adamcik, SofleKeyboard, MIT. See NOTICE.txt",
+ "source": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+ "release": false,
+ "unit": "mm",
+ "time": "2026-12-23T14:41:28+0800",
+ "F": {
+  "count": 68,
+  "rejected": 58,
+  "min_bridge": 0.4102100000000064
+ },
+ "B": {
+  "count": 66,
+  "rejected": 58,
+  "min_bridge": 0.4102100000000064
+ },
+ "wave": {
+  "kind": "wave",
+  "board_area": 13129.419094796418,
+  "gap_mm": 0.0005908265396856059,
+  "closure": "endpoint midpoint for study only",
+  "locator_xy": [
+   [
+    205.8,
+    100.0
+   ],
+   [
+    205.8,
+    61.8
+   ]
+  ],
+  "window_area": 516.3734374356532,
+  "targets": 140,
+  "support_area": 12592.81869277412,
+  "thermal_allowance_used": 0.19470443188451633,
+  "status": "HOLD",
+  "assembly_interference": "BLOCKED: missing heights, tolerances, loading path and measured CTE",
+  "release": false,
+  "solids": 1,
+  "valid": true,
+  "volume_mm3": 48455.09833349104,
+  "expected_mm3": 48455.098333497015,
+  "bounds_mm": [
+   82.273851495358,
+   31.325404746142336,
+   0.0,
+   231.4702822545175,
+   152.59491178049,
+   3.8
+  ],
+  "max_error_mm": 4.007461029686965e-12,
+  "section_points": 97
+ },
+ "reflow": {
+  "kind": "reflow",
+  "board_area": 13129.419094796418,
+  "gap_mm": 0.0005908265396856059,
+  "closure": "endpoint midpoint for study only",
+  "locator_xy": [
+   [
+    205.8,
+    100.0
+   ],
+   [
+    205.8,
+    61.8
+   ]
+  ],
+  "window_area": 12724.767208131838,
+  "targets": 140,
+  "support_area": 384.4249220779553,
+  "thermal_allowance_used": 0.19470443188451633,
+  "status": "HOLD",
+  "assembly_interference": "BLOCKED: missing heights, tolerances, loading path and measured CTE",
+  "release": false,
+  "solids": 1,
+  "valid": true,
+  "volume_mm3": 11829.917021407715,
+  "expected_mm3": 11829.917021408497,
+  "bounds_mm": [
+   82.273851495358,
+   31.325404746142336,
+   0.0,
+   231.4702822545175,
+   152.59491178049,
+   3.8
+  ],
+  "max_error_mm": 4.007461029686965e-12,
+  "section_points": 6
+ },
+ "seconds": 4.235000000000582
+}

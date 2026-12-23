@@ -1,0 +1,163 @@
+{
+ "date": "2026-12-23",
+ "files": [
+  {
+   "url": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/a4bb125366092b099e1a588d98c3439a8c519840",
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "path": "LICENSE",
+   "bytes": 2012,
+   "sha256": "adf1ae4f6308dd0123cf505333f04b5adab16753b076d279dcb6b8a660fc213d",
+   "author": "Josef Adamcik and contributors",
+   "license": "MIT",
+   "locator": [
+    3,
+    12,
+    18,
+    26,
+    34,
+    42,
+    50
+   ],
+   "redistributed": true,
+   "reproduction": "Attribution, license and change notice. Candidate only."
+  },
+  {
+   "name": "Sofle",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "blob": "98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+   "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false,
+   "author": "Josef Adamcik and contributors",
+   "adaptation": "MIT notice in samples/r9/design, no original board included"
+  },
+  {
+   "name": "prior",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/9fbe27f9bc36dc82f53c2bf99213a71c1b8f86a0",
+   "version": "b6e29d175789286c9074263842a9c832a8b0a57a",
+   "blob": "9fbe27f9bc36dc82f53c2bf99213a71c1b8f86a0",
+   "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false,
+   "author": "Josef Adamcik and contributors",
+   "adaptation": "MIT notice in samples/r9/design, no original board included"
+  },
+  {
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/3f229e6882e4a032c3af8bd4365e205ee6557025",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew.adoc",
+   "bytes": 1649,
+   "sha256": "0e88a8e51c7c221483f10d0cb94d972c3c8bad48132f7188a3f271a893b73fc3",
+   "author": "KiCad Team, Jean-Pierre Charras, Fabrizio Tappero and contributors",
+   "license": "CC BY 3.0 or later",
+   "locator": [
+    10,
+    11,
+    13,
+    55
+   ],
+   "redistributed": false,
+   "reproduction": "Attribution, license and change notice. Candidate only."
+  },
+  {
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/74dd78c8356e406cee9ee27ca08c80c831b62b87",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew_fabrication_files.adoc",
+   "bytes": 9633,
+   "sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+   "author": "KiCad Team, Jean-Pierre Charras, Fabrizio Tappero and contributors",
+   "license": "CC BY 3.0 or later",
+   "locator": [
+    18,
+    52,
+    86,
+    87,
+    90,
+    91,
+    98,
+    99,
+    100,
+    101,
+    137,
+    138,
+    149,
+    150,
+    151,
+    155
+   ],
+   "redistributed": false,
+   "reproduction": "Attribution, license and change notice. Candidate only."
+  },
+  {
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/1e261ea6ce0d19b6147e4dffb0b1874d6add86fa",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew_creating_editing_footprints.adoc",
+   "bytes": 20557,
+   "sha256": "243093d4384670e914ec50a7b181948d4157f07d57905a9d10ce09cf373c884b",
+   "author": "KiCad Team, Jean-Pierre Charras, Fabrizio Tappero and contributors",
+   "license": "CC BY 3.0 or later",
+   "locator": [
+    33,
+    40,
+    113,
+    233,
+    282,
+    284,
+    285,
+    295,
+    296,
+    300,
+    302,
+    345,
+    348
+   ],
+   "redistributed": false,
+   "reproduction": "Attribution, license and change notice. Candidate only."
+  },
+  {
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/548213b5c15e3643cc84591081a7d99b5ff8c470",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew_footprint_placement.adoc",
+   "bytes": 6306,
+   "sha256": "ec6161fff187a3a9dcd1a5fb70d407e23a48a1b5c67632db1628b75773ca1f3f",
+   "author": "KiCad Team, Jean-Pierre Charras, Fabrizio Tappero and contributors",
+   "license": "CC BY 3.0 or later",
+   "locator": [
+    2,
+    4,
+    7,
+    11,
+    25,
+    37,
+    63,
+    67,
+    72,
+    75,
+    81,
+    84,
+    93,
+    98,
+    102,
+    120
+   ],
+   "redistributed": false,
+   "reproduction": "Attribution, license and change notice. Candidate only."
+  }
+ ],
+ "independent_grants": 0,
+ "status": "pending",
+ "Sofle": {
+  "files": 574,
+  "search": {
+   "paste": 6,
+   "gerber": 84,
+   "stencil": 0,
+   "ecn": 0,
+   "bom": 0,
+   "pnp": 0
+  }
+ }
+}

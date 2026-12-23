@@ -399,7 +399,7 @@ class Joint(Session):
                 "outline": {"profile"},
                 "aperture": {"paste", "ratio", "volume", "bridge"},
                 "assembly": {"assembly", "placement"},
-                "test": {"reach"},
+                "test": {"access"},
                 "inventory": {"inventory"},
             }
             blocked = {x for g in denied for x in rules.get(g, GROUPS.get(g, [g]))}

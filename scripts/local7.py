@@ -131,7 +131,7 @@ def main():
         server = psutil.Process(proc.pid)
         while proc.poll() is None:
             try:
-                if server.memory_info().rss > 3 * 1024**3:
+                if server.memory_info().peak_wset > 3 * 1024**3:
                     proc.terminate()
                     return
             except psutil.NoSuchProcess:

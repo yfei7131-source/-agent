@@ -69,6 +69,7 @@ async def case(session, engine, prompt, *, cancel=False, per_call=60, output=Non
         rec.update(
             sha256=r["sha256"],
             indexed=r["indexed"],
+            dispositions=r["review_ledger"]["dispositions"],
             process_complete=r["extras"].get("process", {}).get("complete"),
             decision_count=sum(
                 x["state"] in ("UNKNOWN", "BLOCKED")
@@ -85,7 +86,9 @@ async def case(session, engine, prompt, *, cancel=False, per_call=60, output=Non
             domains=Counter(x["domain"] for x in r["rows"]),
             states=Counter(x["status"] for x in r["rows"]),
             five_field_rows=checks,
-            clearance=next(x["value"] for x in r["rows"] if x["rule"] == "clearance"),
+            clearance=next(
+                (x["value"] for x in r["rows"] if x["rule"] == "clearance"), None
+            ),
         )
         if output:
             output.mkdir(parents=True)

@@ -1,0 +1,6495 @@
+{
+ "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+ "unit": "mm",
+ "thickness": 1.6,
+ "edges": [
+  [
+   [
+    225.026621,
+    43.6956
+   ],
+   [
+    225.168321,
+    43.835582
+   ]
+  ],
+  [
+   [
+    89.425853,
+    37.325405
+   ],
+   [
+    184.510807,
+    37.325485
+   ]
+  ],
+  [
+   [
+    224.410591,
+    121.622104
+   ],
+   [
+    224.410611,
+    121.622114
+   ]
+  ],
+  [
+   [
+    204.884161,
+    123.563451
+   ],
+   [
+    204.805861,
+    123.676381
+   ]
+  ],
+  [
+   [
+    204.805861,
+    123.676381
+   ],
+   [
+    196.320531,
+    137.61276
+   ]
+  ],
+  [
+   [
+    88.284057,
+    115.503472
+   ],
+   [
+    88.275257,
+    115.182495
+   ]
+  ],
+  [
+   [
+    196.320531,
+    137.61276
+   ],
+   [
+    196.234731,
+    137.7351
+   ]
+  ],
+  [
+   [
+    88.310437,
+    115.822758
+   ],
+   [
+    88.284057,
+    115.503472
+   ]
+  ],
+  [
+   [
+    196.234731,
+    137.7351
+   ],
+   [
+    196.135131,
+    137.844
+   ]
+  ],
+  [
+   [
+    205.697381,
+    123.12708
+   ],
+   [
+    205.561281,
+    123.14629
+   ]
+  ],
+  [
+   [
+    186.716531,
+    37.429255
+   ],
+   [
+    187.885731,
+    37.54187
+   ]
+  ],
+  [
+   [
+    225.470181,
+    120.473355
+   ],
+   [
+    225.449281,
+    120.693166
+   ]
+  ],
+  [
+   [
+    88.977436,
+    37.415945
+   ],
+   [
+    89.19368,
+    37.348815
+   ]
+  ],
+  [
+   [
+    196.135131,
+    137.844
+   ],
+   [
+    196.023331,
+    137.9386
+   ]
+  ],
+  [
+   [
+    196.023331,
+    137.9386
+   ],
+   [
+    195.900911,
+    138.018
+   ]
+  ],
+  [
+   [
+    88.493317,
+    116.763407
+   ],
+   [
+    88.415227,
+    116.453429
+   ]
+  ],
+  [
+   [
+    195.900911,
+    138.018
+   ],
+   [
+    195.769441,
+    138.0813
+   ]
+  ],
+  [
+   [
+    204.974361,
+    123.46169
+   ],
+   [
+    204.884161,
+    123.563451
+   ]
+  ],
+  [
+   [
+    187.885731,
+    37.54187
+   ],
+   [
+    188.910421,
+    37.679776
+   ]
+  ],
+  [
+   [
+    105.086149,
+    146.42628
+   ],
+   [
+    104.918207,
+    146.31232
+   ]
+  ],
+  [
+   [
+    195.769441,
+    138.0813
+   ],
+   [
+    195.630511,
+    138.1276
+   ]
+  ],
+  [
+   [
+    138.61123,
+    133.478101
+   ],
+   [
+    138.154128,
+    133.648551
+   ]
+  ],
+  [
+   [
+    89.19368,
+    37.348815
+   ],
+   [
+    89.425853,
+    37.325405
+   ]
+  ],
+  [
+   [
+    138.154128,
+    133.648551
+   ],
+   [
+    106.075202,
+    146.48948
+   ]
+  ],
+  [
+   [
+    106.075202,
+    146.48948
+   ],
+   [
+    105.872976,
+    146.54978
+   ]
+  ],
+  [
+   [
+    195.630511,
+    138.1276
+   ],
+   [
+    195.485701,
+    138.156
+   ]
+  ],
+  [
+   [
+    88.275257,
+    115.182495
+   ],
+   [
+    88.273857,
+    38.477435
+   ]
+  ],
+  [
+   [
+    225.168321,
+    43.835582
+   ],
+   [
+    225.283881,
+    43.997807
+   ]
+  ],
+  [
+   [
+    224.861871,
+    43.581466
+   ],
+   [
+    225.026621,
+    43.6956
+   ]
+  ],
+  [
+   [
+    88.781752,
+    37.52216
+   ],
+   [
+    88.977436,
+    37.415945
+   ]
+  ],
+  [
+   [
+    205.304181,
+    123.23079
+   ],
+   [
+    205.185581,
+    123.29459
+   ]
+  ],
+  [
+   [
+    105.872976,
+    146.54978
+   ],
+   [
+    105.668308,
+    146.57198
+   ]
+  ],
+  [
+   [
+    185.544381,
+    37.353325
+   ],
+   [
+    186.716531,
+    37.429255
+   ]
+  ],
+  [
+   [
+    105.668308,
+    146.57198
+   ],
+   [
+    105.465848,
+    146.55768
+   ]
+  ],
+  [
+   [
+    105.465848,
+    146.55768
+   ],
+   [
+    105.270246,
+    146.50858
+   ]
+  ],
+  [
+   [
+    105.270246,
+    146.50858
+   ],
+   [
+    105.086149,
+    146.42628
+   ]
+  ],
+  [
+   [
+    224.410471,
+    121.62154
+   ],
+   [
+    205.697381,
+    123.12708
+   ]
+  ],
+  [
+   [
+    139.07514,
+    133.329881
+   ],
+   [
+    138.61123,
+    133.478101
+   ]
+  ],
+  [
+   [
+    91.174935,
+    122.653408
+   ],
+   [
+    91.129785,
+    122.566908
+   ]
+  ],
+  [
+   [
+    224.628001,
+    121.583504
+   ],
+   [
+    224.410591,
+    121.622104
+   ]
+  ],
+  [
+   [
+    225.292881,
+    121.088035
+   ],
+   [
+    225.164971,
+    121.254855
+   ]
+  ],
+  [
+   [
+    157.174698,
+    132.915912
+   ],
+   [
+    141.956108,
+    132.915912
+   ]
+  ],
+  [
+   [
+    205.429811,
+    123.18109
+   ],
+   [
+    205.304181,
+    123.23079
+   ]
+  ],
+  [
+   [
+    141.956108,
+    132.915912
+   ],
+   [
+    141.468402,
+    132.927502
+   ]
+  ],
+  [
+   [
+    225.370281,
+    44.178672
+   ],
+   [
+    225.424381,
+    44.374571
+   ]
+  ],
+  [
+   [
+    88.273857,
+    38.477435
+   ],
+   [
+    88.297257,
+    38.245261
+   ]
+  ],
+  [
+   [
+    188.910421,
+    37.679776
+   ],
+   [
+    224.475441,
+    43.445146
+   ]
+  ],
+  [
+   [
+    140.982629,
+    132.962302
+   ],
+   [
+    140.499606,
+    133.020102
+   ]
+  ],
+  [
+   [
+    88.297257,
+    38.245261
+   ],
+   [
+    88.364377,
+    38.029014
+   ]
+  ],
+  [
+   [
+    104.649386,
+    145.99593
+   ],
+   [
+    91.174935,
+    122.653408
+   ]
+  ],
+  [
+   [
+    225.424381,
+    44.374571
+   ],
+   [
+    225.443181,
+    44.581902
+   ]
+  ],
+  [
+   [
+    224.677111,
+    43.496776
+   ],
+   [
+    224.861871,
+    43.581466
+   ]
+  ],
+  [
+   [
+    141.468402,
+    132.927502
+   ],
+   [
+    140.982629,
+    132.962302
+   ]
+  ],
+  [
+   [
+    225.164971,
+    121.254855
+   ],
+   [
+    225.008991,
+    121.395785
+   ]
+  ],
+  [
+   [
+    140.499606,
+    133.020102
+   ],
+   [
+    140.020141,
+    133.100702
+   ]
+  ],
+  [
+   [
+    139.545048,
+    133.204021
+   ],
+   [
+    139.07514,
+    133.329881
+   ]
+  ],
+  [
+   [
+    225.449281,
+    120.693166
+   ],
+   [
+    225.388881,
+    120.899435
+   ]
+  ],
+  [
+   [
+    157.649178,
+    132.923912
+   ],
+   [
+    157.174698,
+    132.915912
+   ]
+  ],
+  [
+   [
+    160.921209,
+    133.42648
+   ],
+   [
+    160.461889,
+    133.30724
+   ]
+  ],
+  [
+   [
+    225.388881,
+    120.899435
+   ],
+   [
+    225.292881,
+    121.088035
+   ]
+  ],
+  [
+   [
+    88.47059,
+    37.833327
+   ],
+   [
+    88.611259,
+    37.662831
+   ]
+  ],
+  [
+   [
+    88.7001,
+    117.369113
+   ],
+   [
+    88.588327,
+    117.068869
+   ]
+  ],
+  [
+   [
+    224.475441,
+    43.445146
+   ],
+   [
+    224.677111,
+    43.496776
+   ]
+  ],
+  [
+   [
+    225.283881,
+    43.997807
+   ],
+   [
+    225.370281,
+    44.178672
+   ]
+  ],
+  [
+   [
+    160.461889,
+    133.30724
+   ],
+   [
+    159.999191,
+    133.203712
+   ]
+  ],
+  [
+   [
+    159.999191,
+    133.203712
+   ],
+   [
+    159.533519,
+    133.116012
+   ]
+  ],
+  [
+   [
+    224.828731,
+    121.506704
+   ],
+   [
+    224.628001,
+    121.583504
+   ]
+  ],
+  [
+   [
+    159.533519,
+    133.116012
+   ],
+   [
+    159.065278,
+    133.044112
+   ]
+  ],
+  [
+   [
+    88.588327,
+    117.068869
+   ],
+   [
+    88.493317,
+    116.763407
+   ]
+  ],
+  [
+   [
+    88.354217,
+    116.139644
+   ],
+   [
+    88.310437,
+    115.822758
+   ]
+  ],
+  [
+   [
+    184.510807,
+    37.325485
+   ],
+   [
+    185.544381,
+    37.353325
+   ]
+  ],
+  [
+   [
+    159.065278,
+    133.044112
+   ],
+   [
+    158.59487,
+    132.988112
+   ]
+  ],
+  [
+   [
+    225.443181,
+    44.581902
+   ],
+   [
+    225.470181,
+    120.473355
+   ]
+  ],
+  [
+   [
+    158.59487,
+    132.988112
+   ],
+   [
+    158.122703,
+    132.948012
+   ]
+  ],
+  [
+   [
+    140.020141,
+    133.100702
+   ],
+   [
+    139.545048,
+    133.204021
+   ]
+  ],
+  [
+   [
+    225.008991,
+    121.395785
+   ],
+   [
+    224.828731,
+    121.506704
+   ]
+  ],
+  [
+   [
+    205.075241,
+    123.37179
+   ],
+   [
+    204.974361,
+    123.46169
+   ]
+  ],
+  [
+   [
+    88.364377,
+    38.029014
+   ],
+   [
+    88.47059,
+    37.833327
+   ]
+  ],
+  [
+   [
+    158.122703,
+    132.948012
+   ],
+   [
+    157.649178,
+    132.923912
+   ]
+  ],
+  [
+   [
+    104.918207,
+    146.31232
+   ],
+   [
+    104.77107,
+    146.16833
+   ]
+  ],
+  [
+   [
+    104.77107,
+    146.16833
+   ],
+   [
+    104.649386,
+    145.99593
+   ]
+  ],
+  [
+   [
+    88.611259,
+    37.662831
+   ],
+   [
+    88.781752,
+    37.52216
+   ]
+  ],
+  [
+   [
+    205.561281,
+    123.14629
+   ],
+   [
+    205.429811,
+    123.18109
+   ]
+  ],
+  [
+   [
+    176.412351,
+    137.7297
+   ],
+   [
+    160.921209,
+    133.42648
+   ]
+  ],
+  [
+   [
+    88.415227,
+    116.453429
+   ],
+   [
+    88.354217,
+    116.139644
+   ]
+  ],
+  [
+   [
+    195.485701,
+    138.156
+   ],
+   [
+    195.336581,
+    138.166
+   ]
+  ],
+  [
+   [
+    195.336581,
+    138.166
+   ],
+   [
+    179.61287,
+    138.166
+   ]
+  ],
+  [
+   [
+    88.828479,
+    117.66343
+   ],
+   [
+    88.7001,
+    117.369113
+   ]
+  ],
+  [
+   [
+    179.61287,
+    138.166
+   ],
+   [
+    178.80302,
+    138.1385
+   ]
+  ],
+  [
+   [
+    178.80302,
+    138.1385
+   ],
+   [
+    177.997811,
+    138.0564
+   ]
+  ],
+  [
+   [
+    177.997811,
+    138.0564
+   ],
+   [
+    177.2,
+    137.92
+   ]
+  ],
+  [
+   [
+    205.185581,
+    123.29459
+   ],
+   [
+    205.075241,
+    123.37179
+   ]
+  ],
+  [
+   [
+    91.129785,
+    122.566908
+   ],
+   [
+    88.828479,
+    117.66343
+   ]
+  ],
+  [
+   [
+    177.2,
+    137.92
+   ],
+   [
+    176.412351,
+    137.7297
+   ]
+  ],
+  [
+   [
+    49.676679,
+    -38.227998
+   ],
+   [
+    49.676679,
+    -38.227998
+   ]
+  ]
+ ],
+ "pads": [
+  {
+   "id": "F:module[34].pad[0]",
+   "ref": "W1",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:jumper_data",
+   "side": "F",
+   "xy": [
+    94.0,
+    74.49962
+   ],
+   "angle": 270,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[34].pad[1]",
+   "ref": "W1",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:jumper_data",
+   "side": "F",
+   "xy": [
+    94.0,
+    75.50038
+   ],
+   "angle": 270,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[36].pad[0]",
+   "ref": "JP8",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "B",
+   "xy": [
+    96.7,
+    68.79961999999999
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[36].pad[1]",
+   "ref": "JP8",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "B",
+   "xy": [
+    96.7,
+    69.80038
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[37].pad[0]",
+   "ref": "JP7",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "B",
+   "xy": [
+    99.2,
+    68.79961999999999
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[37].pad[1]",
+   "ref": "JP7",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "B",
+   "xy": [
+    99.2,
+    69.80038
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[38].pad[0]",
+   "ref": "JP6",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "B",
+   "xy": [
+    101.7,
+    68.79961999999999
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[38].pad[1]",
+   "ref": "JP6",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "B",
+   "xy": [
+    101.7,
+    69.80038
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[39].pad[0]",
+   "ref": "JP5",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "B",
+   "xy": [
+    104.3,
+    68.79961999999999
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[39].pad[1]",
+   "ref": "JP5",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "B",
+   "xy": [
+    104.3,
+    69.80038
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[40].pad[0]",
+   "ref": "JP4",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "F",
+   "xy": [
+    96.7,
+    68.79961999999999
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[40].pad[1]",
+   "ref": "JP4",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "F",
+   "xy": [
+    96.7,
+    69.80038
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[41].pad[0]",
+   "ref": "JP3",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "F",
+   "xy": [
+    99.2,
+    68.79961999999999
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[41].pad[1]",
+   "ref": "JP3",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "F",
+   "xy": [
+    99.2,
+    69.80038
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[42].pad[0]",
+   "ref": "JP2",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "F",
+   "xy": [
+    101.7,
+    68.79961999999999
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[42].pad[1]",
+   "ref": "JP2",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "F",
+   "xy": [
+    101.7,
+    69.80038
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[43].pad[0]",
+   "ref": "JP1",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "F",
+   "xy": [
+    104.3,
+    68.79961999999999
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[43].pad[1]",
+   "ref": "JP1",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:Jumper",
+   "side": "F",
+   "xy": [
+    104.3,
+    69.80038
+   ],
+   "angle": 90,
+   "size": [
+    0.635,
+    1.143
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[52].pad[0]",
+   "ref": "SW1",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    113.3,
+    44.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[52].pad[1]",
+   "ref": "SW1",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    127.7,
+    44.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[52].pad[2]",
+   "ref": "SW1",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    112.0,
+    47.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[52].pad[3]",
+   "ref": "SW1",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    129.0,
+    47.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[52].pad[13]",
+   "ref": "SW1",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    123.3,
+    55.9
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[52].pad[14]",
+   "ref": "SW1",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    112.4,
+    53.7
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[52].pad[15]",
+   "ref": "SW1",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    128.6,
+    53.7
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[52].pad[16]",
+   "ref": "SW1",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    117.7,
+    55.9
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[53].pad[0]",
+   "ref": "SW2",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    132.3,
+    42.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[53].pad[1]",
+   "ref": "SW2",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    146.7,
+    42.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[53].pad[2]",
+   "ref": "SW2",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    131.0,
+    45.1
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[53].pad[3]",
+   "ref": "SW2",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    148.0,
+    45.1
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[53].pad[13]",
+   "ref": "SW2",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    142.3,
+    53.5
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[53].pad[14]",
+   "ref": "SW2",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    131.4,
+    51.300000000000004
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[53].pad[15]",
+   "ref": "SW2",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    147.6,
+    51.300000000000004
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[53].pad[16]",
+   "ref": "SW2",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    136.7,
+    53.5
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[54].pad[0]",
+   "ref": "SW3",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    151.4,
+    41.11
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[54].pad[1]",
+   "ref": "SW3",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    165.79999999999998,
+    41.11
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[54].pad[2]",
+   "ref": "SW3",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    150.1,
+    43.71
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[54].pad[3]",
+   "ref": "SW3",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    167.1,
+    43.71
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[54].pad[13]",
+   "ref": "SW3",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    161.4,
+    52.11
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[54].pad[14]",
+   "ref": "SW3",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    150.5,
+    49.910000000000004
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[54].pad[15]",
+   "ref": "SW3",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    166.7,
+    49.910000000000004
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[54].pad[16]",
+   "ref": "SW3",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    155.79999999999998,
+    52.11
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[55].pad[0]",
+   "ref": "SW4",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    170.4,
+    42.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[55].pad[1]",
+   "ref": "SW4",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    184.79999999999998,
+    42.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[55].pad[2]",
+   "ref": "SW4",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    169.1,
+    45.1
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[55].pad[3]",
+   "ref": "SW4",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    186.1,
+    45.1
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[55].pad[13]",
+   "ref": "SW4",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    180.4,
+    53.5
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[55].pad[14]",
+   "ref": "SW4",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    169.5,
+    51.300000000000004
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[55].pad[15]",
+   "ref": "SW4",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    185.7,
+    51.300000000000004
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[55].pad[16]",
+   "ref": "SW4",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    174.79999999999998,
+    53.5
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[56].pad[0]",
+   "ref": "SW5",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    189.5,
+    47.3
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[56].pad[1]",
+   "ref": "SW5",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    203.89999999999998,
+    47.3
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[56].pad[2]",
+   "ref": "SW5",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    188.2,
+    49.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[56].pad[3]",
+   "ref": "SW5",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    205.2,
+    49.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[56].pad[13]",
+   "ref": "SW5",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    199.5,
+    58.3
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[56].pad[14]",
+   "ref": "SW5",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    188.6,
+    56.1
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[56].pad[15]",
+   "ref": "SW5",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    204.79999999999998,
+    56.1
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[56].pad[16]",
+   "ref": "SW5",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    193.89999999999998,
+    58.3
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[57].pad[0]",
+   "ref": "SW6",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    208.5,
+    48.8
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[57].pad[1]",
+   "ref": "SW6",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    222.89999999999998,
+    48.8
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[57].pad[2]",
+   "ref": "SW6",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    207.2,
+    51.4
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[57].pad[3]",
+   "ref": "SW6",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    224.2,
+    51.4
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[57].pad[13]",
+   "ref": "SW6",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    218.5,
+    59.8
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[57].pad[14]",
+   "ref": "SW6",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    207.6,
+    57.6
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[57].pad[15]",
+   "ref": "SW6",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    223.79999999999998,
+    57.6
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[57].pad[16]",
+   "ref": "SW6",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    212.89999999999998,
+    59.8
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[58].pad[0]",
+   "ref": "SW7",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    113.3,
+    63.99999999999999
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[58].pad[1]",
+   "ref": "SW7",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    127.7,
+    63.99999999999999
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[58].pad[2]",
+   "ref": "SW7",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    112.0,
+    66.6
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[58].pad[3]",
+   "ref": "SW7",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    129.0,
+    66.6
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[58].pad[13]",
+   "ref": "SW7",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    123.3,
+    75.0
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[58].pad[14]",
+   "ref": "SW7",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    112.4,
+    72.8
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[58].pad[15]",
+   "ref": "SW7",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    128.6,
+    72.8
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[58].pad[16]",
+   "ref": "SW7",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    117.7,
+    75.0
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[59].pad[0]",
+   "ref": "SW8",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    132.3,
+    61.6
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[59].pad[1]",
+   "ref": "SW8",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    146.7,
+    61.6
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[59].pad[2]",
+   "ref": "SW8",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    131.0,
+    64.2
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[59].pad[3]",
+   "ref": "SW8",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    148.0,
+    64.2
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[59].pad[13]",
+   "ref": "SW8",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    142.3,
+    72.60000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[59].pad[14]",
+   "ref": "SW8",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    131.4,
+    70.4
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[59].pad[15]",
+   "ref": "SW8",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    147.6,
+    70.4
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[59].pad[16]",
+   "ref": "SW8",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    136.7,
+    72.60000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[60].pad[0]",
+   "ref": "SW9",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    151.4,
+    60.199999999999996
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[60].pad[1]",
+   "ref": "SW9",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    165.79999999999998,
+    60.199999999999996
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[60].pad[2]",
+   "ref": "SW9",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    150.1,
+    62.8
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[60].pad[3]",
+   "ref": "SW9",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    167.1,
+    62.8
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[60].pad[13]",
+   "ref": "SW9",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    161.4,
+    71.2
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[60].pad[14]",
+   "ref": "SW9",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    150.5,
+    69.0
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[60].pad[15]",
+   "ref": "SW9",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    166.7,
+    69.0
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[60].pad[16]",
+   "ref": "SW9",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    155.79999999999998,
+    71.2
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[61].pad[0]",
+   "ref": "SW10",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    170.4,
+    61.49999999999999
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[61].pad[1]",
+   "ref": "SW10",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    184.79999999999998,
+    61.49999999999999
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[61].pad[2]",
+   "ref": "SW10",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    169.1,
+    64.1
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[61].pad[3]",
+   "ref": "SW10",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    186.1,
+    64.1
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[61].pad[13]",
+   "ref": "SW10",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    180.4,
+    72.5
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[61].pad[14]",
+   "ref": "SW10",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    169.5,
+    70.3
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[61].pad[15]",
+   "ref": "SW10",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    185.7,
+    70.3
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[61].pad[16]",
+   "ref": "SW10",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    174.79999999999998,
+    72.5
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[62].pad[0]",
+   "ref": "SW11",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    189.5,
+    66.2
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[62].pad[1]",
+   "ref": "SW11",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    203.89999999999998,
+    66.2
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[62].pad[2]",
+   "ref": "SW11",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    188.2,
+    68.8
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[62].pad[3]",
+   "ref": "SW11",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    205.2,
+    68.8
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[62].pad[13]",
+   "ref": "SW11",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    199.5,
+    77.2
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[62].pad[14]",
+   "ref": "SW11",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    188.6,
+    75.0
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[62].pad[15]",
+   "ref": "SW11",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    204.79999999999998,
+    75.0
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[62].pad[16]",
+   "ref": "SW11",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    193.89999999999998,
+    77.2
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[63].pad[0]",
+   "ref": "SW12",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    208.5,
+    67.7
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[63].pad[1]",
+   "ref": "SW12",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    222.89999999999998,
+    67.7
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[63].pad[2]",
+   "ref": "SW12",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    207.2,
+    70.3
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[63].pad[3]",
+   "ref": "SW12",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    224.2,
+    70.3
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[63].pad[13]",
+   "ref": "SW12",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    218.5,
+    78.7
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[63].pad[14]",
+   "ref": "SW12",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    207.6,
+    76.5
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[63].pad[15]",
+   "ref": "SW12",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    223.79999999999998,
+    76.5
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[63].pad[16]",
+   "ref": "SW12",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    212.89999999999998,
+    78.7
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[64].pad[0]",
+   "ref": "SW13",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    113.3,
+    83.0
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[64].pad[1]",
+   "ref": "SW13",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    127.7,
+    83.0
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[64].pad[2]",
+   "ref": "SW13",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    112.0,
+    85.6
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[64].pad[3]",
+   "ref": "SW13",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    129.0,
+    85.6
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[64].pad[13]",
+   "ref": "SW13",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    123.3,
+    94.0
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[64].pad[14]",
+   "ref": "SW13",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    112.4,
+    91.8
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[64].pad[15]",
+   "ref": "SW13",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    128.6,
+    91.8
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[64].pad[16]",
+   "ref": "SW13",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    117.7,
+    94.0
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[65].pad[0]",
+   "ref": "SW14",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    132.3,
+    80.60000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[65].pad[1]",
+   "ref": "SW14",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    146.7,
+    80.60000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[65].pad[2]",
+   "ref": "SW14",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    131.0,
+    83.2
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[65].pad[3]",
+   "ref": "SW14",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    148.0,
+    83.2
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[65].pad[13]",
+   "ref": "SW14",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    142.3,
+    91.60000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[65].pad[14]",
+   "ref": "SW14",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    131.4,
+    89.4
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[65].pad[15]",
+   "ref": "SW14",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    147.6,
+    89.4
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[65].pad[16]",
+   "ref": "SW14",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    136.7,
+    91.60000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[66].pad[0]",
+   "ref": "SW15",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    151.4,
+    79.30000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[66].pad[1]",
+   "ref": "SW15",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    165.79999999999998,
+    79.30000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[66].pad[2]",
+   "ref": "SW15",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    150.1,
+    81.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[66].pad[3]",
+   "ref": "SW15",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    167.1,
+    81.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[66].pad[13]",
+   "ref": "SW15",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    161.4,
+    90.30000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[66].pad[14]",
+   "ref": "SW15",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    150.5,
+    88.10000000000001
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[66].pad[15]",
+   "ref": "SW15",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    166.7,
+    88.10000000000001
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[66].pad[16]",
+   "ref": "SW15",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    155.79999999999998,
+    90.30000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[67].pad[0]",
+   "ref": "SW16",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    170.4,
+    80.60000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[67].pad[1]",
+   "ref": "SW16",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    184.79999999999998,
+    80.60000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[67].pad[2]",
+   "ref": "SW16",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    169.1,
+    83.2
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[67].pad[3]",
+   "ref": "SW16",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    186.1,
+    83.2
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[67].pad[13]",
+   "ref": "SW16",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    180.4,
+    91.60000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[67].pad[14]",
+   "ref": "SW16",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    169.5,
+    89.4
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[67].pad[15]",
+   "ref": "SW16",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    185.7,
+    89.4
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[67].pad[16]",
+   "ref": "SW16",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    174.79999999999998,
+    91.60000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[68].pad[0]",
+   "ref": "SW17",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    189.5,
+    85.4
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[68].pad[1]",
+   "ref": "SW17",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    203.89999999999998,
+    85.4
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[68].pad[2]",
+   "ref": "SW17",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    188.2,
+    88.0
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[68].pad[3]",
+   "ref": "SW17",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    205.2,
+    88.0
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[68].pad[13]",
+   "ref": "SW17",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    199.5,
+    96.4
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[68].pad[14]",
+   "ref": "SW17",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    188.6,
+    94.2
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[68].pad[15]",
+   "ref": "SW17",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    204.79999999999998,
+    94.2
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[68].pad[16]",
+   "ref": "SW17",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    193.89999999999998,
+    96.4
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[69].pad[0]",
+   "ref": "SW18",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    208.5,
+    86.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[69].pad[1]",
+   "ref": "SW18",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    222.89999999999998,
+    86.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[69].pad[2]",
+   "ref": "SW18",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    207.2,
+    89.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[69].pad[3]",
+   "ref": "SW18",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    224.2,
+    89.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[69].pad[13]",
+   "ref": "SW18",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    218.5,
+    97.9
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[69].pad[14]",
+   "ref": "SW18",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    207.6,
+    95.7
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[69].pad[15]",
+   "ref": "SW18",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    223.79999999999998,
+    95.7
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[69].pad[16]",
+   "ref": "SW18",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    212.89999999999998,
+    97.9
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[70].pad[0]",
+   "ref": "SW19",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    113.3,
+    102.0
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[70].pad[1]",
+   "ref": "SW19",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    127.7,
+    102.0
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[70].pad[2]",
+   "ref": "SW19",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    112.0,
+    104.6
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[70].pad[3]",
+   "ref": "SW19",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    129.0,
+    104.6
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[70].pad[13]",
+   "ref": "SW19",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    123.3,
+    113.0
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[70].pad[14]",
+   "ref": "SW19",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    112.4,
+    110.8
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[70].pad[15]",
+   "ref": "SW19",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    128.6,
+    110.8
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[70].pad[16]",
+   "ref": "SW19",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    117.7,
+    113.0
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[71].pad[0]",
+   "ref": "SW20",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    132.3,
+    99.7
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[71].pad[1]",
+   "ref": "SW20",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    146.7,
+    99.7
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[71].pad[2]",
+   "ref": "SW20",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    131.0,
+    102.3
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[71].pad[3]",
+   "ref": "SW20",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    148.0,
+    102.3
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[71].pad[13]",
+   "ref": "SW20",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    142.3,
+    110.7
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[71].pad[14]",
+   "ref": "SW20",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    131.4,
+    108.5
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[71].pad[15]",
+   "ref": "SW20",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    147.6,
+    108.5
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[71].pad[16]",
+   "ref": "SW20",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    136.7,
+    110.7
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[72].pad[0]",
+   "ref": "SW21",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    151.4,
+    98.30000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[72].pad[1]",
+   "ref": "SW21",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    165.79999999999998,
+    98.30000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[72].pad[2]",
+   "ref": "SW21",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    150.1,
+    100.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[72].pad[3]",
+   "ref": "SW21",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    167.1,
+    100.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[72].pad[13]",
+   "ref": "SW21",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    161.4,
+    109.30000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[72].pad[14]",
+   "ref": "SW21",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    150.5,
+    107.10000000000001
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[72].pad[15]",
+   "ref": "SW21",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    166.7,
+    107.10000000000001
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[72].pad[16]",
+   "ref": "SW21",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    155.79999999999998,
+    109.30000000000001
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[73].pad[0]",
+   "ref": "SW22",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    170.4,
+    99.7
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[73].pad[1]",
+   "ref": "SW22",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    184.79999999999998,
+    99.7
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[73].pad[2]",
+   "ref": "SW22",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    169.1,
+    102.3
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[73].pad[3]",
+   "ref": "SW22",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    186.1,
+    102.3
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[73].pad[13]",
+   "ref": "SW22",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    180.4,
+    110.7
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[73].pad[14]",
+   "ref": "SW22",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    169.5,
+    108.5
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[73].pad[15]",
+   "ref": "SW22",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    185.7,
+    108.5
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[73].pad[16]",
+   "ref": "SW22",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    174.79999999999998,
+    110.7
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[74].pad[0]",
+   "ref": "SW23",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    189.5,
+    104.4
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[74].pad[1]",
+   "ref": "SW23",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    203.89999999999998,
+    104.4
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[74].pad[2]",
+   "ref": "SW23",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    188.2,
+    107.0
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[74].pad[3]",
+   "ref": "SW23",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    205.2,
+    107.0
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[74].pad[13]",
+   "ref": "SW23",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    199.5,
+    115.4
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[74].pad[14]",
+   "ref": "SW23",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    188.6,
+    113.2
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[74].pad[15]",
+   "ref": "SW23",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    204.79999999999998,
+    113.2
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[74].pad[16]",
+   "ref": "SW23",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    193.89999999999998,
+    115.4
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[75].pad[0]",
+   "ref": "SW24",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    208.55,
+    105.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[75].pad[1]",
+   "ref": "SW24",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    222.95,
+    105.9
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[75].pad[2]",
+   "ref": "SW24",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    207.25,
+    108.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[75].pad[3]",
+   "ref": "SW24",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    224.25,
+    108.5
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[75].pad[13]",
+   "ref": "SW24",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    218.55,
+    116.9
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[75].pad[14]",
+   "ref": "SW24",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    207.65,
+    114.7
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[75].pad[15]",
+   "ref": "SW24",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    223.85,
+    114.7
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[75].pad[16]",
+   "ref": "SW24",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    212.95,
+    116.9
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[76].pad[0]",
+   "ref": "SW26",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+   "side": "F",
+   "xy": [
+    106.77672955930063,
+    121.28461709275204
+   ],
+   "angle": 300,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[76].pad[1]",
+   "ref": "SW26",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+   "side": "B",
+   "xy": [
+    113.97672955930062,
+    133.75538290724793
+   ],
+   "angle": 300,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[76].pad[2]",
+   "ref": "SW26",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+   "side": "B",
+   "xy": [
+    103.87506350946109,
+    121.45878406783227
+   ],
+   "angle": 300,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[76].pad[3]",
+   "ref": "SW26",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+   "side": "F",
+   "xy": [
+    112.37506350946109,
+    136.18121593216773
+   ],
+   "angle": 300,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[76].pad[13]",
+   "ref": "SW26",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+   "side": "B",
+   "xy": [
+    102.25045011767182,
+    135.4448711305964
+   ],
+   "angle": 120,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[76].pad[14]",
+   "ref": "SW26",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+   "side": "B",
+   "xy": [
+    98.70570600599757,
+    124.90519422934604
+   ],
+   "angle": 120,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[76].pad[15]",
+   "ref": "SW26",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+   "side": "F",
+   "xy": [
+    106.80570600599756,
+    138.93480577065395
+   ],
+   "angle": 120,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[76].pad[16]",
+   "ref": "SW26",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+   "side": "F",
+   "xy": [
+    99.4504501176718,
+    130.59512886940357
+   ],
+   "angle": 120,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[77].pad[0]",
+   "ref": "SW27",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    119.60535692069585,
+    123.3572754106639
+   ],
+   "angle": 15,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[77].pad[1]",
+   "ref": "SW27",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    133.51468881925842,
+    119.63028116118761
+   ],
+   "angle": 15,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[77].pad[2]",
+   "ref": "SW27",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    119.02258286378662,
+    126.20514731764875
+   ],
+   "angle": 15,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[77].pad[3]",
+   "ref": "SW27",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    135.44332191070077,
+    121.80522355090591
+   ],
+   "angle": 15,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[77].pad[13]",
+   "ref": "SW27",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    132.11162467971425,
+    131.39426904881844
+   ],
+   "angle": 195,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[77].pad[14]",
+   "ref": "SW27",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    121.01363127393786,
+    132.09035982259996
+   ],
+   "angle": 195,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[77].pad[15]",
+   "ref": "SW27",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    136.66162965982076,
+    127.89749129193913
+   ],
+   "angle": 195,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[77].pad[16]",
+   "ref": "SW27",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    126.70244005249548,
+    132.84365570139255
+   ],
+   "angle": 195,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[78].pad[0]",
+   "ref": "SW28",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    141.8,
+    118.65
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[78].pad[1]",
+   "ref": "SW28",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    156.2,
+    118.65
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[78].pad[2]",
+   "ref": "SW28",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    140.5,
+    121.25
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[78].pad[3]",
+   "ref": "SW28",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    157.5,
+    121.25
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[78].pad[13]",
+   "ref": "SW28",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    151.8,
+    129.65
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[78].pad[14]",
+   "ref": "SW28",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    140.9,
+    127.45
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[78].pad[15]",
+   "ref": "SW28",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    157.1,
+    127.45
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[78].pad[16]",
+   "ref": "SW28",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    146.2,
+    129.65
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[79].pad[0]",
+   "ref": "SW29",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    160.9,
+    118.65
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[79].pad[1]",
+   "ref": "SW29",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    175.29999999999998,
+    118.65
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[79].pad[2]",
+   "ref": "SW29",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    159.6,
+    121.25
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[79].pad[3]",
+   "ref": "SW29",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    176.6,
+    121.25
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[79].pad[13]",
+   "ref": "SW29",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    170.9,
+    129.65
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[79].pad[14]",
+   "ref": "SW29",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    160.0,
+    127.45
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[79].pad[15]",
+   "ref": "SW29",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    176.2,
+    127.45
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[79].pad[16]",
+   "ref": "SW29",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    165.29999999999998,
+    129.65
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[80].pad[0]",
+   "ref": "SW30",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    180.0,
+    122.80000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[80].pad[1]",
+   "ref": "SW30",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    194.39999999999998,
+    122.80000000000001
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[80].pad[2]",
+   "ref": "SW30",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    178.7,
+    125.4
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "F:module[80].pad[3]",
+   "ref": "SW30",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    195.7,
+    125.4
+   ],
+   "angle": 0,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "shape": "custom"
+  },
+  {
+   "id": "B:module[80].pad[13]",
+   "ref": "SW30",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    190.0,
+    133.8
+   ],
+   "angle": 180,
+   "size": [
+    1.9,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "B:module[80].pad[14]",
+   "ref": "SW30",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "B",
+   "xy": [
+    179.1,
+    131.6
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[80].pad[15]",
+   "ref": "SW30",
+   "number": "1",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    195.29999999999998,
+    131.6
+   ],
+   "angle": 180,
+   "size": [
+    2,
+    2
+   ],
+   "shape": "rect"
+  },
+  {
+   "id": "F:module[80].pad[16]",
+   "ref": "SW30",
+   "number": "2",
+   "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+   "side": "F",
+   "xy": [
+    184.39999999999998,
+    133.8
+   ],
+   "angle": 180,
+   "size": [
+    1.8,
+    2
+   ],
+   "shape": "rect"
+  }
+ ],
+ "mounts": [
+  [
+   205.8,
+   100.0
+  ],
+  [
+   129.6,
+   97.6
+  ],
+  [
+   129.6,
+   59.6
+  ],
+  [
+   105.0,
+   114.8
+  ],
+  [
+   205.8,
+   61.8
+  ]
+ ],
+ "joint_dims": [
+  [
+   4,
+   4,
+   0
+  ],
+  [
+   4,
+   4,
+   0
+  ],
+  [
+   1.397,
+   1.397,
+   0
+  ],
+  [
+   1.397,
+   1.397,
+   0
+  ],
+  [
+   1.397,
+   1.397,
+   0
+  ],
+  [
+   1.397,
+   1.397,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   300
+  ],
+  [
+   1.8,
+   1.5,
+   300
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   2,
+   2,
+   270
+  ],
+  [
+   2,
+   2,
+   270
+  ],
+  [
+   1.397,
+   1.397,
+   0
+  ],
+  [
+   1.397,
+   1.397,
+   0
+  ],
+  [
+   1.397,
+   1.397,
+   0
+  ],
+  [
+   1.397,
+   1.397,
+   0
+  ],
+  [
+   1.397,
+   1.397,
+   270
+  ],
+  [
+   1.397,
+   1.397,
+   270
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   1.8,
+   1.5,
+   0
+  ],
+  [
+   2,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   0
+  ],
+  [
+   3.2,
+   2,
+   0
+  ],
+  [
+   3.2,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   270
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.7,
+   2.5,
+   90
+  ],
+  [
+   1.7,
+   2.5,
+   90
+  ],
+  [
+   1.7,
+   2.5,
+   90
+  ],
+  [
+   1.7,
+   2.5,
+   90
+  ],
+  [
+   1.7,
+   2.5,
+   90
+  ],
+  [
+   1.7,
+   2.5,
+   90
+  ],
+  [
+   1.7,
+   2.5,
+   90
+  ],
+  [
+   1.7,
+   2.5,
+   90
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   180
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ],
+  [
+   1.524,
+   1.524,
+   0
+  ]
+ ],
+ "joint_xy": [
+  [
+   107.0,
+   93.5
+  ],
+  [
+   91.5,
+   93.5
+  ],
+  [
+   104.32000000000001,
+   74.6
+  ],
+  [
+   101.78,
+   74.6
+  ],
+  [
+   99.24000000000001,
+   74.6
+  ],
+  [
+   96.7,
+   74.6
+  ],
+  [
+   163.7,
+   115.8
+  ],
+  [
+   160.3,
+   115.8
+  ],
+  [
+   144.6,
+   115.8
+  ],
+  [
+   141.20000000000002,
+   115.8
+  ],
+  [
+   125.60000000000001,
+   118.0
+  ],
+  [
+   122.2,
+   118.0
+  ],
+  [
+   110.64999999999999,
+   120.77224318643354
+  ],
+  [
+   108.95,
+   117.82775681356645
+  ],
+  [
+   108.7,
+   97.0
+  ],
+  [
+   105.3,
+   97.0
+  ],
+  [
+   223.6,
+   103.1
+  ],
+  [
+   220.20000000000002,
+   103.1
+  ],
+  [
+   192.29999999999998,
+   101.5
+  ],
+  [
+   188.9,
+   101.5
+  ],
+  [
+   173.2,
+   96.8
+  ],
+  [
+   169.8,
+   96.8
+  ],
+  [
+   154.2,
+   95.4
+  ],
+  [
+   150.8,
+   95.4
+  ],
+  [
+   137.0,
+   96.8
+  ],
+  [
+   133.60000000000002,
+   96.8
+  ],
+  [
+   116.10000000000001,
+   99.1
+  ],
+  [
+   112.7,
+   99.1
+  ],
+  [
+   223.5,
+   99.9
+  ],
+  [
+   220.10000000000002,
+   99.9
+  ],
+  [
+   192.29999999999998,
+   98.3
+  ],
+  [
+   188.9,
+   98.3
+  ],
+  [
+   173.2,
+   93.6
+  ],
+  [
+   169.8,
+   93.6
+  ],
+  [
+   154.2,
+   92.3
+  ],
+  [
+   150.8,
+   92.3
+  ],
+  [
+   136.0,
+   93.8
+  ],
+  [
+   132.60000000000002,
+   93.8
+  ],
+  [
+   116.10000000000001,
+   96.0
+  ],
+  [
+   112.7,
+   96.0
+  ],
+  [
+   223.5,
+   64.9
+  ],
+  [
+   220.10000000000002,
+   64.9
+  ],
+  [
+   192.29999999999998,
+   63.3
+  ],
+  [
+   188.9,
+   63.3
+  ],
+  [
+   173.2,
+   58.7
+  ],
+  [
+   169.8,
+   58.7
+  ],
+  [
+   154.29999999999998,
+   57.4
+  ],
+  [
+   150.9,
+   57.4
+  ],
+  [
+   137.0,
+   58.7
+  ],
+  [
+   133.60000000000002,
+   58.7
+  ],
+  [
+   116.10000000000001,
+   61.1
+  ],
+  [
+   112.7,
+   61.1
+  ],
+  [
+   223.5,
+   61.8
+  ],
+  [
+   220.10000000000002,
+   61.8
+  ],
+  [
+   192.29999999999998,
+   60.4
+  ],
+  [
+   188.9,
+   60.4
+  ],
+  [
+   173.2,
+   55.6
+  ],
+  [
+   169.8,
+   55.6
+  ],
+  [
+   154.2,
+   54.2
+  ],
+  [
+   150.8,
+   54.2
+  ],
+  [
+   136.0,
+   55.7
+  ],
+  [
+   132.60000000000002,
+   55.7
+  ],
+  [
+   116.10000000000001,
+   58.0
+  ],
+  [
+   112.7,
+   58.0
+  ],
+  [
+   90.0,
+   80.75
+  ],
+  [
+   90.0,
+   74.25
+  ],
+  [
+   100.579272,
+   80.311965
+  ],
+  [
+   95.49927199999999,
+   80.311965
+  ],
+  [
+   100.579272,
+   78.061965
+  ],
+  [
+   95.49927199999999,
+   78.061965
+  ],
+  [
+   102.7,
+   78.1
+  ],
+  [
+   102.7,
+   80.3
+  ],
+  [
+   182.6,
+   119.4
+  ],
+  [
+   179.20000000000002,
+   119.4
+  ],
+  [
+   107.0,
+   107.0
+  ],
+  [
+   107.0,
+   102.0
+  ],
+  [
+   100.0,
+   110.1
+  ],
+  [
+   100.0,
+   98.9
+  ],
+  [
+   92.5,
+   107.0
+  ],
+  [
+   92.5,
+   104.5
+  ],
+  [
+   92.5,
+   102.0
+  ],
+  [
+   107.9,
+   81.1
+  ],
+  [
+   107.9,
+   78.6
+  ],
+  [
+   107.9,
+   76.0
+  ],
+  [
+   98.3,
+   89.5
+  ],
+  [
+   99.8,
+   85.30000000000001
+  ],
+  [
+   91.3,
+   89.5
+  ],
+  [
+   94.3,
+   89.5
+  ],
+  [
+   91.3,
+   83.55000000000001
+  ],
+  [
+   94.3,
+   83.55000000000001
+  ],
+  [
+   98.3,
+   83.55000000000001
+  ],
+  [
+   99.8,
+   87.75
+  ],
+  [
+   93.478815,
+   47.505745
+  ],
+  [
+   108.718815,
+   65.285745
+  ],
+  [
+   93.478815,
+   57.665745
+  ],
+  [
+   108.718815,
+   55.125745
+  ],
+  [
+   108.718815,
+   50.045745
+  ],
+  [
+   93.478815,
+   67.825745
+  ],
+  [
+   108.718815,
+   47.505745
+  ],
+  [
+   108.718815,
+   42.425745
+  ],
+  [
+   93.478815,
+   62.745745
+  ],
+  [
+   108.718815,
+   70.365745
+  ],
+  [
+   93.478815,
+   55.125745
+  ],
+  [
+   93.478815,
+   44.965745
+  ],
+  [
+   93.478815,
+   50.045745
+  ],
+  [
+   93.478815,
+   52.585745
+  ],
+  [
+   93.478815,
+   65.285745
+  ],
+  [
+   93.478815,
+   60.205745
+  ],
+  [
+   108.718815,
+   62.745745
+  ],
+  [
+   108.718815,
+   60.205745
+  ],
+  [
+   93.478815,
+   70.365745
+  ],
+  [
+   108.718815,
+   67.825745
+  ],
+  [
+   108.718815,
+   44.965745
+  ],
+  [
+   93.478815,
+   42.425745
+  ],
+  [
+   108.718815,
+   57.665745
+  ],
+  [
+   108.718815,
+   52.585745
+  ],
+  [
+   92.18,
+   41.230000000000004
+  ],
+  [
+   92.18,
+   43.769999999999996
+  ],
+  [
+   92.18,
+   46.31
+  ],
+  [
+   92.18,
+   48.85
+  ],
+  [
+   92.18,
+   51.39
+  ],
+  [
+   92.18,
+   53.93
+  ],
+  [
+   92.18,
+   56.47
+  ],
+  [
+   92.18,
+   59.01
+  ],
+  [
+   92.18,
+   61.55
+  ],
+  [
+   92.18,
+   64.09
+  ],
+  [
+   92.18,
+   66.63
+  ],
+  [
+   92.18,
+   69.17
+  ],
+  [
+   107.42,
+   69.17
+  ],
+  [
+   107.42,
+   66.63
+  ],
+  [
+   107.42,
+   64.09
+  ],
+  [
+   107.42,
+   61.55
+  ],
+  [
+   107.42,
+   59.01
+  ],
+  [
+   107.42,
+   56.47
+  ],
+  [
+   107.42,
+   53.93
+  ],
+  [
+   107.42,
+   51.39
+  ],
+  [
+   107.42,
+   48.85
+  ],
+  [
+   107.42,
+   46.31
+  ],
+  [
+   107.42,
+   43.769999999999996
+  ],
+  [
+   107.42,
+   41.230000000000004
+  ]
+ ]
+}

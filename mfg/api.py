@@ -56,10 +56,8 @@ class Guard:
             ):
                 return await Response(status_code=413)(scope, receive, send)
 
-        if (
-            scope["path"].startswith("/api/")
-            and not scope["path"].startswith("/api/r9/")
-            and scope["method"] != "GET"
+        if scope["path"].startswith("/api/") and not scope["path"].startswith(
+            "/api/r9/"
         ):
             from starlette.requests import Request
 

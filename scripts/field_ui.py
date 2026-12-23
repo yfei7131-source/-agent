@@ -77,6 +77,27 @@ def browser_run(home, folder):
                 expect(page.get_by_test_id("r6-marker")).to_be_visible()
                 expect(page.get_by_test_id("r6-location")).to_contain_text("segment")
                 expect(page.locator(".r7-action")).to_contain_text("间距")
+                page.get_by_text("三维定位 · 板面投影", exact=True).click()
+                expect(page.get_by_test_id("space-focus")).to_be_visible()
+                point = page.get_by_test_id("space-point").first
+                point.dispatch_event("click")
+                expect(page.get_by_test_id("space-focus")).to_have_attribute(
+                    "data-id", point.get_attribute("data-id")
+                )
+                expect(page.get_by_test_id("r6-marker")).to_have_attribute(
+                    "transform",
+                    "translate("
+                    + point.get_attribute("data-xy").replace(", ", " ")
+                    + ")",
+                )
+                page.locator(".r6-check").filter(has_text="异网铜距").click()
+                expect(page.get_by_test_id("space-focus")).to_have_attribute(
+                    "data-xy",
+                    page.get_by_test_id("r6-marker")
+                    .get_attribute("transform")[10:-1]
+                    .replace(" ", ", "),
+                )
+                page.get_by_text("三维定位 · 板面投影", exact=True).click()
                 if k == "Sofle":
                     expect(page.locator(".r6")).to_contain_text("铜段 +1 / −7")
                 page.get_by_label("人工复核备注").fill("待补板厂公差")
@@ -101,7 +122,7 @@ def browser_run(home, folder):
                         "width": width,
                         "inspections": 32,
                         "tracks": n,
-                        "position": "segment pair",
+                        "position": "segment pair, 2D/3D linked ID and XY",
                         "note": "persisted, no approval",
                         "download_bytes": sizes,
                         "seconds": time.monotonic() - t,

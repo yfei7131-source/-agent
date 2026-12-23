@@ -950,9 +950,19 @@ function Workbench({
 }
 async function init() {
   if (localStorage.dark === "1") document.body.classList.add("dark");
-  const cfg=await fetch("/api/r9/settings",{headers:{"X-MFG":"local"}});
-  if(location.hash==="#models" || (cfg.ok && (await cfg.json()).mode==="cloud")){
-    createRoot(document.getElementById("root")!).render(<div style={{padding:"5vw",height:"100vh",overflow:"auto"}}><h1>本机设置</h1><Models /></div>);
+  const cfg = await fetch("/api/r9/settings", {
+    headers: { "X-MFG": "local" },
+  });
+  if (
+    location.hash === "#models" ||
+    (cfg.ok && (await cfg.json()).mode === "cloud")
+  ) {
+    createRoot(document.getElementById("root")!).render(
+      <div style={{ padding: "5vw", height: "100vh", overflow: "auto" }}>
+        <h1>本机设置</h1>
+        <Models />
+      </div>,
+    );
     return;
   }
   let info = await api("projects");

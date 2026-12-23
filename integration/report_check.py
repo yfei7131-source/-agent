@@ -26,7 +26,12 @@ def read(data, kind):
     if kind == "docx":
         doc = Document(BytesIO(data))
         return [
-            dict(item.split(" ", 1) for item in p.text.split("  |  "))
+            dict(
+                ("板坐标 mm", item[len("板坐标 mm ") :])
+                if item.startswith("板坐标 mm ")
+                else item.split(" ", 1)
+                for item in p.text.split("  |  ")
+            )
             for p in doc.paragraphs
             if p.text.startswith("id ")
         ]
@@ -68,6 +73,19 @@ def verify_reports(result, files):
                 assert math.isclose(
                     float(raw), src["value"], rel_tol=1e-12, abs_tol=1e-12
                 )
+            if src.get("xy") is not None:
+                assert json.loads(dst["板坐标 mm"]) == src["xy"]
+            if result.get("plan") and dst is records[0]:
+                assert json.loads(dst["指令绑定"]) == result["plan"].get("bindings", [])
+                assert json.loads(dst["否定范围"]) == result["plan"].get("excluded", [])
+            expected_checks = [
+                v
+                for v in result.get("extras", {}).get("process", {}).get("checked", [])
+                if v["metric"] == src["rule"]
+                or (dst is records[0] and v["metric"] in ("foil_mm", "purity_pct"))
+            ]
+            if expected_checks:
+                assert json.loads(dst["求解"]) == expected_checks
             assert (None if link == "—" else json.loads(link)) == src.get("citation")
         stats[kind] = len(records)
     return stats

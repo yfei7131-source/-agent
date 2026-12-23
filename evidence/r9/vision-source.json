@@ -1,0 +1,30 @@
+{
+ "revision": "1d49f1a70c0c1ea52f82fd46ea44b388183aa16c",
+ "license": "Apache-2.0",
+ "author": "Qwen",
+ "url": "https://modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/master/",
+ "spec": {
+  "Qwen3VL-2B-Instruct-Q4_K_M.gguf": [
+   1107409952,
+   "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"
+  ],
+  "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf": [
+   445053216,
+   "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
+  ]
+ },
+ "context": 2048,
+ "threads": 4,
+ "limit_GiB": 3,
+ "peak_estimate_GiB": 2.6,
+ "KV_budget_MiB": 256,
+ "sample": [
+  1048576,
+  1.11
+ ],
+ "redistributed": false,
+ "downloaded": {
+  "Qwen3VL-2B-Instruct-Q4_K_M.gguf": 429.063,
+  "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf": 161.344
+ }
+}

@@ -37,7 +37,15 @@ def test_settings(mode, monkeypatch):
             ).status_code
             == 403
         )
-        assert c.post(url, json=d, headers=h).is_success
+        selected = c.post(url, json=d, headers=h)
+        assert selected.is_success
+        assert (
+            c.post(
+                url, json={"op": "replace", "credential": "stale-dummy"}, headers=h
+            ).status_code
+            == 403
+        )
+        h = {"x-session": selected.json()["nonce"]}
         for v in ["dummy-one", "dummy-two"]:
             a = c.post(url, json={"op": "replace", "credential": v}, headers=h)
             assert v not in a.text and a.json()["configured"]
@@ -71,7 +79,9 @@ def test_settings(mode, monkeypatch):
             url, json={"op": "replace", "credential": "dummy-three"}, headers=h
         ).is_success
         d.update(model=MODELS["deepseek"], workspace="")
-        assert not c.post(url, json=d, headers=h).json()["configured"]
+        switched = c.post(url, json=d, headers=h).json()
+        assert not switched["configured"]
+        h = {"x-session": switched["nonce"]}
         for bad in ["other", "alias", "deepseek-chat", "external", "plugin"]:
             assert c.post(url, json={**d, "model": bad}, headers=h).status_code == 400
         c.cookies.clear()

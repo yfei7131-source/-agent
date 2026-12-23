@@ -86,7 +86,10 @@ class Local:
             return None
         from integration.identity import verify
 
-        verify(os.environ.get("MFG_BASE_URL", ""))
+        try:
+            verify(os.environ.get("MFG_BASE_URL", ""))
+        except ValueError:
+            return None
         return cls(
             os.environ.get("MFG_BASE_URL", "").rstrip("/"),
             os.environ.get("MFG_MODEL", ""),
