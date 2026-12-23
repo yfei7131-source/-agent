@@ -1,0 +1,65 @@
+{
+ "commands": [
+  {
+   "tag": "native",
+   "exit": 0,
+   "seconds": 2.166,
+   "rss": 54358016
+  },
+  {
+   "tag": "eda",
+   "exit": 0,
+   "seconds": 2.273,
+   "rss": 94085120
+  },
+  {
+   "tag": "eye",
+   "exit": 0,
+   "seconds": 1.733,
+   "rss": 102502400
+  },
+  {
+   "tag": "search",
+   "exit": 0,
+   "seconds": 5.077,
+   "rss": 74715136
+  },
+  {
+   "tag": "qualification",
+   "exit": 0,
+   "seconds": 2.494,
+   "rss": 103927808
+  },
+  {
+   "tag": "study",
+   "exit": 0,
+   "seconds": 2.381,
+   "rss": 101744640
+  },
+  {
+   "tag": "carrier",
+   "exit": 0,
+   "seconds": 5.632,
+   "rss": 305725440
+  },
+  {
+   "tag": "paste",
+   "exit": 0,
+   "seconds": 0.654,
+   "rss": 53637120
+  },
+  {
+   "tag": "internal",
+   "exit": 0,
+   "seconds": 0.222,
+   "rss": 31973376
+  },
+  {
+   "tag": "replay",
+   "exit": 0,
+   "seconds": 0.114,
+   "rss": 8609792
+  }
+ ],
+ "snapshot_unchanged": true
+}

@@ -1,8 +1,8 @@
-# Ω-Agent Manufacturing · R9-R1
+# Ω-Agent Manufacturing · R10-R1
 
-**PARTIAL / HOLD** · 本地工程复核，禁止制造放行。[运行与复验](docs/R9_RUN.md) · [14 项实测与缺证](docs/R9_RESULTS.md) · [模型和费用边界](docs/R9_MODELS.md) · [真板设计候选](samples/r9/design/) · [执行记录](evidence/r9/)
+**PARTIAL / HOLD** · 禁止生产部署、加工和制造放行。[运行与复验](docs/R10_RUN.md) · [12 项对照与阻塞](docs/R10_RESULTS.md) · [真板设计候选](samples/r10/design/) · [实测记录](evidence/r10/)
 
-Windows 运行 install.cmd 和 start.cmd，Linux 运行 sh install.sh 和 sh start.sh。[工作台](http://127.0.0.1:8765/) 支持原板指令、问题定位、改版和四种报告。[设置](http://127.0.0.1:8765/#models) 用于显式切换与合成探针。本版默认离线，旧文档中的任意模型环境地址不再生效。在线生成因缺可核验零费保障受阻。
+Windows 使用 install.cmd 和 start.cmd，Linux 使用 sh install.sh 和 sh start.sh。[工作台](http://127.0.0.1:8765/) 默认本地。[设置](http://127.0.0.1:8765/#models) 提供凭据撤销、显式路由、限额和费用查询。两家官方生成条件未满足，真实请求 0，轮次封存后禁止新增调用。R1 取代旧版费用前置，授权不得继承。
 
 ---
 

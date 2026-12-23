@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-23T20:37:38+0800",
+ "tested": "17d6f43b7b1d66369b140f21afbfe42a59421e2f",
+ "gate": "HOLD",
+ "central": "PENDING",
+ "production": false,
+ "win_install": [
+  {
+   "task": "install.cmd offline",
+   "exit": 0,
+   "seconds": 13.625
+  },
+  {
+   "task": "start.cmd, GET / and /api/projects then stop owned process",
+   "http": [
+    200,
+    200
+   ],
+   "success": true,
+   "seconds": 9.875
+  },
+  {
+   "task": "r7-check.cmd without external data or models",
+   "exit": 0,
+   "seconds": 164.391
+  }
+ ],
+ "linux_boot": [
+  "installed 46",
+  "start.sh fresh UI/API 200/200 free 2.29",
+  "offline 172",
+  "field 211"
+ ],
+ "lockfiles": [
+  "requirements.lock",
+  "web/package-lock.json",
+  "scripts/cad9.lock",
+  "scripts/vision9.lock"
+ ],
+ "regression": {
+  "history": [
+   77,
+   32,
+   18,
+   75,
+   18,
+   124,
+   155,
+   158
+  ],
+  "increment": 170,
+  "names_equal": true,
+  "skipped": 0
+ },
+ "unsupported": [
+  "independent blind set",
+  "human release and verified citation",
+  "full revisions and corrected physical kit",
+  "account hard limits and actual calls",
+  "measurement traces and envelopes",
+  "real annotated visual data"
+ ],
+ "failures": [
+  "60 official challenge rows and a strict limit interpreted as target",
+  "Missing fee controller, then isolated transactions verified",
+  "26/33 new boundary tests initially failed, all fixed",
+  "Assumed equal paste counts contradicted by original source, 68/66 rectangles and 58/58 custom",
+  "Unquantized primitive and anchor join produced split polygons. Exact source grid restored contact.",
+  "Semantic negative case clarified in both prompts. Discarded second prompt.",
+  "Whole-page raw visual false alarms 3/3, failed IoU 1/6. Unit filter rejects nonquantities, manual review required."
+ ],
+ "resources": "Seconds and sampled tree RSS per command. Historical regressions keep original granularity. Missing costs and exits N/A. No external model fees."
+}

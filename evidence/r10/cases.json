@@ -1,0 +1,862 @@
+[
+ {
+  "text": "残氧目标100ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 100.0,
+     "unit": "ppm",
+     "role": "target",
+     "source": "instruction[0]",
+     "negated": false,
+     "strict": false
+    }
+   ],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 10,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 100.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 100.0,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "TARGET",
+     "reason": "request checked; not production settings",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -300.0,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 100.0,
+       "unit": "ppm",
+       "role": "target",
+       "source": "instruction[0]",
+       "negated": false,
+       "strict": false
+      }
+     ],
+     "resolution": 1,
+     "feasible": [
+      1.0,
+      349.0
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": true,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧目标800ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 800.0,
+     "unit": "ppm",
+     "role": "target",
+     "source": "instruction[0]",
+     "negated": false,
+     "strict": false
+    }
+   ],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 10,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 800.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": null,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "INFEASIBLE",
+     "reason": "hard request outside safe band",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": null,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 800.0,
+       "unit": "ppm",
+       "role": "target",
+       "source": "instruction[0]",
+       "negated": false,
+       "strict": false
+      }
+     ],
+     "resolution": 1,
+     "feasible": [
+      1.0,
+      349.0
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧小于100ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 100.0,
+     "unit": "ppm",
+     "role": "upper",
+     "source": "instruction[0]",
+     "negated": false,
+     "strict": true
+    }
+   ],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 10,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 100.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 98.0,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "LIMIT",
+     "reason": "request checked; not production settings",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -302.0,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 100.0,
+       "unit": "ppm",
+       "role": "upper",
+       "source": "instruction[0]",
+       "negated": false,
+       "strict": true
+      }
+     ],
+     "resolution": 1,
+     "feasible": [
+      1.0,
+      98.0
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": true,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧至多100ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 100.0,
+     "unit": "ppm",
+     "role": "upper",
+     "source": "instruction[0]",
+     "negated": false,
+     "strict": false
+    }
+   ],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 10,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 100.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 99.0,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "LIMIT",
+     "reason": "request checked; not production settings",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -301.0,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 100.0,
+       "unit": "ppm",
+       "role": "upper",
+       "source": "instruction[0]",
+       "negated": false,
+       "strict": false
+      }
+     ],
+     "resolution": 1,
+     "feasible": [
+      1.0,
+      99.0
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": true,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧至少100ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 100.0,
+     "unit": "ppm",
+     "role": "lower",
+     "source": "instruction[0]",
+     "negated": false,
+     "strict": false
+    }
+   ],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 10,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 100.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 349.0,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "LIMIT",
+     "reason": "request checked; not production settings",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -51.0,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 100.0,
+       "unit": "ppm",
+       "role": "lower",
+       "source": "instruction[0]",
+       "negated": false,
+       "strict": false
+      }
+     ],
+     "resolution": 1,
+     "feasible": [
+      101.0,
+      349.0
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": true,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧实测400ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 400.0,
+     "unit": "ppm",
+     "role": "observation",
+     "source": "instruction[0]",
+     "negated": false,
+     "strict": false
+    }
+   ],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 10,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 400.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": null,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "OBSERVED",
+     "reason": "unverified observation; trace unchanged",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": null,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 400.0,
+       "unit": "ppm",
+       "role": "observation",
+       "source": "instruction[0]",
+       "negated": false,
+       "strict": false
+      }
+     ],
+     "resolution": 1,
+     "feasible": [
+      1.0,
+      349.0
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧至少100ppm，至多90ppm",
+  "plan": {
+   "action": "clarify",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 100.0,
+     "unit": "ppm",
+     "role": "lower",
+     "source": "instruction[0]",
+     "negated": false,
+     "strict": false
+    },
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 90.0,
+     "unit": "ppm",
+     "role": "upper",
+     "source": "instruction[1]",
+     "negated": false,
+     "strict": false
+    }
+   ],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 10,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    },
+    {
+     "index": 1,
+     "start": 11,
+     "end": 18,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 100.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [
+    "quantity"
+   ],
+   "questions": [
+    "请标明数值对应的唯一指标和单位"
+   ],
+   "requires": {},
+   "release": false
+  },
+  "synthetic": null
+ },
+ {
+  "text": "不用查走线，仅查钢网",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "aperture"
+   ],
+   "bindings": [],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 5,
+     "negated": true,
+     "goals": [
+      "gap"
+     ]
+    },
+    {
+     "index": 2,
+     "start": 6,
+     "end": 10,
+     "negated": false,
+     "goals": [
+      "aperture"
+     ]
+    }
+   ],
+   "excluded": [
+    "gap"
+   ],
+   "params": {},
+   "units": {},
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "ratio",
+     "unit": "1",
+     "before": 0.6666666666666669,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    },
+    {
+     "metric": "volume",
+     "unit": "mm³",
+     "before": 0.008000000000000002,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    },
+    {
+     "metric": "bridge",
+     "unit": "mm",
+     "before": 0.09999999999999998,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧100",
+  "plan": {
+   "action": "clarify",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [],
+   "spans": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 5,
+     "negated": false,
+     "goals": [
+      "oxygen"
+     ]
+    }
+   ],
+   "excluded": [],
+   "params": {},
+   "units": {},
+   "missing": [
+    "oxygen_unit"
+   ],
+   "questions": [
+    "请给出残氧单位 ppm 或 %"
+   ],
+   "requires": {},
+   "release": false
+  },
+  "synthetic": null
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-23T20:31:02.190758+08:00",
+ "profile": "Windows 11, offline, fresh venv and npm ci using only seeded download caches, loopback",
+ "commands": [
+  {
+   "task": "install.cmd offline",
+   "exit": 0,
+   "seconds": 13.625
+  },
+  {
+   "task": "start.cmd, GET / and /api/projects then stop owned process",
+   "http": [
+    200,
+    200
+   ],
+   "success": true,
+   "seconds": 9.875
+  },
+  {
+   "task": "r7-check.cmd without external data or models",
+   "exit": 0,
+   "seconds": 164.391
+  }
+ ],
+ "seed_seconds": 4.266,
+ "r2": 77,
+ "r45": 32,
+ "r6": 75,
+ "r7": 124,
+ "r8": 155,
+ "r9": 158,
+ "r10": 170,
+ "r3": 18,
+ "extra_gates": 18,
+ "offline_exit": 0,
+ "seconds": 194.188
+}

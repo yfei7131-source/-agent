@@ -1,0 +1,133 @@
+{
+ "round": "R10-R1",
+ "unit": "micro CNY",
+ "live": {
+  "all": {
+   "limit": 20000000,
+   "settled": 0,
+   "pending": 0,
+   "reserved": 0,
+   "available": 0
+  },
+  "deepseek": {
+   "limit": 10000000,
+   "settled": 0,
+   "pending": 0,
+   "reserved": 0,
+   "available": 0
+  },
+  "qwen": {
+   "limit": 10000000,
+   "settled": 0,
+   "pending": 0,
+   "reserved": 0,
+   "available": 0
+  }
+ },
+ "request_count": 0,
+ "account_reconciled": false,
+ "reason": "No explicitly configured live credential or trusted account association, tax and rounding ceiling or independent no-recharge proof. This run never sent a provider request.",
+ "official": {
+  "deepseek": {
+   "state": "BLOCKED",
+   "generate": 0,
+   "stream": 0,
+   "tool_feedback": 0
+  },
+  "qwen": {
+   "state": "BLOCKED",
+   "generate": 0,
+   "stream": 0,
+   "tool_feedback": 0
+  }
+ },
+ "inference_egress": 0,
+ "real_recharge": 0,
+ "simulation_only": [
+  {
+   "platform": "win32",
+   "phase": "create",
+   "isolated": true,
+   "cost": {
+    "all": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 9999999,
+     "reserved": 9999999,
+     "available": 1
+    },
+    "deepseek": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 9999999,
+     "reserved": 9999999,
+     "available": 1
+    },
+    "qwen": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 0,
+     "reserved": 0,
+     "available": 10000000
+    }
+   }
+  },
+  {
+   "platform": "linux",
+   "phase": "continue",
+   "isolated": true,
+   "cost": {
+    "all": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 10000000,
+     "reserved": 10000000,
+     "available": 0
+    },
+    "deepseek": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 9999999,
+     "reserved": 9999999,
+     "available": 1
+    },
+    "qwen": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 1,
+     "reserved": 1,
+     "available": 9999999
+    }
+   }
+  },
+  {
+   "platform": "win32",
+   "phase": "check",
+   "isolated": true,
+   "cost": {
+    "all": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 10000000,
+     "reserved": 10000000,
+     "available": 0
+    },
+    "deepseek": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 9999999,
+     "reserved": 9999999,
+     "available": 0
+    },
+    "qwen": {
+     "limit": 10000000,
+     "settled": 0,
+     "pending": 1,
+     "reserved": 1,
+     "available": 0
+    }
+   }
+  }
+ ],
+ "sealed": true
+}

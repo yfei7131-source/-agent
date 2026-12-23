@@ -1,0 +1,288 @@
+{
+ "simulated": true,
+ "network": false,
+ "initial_fifth_request": "BLOCKED_COST: 4 unresolved upper bounds exhaust headroom for the fifth",
+ "before_virtual_final": {
+  "all": {
+   "limit": 20000000,
+   "settled": 0,
+   "pending": 8392704,
+   "reserved": 8392704,
+   "available": 11607296
+  },
+  "deepseek": {
+   "limit": 10000000,
+   "settled": 0,
+   "pending": 8392704,
+   "reserved": 8392704,
+   "available": 1607296
+  },
+  "qwen": {
+   "limit": 10000000,
+   "settled": 0,
+   "pending": 0,
+   "reserved": 0,
+   "available": 10000000
+  }
+ },
+ "after_virtual_final": {
+  "all": {
+   "limit": 20000000,
+   "settled": 128,
+   "pending": 0,
+   "reserved": 0,
+   "available": 19999872
+  },
+  "deepseek": {
+   "limit": 10000000,
+   "settled": 128,
+   "pending": 0,
+   "reserved": 0,
+   "available": 9999872
+  },
+  "qwen": {
+   "limit": 10000000,
+   "settled": 0,
+   "pending": 0,
+   "reserved": 0,
+   "available": 10000000
+  }
+ },
+ "finals": "isolated mock final notices only, DS 32 and Qwen 4 micro each",
+ "rows": [
+  {
+   "vendor": "deepseek",
+   "op": "generate",
+   "mock": {
+    "state": "SIMULATED",
+    "trace": [
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 1,
+      "step": 0,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "max_micro": 2098176,
+      "request": "421a88223aa0fcb22e24e6f58c3620da92669082e15068379c1bd3d9367ec894"
+     }
+    ],
+    "id": "9fd013ae4da1272b8095"
+   }
+  },
+  {
+   "vendor": "deepseek",
+   "op": "stream",
+   "mock": {
+    "state": "SIMULATED",
+    "trace": [
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 2,
+      "step": 0,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "max_micro": 2098176,
+      "request": "17ca168c0b6a984b9148cd9a73f28f11de7326b88d8657a20df10e9653812bd8"
+     }
+    ],
+    "id": "9fd013ae4da1272b8095"
+   }
+  },
+  {
+   "vendor": "deepseek",
+   "op": "tool",
+   "mock": {
+    "state": "SIMULATED",
+    "trace": [
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 1,
+      "step": 0,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "max_micro": 2098176,
+      "request": "0f747ec1a2eff20af5dee86aac9cfc14e069c9b3ffcf1b906ee4bd76cccdca03"
+     },
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 1,
+      "step": 1,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "max_micro": 2098176,
+      "request": "686a7baad80eb023d38e447e9ea7492cf95d7c362b347c2483f2ef6a18a64ee4"
+     },
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 1,
+      "step": 2,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "max_micro": 2098176,
+      "request": "66cfc49fac5ee3e68a59281c3dbb04380715b21d432be883b39abf5bcd8fb29b"
+     }
+    ],
+    "id": "9fd013ae4da1272b8095"
+   }
+  },
+  {
+   "vendor": "qwen",
+   "op": "generate",
+   "mock": {
+    "state": "SIMULATED",
+    "trace": [
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 1,
+      "step": 0,
+      "provider": "qwen",
+      "model": "qwen-flash-2025-07-28",
+      "max_micro": 1259828,
+      "request": "5999e7c1e23f6ce4b39a8dfb58d28eeae08f4ed6e1ec51a32224bead7f7db4ba"
+     }
+    ],
+    "id": "9fd013ae4da1272b8095"
+   }
+  },
+  {
+   "vendor": "qwen",
+   "op": "stream",
+   "mock": {
+    "state": "SIMULATED",
+    "trace": [
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 2,
+      "step": 0,
+      "provider": "qwen",
+      "model": "qwen-flash-2025-07-28",
+      "max_micro": 1259828,
+      "request": "6c33c4a55170f7ece08a62e3043f729ab6d65600ab9c927029a02d8aae2e850d"
+     }
+    ],
+    "id": "9fd013ae4da1272b8095"
+   }
+  },
+  {
+   "vendor": "qwen",
+   "op": "tool",
+   "mock": {
+    "state": "SIMULATED",
+    "trace": [
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 1,
+      "step": 0,
+      "provider": "qwen",
+      "model": "qwen-flash-2025-07-28",
+      "max_micro": 1259828,
+      "request": "1b76e13c8e7fec83656f40a99e47f69cdb49be3d18637b59916f278eb5806fa5"
+     },
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 1,
+      "step": 1,
+      "provider": "qwen",
+      "model": "qwen-flash-2025-07-28",
+      "max_micro": 1259828,
+      "request": "58d3545f24e602265f9f2b55a3c999def28ef354ef24bbfb279acf5b811f0c12"
+     },
+     {
+      "id": "9fd013ae4da1272b8095",
+      "time": 1798029591,
+      "tokens": [
+       12,
+       1,
+       13
+      ],
+      "frames": 1,
+      "step": 2,
+      "provider": "qwen",
+      "model": "qwen-flash-2025-07-28",
+      "max_micro": 1259828,
+      "request": "bf70ad8cfaa14d5cd8b910095bfd25f712dad8e0ddf9325a9654d9739a7e18d2"
+     }
+    ],
+    "id": "9fd013ae4da1272b8095"
+   }
+  }
+ ],
+ "virtual_account": {
+  "all": {
+   "limit": 20000000,
+   "settled": 308,
+   "pending": 0,
+   "reserved": 0,
+   "available": 19999692
+  },
+  "deepseek": {
+   "limit": 10000000,
+   "settled": 288,
+   "pending": 0,
+   "reserved": 0,
+   "available": 9999712
+  },
+  "qwen": {
+   "limit": 10000000,
+   "settled": 20,
+   "pending": 0,
+   "reserved": 0,
+   "available": 9999980
+  }
+ },
+ "seconds": 0.46008779999101534
+}
