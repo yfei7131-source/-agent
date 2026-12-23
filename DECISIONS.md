@@ -42,3 +42,5 @@ R7 保留 CLI 隔离、原有离线协议和固定 R6 证据。按意图使用�
 
 ## 2026-12-23 · MFG-V02-R8
 冻结范围键 project / board / revision / variant / role / object / rule / policy / condition / unit。原件 SHA256，毫米、度、秒、摄氏度、ppm、N/mm 和原始量纲同时保留。计划器输出 action、goals、params、missing、dependencies，模型仅见类别和工具状态，参数不传。只读库和审核队列分离。原生 CAD、独立重读、合成、人工和实测分列。历史 344 和证据不改。无依据的生产数值、文件拼接和关闭禁止。
+
+依赖字段实际命名 requires。采用规范化多意图计划、可撤回队列、双版摘要绑定和独立几何重读。保留 CLI、原始铺铜差异、微隙、冲突 CAM 与软硬件回退基线。冻结提交 5652b75b4a296e0dd547e9fa194e35edbe119131 后进行首次盲评，未依成绩调整计划器。

@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-23T12:50:21+0800",
+ "platform": "win32",
+ "mode": "offline",
+ "projects": "ephemeral, no private snapshot",
+ "port_released": true,
+ "tests": [
+  {
+   "version": "prior",
+   "width": 1440,
+   "inspections": 32,
+   "tracks": 1703,
+   "position": "segment pair",
+   "note": "persisted, no approval",
+   "download_bytes": {
+    "XLSX": 19367,
+    "DOCX": 40034,
+    "CSV": 20506,
+    "MD": 34253
+   },
+   "seconds": 8.610000000000582
+  },
+  {
+   "version": "Sofle",
+   "width": 390,
+   "inspections": 32,
+   "tracks": 1697,
+   "position": "segment pair",
+   "note": "persisted, no approval",
+   "download_bytes": {
+    "XLSX": 19602,
+    "DOCX": 40230,
+    "CSV": 20506,
+    "MD": 34925
+   },
+   "seconds": 8.656000000002678
+  }
+ ]
+}

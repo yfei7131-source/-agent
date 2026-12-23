@@ -1,0 +1,477 @@
+{
+ "boards": [
+  {
+   "name": "Sofle",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "blob": "98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+   "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "KB2040",
+   "source": "https://api.github.com/repos/adafruit/Adafruit-KB2040-PCB/git/blobs/36d88318fe59772bd38074545f19757248a9c8ad",
+   "version": "b4160dcf4385ef2cc30e9652489328321720ee4b",
+   "blob": "36d88318fe59772bd38074545f19757248a9c8ad",
+   "sha256": "6fef1dc137e3ef2e2870be4618694b680f8ff729eb24d1f40409ea2decb6d083",
+   "license": "CC BY-SA 3.0",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "prior",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/9fbe27f9bc36dc82f53c2bf99213a71c1b8f86a0",
+   "version": "b6e29d175789286c9074263842a9c832a8b0a57a",
+   "blob": "9fbe27f9bc36dc82f53c2bf99213a71c1b8f86a0",
+   "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "SofleKeyboard-B_Cu.gbl",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/04c7b428f48b241cf90d3ea5de15a885926fbeb5",
+   "version": "associated CAM blob, design revision not established",
+   "blob": "04c7b428f48b241cf90d3ea5de15a885926fbeb5",
+   "sha256": "a0a0195cfcd77754cb5baeae405d055e56e48738db018d74062d82eeb6348a64",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "SofleKeyboard-B_Mask.gbs",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/2d1c7c42fed33ef9e38ea3781b0626244f8b0c65",
+   "version": "associated CAM blob, design revision not established",
+   "blob": "2d1c7c42fed33ef9e38ea3781b0626244f8b0c65",
+   "sha256": "9b58569e612e08ea137d1be11db90d2efd08a09a8ebc62f14a478187e96206af",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "SofleKeyboard-B_SilkS.gbo",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/ebd60aefc8864719064be97711c53cccc6cab9d6",
+   "version": "associated CAM blob, design revision not established",
+   "blob": "ebd60aefc8864719064be97711c53cccc6cab9d6",
+   "sha256": "4b54815cd41979310c050a3cee8c86213c365ebf4950febc53391cdc7403930f",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "SofleKeyboard-Edge_Cuts.gm1",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/8182e88635c1732cf653b2c0dea1436192da37ad",
+   "version": "associated CAM blob, design revision not established",
+   "blob": "8182e88635c1732cf653b2c0dea1436192da37ad",
+   "sha256": "c46b2e78deda00bbee3237d3143df95f960031383ac4e2141b3680e4a888c918",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "SofleKeyboard-F_Cu.gtl",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/4f92d638bc46836ca2381e5145f4ced108b8bd51",
+   "version": "associated CAM blob, design revision not established",
+   "blob": "4f92d638bc46836ca2381e5145f4ced108b8bd51",
+   "sha256": "8bf43d5bfb6c1f425ef1f5fe7f965221565513e03c303755ece5f9024da0824a",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "SofleKeyboard-F_Mask.gts",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/d7aeaf55485510c7dff267251016bad84045b7e0",
+   "version": "associated CAM blob, design revision not established",
+   "blob": "d7aeaf55485510c7dff267251016bad84045b7e0",
+   "sha256": "52bf559540d31b62f00f664c7a90abd316c22947d6b8fc3d7fb0f86c9b083c43",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "SofleKeyboard-F_SilkS.gto",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/44110f1cf50f910b180ef01518845c930fb90a10",
+   "version": "associated CAM blob, design revision not established",
+   "blob": "44110f1cf50f910b180ef01518845c930fb90a10",
+   "sha256": "2e78dfe57aff011e64b3ee0273a507955056549110dfd25c872d51a4c7aaa7f9",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "SofleKeyboard.drl",
+   "source": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/c1c12ec45915d13ea6a974f7f4897196c1490c4e",
+   "version": "associated CAM blob, design revision not established",
+   "blob": "c1c12ec45915d13ea6a974f7f4897196c1490c4e",
+   "sha256": "0d4ba9f8fe422dc72d27a3e03d47442f32c5bc0e7a714ec0843ca6f8a098acd6",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/FourThirdsEye.kicad_pcb",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/6829da0791c380dc4562770c1572fd1bb5e7e1c0",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "6829da0791c380dc4562770c1572fd1bb5e7e1c0",
+   "sha256": "f92140868697e5f9f3f4deef3bddb34d4c8903ee871770301efab11b88f68b76",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/BOM_IMX294.xlsx",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/19fd846888c6aa49ab1493bc975e36e97d2c5370",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "19fd846888c6aa49ab1493bc975e36e97d2c5370",
+   "sha256": "4f67e586750a84d2c6b7389b0a0dc70f5a48d3b52732f284aadf7f33367ee894",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/CPL_IMX294.xlsx",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/75e6354dd3df1c662cdfb62bdb6f6d68aeb72935",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "75e6354dd3df1c662cdfb62bdb6f6d68aeb72935",
+   "sha256": "7f0f99fa2821beab0e5e47e7fb5c84773a77275113f10aa9c5381ce0a8f8a5cf",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-B_Cu.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/a70f147dc2eb918ddb5166819e902fcd47a6c2e1",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "a70f147dc2eb918ddb5166819e902fcd47a6c2e1",
+   "sha256": "c9dcce0d0d603429cf0853fcef87e62765b75fcd9008f45c43f306552b85d12b",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-B_Mask.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/7e60455a2ca31c13c77cb0486c653646eb753e76",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "7e60455a2ca31c13c77cb0486c653646eb753e76",
+   "sha256": "48c7f09fe7032d86ce6e7bf52b22c363cdbb127a1158e3b6b87b47adc635f653",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-B_Paste.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/a7f36b4675433df9c8c5d76af5f1a0bbd1bb109d",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "a7f36b4675433df9c8c5d76af5f1a0bbd1bb109d",
+   "sha256": "1ecdecc47759925d42d4ed4efec639a8d78e08527dc5bade564dd0e9615e9acb",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-B_Silkscreen.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/8b311c2fc1bd2f07c42cf01eb701680bc9dbc2eb",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "8b311c2fc1bd2f07c42cf01eb701680bc9dbc2eb",
+   "sha256": "5d86e2ef280de04c77b9fbd7e9179ee1424370223728943cba25a3fd53711e62",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-Edge_Cuts.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/478409dec0182501215e2b89abf13131c0c202fe",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "478409dec0182501215e2b89abf13131c0c202fe",
+   "sha256": "5d5ccbefccb429cd42bd10f53f4314463335aa4ea549a41e9dd84c9df3367528",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-F_Cu.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/22098e64a8de8bf75920691211c6ecee45693478",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "22098e64a8de8bf75920691211c6ecee45693478",
+   "sha256": "48e15b29b557d646233fe79a9b0e40a28839bde8f38c401e18104a0a44610f04",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-F_Mask.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/3a19c8d594db2f9c208d0bf57816df5d55491ba6",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "3a19c8d594db2f9c208d0bf57816df5d55491ba6",
+   "sha256": "a37ba6c04b1976884c4deab64709e2b58f2f0735753d1b942e32d6e5425a7d37",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-F_Paste.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/e1df3b6ff540179a349a4d3ff3f398f0d4ddd0e2",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "e1df3b6ff540179a349a4d3ff3f398f0d4ddd0e2",
+   "sha256": "b5eb84480bf4d3973146d8a5d60afae89c20da9ce9332467e982ac871d4c83ae",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-F_Silkscreen.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/6174fa39b904d7676d7f08baacb5a614383c017d",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "6174fa39b904d7676d7f08baacb5a614383c017d",
+   "sha256": "1210c689f5bacefc1650bc9137b9965bb90c4ce2375baee4ec529248f40ad676",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-In1_Cu.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/9317f555510839078fa93d1546a098d8cd5c83b2",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "9317f555510839078fa93d1546a098d8cd5c83b2",
+   "sha256": "d114f7a00469a9524bbf3df8c4438aa27fc94062ef298daf0bc0086c7ce886cb",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-In2_Cu.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/468ef0c5d3e2e6403fd824b252f77253c0925c1a",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "468ef0c5d3e2e6403fd824b252f77253c0925c1a",
+   "sha256": "2bef8a3eeb7dc4ccaae3e3c9abf1bf5e3a6236855fd166033017b1db4e42fced",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-NPTH.drl",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/0b3b40cd910605659d57bcedd122fa526ca55625",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "0b3b40cd910605659d57bcedd122fa526ca55625",
+   "sha256": "d77fa899db36ef9302740625a6c3e4ec381c28d6f8c4c343bb2148fc71f7a119",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/Gerber/FourThirdsEye-PTH.drl",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/29c80c3e924d273f54e0b1b27c47f482d72c5b84",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "29c80c3e924d273f54e0b1b27c47f482d72c5b84",
+   "sha256": "ad5c866f55616d29df1c860dbab49b9daedf070fcd45288b82ea01066c459d0c",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye/LICENSE",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/f583667b72b1006d75f0a3a7c1e1ea8f833dc7d9",
+   "version": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+   "blob": "f583667b72b1006d75f0a3a7c1e1ea8f833dc7d9",
+   "sha256": "b583747239e2a4a2355f1868cbdf47218e740ed38228633cbbac2408d541861c",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/FourThirdsEye.kicad_pcb",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/a408700a7490810c8651ef1a86d5355b73c796dc",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "a408700a7490810c8651ef1a86d5355b73c796dc",
+   "sha256": "ab69f80c32b89f0e87eacaab2e8e8907c80441ba5a6e42b0c57cf42e5a376d46",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/BOM_IMX294.xlsx",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/47c5f03a3cea37931fa3a7a1ba9f2b1b4b9de9ce",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "47c5f03a3cea37931fa3a7a1ba9f2b1b4b9de9ce",
+   "sha256": "53bc25c8b81ddd83a0e23b12c4efe0f670c41511e89ea9fa33b8812bc19bc349",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/CPL_IMX294.xlsx",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/c646d9e84cecc9ace9c2c76a2e91891723ffd2e3",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "c646d9e84cecc9ace9c2c76a2e91891723ffd2e3",
+   "sha256": "70c41ef3921508e6028e8574a997a3df3e56ad10a6e2dde07a353c65e3eb4915",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-B_Cu.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/e9e58c5ca8fd32ea0bcb2b17dcdd5c7ec651b1cf",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "e9e58c5ca8fd32ea0bcb2b17dcdd5c7ec651b1cf",
+   "sha256": "cfabccd858f7a6413843fdcc7bc17bc8b93d0ede2aa93a287cda38682b2b3815",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-B_Mask.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/32bc5c2680103325a87de08dbc1ded9ff6ea6f6c",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "32bc5c2680103325a87de08dbc1ded9ff6ea6f6c",
+   "sha256": "bd77d2c827a886b90fd3c6fb22b49125815b1c0e3a9465fce496f6e8cac184f0",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-B_Paste.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/16850dbcd2ee2467499d7ac733ed80ec4ea03926",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "16850dbcd2ee2467499d7ac733ed80ec4ea03926",
+   "sha256": "670f6e789fcb48c49b7143c71c0b95915ba4bb7b0105502096817bd6c7072064",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-B_Silkscreen.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/402d3c44438778b9da89be680182cfabce1a2822",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "402d3c44438778b9da89be680182cfabce1a2822",
+   "sha256": "c660058968e83f81bcbf3ade4a48f58082bd59d931b5885d5d74056e7aefeec4",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-Edge_Cuts.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/3733f799c46057f43b4dee4a366616528c66e2a3",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "3733f799c46057f43b4dee4a366616528c66e2a3",
+   "sha256": "8406a7ce2911d60421a6af1951190ab5e4841afdb94a084de4e5b67eecbe4b9f",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-F_Cu.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/935eb2fe3eb3561d799d96579a05482cc992d9b5",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "935eb2fe3eb3561d799d96579a05482cc992d9b5",
+   "sha256": "dd529b59f5bf882f21ca745c60fbba423799a03e7f8d913c2ed41e4db08bac12",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-F_Mask.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/fdc64da2c34ba6a83714ea5888f9ecc3c45dc902",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "fdc64da2c34ba6a83714ea5888f9ecc3c45dc902",
+   "sha256": "129a3a3955ceec37e84e7c291567fdef0737acdce3b881d49986e460c3ca4180",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-F_Paste.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/5aa427f9adde89cfa6d70702b19c281716b8fda5",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "5aa427f9adde89cfa6d70702b19c281716b8fda5",
+   "sha256": "bd9422229917d9a664d16c769490527f167b6d3a6da9cb9c4d86c8aff3a540b6",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-F_Silkscreen.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/09314dcac7792cca9cd72993c36306260eeea7dc",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "09314dcac7792cca9cd72993c36306260eeea7dc",
+   "sha256": "2e005e3e842e3fbfdc2ec9a3cde74d3ca3da830e1bc8374eebf46c7331a41a98",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-In1_Cu.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/15571107076cfb8718e9ef22d14f634564e4cf27",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "15571107076cfb8718e9ef22d14f634564e4cf27",
+   "sha256": "bf5b218f0cc126aa6147f7e0159250bc5df932522e55ca71dc4d30981f64f681",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-In2_Cu.gbr",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/7927bc3f57f21a8e258088012649703af036a131",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "7927bc3f57f21a8e258088012649703af036a131",
+   "sha256": "082f0d0f34381b2178c03d1a31c4c2adcae3390f4833a75c71ea5023047746a4",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-NPTH.drl",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/e7717cb2fad3793461be9cc7d03c0af79b741acd",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "e7717cb2fad3793461be9cc7d03c0af79b741acd",
+   "sha256": "3487b99b0b08aae829eb868e77944dc89d33578770108e7ddaf45e056ae2fa48",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/Gerber/FourThirdsEye-PTH.drl",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/774cf19321114938a269892d7e6114ad02769183",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "774cf19321114938a269892d7e6114ad02769183",
+   "sha256": "abb20e2af19bb9ef3b812f532bb53cf21308b3c8ae17fd888a9843738caf71cc",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  },
+  {
+   "name": "eye-old/LICENSE",
+   "source": "https://api.github.com/repos/will127534/FourThirdsEye/git/blobs/f583667b72b1006d75f0a3a7c1e1ea8f833dc7d9",
+   "version": "51efb00326964772021db846d4a05b9d427dce64",
+   "blob": "f583667b72b1006d75f0a3a7c1e1ea8f833dc7d9",
+   "sha256": "b583747239e2a4a2355f1868cbdf47218e740ed38228633cbbac2408d541861c",
+   "license": "MIT",
+   "checked": "2026-12-23",
+   "redistributed": false
+  }
+ ],
+ "reused_engine": [
+  [
+   "llama.bin",
+   "https://github.com/ggml-org/llama.cpp/releases/download/b13598/llama-b13598-bin-win-cpu-x64.zip",
+   27749401,
+   "570a05048497678f732a779620721096a44110b7f1ee064cb8388e02fa875577",
+   "MIT"
+  ],
+  [
+   "qwen.gguf",
+   "https://modelscope.cn/models/Qwen/Qwen3-1.7B-GGUF/resolve/master/Qwen3-1.7B-Q8_0.gguf",
+   1834426016,
+   "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+   "Apache-2.0"
+  ]
+ ],
+ "asof": "2026-12-23",
+ "purpose": "Local read-only parser, registration, loopback and compatibility checks only. Public metadata and measurements only. No original, weight, binaries or adaptations redistributed.",
+ "obligations": {
+  "MIT": "Retain the copyright and permission notices for any authorized copy.",
+  "CC BY-SA 3.0": "Adafruit KB2040, author and original URL in r6/boards.json. Credit, indicate adaptations and apply same license to any redistribution of adaptations. No redistribution here.",
+  "Apache-2.0": "Qwen, local inference only, no weight redistribution. Retain applicable licenses and notices, identify modifications for any authorized redistribution."
+ }
+}
