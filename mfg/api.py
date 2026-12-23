@@ -15,6 +15,8 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from integration.billing import HOME, Book
+from integration.billing import Controller as FeeController
 from integration.providers import register as settings_routes
 from integration.routes import register
 
@@ -80,7 +82,7 @@ class Guard:
 
 
 app.add_middleware(Guard)
-settings_routes(app)
+settings_routes(app, FeeController(Book(HOME)))
 
 
 class Store:

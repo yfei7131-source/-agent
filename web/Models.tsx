@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 type Session = {
   nonce: string;
+  ticket: string;
+  reason: string;
+  cost: Record<
+    string,
+    {
+      limit: number;
+      settled: number;
+      reserved: number;
+      pending: number;
+      available: number;
+    }
+  > | null;
   mode: string;
   configured: boolean;
   model: string;
@@ -17,7 +29,7 @@ const modes: Record<string, string> = {
 };
 const status: Record<string, string> = {
   BLOCKED_KEY: "未配置本次会话凭据",
-  BLOCKED_COST: "未核验账户硬性停费与免费余量，已拦截请求",
+  BLOCKED_COST: "账户、计价或账本条件未满足，已拦截请求",
   INVALID: "输入无效，请检查模型及北京工作空间编号",
   SUCCESS: "生成验证成功",
   FAILED: "调用失败，未重试",
@@ -26,10 +38,16 @@ export function Models() {
   const [s, set] = useState<Session>();
   const [mode, change] = useState("local");
   const [model, select] = useState("deepseek-flash");
+  const [lower, setLower] = useState("");
+  const [scope, setScope] = useState("all");
+  const yuan = (n: number) => (n / 1000000).toFixed(6);
   const [msg, notify] = useState("");
   const field = useRef<HTMLInputElement>(null),
     space = useRef<HTMLInputElement>(null);
-  async function request(op = "", params: Record<string, string> = {}) {
+  async function request(
+    op = "",
+    params: Record<string, string | number> = {},
+  ) {
     try {
       const r = await fetch("/api/r9/settings", {
         method: op ? "POST" : "GET",
@@ -37,6 +55,7 @@ export function Models() {
         headers: {
           "X-MFG": "local",
           "Content-Type": "application/json",
+          "X-Attempt": s?.ticket || "",
           "X-Session": s?.nonce || "",
         },
         body: op ? JSON.stringify({ op, ...params }) : undefined,
@@ -200,8 +219,8 @@ export function Models() {
               </div>
               <small>
                 撤销仅清除本机副本。正式停用请到厂商控制台。探针固定为 OK
-                或空参数 ping，最大预算 {s.budget} token，重试 0
-                次。未独立核验零费保障时禁止发送。
+                或两次空参数 ping 和固定 pong。最多 3 个请求，每次输出上限 128
+                token，逐次预留，不自动重试。禁止工程内容外发。
               </small>
               <div className="row flex-wrap">
                 {Object.entries({
@@ -221,6 +240,82 @@ export function Models() {
               </div>
             </>
           )}
+          <fieldset style={{ minWidth: 0, display: "grid", gap: 10 }}>
+            <legend>本轮费用 · 人民币</legend>
+            <p>
+              {s.reason === "SEALED"
+                ? "本轮已封存，仅允许待结对账。"
+                : s.cost
+                  ? "账户绑定、自动充值状态及计费上界未核准，禁止发送。"
+                  : "未连接经复核的本轮账本，无法查账或计费。"}
+            </p>
+            {s.cost &&
+              Object.entries(s.cost).map(([k, a]) => (
+                <div key={k}>
+                  <b>
+                    {k === "all"
+                      ? "合计"
+                      : k === "qwen"
+                        ? "通义千问"
+                        : "DeepSeek"}{" "}
+                    · 限额 {yuan(a.limit)}
+                  </b>
+                  <div>
+                    已结 {yuan(a.settled)} · 可用余额 {yuan(a.available)}
+                  </div>
+                  <div>
+                    待结 {yuan(a.pending)}（含预留 {yuan(a.reserved)}）
+                  </div>
+                </div>
+              ))}
+            <small>
+              待结按最高可能费用占用，余额不代表发送许可。下调限额本轮不可撤销。
+            </small>
+            <div className="row flex-wrap">
+              <select
+                aria-label="限额范围"
+                value={scope}
+                onChange={(e) => setScope(e.target.value)}
+              >
+                <option value="all">合计</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="qwen">通义千问</option>
+              </select>
+              <input
+                style={{ width: 120 }}
+                aria-label="降低限额"
+                inputMode="decimal"
+                placeholder="元"
+                value={lower}
+                onChange={(e) => setLower(e.target.value)}
+              />
+              <button
+                disabled={
+                  !s.cost ||
+                  s.reason === "SEALED" ||
+                  !/^\d{1,2}(\.\d{1,6})?$/.test(lower) ||
+                  Number(lower) * 1000000 > s.cost[scope].limit
+                }
+                onClick={() =>
+                  void request("lower", {
+                    provider: scope,
+                    micro: Math.round(Number(lower) * 1000000),
+                  })
+                }
+              >
+                调低上限
+              </button>
+              <button
+                disabled={!s.cost || s.reason === "SEALED"}
+                onClick={() =>
+                  void request("lower", { provider: scope, micro: 0 })
+                }
+              >
+                本轮停用
+              </button>
+              <button onClick={() => void request()}>刷新费用</button>
+            </div>
+          </fieldset>
           <a href="/">返回当前模式首页</a>
         </>
       )}

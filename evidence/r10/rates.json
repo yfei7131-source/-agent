@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-23",
+ "currency": "CNY per million tokens",
+ "deepseek": {
+  "model": "deepseek-flash",
+  "revision": "DeepSeek-V4.1-Flash-1214",
+  "host": "https://api.deepseek.com/chat/completions",
+  "input_miss": [
+   1,
+   2
+  ],
+  "cached": [
+   0.02,
+   0.04
+  ],
+  "output": [
+   4,
+   8
+  ],
+  "sources": [
+   "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+   "https://api-docs.deepseek.com/zh-cn/",
+   "https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/"
+  ]
+ },
+ "qwen": {
+  "model": "qwen-flash-2025-07-28",
+  "host": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "tiers": "Beijing <=128k, (128k,256k], (256k,1m]",
+  "input_miss": [
+   0.15,
+   0.6,
+   1.2
+  ],
+  "cached": [
+   0.03,
+   0.12,
+   0.24
+  ],
+  "output": [
+   1.5,
+   6,
+   12
+  ],
+  "previous": "Plus 2025-12-01 first tier 0.8/2 nonthinking, 0.8/8 thinking. Flash supports Beijing function calling at a lower list rate.",
+  "sources": [
+   "https://help.aliyun.com/zh/model-studio/qwen-flash",
+   "https://help.aliyun.com/zh/model-studio/qwen-plus",
+   "https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope",
+   "https://help.aliyun.com/zh/model-studio/bill-query-and-cost-management"
+  ]
+ },
+ "policy": "Disable thinking, batch, explicit cache and search. Count all hidden reasoning within enforced output or block. Reserve native context maximum incl tool schema and full history at maximum uncached rate plus output cap, charge quantum and tax ceiling per independently verified terms. Public list alone cannot establish a binding price, tax, rounding granularity, hard stop, no auto-recharge or account association. No cleared account, no requests."
+}

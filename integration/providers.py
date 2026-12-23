@@ -18,7 +18,7 @@ ORIGIN = "http://127.0.0.1:8765"
 LOCAL = "Qwen3-1.7B-Q8_0"
 MODES = ("local", "cloud", "hybrid")
 MODELS = MappingProxyType(
-    {"deepseek": "deepseek-flash", "qwen": "qwen-plus-2025-12-01"}
+    {"deepseek": "deepseek-flash", "qwen": "qwen-flash-2025-07-28"}
 )
 BUDGET = 512 + 16
 
@@ -45,6 +45,7 @@ class Vault:
         self.provider = ""
         self.workspace = ""
         self.nonce = secrets.token_urlsafe(32)
+        self.ticket = secrets.token_urlsafe(32)
         self.expiry = time.monotonic() + 600
         self.active = None
         self.key = bytearray()
@@ -56,6 +57,7 @@ class Vault:
         self.key[:] = bytes(len(self.key))
         self.key.clear()
         self.binding = secrets.token_hex(24)
+        self.ticket = secrets.token_urlsafe(32)
 
     def select(self, mode, model, workspace):
         if mode not in MODES:
@@ -86,6 +88,8 @@ class Vault:
             "mode": self.mode,
             "model": MODELS.get(self.provider, LOCAL if self.mode == "local" else ""),
             "nonce": self.nonce,
+            "ticket": self.ticket,
+            "accountChallenge": self.binding if self.key else "",
             "configured": bool(self.key),
             "modelOptions": dict(MODELS),
             "ttl": max(0, int(self.expiry - time.monotonic())),
@@ -133,6 +137,8 @@ def fixed(v, op):
 
 
 async def wire(v, op, transport, stop):
+    if type(transport) is not httpx.MockTransport:
+        raise ValueError("offline compatibility harness only")
     url, payload = fixed(v, op)
     if stop.is_set():
         return {"state": "CANCELLED"}
@@ -234,7 +240,7 @@ async def probe(v, op, permit, stop, transport=None):
         or not time.time() < permit.expires <= time.time() + 60
     ):
         return {"state": "BLOCKED_COST"}
-    if transport is not None and type(transport) is not httpx.MockTransport:
+    if type(transport) is not httpx.MockTransport:
         raise ValueError()
     if v.active is not None:
         return {"state": "BUSY"}
@@ -272,7 +278,15 @@ async def probe(v, op, permit, stop, transport=None):
         v.active = None
 
 
-def register(app, verify_cost=None):
+def register(app, controller=None):
+    from integration.billing import BLOCK, HOME, Book, Controller
+
+    controller = controller or Controller(Book(HOME))
+    app.state.billing = controller
+
+    def view(v):
+        return {**v.state(), **controller.info()}
+
     sessions = {}
     default = deployment()
 
@@ -310,7 +324,7 @@ def register(app, verify_cost=None):
             sid = secrets.token_urlsafe(32)
             sessions[sid] = Vault(default)
             asyncio.get_running_loop().call_later(600, remove, sid)
-        res = JSONResponse(sessions[sid].state(), headers={"Cache-Control": "no-store"})
+        res = JSONResponse(view(sessions[sid]), headers={"Cache-Control": "no-store"})
         res.set_cookie(
             "mfg9", sid, max_age=600, httponly=True, samesite="strict", path="/api"
         )
@@ -343,6 +357,16 @@ def register(app, verify_cost=None):
                 v.nonce = secrets.token_urlsafe(32)
             elif op == "replace" and set(data) == {"credential"}:
                 v.replace(data.pop("credential"))
+            elif op == "lower" and set(data) == {"provider", "micro"}:
+                controller.book.lower(data["provider"], data["micro"])
+                for item in sessions.values():
+                    if item.active:
+                        item.active.set()
+                    if data["micro"] == 0 and data["provider"] in (
+                        "all",
+                        item.provider,
+                    ):
+                        item.clear()
             elif data:
                 raise ValueError()
             elif op == "revoke":
@@ -351,15 +375,32 @@ def register(app, verify_cost=None):
                 if v.active:
                     v.active.set()
             elif op in ("generate", "stream", "tool"):
-                # No billing authority exists in the public deployment. Never trust form assertions.
-                permit = (
-                    verify_cost(v.provider, v.binding, MODELS.get(v.provider), BUDGET)
-                    if verify_cost and v.key
-                    else None
-                )
-                result = await probe(v, op, permit, asyncio.Event())
+                ticket = request.headers.get("x-attempt", "")
+                if v.key and not v.active:
+                    try:
+                        controller.proof(v)
+                    except BLOCK:
+                        result = {"state": "BLOCKED_COST"}
+                    else:
+                        if ticket != v.ticket:
+                            return JSONResponse({}, 409)
+                        v.ticket = secrets.token_urlsafe(32)
+                        result = await controller.run(
+                            v, op, ticket, request.is_disconnected
+                        )
+                else:
+                    result = {"state": "BUSY" if v.active else "BLOCKED_KEY"}
+                if (
+                    result["state"] == "BLOCKED_COST"
+                    and controller.info()["reason"] != "ACCOUNT_PROOF_REQUIRED"
+                ):
+                    result["reason"] = controller.info()["reason"]
             else:
                 raise ValueError()
-            return JSONResponse({**v.state(), **result})
+            return JSONResponse(
+                {**view(v), **result}, headers={"Cache-Control": "no-store"}
+            )
+        except BLOCK:
+            return JSONResponse({**view(v), "state": "BLOCKED_COST"})
         except (ValueError, TypeError, KeyError, AttributeError):
             return JSONResponse({"state": "INVALID"}, 400)
