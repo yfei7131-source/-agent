@@ -1,0 +1,6 @@
+# R9-R1 中央验收及R10决策
+杨飞批准R10-01～12，原制造业Codex单窗口。R9-R1封存，PARTIAL / HOLD。无阶段晋升或制造放行。
+yfei7131-source/-agent 工程 134fd73027f7dfd47b8a06e678e5df7cc6dbcf8c Tree a50dd7958aa67d5246d353403f9c4252465a75d1。归档 6aa7096003330f8c672dc943927e2432a8fdbebc Tree 0d2c1b936d0a81f7ec36023c8d5b712a29554aca。delivery/r9/MFG_V02_R9_DELIVERY.zip 1787400字节 SHA256 7701a589b9b54f591040f8f8f47313579b16273b26170b590b0243c683be7bfa。
+中央远端核372工程Blob、375CRC、373/374双清单、路径及指针，Linux按锁安装、前端构建和657项回归通过。Windows、本地Qwen语言9条成功及视觉固定区域合成6/6仅核交付记录。两家官方生成及流式均0/1。mfg/api.py调用settings_routes(app)未传verify_cost，虚拟凭据两家均BLOCKED_COST，网络0。仅固定OK和ping，未证明云端Agent链路。
+中央复现内部240/240。附R9_CHALLENGE.json SHA256 04c0cfec530e3bafca69b523f1094557c0b8a77f7de85c95b3b53d7e1837c7a8，行数组为类别、原句、排序目标、动作、参数或null、角色或null、缺槽或null。null参数对应空字典，null缺槽对应空列表，有角色则核唯一binding。逐条核interpret且release=false。全量180/240，按原句去重samples/r9/internal.json后175/235。40条不用查未排除，20条至少/至多误作精确目标。另测“小于100ppm”误给100。非随机盲测，不得复用计入新盲测。
+Sofle两版1494焊盘误差≤5.242e-7mm，旧铺铜填充除外。两版各3通过1失败2复核23未知3阻塞，真实关闭0。钢网候选250中134个矩形复算，桥宽最小0.41021mm，116异形拒绝。两类STEP/BREP经FreeCAD各为单有效实体。板框微隙0.000590827mm仅候选闭合，厚度、缩比、热参数是假设。真实齐套双版、器件公差、实测工艺、人工签审及逐对象标注仍缺。
