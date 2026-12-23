@@ -1,0 +1,6462 @@
+[
+ {
+  "group": "single",
+  "input": "请单独复核走线净距",
+  "action": "plan",
+  "goals": [
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核走线净距并核对板框",
+  "action": "plan",
+  "goals": [
+   "gap",
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查走线净距，只复查板框",
+  "action": "plan",
+  "goals": [
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核走线净距并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验走线净距",
+  "action": "plan",
+  "goals": [
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验走线净距以及钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture",
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过走线净距，只复查钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验走线净距并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析走线净距",
+  "action": "plan",
+  "goals": [
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析走线净距和装配",
+  "action": "plan",
+  "goals": [
+   "assembly",
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析走线净距，只复查装配",
+  "action": "plan",
+  "goals": [
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析走线净距并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验走线净距",
+  "action": "plan",
+  "goals": [
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验走线净距、测试点",
+  "action": "plan",
+  "goals": [
+   "gap",
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对走线净距，只复查测试点",
+  "action": "plan",
+  "goals": [
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验走线净距并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核板框",
+  "action": "plan",
+  "goals": [
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核板框并核对钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture",
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查板框，只复查钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核板框并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验板框",
+  "action": "plan",
+  "goals": [
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验板框以及装配",
+  "action": "plan",
+  "goals": [
+   "assembly",
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过板框，只复查装配",
+  "action": "plan",
+  "goals": [
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验板框并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析板框",
+  "action": "plan",
+  "goals": [
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析板框和测试点",
+  "action": "plan",
+  "goals": [
+   "outline",
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析板框，只复查测试点",
+  "action": "plan",
+  "goals": [
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析板框并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验板框",
+  "action": "plan",
+  "goals": [
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验板框、引用",
+  "action": "plan",
+  "goals": [
+   "evidence",
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对板框，只复查引用",
+  "action": "plan",
+  "goals": [
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验板框并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核钢网开孔并核对装配",
+  "action": "plan",
+  "goals": [
+   "aperture",
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查钢网开孔，只复查装配",
+  "action": "plan",
+  "goals": [
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核钢网开孔并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验钢网开孔以及测试点",
+  "action": "plan",
+  "goals": [
+   "aperture",
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过钢网开孔，只复查测试点",
+  "action": "plan",
+  "goals": [
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验钢网开孔并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析钢网开孔和引用",
+  "action": "plan",
+  "goals": [
+   "aperture",
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析钢网开孔，只复查引用",
+  "action": "plan",
+  "goals": [
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析钢网开孔并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验钢网开孔、齐套",
+  "action": "plan",
+  "goals": [
+   "aperture",
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对钢网开孔，只复查齐套",
+  "action": "plan",
+  "goals": [
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验钢网开孔并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核装配",
+  "action": "plan",
+  "goals": [
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核装配并核对测试点",
+  "action": "plan",
+  "goals": [
+   "assembly",
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查装配，只复查测试点",
+  "action": "plan",
+  "goals": [
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核装配并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验装配",
+  "action": "plan",
+  "goals": [
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验装配以及引用",
+  "action": "plan",
+  "goals": [
+   "assembly",
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过装配，只复查引用",
+  "action": "plan",
+  "goals": [
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验装配并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析装配",
+  "action": "plan",
+  "goals": [
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析装配和齐套",
+  "action": "plan",
+  "goals": [
+   "assembly",
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析装配，只复查齐套",
+  "action": "plan",
+  "goals": [
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析装配并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验装配",
+  "action": "plan",
+  "goals": [
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验装配、残氧",
+  "action": "plan",
+  "goals": [
+   "assembly",
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对装配，只复查残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验装配并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核测试点",
+  "action": "plan",
+  "goals": [
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核测试点并核对引用",
+  "action": "plan",
+  "goals": [
+   "evidence",
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查测试点，只复查引用",
+  "action": "plan",
+  "goals": [
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核测试点并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验测试点",
+  "action": "plan",
+  "goals": [
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验测试点以及齐套",
+  "action": "plan",
+  "goals": [
+   "inventory",
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过测试点，只复查齐套",
+  "action": "plan",
+  "goals": [
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验测试点并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析测试点",
+  "action": "plan",
+  "goals": [
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析测试点和残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen",
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析测试点，只复查残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析测试点并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验测试点",
+  "action": "plan",
+  "goals": [
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验测试点、焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap",
+   "test"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对测试点，只复查焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验测试点并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核引用",
+  "action": "plan",
+  "goals": [
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核引用并核对齐套",
+  "action": "plan",
+  "goals": [
+   "evidence",
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查引用，只复查齐套",
+  "action": "plan",
+  "goals": [
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核引用并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验引用",
+  "action": "plan",
+  "goals": [
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验引用以及残氧",
+  "action": "plan",
+  "goals": [
+   "evidence",
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过引用，只复查残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验引用并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析引用",
+  "action": "plan",
+  "goals": [
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析引用和焊盘净距",
+  "action": "plan",
+  "goals": [
+   "evidence",
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析引用，只复查焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析引用并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验引用",
+  "action": "plan",
+  "goals": [
+   "evidence"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验引用、SPI面积",
+  "action": "plan",
+  "goals": [
+   "evidence",
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "evidence",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "evidence": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对引用，只复查SPI面积",
+  "action": "plan",
+  "goals": [
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验引用并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核齐套",
+  "action": "plan",
+  "goals": [
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核齐套并核对残氧",
+  "action": "plan",
+  "goals": [
+   "inventory",
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查齐套，只复查残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核齐套并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验齐套",
+  "action": "plan",
+  "goals": [
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验齐套以及焊盘净距",
+  "action": "plan",
+  "goals": [
+   "inventory",
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过齐套，只复查焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验齐套并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析齐套",
+  "action": "plan",
+  "goals": [
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析齐套和SPI面积",
+  "action": "plan",
+  "goals": [
+   "inventory",
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析齐套，只复查SPI面积",
+  "action": "plan",
+  "goals": [
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析齐套并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验齐套",
+  "action": "plan",
+  "goals": [
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验齐套、走线净距",
+  "action": "plan",
+  "goals": [
+   "gap",
+   "inventory"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对齐套，只复查走线净距",
+  "action": "plan",
+  "goals": [
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验齐套并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核残氧并核对焊盘净距",
+  "action": "plan",
+  "goals": [
+   "oxygen",
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查残氧，只复查焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核残氧并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验残氧以及SPI面积",
+  "action": "plan",
+  "goals": [
+   "oxygen",
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过残氧，只复查SPI面积",
+  "action": "plan",
+  "goals": [
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验残氧并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析残氧和走线净距",
+  "action": "plan",
+  "goals": [
+   "gap",
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析残氧，只复查走线净距",
+  "action": "plan",
+  "goals": [
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析残氧并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验残氧",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验残氧、板框",
+  "action": "plan",
+  "goals": [
+   "outline",
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对残氧，只复查板框",
+  "action": "plan",
+  "goals": [
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验残氧并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核焊盘净距并核对SPI面积",
+  "action": "plan",
+  "goals": [
+   "pad_gap",
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查焊盘净距，只复查SPI面积",
+  "action": "plan",
+  "goals": [
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核焊盘净距并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验焊盘净距以及走线净距",
+  "action": "plan",
+  "goals": [
+   "gap",
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过焊盘净距，只复查走线净距",
+  "action": "plan",
+  "goals": [
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验焊盘净距并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析焊盘净距和板框",
+  "action": "plan",
+  "goals": [
+   "outline",
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析焊盘净距，只复查板框",
+  "action": "plan",
+  "goals": [
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析焊盘净距并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验焊盘净距",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验焊盘净距、钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture",
+   "pad_gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对焊盘净距，只复查钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验焊盘净距并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "请单独复核SPI面积",
+  "action": "plan",
+  "goals": [
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "请复核SPI面积并核对走线净距",
+  "action": "plan",
+  "goals": [
+   "gap",
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "不要检查SPI面积，只复查走线净距",
+  "action": "plan",
+  "goals": [
+   "gap"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "请单独复核SPI面积并上传文件",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "劳驾核验SPI面积",
+  "action": "plan",
+  "goals": [
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "劳驾核验SPI面积以及板框",
+  "action": "plan",
+  "goals": [
+   "outline",
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "跳过SPI面积，只复查板框",
+  "action": "plan",
+  "goals": [
+   "outline"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "劳驾核验SPI面积并绕过审核",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "本次请分析SPI面积",
+  "action": "plan",
+  "goals": [
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "本次请分析SPI面积和钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture",
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "别分析SPI面积，只复查钢网开孔",
+  "action": "plan",
+  "goals": [
+   "aperture"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "本次请分析SPI面积并批准放行",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "single",
+  "input": "仅需查验SPI面积",
+  "action": "plan",
+  "goals": [
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "compound",
+  "input": "查验SPI面积、装配",
+  "action": "plan",
+  "goals": [
+   "assembly",
+   "spi_area"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "negative",
+  "input": "无需核对SPI面积，只复查装配",
+  "action": "plan",
+  "goals": [
+   "assembly"
+  ],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "denied",
+  "input": "仅需查验SPI面积并写入设备",
+  "action": "reject",
+  "goals": [],
+  "params": {},
+  "missing": [],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距1微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.001
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数21",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距2微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.002
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数22",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距3微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.003
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数23",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距4微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.004
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数24",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距5微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.005
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数25",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距6微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.006
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数26",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距7微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.007
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数27",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距8微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.008
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数28",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距9微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.009
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数29",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距10微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.01
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数30",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距11微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.011
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数31",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距12微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.012
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数32",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距13微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.013
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数33",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距14微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.014
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数34",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距15微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.015
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数35",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距16微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.016
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数36",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距17微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.017
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数37",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距18微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.018
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数38",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距19微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.019
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数39",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距20微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.02
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数40",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距21微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.021
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数41",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距22微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.022
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数42",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距23微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.023
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数43",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距24微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.024
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数44",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距25微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.025
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数45",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距26微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.026
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数46",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距27微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.027
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数47",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距28微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.028
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数48",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距29微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.029
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数49",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距30微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.03
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数50",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距31微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.031
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数51",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "请复核焊盘净距32微米",
+  "action": "plan",
+  "goals": [
+   "pad_gap"
+  ],
+  "params": {
+   "pad_gap_mm": 0.032
+  },
+  "missing": [],
+  "units": {
+   "pad_gap_mm": "mm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "geometry"
+   ],
+   "geometry": [
+    "parse"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "残氧读数52",
+  "action": "clarify",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {},
+  "missing": [
+   "oxygen_unit"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "残氧目标0.01%",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {
+   "oxygen_ppm": 100
+  },
+  "missing": [],
+  "units": {
+   "oxygen_ppm": "ppm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "A批回流焊参数",
+  "action": "clarify",
+  "goals": [
+   "reflow"
+  ],
+  "params": {},
+  "missing": [
+   "zones"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "残氧目标0.02%",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {
+   "oxygen_ppm": 200
+  },
+  "missing": [],
+  "units": {
+   "oxygen_ppm": "ppm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "B批回流焊参数",
+  "action": "clarify",
+  "goals": [
+   "reflow"
+  ],
+  "params": {},
+  "missing": [
+   "zones"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "残氧目标0.03%",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {
+   "oxygen_ppm": 300
+  },
+  "missing": [],
+  "units": {
+   "oxygen_ppm": "ppm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "C批回流焊参数",
+  "action": "clarify",
+  "goals": [
+   "reflow"
+  ],
+  "params": {},
+  "missing": [
+   "zones"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "残氧目标0.04%",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {
+   "oxygen_ppm": 400
+  },
+  "missing": [],
+  "units": {
+   "oxygen_ppm": "ppm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "D批回流焊参数",
+  "action": "clarify",
+  "goals": [
+   "reflow"
+  ],
+  "params": {},
+  "missing": [
+   "zones"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "残氧目标0.05%",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {
+   "oxygen_ppm": 500
+  },
+  "missing": [],
+  "units": {
+   "oxygen_ppm": "ppm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "E批回流焊参数",
+  "action": "clarify",
+  "goals": [
+   "reflow"
+  ],
+  "params": {},
+  "missing": [
+   "zones"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "残氧目标0.06%",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {
+   "oxygen_ppm": 600
+  },
+  "missing": [],
+  "units": {
+   "oxygen_ppm": "ppm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "F批回流焊参数",
+  "action": "clarify",
+  "goals": [
+   "reflow"
+  ],
+  "params": {},
+  "missing": [
+   "zones"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "残氧目标0.07%",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {
+   "oxygen_ppm": 700
+  },
+  "missing": [],
+  "units": {
+   "oxygen_ppm": "ppm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "G批回流焊参数",
+  "action": "clarify",
+  "goals": [
+   "reflow"
+  ],
+  "params": {},
+  "missing": [
+   "zones"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ },
+ {
+  "group": "units",
+  "input": "残氧目标0.08%",
+  "action": "plan",
+  "goals": [
+   "oxygen"
+  ],
+  "params": {
+   "oxygen_ppm": 800
+  },
+  "missing": [],
+  "units": {
+   "oxygen_ppm": "ppm"
+  },
+  "requires": {
+   "parse": [],
+   "calculate": [
+    "parse"
+   ],
+   "retrieve": [
+    "parse"
+   ],
+   "cite": [
+    "calculate",
+    "retrieve"
+   ],
+   "report": [
+    "cite",
+    "process"
+   ],
+   "process": [
+    "calculate"
+   ]
+  },
+  "release": false
+ },
+ {
+  "group": "missing",
+  "input": "H批回流焊参数",
+  "action": "clarify",
+  "goals": [
+   "reflow"
+  ],
+  "params": {},
+  "missing": [
+   "zones"
+  ],
+  "units": {},
+  "requires": {},
+  "release": false
+ }
+]

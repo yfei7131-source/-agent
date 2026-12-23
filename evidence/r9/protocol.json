@@ -1,0 +1,9 @@
+{
+ "time": "2026-12-23T14:15:25+0800",
+ "sha256": "ae13a5c4f38966efd7b39c1d185bb139d084a25de444e7d968ae177bc0426354",
+ "denominator": 240,
+ "category_size": 40,
+ "threshold": 0.95,
+ "independent": false,
+ "note": "Same writer, template families, full fields exact; internal challenge only. Independent denominator zero."
+}
