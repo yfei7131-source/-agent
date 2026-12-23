@@ -195,6 +195,18 @@ def payload(r: dict) -> dict:
             "边界": x["note"],
             "复核备注": x.get("review", "待人工复核"),
             "判据": x["version"],
+            "指令绑定": r.get("plan", {}).get("bindings", [])
+            if x is r["rows"][0]
+            else None,
+            "否定范围": r.get("plan", {}).get("excluded", [])
+            if x is r["rows"][0]
+            else None,
+            "求解": [
+                v
+                for v in r.get("extras", {}).get("process", {}).get("checked", [])
+                if v["metric"] == x["rule"]
+                or (x is r["rows"][0] and v["metric"] in ("foil_mm", "purity_pct"))
+            ],
             "改版": "不可比"
             if x.get("invalidated")
             else x.get("ecn", r["diff"]["state"]),

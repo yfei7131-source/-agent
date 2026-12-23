@@ -146,6 +146,8 @@ def main():
     ref8 = ROOT / "evidence/r8/windows.json"
     if ref8.is_file():
         assert latest == set(json.loads(ref8.read_bytes())["r8"])
+    if (ROOT / "tests/r9").is_dir():
+        assert cases("r9", ["tests/r9"])
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )

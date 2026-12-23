@@ -1,11 +1,11 @@
 """Model proposals cannot accept paths, modify analyses or relay local evidence."""
 
+import asyncio
 import json
 import os
 import time
-import asyncio
-from urllib.parse import urlsplit
-from typing import Protocol, AsyncIterator
+from typing import AsyncIterator, Protocol
+
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -38,21 +38,14 @@ class Provider(Protocol):
 
 
 def settings():
-    base = os.getenv("MFG_BASE_URL", "").rstrip("/")
-    url = urlsplit(base)
-    model = os.getenv("MFG_MODEL", "")
-    local = url.hostname in ("127.0.0.1", "localhost", "::1")
-    valid = bool(
-        model
-        and url.hostname
-        and not (url.username or url.password or url.query or url.fragment)
-        and (url.scheme == "https" or (local and url.scheme == "http"))
+    # Protocol regression uses an injected in-memory transport. No generic network provider.
+    model = os.getenv("MFG_MODEL")
+    base = os.getenv("MFG_BASE_URL")
+    mock = model == "mock" and base in (
+        "http://localhost:9988/v1",
+        "http://127.0.0.1:9900/v1",
     )
-    return dict(
-        endpoint=base if valid else "",
-        model=model if valid else "",
-        ready=valid and (local or bool(os.getenv("MFG_API_KEY"))),
-    )
+    return dict(endpoint=base if mock else "", model="mock" if mock else "", ready=mock)
 
 
 class OpenAI:
@@ -60,16 +53,14 @@ class OpenAI:
         cfg = settings()
         if not cfg["ready"]:
             raise ValueError("缺少可信端点、模型或密钥")
-        headers = {}
-        if os.getenv("MFG_API_KEY"):
-            headers["Authorization"] = "Bearer " + os.environ["MFG_API_KEY"]
         async with httpx.AsyncClient(
             timeout=60, trust_env=False, follow_redirects=False
         ) as client:
+            if not isinstance(client._transport, httpx.MockTransport):
+                raise ValueError("only injected offline protocol transport")
             async with client.stream(
                 "POST",
                 cfg["endpoint"] + "/chat/completions",
-                headers=headers,
                 json=dict(
                     model=cfg["model"], messages=messages, stream=True, tools=tools
                 ),

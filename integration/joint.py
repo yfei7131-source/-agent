@@ -390,6 +390,20 @@ class Joint(Session):
                 else "",
                 detail=item,
             )
+        denied = set((self.plan or {}).get("excluded", []))
+        if denied:
+            from integration.optimize import GROUPS
+
+            rules = {
+                "gap": {"clearance", "tracks"},
+                "outline": {"profile"},
+                "aperture": {"paste", "ratio", "volume", "bridge"},
+                "assembly": {"assembly", "placement"},
+                "test": {"reach"},
+                "inventory": {"inventory"},
+            }
+            blocked = {x for g in denied for x in rules.get(g, GROUPS.get(g, [g]))}
+            r["rows"] = [x for x in r["rows"] if x["rule"] not in blocked]
         if len(r["rows"]) != len({row["id"] for row in r["rows"]}):
             raise ValueError("duplicate identity")
         r["scope"] = self.scope.scope()

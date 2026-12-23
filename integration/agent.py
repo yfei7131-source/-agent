@@ -67,14 +67,26 @@ class Local:
             or not re.fullmatch(r"[\w.:-]{1,96}", model)
         ):
             raise ValueError("dedicated local model required")
+        if transport is not None and type(transport) is not httpx.MockTransport:
+            raise ValueError("unregistered transport")
+        if transport is None and model != "Qwen3-1.7B-Q8_0":
+            raise ValueError("model identity")
         self.base = base
         self.model = model
         self.transport = transport
+
+    def check_peer(self):
+        from integration.identity import verify
+
+        verify(self.base)
 
     @classmethod
     def configured(cls):
         if os.getenv("MFG_R6_LOCAL") != "1":
             return None
+        from integration.identity import verify
+
+        verify(os.environ.get("MFG_BASE_URL", ""))
         return cls(
             os.environ.get("MFG_BASE_URL", "").rstrip("/"),
             os.environ.get("MFG_MODEL", ""),
@@ -83,6 +95,8 @@ class Local:
     async def stream(
         self, messages: list, tools: list, *, allowed=None
     ) -> AsyncIterator[dict]:
+        if self.transport is None:
+            self.check_peer()
         payload = {
             "model": self.model,
             "messages": messages,

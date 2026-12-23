@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from integration.providers import register as settings_routes
 from integration.routes import register
 
 from .files import safe
@@ -55,6 +56,16 @@ class Guard:
             ):
                 return await Response(status_code=413)(scope, receive, send)
 
+        if (
+            scope["path"].startswith("/api/")
+            and not scope["path"].startswith("/api/r9/")
+            and scope["method"] != "GET"
+        ):
+            from starlette.requests import Request
+
+            if app.state.mfg_mode(Request(scope)) == "cloud":
+                return await Response(status_code=403)(scope, receive, send)
+
         async def secure(event):
             if event["type"] == "http.response.start" and scope["path"] != "/legacy":
                 event["headers"] += [
@@ -71,6 +82,7 @@ class Guard:
 
 
 app.add_middleware(Guard)
+settings_routes(app)
 
 
 class Store:

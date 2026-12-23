@@ -25,6 +25,13 @@ E = "检查引用来源、审批和撤回记录，联合评审"
 
 
 class Count(Local):
+    # Only this test harness has a one-use local disconnection relay.
+    fault_port = None
+
+    def check_peer(self):
+        if self.base != self.fault_port:
+            super().check_peer()
+
     requests = 0
 
     async def stream(self, *args, **kwargs):
@@ -68,7 +75,7 @@ async def network_fault(engine, session):
             writer.transport.abort()
 
     async with await asyncio.start_server(drop, "127.0.0.1", 0) as server:
-        engine.base = (
+        engine.fault_port = engine.base = (
             "http://127.0.0.1:" + str(server.sockets[0].getsockname()[1]) + "/v1"
         )
         try:
@@ -173,6 +180,7 @@ async def main():
             no = Count(
                 "http://127.0.0.1:" + str(absent.getsockname()[1]) + "/v1", engine.model
             )
+            no.fault_port = no.base
             save("unavailable", await case(new(), no, E))
             assert (
                 out["unavailable"]["state"] == "failed"

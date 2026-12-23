@@ -132,10 +132,66 @@ def select_run(packet, zones):
     )
 
 
+def constrain(c, bindings):
+    if not bindings:
+        return c
+    c = dict(c, requests=bindings)
+    if "band" not in c:
+        return c
+    a, b = c["band"]
+    target = None
+    role = None
+    for req in bindings:
+        x = req["value"]
+        if req["role"] == "upper":
+            b = min(b, x)
+        elif req["role"] == "lower":
+            a = max(a, x)
+        elif req["role"] in ("target", "setting"):
+            target = x
+            role = req["role"]
+    c.update(feasible=[a, b] if a <= b else None, after=None, delta=None)
+    if a > b or target is not None and not a <= target <= b:
+        return dict(c, state="INFEASIBLE", reason="hard request outside safe band")
+    if all(t["role"] == "observation" for t in bindings):
+        return dict(
+            c, state="OBSERVED", reason="unverified observation; trace unchanged"
+        )
+    y = target if target is not None else min(max(c["before"], a), b)
+    return dict(
+        c,
+        state=role.upper() if role else "LIMIT",
+        after=y,
+        delta=y - c["before"],
+        reason="request checked; not production settings",
+    )
+
+
 def optimize_packet(packet, plan):
     from integration.joint import process_rows
+    from integration.planner import bind
 
     goals = plan["goals"]
+    if plan.get("action", "plan") != "plan":
+        raise ValueError("unresolved")
+    bound = {}
+    flattened = {}
+    for r in plan.get("bindings", []):
+        k = r["quantity"]
+        if (
+            r["role"] not in ("target", "setting", "observation", "upper", "lower")
+            or not number(r["value"])
+            or bind(k, r["value"], r["role"], r["source"]) != r
+            or r["process"] not in goals
+        ):
+            raise ValueError("scope")
+        if k not in flattened or r["role"] in ("target", "setting"):
+            flattened[k] = r["value"]
+        bound.setdefault({"oxygen_ppm": "oxygen"}.get(k, k), []).append(r)
+    if flattened != plan["params"] or {
+        r["quantity"]: r["unit"] for r in plan.get("bindings", [])
+    } != plan.get("units", {}):
+        raise ValueError("binding mismatch")
     requested = plan["params"].get("zones")
     interest = {m for g in goals for m in GROUPS.get(g, [])}
     measured = process_rows(packet)
@@ -153,13 +209,32 @@ def optimize_packet(packet, plan):
                 delta=None,
                 reason="zone mismatch or missing curve",
             )
-        checks.append(c)
+        checks.append(constrain(c, bound.get(k)))
+    for k in ("purity_pct", "foil_mm"):
+        if k in bound or (k == "purity_pct" and "purity" in goals):
+            checks.append(
+                {
+                    "metric": k,
+                    "unit": "%" if k == "purity_pct" else "mm",
+                    "before": packet.get("foil", {}).get("thickness")
+                    if k == "foil_mm"
+                    else None,
+                    "after": None,
+                    "requests": bound.get(k, []),
+                    "state": "BLOCKED",
+                    "reason": "independent validated limits required",
+                    "release": False,
+                }
+            )
     selection = select_run(packet, requested) if requested else None
     return {
         "checked": checks,
         "thermal": selection,
         "complete": bool(checks)
-        and all(c["state"] in {"INSIDE", "OUTSIDE"} for c in checks)
+        and all(
+            c["state"] in {"INSIDE", "OUTSIDE", "TARGET", "SETTING", "LIMIT"}
+            for c in checks
+        )
         and (not selection or selection["state"] == "CANDIDATE"),
         "release": False,
     }

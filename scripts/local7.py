@@ -123,6 +123,22 @@ def main():
         stderr=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NO_WINDOW,
     )
+    import threading
+
+    import psutil
+
+    def guard():
+        server = psutil.Process(proc.pid)
+        while proc.poll() is None:
+            try:
+                if server.memory_info().rss > 3 * 1024**3:
+                    proc.terminate()
+                    return
+            except psutil.NoSuchProcess:
+                return
+            time.sleep(0.1)
+
+    threading.Thread(target=guard, daemon=True).start()
     try:
         proxy_free = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         base = f"http://127.0.0.1:{port}"
@@ -137,7 +153,12 @@ def main():
                 time.sleep(0.25)
         else:
             raise RuntimeError("server not ready")
-        env.update(MFG_R6_LOCAL="1", MFG_BASE_URL=base + "/v1", MFG_MODEL=model)
+        env.update(
+            MFG_VERIFIED_PID=str(proc.pid),
+            MFG_R6_LOCAL="1",
+            MFG_BASE_URL=base + "/v1",
+            MFG_MODEL=model,
+        )
         if args.authorized:
             target = [
                 "scripts/live_model.py",

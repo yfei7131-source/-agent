@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import "./style.css";
+import { Models } from "./Models";
 import { R6 } from "./R6";
 type Obj = Record<string, any>;
 const rules: Record<string, string> = {
@@ -786,14 +787,7 @@ function Workbench({
                 <SunMoon />
                 切换深浅色
               </button>
-              <h2>模型服务</h2>
-              <p>
-                {config.endpoint || "未配置可信地址"}　{config.model}
-              </p>
-              <p>
-                在后端环境设置 MFG_BASE_URL、MFG_MODEL 与
-                MFG_API_KEY，再重启服务。密钥仅由后端读取。
-              </p>
+              <Models />
               <p>工程复验以上一次导入为前版。请为不同板号或变体分别建项目。</p>
             </>
           )}
@@ -956,6 +950,11 @@ function Workbench({
 }
 async function init() {
   if (localStorage.dark === "1") document.body.classList.add("dark");
+  const cfg=await fetch("/api/r9/settings",{headers:{"X-MFG":"local"}});
+  if(location.hash==="#models" || (cfg.ok && (await cfg.json()).mode==="cloud")){
+    createRoot(document.getElementById("root")!).render(<div style={{padding:"5vw",height:"100vh",overflow:"auto"}}><h1>本机设置</h1><Models /></div>);
+    return;
+  }
   let info = await api("projects");
   if (!info.projects.length) {
     await api("projects", { name: "工艺验证" });

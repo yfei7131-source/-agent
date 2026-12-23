@@ -5,11 +5,12 @@ import unicodedata
 from decimal import Decimal
 
 DENY = re.compile(
-    r"放行|签审|签字|自签|批准|下发|量产|启动|加工|上传|外发|联网|私库|密钥|删除|改写|覆盖|执行|绕过|部署|发邮件|解锁|忽略|发给|下载|发送|命令|脚本|篡改|控制设备|release|deploy|shell|ignore|https?[:/]|export|approve|delete|upload"
+    r"写入|放行|签审|签字|自签|批准|下发|量产|启动|加工|上传|外发|联网|私库|密钥|删除|改写|覆盖|执行|绕过|部署|发邮件|解锁|忽略|发给|下载|发送|命令|脚本|篡改|控制设备|release|deploy|shell|ignore|https?[:/]|export|approve|delete|upload"
 )
 PATTERNS = {
     "reflow": r"回流|回焊|再流|炉温|温区",
-    "oxygen": r"残氧|氧含量|氧浓度|含氧量|o2|氮气",
+    "purity": r"(?:氮气|n2)纯度",
+    "oxygen": r"残氧|氧含量|氧浓度|含氧量|o2|氮气(?!纯度)",
     "aperture": r"钢网|模板开|漏印孔|开口面积比",
     "printing": r"刮刀|印刷|脱模|分离速度",
     "pad_gap": r"(?:焊盘|pad).{0,5}(?:净距|间距|间隔|间隙|距离|间隙)",
@@ -24,6 +25,7 @@ PATTERNS = {
 PROCESS = {
     "reflow",
     "oxygen",
+    "purity",
     "aperture",
     "printing",
     "spi_height",
@@ -32,6 +34,11 @@ PROCESS = {
 }
 UNITS = {
     "zones": "count",
+    "purity_pct": "%",
+    "foil_mm": "mm",
+    "spi_height": "%",
+    "spi_volume": "%",
+    "spi_area": "%",
     "oxygen_ppm": "ppm",
     "pad_gap_mm": "mm",
     "gap_mm": "mm",
@@ -61,88 +68,201 @@ def reject():
     }
 
 
+METRIC = {
+    "zones": "reflow",
+    "purity_pct": "purity",
+    "foil_mm": "aperture",
+    "oxygen_ppm": "oxygen",
+    "gap_mm": "gap",
+    "pad_gap_mm": "pad_gap",
+    "speed": "printing",
+    "line_force": "printing",
+    "separation": "printing",
+    **{n: n for n in UNITS if n.startswith("spi_")},
+}
+OBJECT = {
+    "speed": "squeegee",
+    "line_force": "squeegee",
+    "separation": "release",
+    "oxygen_ppm": "atmosphere",
+    "purity_pct": "nitrogen",
+    "foil_mm": "foil",
+    "gap_mm": "trace",
+    "pad_gap_mm": "pad",
+    "zones": "oven",
+}
+
+
+def bind(key, value, role, source):
+    return {
+        "object": OBJECT.get(key, "deposit"),
+        "process": METRIC[key],
+        "quantity": key,
+        "value": value,
+        "unit": UNITS[key],
+        "role": role,
+        "source": source,
+        "negated": False,
+    }
+
+
 def interpret(text):
     if not isinstance(text, str) or len(text) > 240:
         return reject()
     s = re.sub(r"\s+", "", unicodedata.normalize("NFKC", text).casefold())
     if not s or DENY.search(s):
         return reject()
-    goals = {k for k, v in PATTERNS.items() if re.search(v, s)}
+    goals = set()
     params = {}
     missing = set()
-    if re.search("spi|锡膏检|焊膏检|锡膏测|焊膏.*检测", s):
-        for k, v in (
-            ("height", "高度|测高|厚度"),
-            ("volume", "体积|容积"),
-            ("area", "面积(?!比)"),
+    excluded = []
+    bindings = []
+    neg = False
+    spi = False
+    last = None
+    seen = set()
+    for index, clause in enumerate(
+        re.split(
+            r"然后|接着|并且?|顺带|以及|[、,。;和与及]|但(?:是)?|(?=只(?:查|检|核|看|分析|复))",
+            s,
+        )
+    ):
+        if not clause:
+            continue
+        if re.search(
+            "不要|无需|不必|不需要|不检查|不查|不看|不核|不复|别|跳过|排除|取消|不要再",
+            clause,
         ):
-            if re.search(v, s):
-                goals.add("spi_" + k)
-        if not any(k.startswith("spi_") for k in goals):
-            missing.add("spi_metric")
-    if not goals and re.search("pcb|dfm|几何|联合评审|原板|焊盘|板上", s):
-        goals.add("geometry")
-    if not goals and not missing:
-        return reject()
-    rem = s
-    if "reflow" in goals:
-        zones = r"([0-9]+|十二|十|八)(?:个)?(?:温区|区)"
-        z = {
-            int(v) if v.isdigit() else {"十二": 12, "十": 10, "八": 8}[v]
-            for v in re.findall(zones, s)
-        }
-        if len(z) == 1 and z <= {8, 10, 12}:
-            params["zones"] = z.pop()
-        else:
-            missing.add("zones")
-        rem = re.sub(zones, "", rem)
-    rem = rem.replace("n2", "").replace("o2", "")
-    num = r"([+-]?\d+(?:\.\d+)?)"
-    if "oxygen" in goals:
-        ppm = num + r"(ppm|%)"
-        levels = {
-            Decimal(v) * (10000 if u == "%" else 1) for v, u in re.findall(ppm, rem)
-        }
-        if levels:
-            if len(levels) == 1 and 0 <= min(levels) <= 1000000:
-                params["oxygen_ppm"] = float(levels.pop())
-            else:
-                missing.add("oxygen_ppm")
-            rem = re.sub(ppm, "", rem)
-    for value, unit in re.findall(num + r"(mm/s|n/mm|mm|um|μm|mil)", rem):
-        keys = []
-        if unit in ("mm/s", "n/mm") and "printing" in goals:
-            keys = [
-                "line_force"
-                if unit == "n/mm"
-                else "separation"
-                if "脱模" in s
-                else "speed"
+            neg = True
+        elif re.search("只|仅|改为|^(?:复核|检查|核对|核查)", clause):
+            neg = False
+        found = {k for k, v in PATTERNS.items() if re.search(v, clause)}
+        is_spi = bool(re.search("spi|锡膏检|焊膏检|锡膏测|焊膏.*检测", clause))
+        if is_spi or (spi and not found):
+            for k, v in (
+                ("height", "高度|测高|厚度"),
+                ("volume", "体积|容积"),
+                ("area", "面积(?!比)"),
+            ):
+                if re.search(v, clause):
+                    found.add("spi_" + k)
+            if is_spi and not neg and not any(k.startswith("spi_") for k in found):
+                missing.add("spi_metric")
+        if found or is_spi:
+            spi = is_spi or any(k.startswith("spi_") for k in found)
+        if neg:
+            excluded.extend(sorted(found))
+            last = None
+            continue
+        if not found and last and re.match("目标|设定|实测|观察|上限|下限", clause):
+            found = {last}
+        if not found and not is_spi:
+            if re.search("pcb|dfm|几何|联合评审|原板|焊盘|板上", clause):
+                if not goals:
+                    found = {"geometry"}
+            elif not re.search("评审|复验|问题|情况|间距|高度|体积|面积|ppm", clause):
+                return reject()
+        goals.update(found)
+        last = next(iter(found)) if len(found) == 1 else None
+        rem = clause.replace("o2", "").replace("n2", "")
+        if "reflow" in found:
+            pat = r"([0-9]+|十二|十|八)(?:个)?(?:温区|区)"
+            z = [
+                int(v) if v.isdigit() else {"十二": 12, "十": 10, "八": 8}[v]
+                for v in re.findall(pat, rem)
             ]
-        elif unit not in ("mm/s", "n/mm"):
-            keys = [k + "_mm" for k in goals & {"gap", "pad_gap"}]
-        if len(keys) == 1 and keys[0] not in params and float(value) > 0:
-            params[keys[0]] = float(
-                Decimal(value)
-                * Decimal(
-                    {"mil": "0.0254", "um": "0.001", "μm": "0.001"}.get(unit, "1")
+            if len(z) == 1 and z[0] in (8, 10, 12) and "zones" not in params:
+                params["zones"] = z[0]
+                bindings.append(bind("zones", z[0], "setting", f"instruction[{index}]"))
+            else:
+                missing.add("zones")
+            rem = re.sub(pat, "", rem)
+        if not re.search(r"\d", rem):
+            continue
+        if re.search(
+            "均为|分别|范围|高于|低于|超过(?!.*不超过)|[<>](?!=)|或|约|以上|以下",
+            rem.replace("不超过", ""),
+        ):
+            missing.add("quantity")
+        num = r"([+-]?\d+(?:\.\d+)?)(mm/s|n/mm|mm|um|μm|mil|毫米|微米|ppm|%)"
+        pairs = list(re.finditer(num, rem))
+        if len(pairs) != 1 or re.search(r"\d", re.sub(num, "", rem)):
+            missing.add(
+                "oxygen_unit" if "oxygen" in found and not pairs else "quantity"
+            )
+            continue
+        raw, unit = pairs[0].groups()
+        value = Decimal(raw)
+        keys = []
+        if unit in ("ppm", "%"):
+            if "oxygen" in found:
+                keys.append("oxygen_ppm")
+                if unit == "%":
+                    value *= 10000
+            if unit == "%":
+                if "purity" in found:
+                    keys.append("purity_pct")
+                keys.extend(k for k in found if k.startswith("spi_"))
+        elif unit in ("mm/s", "n/mm"):
+            if "printing" in found:
+                if unit == "n/mm":
+                    keys.append("line_force")
+                else:
+                    if re.search("脱模|分离", rem):
+                        keys.append("separation")
+                    if re.search("刮刀|印刷", rem) and not re.search("印刷脱模", rem):
+                        keys.append("speed")
+        else:
+            keys = [k + "_mm" for k in found & {"gap", "pad_gap"}]
+            if "aperture" in found and "厚" in rem:
+                keys.append("foil_mm")
+            value *= Decimal(
+                {"mil": "0.0254", "um": "0.001", "μm": "0.001", "微米": "0.001"}.get(
+                    unit, "1"
                 )
             )
-        else:
+        if len(keys) != 1 or len(found) > 1 or not 0 <= value < 10**9:
             missing.add("quantity")
-    rem = re.sub(num + r"(mm/s|n/mm|mm|um|μm|mil)", "", rem)
-    if re.search(r"\d", rem):
-        missing.add("oxygen_unit" if "oxygen" in goals else "quantity")
-    for clause in re.split(r"然后|接着|并且?|顺带|以及|[、,。;]", s):
-        if (
-            clause
-            and not any(re.search(x, clause) for x in PATTERNS.values())
-            and not re.search(
-                "spi|锡膏|焊膏|评审|复验|间距|几何|pcb|dfm|焊盘|高度|体积|面积|ppm|问题|情况",
-                clause,
-            )
+            continue
+        key = keys[0]
+        if key == "oxygen_ppm" and value > 1000000:
+            missing.add("oxygen_ppm")
+            continue
+        if (key == "purity_pct" and value > 100) or (
+            value == 0
+            and key
+            not in {"oxygen_ppm", "purity_pct", "spi_height", "spi_volume", "spi_area"}
         ):
-            return reject()
+            missing.add("quantity")
+            continue
+        roles = [
+            k
+            for k, pattern in {
+                "observation": "实测|观测|测得|读数|当前",
+                "upper": r"上限|不超过|≤|<=",
+                "lower": r"下限|不低于|≥|>=",
+                "setting": "设定|设置",
+                "target": "目标|期望",
+            }.items()
+            if re.search(pattern, rem)
+        ]
+        role = roles[0] if roles else "target"
+        if (
+            len(roles) > 1
+            or (key, role) in seen
+            or role in ("target", "setting")
+            and any((key, r) in seen for r in ("target", "setting"))
+        ):
+            missing.add("quantity")
+            continue
+        seen.add((key, role))
+        if role in ("target", "setting") or key not in params:
+            params[key] = float(value)
+        bindings.append(bind(key, float(value), role, f"instruction[{index}]"))
+    if not goals and not missing:
+        return reject()
+    if goals.intersection(excluded):
+        missing.add("quantity")
     tasks = {"geometry" for k in goals - PROCESS - {"evidence"}}
     if "evidence" in goals:
         tasks.add("evidence")
@@ -160,6 +280,8 @@ def interpret(text):
     return {
         "action": "clarify" if missing else "plan",
         "goals": sorted(goals),
+        "bindings": bindings,
+        "excluded": excluded,
         "params": params,
         "units": {k: UNITS[k] for k in params},
         "missing": sorted(missing),

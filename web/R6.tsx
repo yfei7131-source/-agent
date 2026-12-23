@@ -38,6 +38,7 @@ type Plan = {
   requires: Record<string, string[]>;
 };
 type Report = {
+  thickness?:number;
   plan?: Plan;
   extras?: {
     process?: {
@@ -175,6 +176,7 @@ function Outline({
   row: Check;
   choose: (i: number) => void;
 }) {
+  const [tilt, rotate]=useState(35);
   const pts = r.outline.flat();
   const xs = pts.map((p) => p[0]),
     ys = pts.map((p) => p[1]);
@@ -242,6 +244,25 @@ function Outline({
           </g>
         )}
       </svg>
+      <details>
+        <summary>三维定位 · 板面投影</summary>
+        <label>旋转 {tilt}° <input aria-label="旋转板面" type="range" min="-90" max="90" value={tilt} onChange={e=>rotate(+e.target.value)} /></label>
+        <svg aria-label="板框空间定位" viewBox={[-65,-54,130,108].join(" ")}>
+        {(() => {
+          const a=tilt*Math.PI/180;
+          function iso(pt:Point,z=0) {
+            const dx=(pt[0]-x-w/2)/u*.8,dy=(pt[1]-y-h/2)/u*.8;
+            return [dx*Math.cos(a)-dy*Math.sin(a),.62*(dx*Math.sin(a)+dy*Math.cos(a))-.785*z/u*.8];
+          }
+          return <>
+          {r.outline.map(([p,q],i)=><polygon key={i} points={[iso(p),iso(q),iso(q,-(r.thickness||0)),iso(p,-(r.thickness||0))].map(v=>v.join(",")).join(" ")} fill="#278473" stroke="#498b88" strokeWidth=".38"/>)}
+          {r.rows.map((item,i)=>item.xy&&<circle key={item.id} data-testid="space-point" data-id={item.id} data-xy={item.xy.join(", ")} onClick={()=>choose(i)} cx={iso(item.xy)[0]} cy={iso(item.xy)[1]} r={item.id===row.id?2.6:1.4} fill={item.id===row.id?"#eb6a31":"#26769c"}><title>{item.id}</title></circle>)}
+          {row.xy&&<circle data-testid="space-focus" data-id={row.id} data-xy={row.xy.join(", ")} pointerEvents="none" cx={iso(row.xy)[0]} cy={iso(row.xy)[1]} r="3.5" fill="none" stroke="#eb6a31"/>}
+          </>
+        })()}
+        </svg>
+        <small>{row.id} · {row.xy?.join(", ")} mm · {row.status} · {row.evidence}。未建模器件高度。</small>
+      </details>
       <small data-testid="r6-location">
         <Crosshair />
         {row.locator} · {row.xy ? row.xy.join(", ") + " mm" : "无独立坐标"}
