@@ -84,6 +84,8 @@ def main():
         "--reasoning-budget",
         "0",
     ]
+    scratch = ROOT / "runtime" / "inference"
+    scratch.mkdir(parents=True, exist_ok=True)
     env = {
         k: os.environ[k]
         for k in (
@@ -106,7 +108,7 @@ def main():
         "APPDATA",
         "LLAMA_CACHE",
     ):
-        env[k] = str(home)
+        env[k] = str(scratch)
     env.update(
         PATH=str(home) + os.pathsep + str(Path(env["SystemRoot"]) / "System32"),
         PYTHONUTF8="1",
@@ -114,7 +116,7 @@ def main():
     )
     proc = subprocess.Popen(
         cmd,
-        cwd=home,
+        cwd=scratch,
         env=env,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,

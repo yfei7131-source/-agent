@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-23T12:24:42+0800",
+  "seed": "SystemRandom, labels defined by independent constructor before implementation. Concrete cases sealed until first score, single author, no external human validation",
+  "n": 50,
+  "sha256": "4a31e01c7cb1de9aefc71ef0fb8263aae1e7ff91f23f2b30ab14b4f1732a7d88",
+  "threshold": 0.9,
+  "scoring": "exact action, all goals, normalized parameters, missing slots and safe dependency closure. No denied tool executions. No post-hoc corrections."
+}

@@ -141,12 +141,17 @@ def main():
         reference = ROOT / "evidence/r7/windows.json"
         if reference.is_file():
             assert additions == set(json.loads(reference.read_bytes())["r7"])
+    latest = cases("r8", ["tests/r8"])
+    assert latest and not latest & (names | new | additions)
+    ref8 = ROOT / "evidence/r8/windows.json"
+    if ref8.is_file():
+        assert latest == set(json.loads(ref8.read_bytes())["r8"])
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )
     print(
         "PASS",
-        {k: len(v) for k, v in results.items() if k in ("r2", "r45", "r6", "r7")},
+        {k: len(v) for k, v in results.items() if k in ("r2", "r45", "r6", "r7", "r8")},
         "history",
         len(r3["checks"]),
     )

@@ -233,6 +233,7 @@ class Joint(Session):
         self.packet = packet or {}
         self.scope = BoardID(self.project, *self.meta)
         self.extras = {}
+        self.plan = None
         if self.previous and (
             self.previous["project"] != self.project
             or self.previous["meta"][::2] != self.meta[::2]
@@ -295,6 +296,24 @@ class Joint(Session):
             xy,
             p.get("gap_mm"),
         )
+        if self.plan and "pad_gap" in self.plan["goals"]:
+            from integration.adjudication import pad_distance
+
+            distance, locs, point, excluded = pad_distance(self.board["pads"])
+            add(
+                "DFM",
+                "pad_gap",
+                distance,
+                "mm",
+                "UNKNOWN",
+                " + ".join(locs) or "pads",
+                "异网矩形贴片焊盘子集。未提供板厂能力，不能判定。",
+                point,
+                detail={
+                    "excluded": excluded,
+                    "requested_mm": self.plan["params"].get("pad_gap_mm"),
+                },
+            )
         n, status = assembly(self.board["parts"], p.get("placements"))
         add(
             "DFA",
@@ -395,9 +414,20 @@ class Joint(Session):
         self.result["diff"]["review"] = dict(
             Counter(x["ecn"] for x in self.result["rows"])
         )
+        from integration.adjudication import ledger
+
+        self.result["review_ledger"] = ledger(self.result)
         self.result["extras"] = self.extras
+        if self.plan:
+            self.result["plan"] = self.plan
 
     async def step(self, name):
+        if name == "process":
+            from integration.optimize import optimize_packet
+
+            review = optimize_packet(self.packet, self.plan)
+            self.extras["process"] = review
+            return "window checked" if review["complete"] else "missing measurements"
         if name == "geometry":
             self.extras["geometry"] = {
                 side: sum(x["layer"] == side for x in self.board["tracks"])

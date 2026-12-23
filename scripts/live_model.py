@@ -138,6 +138,15 @@ async def main():
     assert out["revision"]["diff"]["state"] == "review"
     assert out["revision"]["sha256"] == out["citations"]["sha256"]
     if not args.probe:
+        save("compound", await case(new(), engine, "检查焊盘间距并核查引用来源"))
+        save(
+            "process",
+            await case(new(), engine, "给出10温区回流焊参数，检查SPI体积和高度"),
+        )
+        for k in ("compound", "process"):
+            assert out[k]["state"] == "complete" and out[k]["frames"] > 0
+        assert {"geometry", "evidence"} <= set(out["compound"]["steps"])
+        assert "process" in out["process"]["steps"]
         before = engine.requests
         save("cancel", await case(new(), engine, G, cancel=True))
         assert engine.requests - before == out["cancel"]["at_cancel"] + 1

@@ -9,10 +9,16 @@ from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from integration.agent import Controller, Local, intent_plan, minimize, plan
+from integration.agent import Controller, Local, intent_plan, plan
 from integration.joint import Joint
 from integration.observations import bound
+from integration.planner import interpret
 from integration.session import Session, catalog_for, check_links, payload
+
+
+class PlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    instruction: str = Field(min_length=1, max_length=240)
 
 
 class Note(BaseModel):
@@ -45,6 +51,11 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
             )
         return result
 
+    @app.post("/api/{p}/r8/plan")
+    async def preview(p: str, body: PlanRequest):
+        project(p)
+        return interpret(body.instruction)
+
     @app.get("/api/{p}/r6")
     async def history(p: str):
         return summaries(p)
@@ -70,10 +81,13 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
             raise HTTPException(409, "未启用获准本机端点，请选离线")
         try:
             if instruction:
-                minimize(instruction)
+                workflow = interpret(instruction)
+                if workflow["action"] != "plan":
+                    raise HTTPException(422, " / ".join(workflow["questions"]))
             cls = Joint if instruction else Session
             session = cls(p, source, catalog=catalog_for(p), worker=worker)
             if instruction:
+                session.plan = workflow
                 session.packet = bound(
                     [p, *session.meta], hashlib.sha256(source).hexdigest(), fixture
                 )
@@ -100,7 +114,7 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
                     )
                     if prior:
                         session.previous = store.get(p, "r6", prior["id"])
-                    ctl = Controller(p, session.step)
+                    ctl = Controller(p, session.step, structured=bool(instruction))
                     stream = (
                         intent_plan(ctl, p, engine, stop, instruction)
                         if instruction
@@ -146,6 +160,8 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
     @app.get("/api/{p}/r6/{key}/{kind}")
     async def download(p: str, key: str, kind: Literal["xlsx", "docx", "csv", "md"]):
         result = load(p, key)
+        if any(row.get("invalidated") for row in result["rows"]):
+            raise HTTPException(409, "引用失效，须重新评审")
         data = await worker("export", [payload(result), kind])
         if result["effective"] and load(p, key)["effective"] != result["effective"]:
             raise HTTPException(409, "引用失效，请重新查看")

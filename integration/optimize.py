@@ -1,0 +1,165 @@
+"""Only optimize quantities supported by measured windows. No inverse thermal guess."""
+
+from integration.process import UNITS, number, present, thermal
+
+GROUPS = {
+    "printing": ["speed", "line_force", "separation"],
+    "aperture": ["ratio", "volume", "bridge"],
+    "reflow": ["peak", "tal", "ramp"],
+    "oxygen": ["oxygen"],
+}
+for metric in UNITS:
+    if metric.startswith("spi_"):
+        GROUPS[metric] = [metric]
+
+
+def candidate(item, error):
+    """Minimize |z-x| subject to [z-u,z+u] inside the material/equipment intersection."""
+    value = item["value"]
+    out = {
+        "metric": item["metric"],
+        "unit": item["unit"],
+        "before": value,
+        "after": None,
+        "uncertainty": error,
+        "source": item["source"],
+        "state": "BLOCKED",
+        "reason": "missing trace, bounds or absolute uncertainty in output units",
+        "release": False,
+    }
+    if item["status"] == "CONFLICT":
+        return dict(out, state="INFEASIBLE", reason="disjoint limits")
+    if (
+        not item["window"]
+        or not number(value)
+        or not number(error)
+        or error < 0
+        or len(item["source"]) < 3
+    ):
+        return out
+    lo, hi = item["window"]
+    if item["metric"] not in {"peak", "ramp"}:
+        lo = max(0, lo)
+    if item["metric"] == "oxygen":
+        hi = min(1000000, hi)
+    a, b = lo + error, hi - error
+    if a > b:
+        return dict(out, state="INFEASIBLE", reason="uncertainty exceeds window")
+    proposed = min(max(value, a), b)
+    return dict(
+        out,
+        state="INSIDE" if value == proposed else "OUTSIDE",
+        after=proposed,
+        band=[a, b],
+        delta=proposed - value,
+        reason="target response only, verify by trial",
+    )
+
+
+def select_run(packet, zones):
+    """Rank observed trials, never derive board temperature from setpoints."""
+    p = packet.get("profile", {})
+    out = {
+        "state": "BLOCKED",
+        "reason": "no compatible measured trial",
+        "release": False,
+        "zones": zones,
+    }
+    if (
+        zones not in (8, 10, 12)
+        or p.get("zones") != zones
+        or p.get("channel") != "TC-board"
+    ):
+        return out
+    runs = packet.get("trials", [])
+    if not isinstance(runs, list) or len(runs) > 256:
+        raise ValueError("trial count")
+    valid = []
+    for r in runs:
+        if (
+            not isinstance(r, dict)
+            or r.get("zones") != zones
+            or r.get("channel") != "TC-board"
+            or not present(r.get("source"))
+        ):
+            continue
+        if not all(
+            present(p.get(k)) and p[k] == r.get(k)
+            for k in ("material", "equipment", "batch")
+        ):
+            continue
+        settings = r.get("settings_C")
+        if (
+            not isinstance(settings, list)
+            or len(settings) != zones
+            or not all(map(number, settings))
+        ):
+            continue
+        rows = thermal(
+            zones,
+            r.get("samples"),
+            p.get("liquidus"),
+            r["channel"],
+            r["source"],
+            packet.get("limits", {}),
+        )
+        checked = [
+            candidate(x, packet.get("uncertainty", {}).get(k)) for k, x in rows.items()
+        ]
+        if all(x["state"] == "INSIDE" for x in checked):
+            margin = min(
+                min(x["before"] - x["band"][0], x["band"][1] - x["before"])
+                / max(1e-12, x["band"][1] - x["band"][0])
+                for x in checked
+            )
+            valid.append(
+                {
+                    "min_relative_margin": margin,
+                    "measured": checked,
+                    "settings_C": settings,
+                    "source": r["source"],
+                }
+            )
+    return (
+        dict(
+            out,
+            state="CANDIDATE",
+            reason="largest minimum normalized margin",
+            **max(valid, key=lambda t: t["min_relative_margin"]),
+        )
+        if valid
+        else out
+    )
+
+
+def optimize_packet(packet, plan):
+    from integration.joint import process_rows
+
+    goals = plan["goals"]
+    requested = plan["params"].get("zones")
+    interest = {m for g in goals for m in GROUPS.get(g, [])}
+    measured = process_rows(packet)
+    checks = []
+    for x in measured:
+        k = x["metric"]
+        if k not in interest:
+            continue
+        c = candidate(x, packet.get("uncertainty", {}).get(k))
+        if k in GROUPS["reflow"] and x.get("zones") != requested:
+            c = dict(
+                c,
+                state="BLOCKED",
+                after=None,
+                delta=None,
+                reason="zone mismatch or missing curve",
+            )
+        checks.append(c)
+    selection = select_run(packet, requested) if requested else None
+    return {
+        "checked": checks,
+        "thermal": selection,
+        "complete": bool(checks)
+        and all(c["state"] in {"INSIDE", "OUTSIDE"} for c in checks)
+        and (not selection or selection["state"] == "CANDIDATE"),
+        "release": False,
+    }

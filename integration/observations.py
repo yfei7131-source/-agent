@@ -30,6 +30,8 @@ KEYS = {
     "spi_area",
     "foil",
     "limits",
+    "uncertainty",
+    "trials",
     "profile",
 }
 

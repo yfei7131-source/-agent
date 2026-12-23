@@ -39,3 +39,6 @@ R6 工程和证据按原路径保留。输入和授权目录由操作者绑定�
 ### 2026-12-22 · R7 工程复核
 
 R7 保留 CLI 隔离、原有离线协议和固定 R6 证据。按意图使用受限结构化回环决策。公开板以原生读取对照，Sofle 冲突 CAM 不合版，新增 FourThirdsEye 仅验证兼容性，锡膏层不作实际网版。Linux 采用系统峰值接口和独立内存下载目录。技术边界、输入与反例见 docs/R7_RUN.md 和 docs/R7_RESULTS.md。
+
+## 2026-12-23 · MFG-V02-R8
+冻结范围键 project / board / revision / variant / role / object / rule / policy / condition / unit。原件 SHA256，毫米、度、秒、摄氏度、ppm、N/mm 和原始量纲同时保留。计划器输出 action、goals、params、missing、dependencies，模型仅见类别和工具状态，参数不传。只读库和审核队列分离。原生 CAD、独立重读、合成、人工和实测分列。历史 344 和证据不改。无依据的生产数值、文件拼接和关闭禁止。

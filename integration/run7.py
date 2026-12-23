@@ -8,9 +8,10 @@ from collections import Counter
 from pathlib import Path
 
 from integration.__main__ import source_bytes
-from integration.agent import Controller, Local, intent_plan, minimize
+from integration.agent import Controller, Local, intent_plan
 from integration.catalog import Catalog
 from integration.joint import Joint
+from integration.planner import interpret
 from integration.report_check import verify_reports
 from integration.session import ROOT
 
@@ -26,8 +27,9 @@ async def case(session, engine, prompt, *, cancel=False, per_call=60, output=Non
         calls.append(name)
         return await session.step(name)
 
+    session.plan = interpret(prompt)
     flow = intent_plan(
-        Controller(session.project, execute),
+        Controller(session.project, execute, structured=True),
         session.project,
         engine,
         stop,
@@ -44,7 +46,8 @@ async def case(session, engine, prompt, *, cancel=False, per_call=60, output=Non
             events.append(event)
     terminal = events[-1]
     rec = {
-        "intent": minimize(prompt),
+        "intent": session.plan["goals"],
+        "plan": session.plan,
         "trace": events,
         "mode": terminal["mode"],
         "state": terminal["state"],
@@ -66,6 +69,11 @@ async def case(session, engine, prompt, *, cancel=False, per_call=60, output=Non
         rec.update(
             sha256=r["sha256"],
             indexed=r["indexed"],
+            open_rows=[
+                {"rule": x["id"], "state": x["state"]}
+                for x in r["review_ledger"]["missing"]
+            ],
+            microgap_mm=r["review_ledger"]["microgap_mm"],
             coverage=r["coverage"],
             diff=r["diff"],
             effective=r["effective"],

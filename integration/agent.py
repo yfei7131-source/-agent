@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 import httpx
 
+from integration.planner import interpret, ready
 from mfg.model import Provider
 
 STEPS = ("parse", "calculate", "retrieve", "cite", "report")
@@ -51,6 +52,7 @@ TOOLS = [
 class Controller:
     project: str
     execute: Callable[[str], Awaitable[object]]
+    structured: bool = False
 
 
 class Local:
@@ -320,6 +322,7 @@ async def plan(
 # R7 keeps the R6 five-step protocol for frozen clients. A different protocol exposes
 # all currently legal actions at every decision, never an ordered tool list to replay.
 DESCRIPTIONS = {
+    "process": "校验工艺窗口、实测及不确定度",
     "parse": "解析原始板文件及版本",
     "geometry": "专门分析布线几何、铜层与间距分布",
     "evidence": "专门核查来源、文献、审批与引用状态",
@@ -332,6 +335,8 @@ FOCUS = {"geometry", "evidence"}
 FEEDBACK = {
     "done",
     "approval missing",
+    "missing measurements",
+    "window checked",
     "applicable",
     "failed",
     "unavailable",
@@ -391,6 +396,24 @@ def select_action(raw, available):
 
 
 def proposal(focus, history, available):
+    if isinstance(focus, dict):
+        return [
+            {
+                "role": "system",
+                "content": "按意图和上轮反馈选择下一项检查。仅返回含一个 tool 字段的 JSON。不能提供参数或改写检查值。优先专项，证据不足时核查来源。",
+            },
+            {
+                "role": "user",
+                "content": json.dumps(
+                    {
+                        "目标": focus["goals"],
+                        "反馈": history,
+                        "工具": {k: DESCRIPTIONS[k] for k in available},
+                    },
+                    ensure_ascii=False,
+                ),
+            },
+        ]
     task = {
         "geometry": "重点分析走线几何与铜层分布，完成联合评审",
         "evidence": "重点核查文献来源、引用和审批记录，完成联合评审",
@@ -424,7 +447,18 @@ async def intent_plan(
     mode = "model" if provider else "offline"
     begin = time.monotonic()
     try:
-        focus = minimize(prompt)
+        workflow = interpret(prompt) if controller.structured else None
+        if workflow and workflow["action"] != "plan":
+            yield {
+                "state": workflow["action"],
+                "plan": workflow,
+                "turns": 0,
+                "calls": 0,
+                "mode": mode,
+                "release": False,
+            }
+            return
+        focus = workflow or minimize(prompt)
         if (
             controller.project != project
             or not project
@@ -436,7 +470,7 @@ async def intent_plan(
             while "report" not in done:
                 if stop.is_set():
                     raise Stopped
-                available = choices(done)
+                available = ready(workflow, history) if workflow else choices(done)
                 if not available or turns >= 8:
                     raise ValueError("step limit")
                 turns += 1
@@ -482,17 +516,21 @@ async def intent_plan(
                         await stream.aclose()
                     name = select_action(raw, available)
                 else:
-                    name = next(
-                        k
-                        for k in (
-                            "parse",
-                            focus,
-                            "calculate",
-                            "retrieve",
-                            "cite",
-                            "report",
+                    name = (
+                        available[0]
+                        if workflow
+                        else next(
+                            k
+                            for k in (
+                                "parse",
+                                focus,
+                                "calculate",
+                                "retrieve",
+                                "cite",
+                                "report",
+                            )
+                            if k in available
                         )
-                        if k in available
                     )
                 if stop.is_set():
                     raise Stopped
@@ -515,7 +553,9 @@ async def intent_plan(
                     "ms": round((time.monotonic() - t) * 1000, 2),
                     "feedback": history[-1][1],
                 }
-            if not set(STEPS) <= done or len(done & FOCUS) != 1:
+            if workflow and set(workflow["requires"]) != done:
+                raise ValueError("goal omitted")
+            if not workflow and (not set(STEPS) <= done or len(done & FOCUS) != 1):
                 raise ValueError("incomplete")
         outcome = "cancelled" if stop.is_set() else "complete"
     except Stopped:

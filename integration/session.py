@@ -14,6 +14,7 @@ from pathlib import Path
 from integration.catalog import Catalog, Query
 from integration.links import R2, R45, Grant, Identity, Key, current, evaluate
 from integration.native import calculate, changes, parse
+from integration.queue import withdrawals
 from mfg.reports import export
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,15 +84,18 @@ def check_links(
 ) -> None:
     """Never promote stored candidates when reopening. Invalidation is monotone."""
     retained = {}
+    denied = set()
     if catalog and result["project"] == catalog.project:
         try:
             with catalog.open() as db:
+                denied = withdrawals(catalog)
                 for domain, hits in result.get("candidates", {}).items():
                     kept = []
                     for hit in hits:
                         d = current(db, catalog.project, hit["source"])
                         if (
                             d
+                            and d.identity.source not in denied
                             and d.rights
                             and d.state in ("pending", "reviewed", "limited")
                             and d.identity.revision == hit["revision"]
@@ -99,8 +103,9 @@ def check_links(
                         ):
                             kept.append({**hit, "state": d.state})
                     retained[domain] = kept
-        except (sqlite3.Error, OSError, ValueError, KeyError):
+        except (sqlite3.Error, OSError, ValueError, KeyError, TypeError):
             retained = {}
+    denied = set()
     result["candidates"] = retained
     valid = {}
     if (
@@ -109,7 +114,10 @@ def check_links(
         and result["meta"][2] != "synthetic"
     ):
         try:
-            grants = read_grants(catalog)
+            denied = withdrawals(catalog)
+            grants = [
+                g for g in read_grants(catalog) if g.identity.source not in denied
+            ]
             with catalog.open() as db:
                 for row in result["rows"]:
                     domain = row["domain"]
