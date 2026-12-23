@@ -1,0 +1,33 @@
+{
+  "kind": "stencil",
+  "units": "mm",
+  "basis": "synthetic",
+  "plate": [
+    0,
+    0,
+    4,
+    3
+  ],
+  "openings": [
+    [
+      1,
+      1,
+      0.6,
+      0.4
+    ],
+    [
+      2,
+      1,
+      0.6,
+      0.4
+    ]
+  ],
+  "thickness": 0.1,
+  "ratio_min": 0.65,
+  "volume_band": [
+    0.022,
+    0.026
+  ],
+  "bridge_min": 0.2,
+  "edge_min": 0.1
+}

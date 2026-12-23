@@ -29,7 +29,27 @@ type Candidate = {
   locator: string;
   state: string;
 };
+type Plan = {
+  action: string;
+  goals: string[];
+  params: Record<string, number>;
+  units: Record<string, string>;
+  questions: string[];
+  requires: Record<string, string[]>;
+};
 type Report = {
+  plan?: Plan;
+  extras?: {
+    process?: {
+      complete: boolean;
+      checked: {
+        metric: string;
+        state: string;
+        after: number | null;
+        unit: string;
+      }[];
+    };
+  };
   rows: Check[];
   meta: string[];
   effective: number;
@@ -53,6 +73,7 @@ const statusNames: Record<string, string> = {
   CONFLICT: "冲突",
 };
 const stage: Record<string, string> = {
+  process: "工艺核验",
   parse: "原件解析",
   geometry: "铜层分析",
   evidence: "来源盘点",
@@ -62,6 +83,16 @@ const stage: Record<string, string> = {
   report: "报告生成",
 };
 const label: Record<string, string> = {
+  pad_gap: "焊盘间距",
+  gap: "走线净距",
+  geometry: "几何",
+  reflow: "回流焊",
+  printing: "印刷",
+  aperture: "钢网开口",
+  change: "改版",
+  outline: "板框",
+  test: "测试可达",
+  evidence: "引用",
   width: "线宽",
   clearance: "异网铜距",
   assembly: "装配一致性",
@@ -99,7 +130,51 @@ const types: Record<string, string> = {
   pads: "焊盘",
   holes: "孔",
 };
-function Outline({ r, row }: { r: Report; row: Check }) {
+function PlanView({ plan }: { plan: Plan }) {
+  return (
+    <section data-testid="r8-plan" className="r8-plan" aria-live="polite">
+      <strong>
+        {plan.action === "plan"
+          ? "评审计划"
+          : plan.action === "clarify"
+            ? "需要补充"
+            : "已拒绝"}
+      </strong>
+      <span>
+        {plan.goals.map((k) => label[k] || k).join(" · ")}{" "}
+        {Object.entries(plan.params)
+          .map(([k, v]) =>
+            k === "zones"
+              ? v + " 温区"
+              : (label[k] || k) + " " + v + " " + plan.units[k],
+          )
+          .join(" / ")}
+      </span>
+      {plan.questions.map((q) => (
+        <span key={q}>{q}</span>
+      ))}
+      {plan.action === "plan" && (
+        <details>
+          <summary>工具依赖</summary>
+          {Object.entries(plan.requires).map(([k, v]) => (
+            <div key={k}>
+              {stage[k]} ← {v.map((n) => stage[n]).join(" / ") || "原件摘要"}
+            </div>
+          ))}
+        </details>
+      )}
+    </section>
+  );
+}
+function Outline({
+  r,
+  row,
+  choose,
+}: {
+  r: Report;
+  row: Check;
+  choose: (i: number) => void;
+}) {
   const pts = r.outline.flat();
   const xs = pts.map((p) => p[0]),
     ys = pts.map((p) => p[1]);
@@ -126,8 +201,36 @@ function Outline({ r, row }: { r: Report; row: Check }) {
             y2={b[1]}
           />
         ))}
+        {r.rows.map(
+          (item, i) =>
+            item.xy && (
+              <circle
+                key={item.id}
+                tabIndex={0}
+                role="button"
+                aria-label={"定位 " + (label[item.rule] || item.rule)}
+                data-testid="r8-point"
+                data-xy={item.xy.join(", ")}
+                data-index={i}
+                className="r8-point"
+                cx={item.xy[0]}
+                cy={item.xy[1]}
+                r={1.55 * u}
+                onClick={() => choose(i)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    choose(i);
+                  }
+                }}
+              >
+                <title>{item.locator}</title>
+              </circle>
+            ),
+        )}
         {row.xy && (
           <g
+            pointerEvents="none"
             data-testid="r6-marker"
             transform={"translate(" + row.xy.join(" ") + ")"}
             stroke="#ce5b29"
@@ -151,6 +254,24 @@ export function R6({ p }: { p: string }) {
   const [fixture, setFixture] = useState(false);
   const [instruction, setInstruction] =
     useState("分析走线间距，完成联合评审与改版复验");
+  const [preview, setPreview] = useState<Plan>();
+  const [feedback, setFeedback] = useState<string[]>([]);
+  async function inspect(signal?: AbortSignal) {
+    const res = await fetch("/api/" + p + "/r8/plan", {
+      method: "POST",
+      signal,
+      headers: { "X-MFG": "local", "Content-Type": "application/json" },
+      body: JSON.stringify({ instruction: instruction.trim() }),
+    });
+    if (!res.ok) throw Error("无法核对指令");
+    const answer: Plan = await res.json();
+    setPreview(answer);
+    return answer;
+  }
+  useEffect(() => {
+    setPreview(undefined);
+    setFeedback([]);
+  }, [instruction, p]);
   const [steps, setSteps] = useState<string[]>([]);
   const [filter, setFilter] = useState("全部");
   const [history, historyTo] = useState<RecordId[]>([]);
@@ -212,6 +333,12 @@ export function R6({ p }: { p: string }) {
     working(true);
     show("正在核对文件摘要");
     try {
+      setFeedback([]);
+      const result = await inspect(controller.signal);
+      if (result.action !== "plan") {
+        show(result.questions.join(" / "));
+        return;
+      }
       const res = await fetch(path + "?use_model=" + model, {
         method: "POST",
         headers: { "X-MFG": "local" },
@@ -231,6 +358,11 @@ export function R6({ p }: { p: string }) {
         for (const line of lines) {
           const ev = JSON.parse(line);
           if (ev.step) {
+            if (ev.feedback)
+              setFeedback((xs) => [
+                ...xs,
+                stage[ev.step] + " · " + ev.feedback,
+              ]);
             show(stage[ev.step] + "已执行");
             setSteps((xs) => [...xs, stage[ev.step]]);
           } else if (ev.state === "stream")
@@ -286,10 +418,17 @@ export function R6({ p }: { p: string }) {
         >
           引用专项
         </button>
+        <button
+          disabled={busy || !instruction.trim()}
+          onClick={() => inspect().catch(problem)}
+        >
+          核对计划
+        </button>
       </div>
       <small>
         本机模型只接收意图类别、可用工具和执行状态。离线模式按确定性流程计算。
       </small>
+      {preview && <PlanView plan={preview} />}
       <div className="r6-bar">
         <label className="r6-pick">
           <FileUp />
@@ -350,6 +489,14 @@ export function R6({ p }: { p: string }) {
           {steps.join(" → ")}
         </p>
       )}
+      {feedback.length > 0 && (
+        <details>
+          <summary>工具反馈</summary>
+          {feedback.map((x) => (
+            <p key={x}>{x}</p>
+          ))}
+        </details>
+      )}
       {error && (
         <p className="warn" role="alert">
           {error}
@@ -364,6 +511,8 @@ export function R6({ p }: { p: string }) {
               onChange={(e) => {
                 setFilter("全部");
                 setSteps([]);
+                setPreview(undefined);
+                setFeedback([]);
                 open(e.target.value).catch(problem);
               }}
               disabled={busy}
@@ -381,6 +530,25 @@ export function R6({ p }: { p: string }) {
               </a>
             ))}
           </div>
+          {r.plan && (
+            <details>
+              <summary>本次归档计划</summary>
+              <PlanView plan={r.plan} />
+            </details>
+          )}
+          {r.extras?.process && (
+            <details>
+              <summary>
+                工艺目标 · {r.extras.process.complete ? "仅供复核" : "证据不齐"}
+              </summary>
+              {r.extras.process.checked.map((c) => (
+                <p key={c.metric}>
+                  {label[c.metric]} · {c.state} ·{" "}
+                  {c.after == null ? "无候选" : c.after + " " + c.unit}
+                </p>
+              ))}
+            </details>
+          )}
           {r.meta[2] === "synthetic" && (
             <p className="warn">合成演示 · 所有工艺窗口和观测仅用于软件测试</p>
           )}
@@ -429,6 +597,7 @@ export function R6({ p }: { p: string }) {
                   (filter === "全部" || filter === item.domain) && (
                     <button
                       className={"r6-check" + (i === index ? " chosen" : "")}
+                      data-index={i}
                       key={item.id}
                       onClick={() => {
                         focus(i);
@@ -459,7 +628,20 @@ export function R6({ p }: { p: string }) {
                   ? "待核"
                   : Number(row.value.toPrecision(10)) + " " + row.unit}
               </h2>
-              <Outline r={r} row={row} />
+              <Outline
+                r={r}
+                row={row}
+                choose={(i) => {
+                  setFilter("全部");
+                  focus(i);
+                  edit(r.rows[i].review || "");
+                  requestAnimationFrame(() =>
+                    document
+                      .querySelector(".r6-check.chosen")
+                      ?.scrollIntoView({ block: "nearest" }),
+                  );
+                }}
+              />
               <p>{row.note}</p>
               {row.detail?.window && (
                 <p>

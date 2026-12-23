@@ -69,6 +69,11 @@ async def case(session, engine, prompt, *, cancel=False, per_call=60, output=Non
         rec.update(
             sha256=r["sha256"],
             indexed=r["indexed"],
+            process_complete=r["extras"].get("process", {}).get("complete"),
+            decision_count=sum(
+                x["state"] in ("UNKNOWN", "BLOCKED")
+                for x in r["review_ledger"]["missing"]
+            ),
             open_rows=[
                 {"rule": x["id"], "state": x["state"]}
                 for x in r["review_ledger"]["missing"]

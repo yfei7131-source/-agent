@@ -147,6 +147,20 @@ async def main():
             assert out[k]["state"] == "complete" and out[k]["frames"] > 0
         assert {"geometry", "evidence"} <= set(out["compound"]["steps"])
         assert "process" in out["process"]["steps"]
+        for k, prompt, goals in [
+            ("zones", "给出10温区回流焊参数", ["reflow"]),
+            ("spi", "检查SPI体积和高度", ["spi_height", "spi_volume"]),
+            ("oxygen", "分析氮气残氧量", ["oxygen"]),
+            ("foil", "检查钢网开口", ["aperture"]),
+        ]:
+            saved = new()
+            save(k, await case(saved, engine, prompt))
+            assert out[k]["state"] == "complete" and out[k]["intent"] == goals
+            assert (
+                "process" in out[k]["steps"] and not saved.extras["process"]["complete"]
+            )
+        assert out["zones"]["plan"]["params"] == {"zones": 10}
+        assert out["compound"]["intent"] == ["evidence", "pad_gap"]
         before = engine.requests
         save("cancel", await case(new(), engine, G, cancel=True))
         assert engine.requests - before == out["cancel"]["at_cancel"] + 1

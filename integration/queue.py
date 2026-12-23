@@ -33,7 +33,10 @@ class ReviewQueue:
         prev = ""
         for i, e in enumerate(events):
             if (
-                e["seq"] != i
+                not isinstance(e, dict)
+                or e.get("checksum")
+                != self.digest({k: v for k, v in e.items() if k != "checksum"})
+                or e["seq"] != i
                 or e["prev"] != prev
                 or e["op"] not in ("draft", "rollback", "withdraw")
                 or not e["source"]
@@ -81,6 +84,7 @@ class ReviewQueue:
             "note": note,
             "key": asdict(key) if key else None,
         }
+        e["checksum"] = self.digest(e)
         temp = self.path.with_suffix(".pending")
         with temp.open("x", encoding="utf8") as f:
             json.dump([*events, e], f, ensure_ascii=False)

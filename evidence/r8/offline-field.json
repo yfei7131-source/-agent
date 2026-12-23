@@ -1,0 +1,629 @@
+{
+ "date": "2026-12-23T12:46:07+0800",
+ "scope": "live",
+ "runs": [
+  {
+   "intent": [
+    "gap"
+   ],
+   "plan": {
+    "action": "plan",
+    "goals": [
+     "gap"
+    ],
+    "params": {},
+    "units": {},
+    "missing": [],
+    "questions": [],
+    "requires": {
+     "parse": [],
+     "calculate": [
+      "parse"
+     ],
+     "retrieve": [
+      "parse"
+     ],
+     "cite": [
+      "calculate",
+      "retrieve"
+     ],
+     "report": [
+      "cite",
+      "geometry"
+     ],
+     "geometry": [
+      "parse"
+     ]
+    },
+    "release": false
+   },
+   "trace": [
+    {
+     "state": "tool",
+     "turn": 1,
+     "step": "parse",
+     "available": [
+      "parse"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 328.0,
+     "feedback": "done"
+    },
+    {
+     "state": "tool",
+     "turn": 2,
+     "step": "calculate",
+     "available": [
+      "calculate",
+      "geometry",
+      "retrieve"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 47.0,
+     "feedback": "done"
+    },
+    {
+     "state": "tool",
+     "turn": 3,
+     "step": "geometry",
+     "available": [
+      "geometry",
+      "retrieve"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 0.0,
+     "feedback": "copper layers indexed"
+    },
+    {
+     "state": "tool",
+     "turn": 4,
+     "step": "retrieve",
+     "available": [
+      "retrieve"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 890.0,
+     "feedback": "candidates"
+    },
+    {
+     "state": "tool",
+     "turn": 5,
+     "step": "cite",
+     "available": [
+      "cite"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 16.0,
+     "feedback": "approval missing"
+    },
+    {
+     "state": "tool",
+     "turn": 6,
+     "step": "report",
+     "available": [
+      "report"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 94.0,
+     "feedback": "HOLD reports rendered"
+    },
+    {
+     "state": "complete",
+     "turns": 6,
+     "calls": 6,
+     "mode": "offline",
+     "release": false,
+     "seconds": 1.375
+    }
+   ],
+   "mode": "offline",
+   "state": "complete",
+   "steps": [
+    "parse",
+    "calculate",
+    "geometry",
+    "retrieve",
+    "cite",
+    "report"
+   ],
+   "frames": 0,
+   "release": false,
+   "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+   "indexed": 3412,
+   "process_complete": null,
+   "decision_count": 26,
+   "open_rows": [
+    {
+     "rule": "ring/via[0]",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "zones/copper",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "duplicate-ref/module[0]",
+     "state": "REVIEW"
+    },
+    {
+     "rule": "duplicate-ref/module[1]",
+     "state": "REVIEW"
+    },
+    {
+     "rule": "placement/F.Cu",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "placement/B.Cu",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "paste/F",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "paste/B",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "files/board",
+     "state": "BLOCKED"
+    },
+    {
+     "rule": "trial/board",
+     "state": "BLOCKED"
+    },
+    {
+     "rule": "release/board",
+     "state": "BLOCKED"
+    },
+    {
+     "rule": "clearance/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "assembly/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "access/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "inventory/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "speed/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "line_force/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "separation/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "oxygen/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "spi_volume/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "spi_area/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "spi_height/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "peak/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "tal/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "ramp/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "ratio/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "volume/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "bridge/board",
+     "state": "UNKNOWN"
+    }
+   ],
+   "microgap_mm": 0.0005908265396856059,
+   "coverage": {
+    "pads": 747,
+    "parts": 87,
+    "holes": 686,
+    "tracks": 1703,
+    "vias": 189,
+    "paste": 250,
+    "nets": 59,
+    "outline": 95,
+    "layers": 20
+   },
+   "diff": {
+    "state": "baseline",
+    "closed": 0,
+    "review": {
+     "不可比": 31,
+     "新增": 1
+    }
+   },
+   "effective": 0,
+   "domains": {
+    "DFM": 7,
+    "SMT": 14,
+    "stencil": 5,
+    "NPI": 4,
+    "DFA": 1,
+    "DFT": 1
+   },
+   "states": {
+    "PASS": 3,
+    "UNKNOWN": 23,
+    "FAIL": 1,
+    "REVIEW": 2,
+    "BLOCKED": 3
+   },
+   "five_field_rows": {
+    "xlsx": 32,
+    "docx": 32,
+    "csv": 32,
+    "md": 32
+   },
+   "clearance": 0.200009335
+  },
+  {
+   "intent": [
+    "gap"
+   ],
+   "plan": {
+    "action": "plan",
+    "goals": [
+     "gap"
+    ],
+    "params": {},
+    "units": {},
+    "missing": [],
+    "questions": [],
+    "requires": {
+     "parse": [],
+     "calculate": [
+      "parse"
+     ],
+     "retrieve": [
+      "parse"
+     ],
+     "cite": [
+      "calculate",
+      "retrieve"
+     ],
+     "report": [
+      "cite",
+      "geometry"
+     ],
+     "geometry": [
+      "parse"
+     ]
+    },
+    "release": false
+   },
+   "trace": [
+    {
+     "state": "tool",
+     "turn": 1,
+     "step": "parse",
+     "available": [
+      "parse"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 359.0,
+     "feedback": "done"
+    },
+    {
+     "state": "tool",
+     "turn": 2,
+     "step": "calculate",
+     "available": [
+      "calculate",
+      "geometry",
+      "retrieve"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 47.0,
+     "feedback": "done"
+    },
+    {
+     "state": "tool",
+     "turn": 3,
+     "step": "geometry",
+     "available": [
+      "geometry",
+      "retrieve"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 0.0,
+     "feedback": "copper layers indexed"
+    },
+    {
+     "state": "tool",
+     "turn": 4,
+     "step": "retrieve",
+     "available": [
+      "retrieve"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 1000.0,
+     "feedback": "candidates"
+    },
+    {
+     "state": "tool",
+     "turn": 5,
+     "step": "cite",
+     "available": [
+      "cite"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 0.0,
+     "feedback": "approval missing"
+    },
+    {
+     "state": "tool",
+     "turn": 6,
+     "step": "report",
+     "available": [
+      "report"
+     ],
+     "chunks": 0,
+     "response_ms": 0.0,
+     "ms": 125.0,
+     "feedback": "HOLD reports rendered"
+    },
+    {
+     "state": "complete",
+     "turns": 6,
+     "calls": 6,
+     "mode": "offline",
+     "release": false,
+     "seconds": 1.531
+    }
+   ],
+   "mode": "offline",
+   "state": "complete",
+   "steps": [
+    "parse",
+    "calculate",
+    "geometry",
+    "retrieve",
+    "cite",
+    "report"
+   ],
+   "frames": 0,
+   "release": false,
+   "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+   "indexed": 3406,
+   "process_complete": null,
+   "decision_count": 26,
+   "open_rows": [
+    {
+     "rule": "ring/via[0]",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "zones/copper",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "duplicate-ref/module[0]",
+     "state": "REVIEW"
+    },
+    {
+     "rule": "duplicate-ref/module[1]",
+     "state": "REVIEW"
+    },
+    {
+     "rule": "placement/F.Cu",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "placement/B.Cu",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "paste/F",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "paste/B",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "files/board",
+     "state": "BLOCKED"
+    },
+    {
+     "rule": "trial/board",
+     "state": "BLOCKED"
+    },
+    {
+     "rule": "release/board",
+     "state": "BLOCKED"
+    },
+    {
+     "rule": "clearance/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "assembly/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "access/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "inventory/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "speed/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "line_force/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "separation/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "oxygen/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "spi_volume/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "spi_area/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "spi_height/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "peak/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "tal/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "ramp/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "ratio/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "volume/board",
+     "state": "UNKNOWN"
+    },
+    {
+     "rule": "bridge/board",
+     "state": "UNKNOWN"
+    }
+   ],
+   "microgap_mm": 0.0005908265396856059,
+   "coverage": {
+    "pads": 747,
+    "parts": 87,
+    "holes": 686,
+    "tracks": 1697,
+    "vias": 189,
+    "paste": 250,
+    "nets": 59,
+    "outline": 95,
+    "layers": 20
+   },
+   "diff": {
+    "state": "review",
+    "from": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+    "objects": {
+     "tracks": {
+      "added": 1,
+      "removed": 7,
+      "same": 1696
+     },
+     "vias": {
+      "added": 0,
+      "removed": 0,
+      "same": 189
+     },
+     "parts": {
+      "added": 2,
+      "removed": 2,
+      "same": 85
+     },
+     "pads": {
+      "added": 0,
+      "removed": 0,
+      "same": 747
+     },
+     "holes": {
+      "added": 0,
+      "removed": 0,
+      "same": 686
+     }
+    },
+    "outline_same": true,
+    "layers_same": false,
+    "layer_roles_same": true,
+    "net_table_same": true,
+    "board_thickness_same": true,
+    "closed": 0,
+    "review": {
+     "不可比": 31,
+     "保留": 1
+    }
+   },
+   "effective": 0,
+   "domains": {
+    "DFM": 7,
+    "SMT": 14,
+    "stencil": 5,
+    "NPI": 4,
+    "DFA": 1,
+    "DFT": 1
+   },
+   "states": {
+    "PASS": 3,
+    "UNKNOWN": 23,
+    "FAIL": 1,
+    "REVIEW": 2,
+    "BLOCKED": 3
+   },
+   "five_field_rows": {
+    "xlsx": 32,
+    "docx": 32,
+    "csv": 32,
+    "md": 32
+   },
+   "clearance": 0.200009335
+  }
+ ],
+ "output": "r7-1798001164385013100",
+ "gate": "HOLD"
+}
