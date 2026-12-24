@@ -10,6 +10,7 @@ from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from integration.agent import Controller, Local, intent_plan, plan
+from integration.dialog11 import ProjectDialog
 from integration.joint import Joint
 from integration.observations import bound
 from integration.planner import interpret
@@ -29,6 +30,7 @@ class Note(BaseModel):
 
 def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
     active: dict[str, asyncio.Event] = {}
+    dialog = ProjectDialog()
 
     def summaries(p):
         project(p)
@@ -51,10 +53,44 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
             )
         return result
 
+    @app.post("/api/{p}/r11/dialog")
+    async def follow_up(p: str, body: PlanRequest):
+        project(p)
+        return dialog.preview(p, body.instruction)
+
+    @app.post("/api/{p}/r11/dialog/clear")
+    async def clear_dialog(p: str):
+        project(p)
+        return dialog.clear(p)
+
     @app.post("/api/{p}/r8/plan")
     async def preview(p: str, body: PlanRequest):
         project(p)
         return interpret(body.instruction)
+
+    @app.get("/api/{p}/r11/{key}/{kind}")
+    async def npi(
+        p: str, key: str, kind: Literal["PFMEA", "SOP", "Control", "FAI", "8D"]
+    ):
+        from integration.npi11 import workbook
+
+        result = load(p, key)
+        if not result.get("review_ledger") or any(
+            x.get("invalidated") for x in result["rows"]
+        ):
+            raise HTTPException(409, "请重新执行联合评审")
+        data = await asyncio.to_thread(workbook, result, kind)
+        fresh = load(p, key)
+        if fresh["rows"] != result["rows"] or fresh["effective"] != result["effective"]:
+            raise HTTPException(409, "评审发生改变，请刷新")
+        return Response(
+            data,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            headers={
+                "Content-Disposition": f'attachment; filename="{kind}-{result["sha256"][:12]}.xlsx"',
+                "Cache-Control": "no-store",
+            },
+        )
 
     @app.get("/api/{p}/r6")
     async def history(p: str):
@@ -140,6 +176,7 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
     @app.post("/api/{p}/r6/stop")
     async def cancel(p: str):
         project(p)
+        dialog.clear(p)
         if p in active:
             active[p].set()
         return {"stopped": p in active}

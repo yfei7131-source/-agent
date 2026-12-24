@@ -32,6 +32,8 @@ KEYS = {
     "limits",
     "uncertainty",
     "resolution",
+    "raw_uncertainty",
+    "target_uncertainty",
     "trials",
     "profile",
 }
@@ -62,6 +64,9 @@ def bound(scope, digest, demo):
             raise ValueError("fixture only")
         item = json.loads((ROOT / "samples/r7/control.json").read_bytes())
         validate(item, ["demo", *scope[1:]], digest)
+        # Explicit R11 synthetic instrument only, never applied to field inputs.
+        item["resolution"] = {"oxygen": 1}
+        item["uncertainty"] = {**item.get("uncertainty", {}), "oxygen": 1}
         return dict(item, scope=scope)
     if (
         digest == CONTROL

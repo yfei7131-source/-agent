@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-25",
+ "files": [
+  {
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "project": "sofle",
+   "blob": "a4bb125366092b099e1a588d98c3439a8c519840",
+   "url": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/a4bb125366092b099e1a588d98c3439a8c519840",
+   "sha256": "adf1ae4f6308dd0123cf505333f04b5adab16753b076d279dcb6b8a660fc213d",
+   "path": "LICENSE",
+   "bytes": 2012,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "candidate_lines": {},
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "project": "sofle",
+   "blob": "04c7b428f48b241cf90d3ea5de15a885926fbeb5",
+   "url": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/04c7b428f48b241cf90d3ea5de15a885926fbeb5",
+   "sha256": "a0a0195cfcd77754cb5baeae405d055e56e48738db018d74062d82eeb6348a64",
+   "path": "Sofle_v1/PCB/gerber/SofleKeyboard-B_Cu.gbl",
+   "bytes": 602687,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "candidate_lines": {},
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "project": "sofle",
+   "blob": "8182e88635c1732cf653b2c0dea1436192da37ad",
+   "url": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/8182e88635c1732cf653b2c0dea1436192da37ad",
+   "sha256": "c46b2e78deda00bbee3237d3143df95f960031383ac4e2141b3680e4a888c918",
+   "path": "Sofle_v1/PCB/gerber/SofleKeyboard-Edge_Cuts.gm1",
+   "bytes": 1750,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "candidate_lines": {},
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "project": "sofle",
+   "blob": "4f92d638bc46836ca2381e5145f4ced108b8bd51",
+   "url": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/4f92d638bc46836ca2381e5145f4ced108b8bd51",
+   "sha256": "8bf43d5bfb6c1f425ef1f5fe7f965221565513e03c303755ece5f9024da0824a",
+   "path": "Sofle_v1/PCB/gerber/SofleKeyboard-F_Cu.gtl",
+   "bytes": 607847,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "candidate_lines": {},
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "project": "sofle",
+   "blob": "c1c12ec45915d13ea6a974f7f4897196c1490c4e",
+   "url": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/c1c12ec45915d13ea6a974f7f4897196c1490c4e",
+   "sha256": "0d4ba9f8fe422dc72d27a3e03d47442f32c5bc0e7a714ec0843ca6f8a098acd6",
+   "path": "Sofle_v1/PCB/gerber/SofleKeyboard.drl",
+   "bytes": 7718,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "candidate_lines": {},
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "b6e29d175789286c9074263842a9c832a8b0a57a",
+   "project": "prior",
+   "blob": "a4bb125366092b099e1a588d98c3439a8c519840",
+   "url": "https://api.github.com/repos/josefadamcik/SofleKeyboard/git/blobs/a4bb125366092b099e1a588d98c3439a8c519840",
+   "sha256": "adf1ae4f6308dd0123cf505333f04b5adab16753b076d279dcb6b8a660fc213d",
+   "path": "LICENSE",
+   "bytes": 2012,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "candidate_lines": {},
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "project": "kicad",
+   "blob": "3f229e6882e4a032c3af8bd4365e205ee6557025",
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/3f229e6882e4a032c3af8bd4365e205ee6557025",
+   "sha256": "0e88a8e51c7c221483f10d0cb94d972c3c8bad48132f7188a3f271a893b73fc3",
+   "path": "src/pcbnew/pcbnew.adoc",
+   "bytes": 1649,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "candidate_lines": {
+    "NPI": [
+     63
+    ]
+   },
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "project": "kicad",
+   "blob": "1e261ea6ce0d19b6147e4dffb0b1874d6add86fa",
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/1e261ea6ce0d19b6147e4dffb0b1874d6add86fa",
+   "sha256": "243093d4384670e914ec50a7b181948d4157f07d57905a9d10ce09cf373c884b",
+   "path": "src/pcbnew/pcbnew_creating_editing_footprints.adoc",
+   "bytes": 20557,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "candidate_lines": {
+    "SMT": [
+     242,
+     282,
+     285,
+     296,
+     300,
+     302,
+     376
+    ],
+    "DFM": [
+     40,
+     261,
+     262,
+     282,
+     285,
+     296,
+     297,
+     304,
+     307
+    ]
+   },
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "project": "kicad",
+   "blob": "74dd78c8356e406cee9ee27ca08c80c831b62b87",
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/74dd78c8356e406cee9ee27ca08c80c831b62b87",
+   "sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+   "path": "src/pcbnew/pcbnew_fabrication_files.adoc",
+   "bytes": 9633,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "candidate_lines": {
+    "SMT": [
+     87,
+     91,
+     98,
+     99,
+     138,
+     155,
+     158,
+     191,
+     193,
+     271
+    ],
+    "DFM": [
+     52,
+     149,
+     150,
+     151,
+     155,
+     157,
+     158,
+     175,
+     181,
+     191,
+     193,
+     199,
+     201,
+     204,
+     207,
+     208
+    ],
+    "NPI": [
+     1,
+     213
+    ]
+   },
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "project": "kicad",
+   "blob": "548213b5c15e3643cc84591081a7d99b5ff8c470",
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/548213b5c15e3643cc84591081a7d99b5ff8c470",
+   "sha256": "ec6161fff187a3a9dcd1a5fb70d407e23a48a1b5c67632db1628b75773ca1f3f",
+   "path": "src/pcbnew/pcbnew_footprint_placement.adoc",
+   "bytes": 6306,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "candidate_lines": {
+    "SMT": [
+     90
+    ]
+   },
+   "approved": false,
+   "redistributed": false
+  },
+  {
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "project": "kicad",
+   "blob": "ac9e88aed20daf0565202c31406c6b309e2ce3af",
+   "url": "https://api.github.com/repos/KiCad/kicad-doc/git/blobs/ac9e88aed20daf0565202c31406c6b309e2ce3af",
+   "sha256": "b1c94873b9a9a6e4186e021e2d83cfbaa4f5d1785ada41efbd5198487bc450c5",
+   "path": "src/pcbnew/pcbnew_routing.adoc",
+   "bytes": 11168,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "candidate_lines": {
+    "DFM": [
+     13,
+     56,
+     57,
+     64,
+     72,
+     78,
+     80,
+     110,
+     112,
+     145,
+     154,
+     161,
+     175,
+     275,
+     298,
+     305
+    ]
+   },
+   "approved": false,
+   "redistributed": false
+  }
+ ],
+ "rights": "metadata only; verify attribution and license before reuse",
+ "review": "pending, no effective citations"
+}

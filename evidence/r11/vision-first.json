@@ -1,0 +1,416 @@
+{
+ "model": "Qwen3-VL-2B",
+ "scope": "synthetic only, manual review, no release",
+ "rows": [
+  {
+   "page": 0,
+   "prediction": "```json\n{\n  \"bbox_2d\": [54, 105, 344, 285],\n  \"value\": \"17\",\n  \"unit\": \"mm\"\n}\n```",
+   "file": "drawing0.png",
+   "sha256": "8a55971395441a5a64111e8a45ea6a9c81aad85f082fa1c5f14382bd63f28b7c",
+   "expected": "17",
+   "box": [
+    68,
+    128,
+    322,
+    280
+   ],
+   "raw": {
+    "iou": 0.7396168582375479,
+    "numeric": true,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": true,
+    "correct": true,
+    "false_alarm": false,
+    "miss": false,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "{\"bbox_2d\": [69, 136, 320, 265], \"value\": \"17\", \"unit\": \"mm\"}",
+   "iou": 0.8386603812681309,
+   "numeric": true,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": true,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": false,
+   "low_confidence": true,
+   "minimum_token_probability": 0.1320397215171121,
+   "review": true,
+   "usage": {
+    "completion_tokens": 48,
+    "prompt_tokens": 274,
+    "total_tokens": 322,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 11.937000000005355
+  },
+  {
+   "page": 1,
+   "prediction": "```json\n{\"bbox_2d\": [585, 648, 900, 825], \"value\": \"23\", \"unit\": \"mm\"}\n```",
+   "file": "drawing1.png",
+   "sha256": "42f1f4bc42a0d9c73f9d16b108bc581d6db37b7f4bfcb540bd336df04cd6cd26",
+   "expected": "23",
+   "box": [
+    655,
+    711,
+    910,
+    863
+   ],
+   "raw": {
+    "iou": 0.41946384320792973,
+    "numeric": true,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": true,
+    "correct": false,
+    "false_alarm": false,
+    "miss": true,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "{\"bbox_2d\": [653, 720, 908, 849], \"value\": \"23\", \"unit\": \"mm\"}",
+   "iou": 0.836460095340612,
+   "numeric": true,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": true,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": false,
+   "low_confidence": true,
+   "minimum_token_probability": 0.12930438128098054,
+   "review": true,
+   "usage": {
+    "completion_tokens": 44,
+    "prompt_tokens": 274,
+    "total_tokens": 318,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 11.046999999991385
+  },
+  {
+   "page": 2,
+   "prediction": "```json\n{\"bbox_2d\": [620, 105, 840, 185], \"value\": \"52\", \"unit\": \"R13\"}\n```",
+   "file": "drawing2.png",
+   "sha256": "520a5a1052ec053a423d04d52c0006f617956444992ab3689894eeeb95b82f72",
+   "expected": null,
+   "box": null,
+   "raw": {
+    "iou": 0.0,
+    "numeric": false,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": false,
+    "correct": false,
+    "false_alarm": true,
+    "miss": false,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "NONE",
+   "iou": 0.0,
+   "numeric": false,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": false,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": true,
+   "low_confidence": true,
+   "minimum_token_probability": 0.12416212631476854,
+   "review": true,
+   "usage": {
+    "completion_tokens": 46,
+    "prompt_tokens": 274,
+    "total_tokens": 320,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 8.875
+  },
+  {
+   "page": 3,
+   "prediction": "```json\n{\n  \"bbox_2d\": [54, 125, 344, 285],\n  \"value\": \"28\",\n  \"unit\": \"mm\"\n}\n```",
+   "file": "pcb0.png",
+   "sha256": "f286c8508527285193de2102bb15362513452c3e383fe33058fe7d68949a101d",
+   "expected": "28",
+   "box": [
+    68,
+    128,
+    322,
+    280
+   ],
+   "raw": {
+    "iou": 0.8320689655172414,
+    "numeric": true,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": true,
+    "correct": true,
+    "false_alarm": false,
+    "miss": false,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "{\"bbox_2d\": [65, 136, 320, 265], \"value\": \"28\", \"unit\": \"mm\"}",
+   "iou": 0.8336453391460443,
+   "numeric": true,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": true,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": false,
+   "low_confidence": true,
+   "minimum_token_probability": 0.13558181342213516,
+   "review": true,
+   "usage": {
+    "completion_tokens": 48,
+    "prompt_tokens": 274,
+    "total_tokens": 322,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 9.14100000000326
+  },
+  {
+   "page": 4,
+   "prediction": "```json\n{\n  \"bbox_2d\": [654, 680, 944, 840],\n  \"value\": \"34\",\n  \"unit\": \"mm\"\n}\n```",
+   "file": "pcb1.png",
+   "sha256": "1ac88da2de7249f8faed04caaa6b7d32755421c3a541c06bef5aee8455337f65",
+   "expected": "34",
+   "box": [
+    655,
+    711,
+    910,
+    863
+   ],
+   "raw": {
+    "iou": 0.6293886922414618,
+    "numeric": true,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": true,
+    "correct": true,
+    "false_alarm": false,
+    "miss": false,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "{\"bbox_2d\": [653, 720, 908, 849], \"value\": \"34\", \"unit\": \"mm\"}",
+   "iou": 0.836460095340612,
+   "numeric": true,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": true,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": false,
+   "low_confidence": true,
+   "minimum_token_probability": 0.11291559642971238,
+   "review": true,
+   "usage": {
+    "completion_tokens": 49,
+    "prompt_tokens": 274,
+    "total_tokens": 323,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 9.75
+  },
+  {
+   "page": 5,
+   "prediction": "```json\n{\n  \"bbox_2d\": [612, 105, 840, 205],\n  \"value\": \"52\",\n  \"unit\": \"R13\"\n}\n```",
+   "file": "pcb2.png",
+   "sha256": "83210de52ea6c97511358d457ee415aad85346c46e5c76b5d67da70e8d170d5f",
+   "expected": null,
+   "box": null,
+   "raw": {
+    "iou": 0.0,
+    "numeric": false,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": false,
+    "correct": false,
+    "false_alarm": true,
+    "miss": false,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "NONE",
+   "iou": 0.0,
+   "numeric": false,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": false,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": true,
+   "low_confidence": true,
+   "minimum_token_probability": 0.11759128405951887,
+   "review": true,
+   "usage": {
+    "completion_tokens": 51,
+    "prompt_tokens": 274,
+    "total_tokens": 325,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 10.687000000005355
+  },
+  {
+   "page": 6,
+   "prediction": "```json\n{\n  \"bbox_2d\": [58, 125, 325, 285],\n  \"value\": \"39\",\n  \"unit\": \"mm\"\n}\n```",
+   "file": "pdf0.pdf",
+   "sha256": "4d75a0e6fc0d4c05455bc6e5ba6f5edbc753e75f9f43f4e6b7df0c24de54be0d",
+   "expected": "39",
+   "box": [
+    68,
+    128,
+    322,
+    280
+   ],
+   "raw": {
+    "iou": 0.90374531835206,
+    "numeric": true,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": true,
+    "correct": true,
+    "false_alarm": false,
+    "miss": false,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "{\"bbox_2d\": [65, 136, 320, 265], \"value\": \"39\", \"unit\": \"mm\"}",
+   "iou": 0.8336453391460443,
+   "numeric": true,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": true,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": false,
+   "low_confidence": true,
+   "minimum_token_probability": 0.13105910473186952,
+   "review": true,
+   "usage": {
+    "completion_tokens": 48,
+    "prompt_tokens": 274,
+    "total_tokens": 322,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 8.921999999991385
+  },
+  {
+   "page": 7,
+   "prediction": "```json\n{\n  \"bbox_2d\": [620, 680, 900, 840],\n  \"value\": \"45\",\n  \"unit\": \"mm\"\n}\n```",
+   "file": "pdf1.pdf",
+   "sha256": "873b1dc5ff891e903405ac9f31a56d846a843fb25109941fe0f12bb3d4d68b2d",
+   "expected": "45",
+   "box": [
+    655,
+    711,
+    910,
+    863
+   ],
+   "raw": {
+    "iou": 0.6083148878837455,
+    "numeric": true,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": true,
+    "correct": true,
+    "false_alarm": false,
+    "miss": false,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "{\"bbox_2d\": [651, 723, 908, 852], \"value\": \"45\", \"unit\": \"mm\"}",
+   "iou": 0.8309654750992973,
+   "numeric": true,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": true,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": false,
+   "low_confidence": true,
+   "minimum_token_probability": 0.13168022971889018,
+   "review": true,
+   "usage": {
+    "completion_tokens": 49,
+    "prompt_tokens": 274,
+    "total_tokens": 323,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 8.046999999991385
+  },
+  {
+   "page": 8,
+   "prediction": "```json\n{\"bbox_2d\":[624, 105, 850, 185], \"value\": \"52\", \"unit\": \"R13\"}\n```",
+   "file": "pdf2.pdf",
+   "sha256": "201ff7bab593ffc63b057d121db45ca8c29adf784e8066a98c63093b8b65619f",
+   "expected": null,
+   "box": null,
+   "raw": {
+    "iou": 0.0,
+    "numeric": false,
+    "filtered_false_alarm": false,
+    "disposition": "manual",
+    "value_unit": false,
+    "correct": false,
+    "false_alarm": true,
+    "miss": false,
+    "refused": false,
+    "low_confidence": true
+   },
+   "aligned": "NONE",
+   "iou": 0.0,
+   "numeric": false,
+   "filtered_false_alarm": false,
+   "disposition": "manual",
+   "value_unit": false,
+   "correct": true,
+   "false_alarm": false,
+   "miss": false,
+   "refused": true,
+   "low_confidence": true,
+   "minimum_token_probability": 0.12515473923457818,
+   "review": true,
+   "usage": {
+    "completion_tokens": 45,
+    "prompt_tokens": 274,
+    "total_tokens": 319,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 7.5
+  }
+ ],
+ "peak": 2966491136,
+ "seconds": 90.79699999999139
+}

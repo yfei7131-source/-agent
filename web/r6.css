@@ -225,3 +225,8 @@
   fill: #ce5b29;
   outline: 1px solid #ce5b29;
 }
+
+.r11-dialog { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.r11-dialog button { font-size:12px; }
+.r11-forms { border:1px solid var(--line); border-left:4px solid #117b72; padding:14px 16px; margin:16px 0; border-radius:8px; }
+.r11-forms .r6-bar { margin:6px 0 0; }

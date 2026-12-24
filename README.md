@@ -1,3 +1,15 @@
+# Ω-Agent Manufacturing · R11-R1
+
+**PARTIAL / HOLD**。工程辅助候选，中央独立验收待办。禁止生产部署、加工和制造放行。
+
+[运行与离线复验](docs/R11_RUN.md) · [18 项量化对照](docs/R11_RESULTS.md) · [国产模型与费用](docs/R11_BILLING.md) · [五份可编辑表单](samples/r11/npi/) · [波峰载具候选](samples/r11/fixture/) · [实测证据](evidence/r11/)
+
+Windows 在干净目录依次运行 `install.cmd`、`start.cmd`。Ubuntu 使用 `sh install.sh`、`sh start.sh`。进入[原板复验](http://127.0.0.1:8765/)，选择 samples/r6/control.kicad_pcb 并勾选合成工艺，输入「残氧不能超过100ppm」。合成观测值为 400 ppm，求解上限为 99 ppm。真实账户缺少可信条件，已封存轮次无新增调用许可。
+
+---
+
+以下为历史版本，旧入口和费用授权不再生效。
+
 # Ω-Agent Manufacturing · R10-R1
 
 **PARTIAL / HOLD** · 禁止生产部署、加工和制造放行。[运行与复验](docs/R10_RUN.md) · [12 项对照与阻塞](docs/R10_RESULTS.md) · [真板设计候选](samples/r10/design/) · [实测记录](evidence/r10/)

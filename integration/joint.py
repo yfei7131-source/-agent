@@ -440,7 +440,10 @@ class Joint(Session):
             from integration.optimize import optimize_packet
 
             review = optimize_packet(self.packet, self.plan)
+            from integration.process11 import audit
+
             self.extras["process"] = review
+            self.extras["uncertainty"] = audit(self.packet)
             return "window checked" if review["complete"] else "missing measurements"
         if name == "geometry":
             self.extras["geometry"] = {

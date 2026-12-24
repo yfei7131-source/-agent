@@ -14,6 +14,8 @@ import httpx
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
+from integration.attestation import unique
+
 ORIGIN = "http://127.0.0.1:8765"
 LOCAL = "Qwen3-1.7B-Q8_0"
 MODES = ("local", "cloud", "hybrid")
@@ -54,6 +56,8 @@ class Vault:
     def clear(self):
         if self.active is not None:
             self.active.set()
+        self.attested = None
+        self.progress = ""
         self.key[:] = bytes(len(self.key))
         self.key.clear()
         self.binding = secrets.token_hex(24)
@@ -285,7 +289,7 @@ def register(app, controller=None):
     app.state.billing = controller
 
     def view(v):
-        return {**v.state(), **controller.info()}
+        return {**v.state(), **controller.info(), **controller.preflight(v)}
 
     sessions = {}
     default = deployment()
@@ -330,6 +334,24 @@ def register(app, controller=None):
         )
         return res
 
+    @app.get("/api/r9/progress")
+    async def progress(request: Request):
+        v = sessions.get(request.cookies.get("mfg9"))
+        if (
+            not v
+            or time.monotonic() >= v.expiry
+            or request.headers.get("x-mfg") != "local"
+            or request.headers.get("origin", ORIGIN) != ORIGIN
+            or not secrets.compare_digest(
+                request.headers.get("x-session", "").encode(), v.nonce.encode()
+            )
+        ):
+            return JSONResponse({}, 403)
+        return JSONResponse(
+            {"preview": v.progress if v.active else ""},
+            headers={"Cache-Control": "no-store"},
+        )
+
     @app.post("/api/r9/settings")
     async def change(request: Request):
         v = sessions.get(request.cookies.get("mfg9"))
@@ -346,10 +368,17 @@ def register(app, controller=None):
         try:
             if (
                 request.headers.get("content-type") != "application/json"
-                or int(request.headers.get("content-length", 9999)) > 1024
+                or not 0 < int(request.headers.get("content-length", 9999)) <= 6144
             ):
                 raise ValueError()
-            data = await request.json()
+            raw = await request.body()
+            if len(raw) > 6144:
+                raise ValueError()
+            data = json.loads(raw, object_pairs_hook=unique)
+            if not isinstance(data, dict) or (
+                data.get("op") != "attest" and len(raw) > 1024
+            ):
+                raise ValueError()
             op = data.pop("op")
             result = {}
             if op == "select" and set(data) == {"mode", "model", "workspace"}:
@@ -357,6 +386,8 @@ def register(app, controller=None):
                 v.nonce = secrets.token_urlsafe(32)
             elif op == "replace" and set(data) == {"credential"}:
                 v.replace(data.pop("credential"))
+            elif op == "attest" and set(data) == {"packet"}:
+                controller.import_account(v, data["packet"])
             elif op == "lower" and set(data) == {"provider", "micro"}:
                 controller.book.lower(data["provider"], data["micro"])
                 for item in sessions.values():
@@ -371,6 +402,12 @@ def register(app, controller=None):
                 raise ValueError()
             elif op == "revoke":
                 v.clear()
+            elif op == "drop_proof":
+                if v.active:
+                    v.active.set()
+                v.attested = None
+                v.binding = secrets.token_hex(24)
+                v.ticket = secrets.token_urlsafe(32)
             elif op == "cancel":
                 if v.active:
                     v.active.set()
@@ -378,7 +415,7 @@ def register(app, controller=None):
                 ticket = request.headers.get("x-attempt", "")
                 if v.key and not v.active:
                     try:
-                        controller.proof(v)
+                        controller.proof(v, op)
                     except BLOCK:
                         result = {"state": "BLOCKED_COST"}
                     else:
@@ -402,5 +439,5 @@ def register(app, controller=None):
             )
         except BLOCK:
             return JSONResponse({**view(v), "state": "BLOCKED_COST"})
-        except (ValueError, TypeError, KeyError, AttributeError):
+        except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
             return JSONResponse({"state": "INVALID"}, 400)

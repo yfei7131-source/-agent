@@ -30,6 +30,8 @@ type Candidate = {
   state: string;
 };
 type Plan = {
+  instruction?: string;
+  memory?: string;
   action: string;
   goals: string[];
   params: Record<string, number>;
@@ -41,6 +43,7 @@ type Report = {
   thickness?: number;
   plan?: Plan;
   extras?: {
+    uncertainty?: { rows: {metric:string; state:string; unit:string; interval?:number[]; reason?:string}[] };
     process?: {
       complete: boolean;
       checked: {
@@ -342,7 +345,7 @@ export function R6({ p }: { p: string }) {
   const [preview, setPreview] = useState<Plan>();
   const [feedback, setFeedback] = useState<string[]>([]);
   async function inspect(signal?: AbortSignal) {
-    const res = await fetch("/api/" + p + "/r8/plan", {
+    const res = await fetch("/api/" + p + "/r11/dialog", {
       method: "POST",
       signal,
       headers: { "X-MFG": "local", "Content-Type": "application/json" },
@@ -350,6 +353,7 @@ export function R6({ p }: { p: string }) {
     });
     if (!res.ok) throw Error("无法核对指令");
     const answer: Plan = await res.json();
+    if(signal?.aborted) throw Error("已停止");
     setPreview(answer);
     return answer;
   }
@@ -424,6 +428,7 @@ export function R6({ p }: { p: string }) {
         show(result.questions.join(" / "));
         return;
       }
+      data.set("instruction", result.instruction || instruction.trim());
       const res = await fetch(path + "?use_model=" + model, {
         method: "POST",
         headers: { "X-MFG": "local" },
@@ -511,8 +516,18 @@ export function R6({ p }: { p: string }) {
         </button>
       </div>
       <small>
-        本机模型只接收意图类别、可用工具和执行状态。离线模式按确定性流程计算。
+        授权本机模型可读取评审指令。工程文件留在本机，离线模式按确定性流程计算。
       </small>
+      <div className="r11-dialog">
+        <small aria-live="polite">{preview?.memory === "recalled" ? "已补全 · " + preview.instruction : preview?.memory === "stored" ? "本项目可在 5 分钟内补充单位、数值或温区" : "支持在本项目内追问或更正工艺条件"}</small>
+        <button disabled={busy} onClick={async()=>{
+          try {
+            const response=await fetch("/api/"+p+"/r11/dialog/clear",{method:"POST",headers:{"X-MFG":"local","Content-Type":"application/json"},body:"{}"});
+            if(!response.ok) throw Error("清除失败");
+            setPreview(undefined);setInstruction("");show("已清除本项目临时记忆");
+          }catch(e){problem(e)}
+        }}>清除临时记忆</button>
+      </div>
       {preview && <PlanView plan={preview} />}
       <div className="r6-bar">
         <label className="r6-pick">
@@ -564,7 +579,7 @@ export function R6({ p }: { p: string }) {
           checked={fixture}
           onChange={(e) => setFixture(e.target.checked)}
         />
-        载入合成工艺数据（仅限 control 标尺）
+        载入合成工艺数据（仅限 control 标尺，残氧分辨率和不确定度各 1 ppm）
       </label>
       <small data-testid="r6-progress" aria-live="polite">
         {message}
@@ -615,6 +630,14 @@ export function R6({ p }: { p: string }) {
               </a>
             ))}
           </div>
+          {r.plan && <section className="r11-forms">
+            <strong>试产准备 · HOLD</strong>
+            <p>当前版 {r.sha256.slice(0,12)} · {r.rows.filter(x=>x.status!=="PASS").length} 项仍需核查。实测和签审栏待补，所有文件均为可编辑草案。</p>
+            <div className="r6-bar">
+              {Object.entries({PFMEA:"PFMEA",SOP:"作业指导书",Control:"控制计划",FAI:"首件检验","8D":"8D 整改"}).map(([kind,name])=>
+              <a key={kind} href={"/api/"+p+"/r11/"+key+"/"+kind} download><Download/>{name}</a>)}
+            </div>
+          </section>}
           {r.plan && (
             <details>
               <summary>本次归档计划</summary>
@@ -634,6 +657,10 @@ export function R6({ p }: { p: string }) {
               ))}
             </details>
           )}
+          {r.extras?.uncertainty && <details>
+            <summary>测量不确定度 · 13 项独立复算</summary>
+            {r.extras.uncertainty.rows.map(x=><p key={x.metric}>{label[x.metric] || x.metric} · {x.state} · {x.interval ? x.interval.join(" ～ ") + " " + x.unit : x.reason || "待补实测"}</p>)}
+          </details>}
           {r.meta[2] === "synthetic" && (
             <p className="warn">合成演示 · 所有工艺窗口和观测仅用于软件测试</p>
           )}

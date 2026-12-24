@@ -159,6 +159,17 @@ def main():
     record = ROOT / "evidence/r10/windows.json"
     if record.exists() and r10 != set(json.loads(record.read_bytes())["r10"]):
         raise ValueError("R10 test identity")
+    base = json.loads((ROOT / "evidence/r10/windows.json").read_bytes())
+    for tag in ("r2", "r45", "r6", "r7", "r8", "r9", "r10"):
+        if set(results[tag]) != set(base[tag]):
+            raise ValueError("changed " + tag)
+    if base["r3"]["checks"] != r3["checks"]:
+        raise ValueError("historical gates")
+    more = cases("r11", ["tests/r11"])
+    if not more or any(
+        more & set(results[x]) for x in ("r2", "r6", "r7", "r8", "r9", "r10")
+    ):
+        raise ValueError("new tests")
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )
@@ -167,7 +178,7 @@ def main():
         {
             k: len(v)
             for k, v in results.items()
-            if k in ("r2", "r45", "r6", "r7", "r8", "r9", "r10")
+            if k in ("r2", "r45", "r6", "r7", "r8", "r9", "r10", "r11")
         },
         "history",
         len(r3["checks"]),

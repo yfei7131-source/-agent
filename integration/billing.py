@@ -1,9 +1,10 @@
-"""R10-R1 only. One Windows writer. No initialization or refill on server startup."""
+"""R11. One authoritative ledger, no creation or refill on service startup."""
 
 import asyncio
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import time
 from contextlib import closing
@@ -11,37 +12,18 @@ from pathlib import Path
 
 import httpx
 
+from integration import attestation
 from integration.providers import MODELS, fixed
 
-ROUND = "MFG-V02-R10"
-PRICE = "2026-12-23.1"
+ROUND = "MFG-V02-R11"
+PRICE = "2026-12-25.1"
 CAP = {"deepseek": 10_000_000, "qwen": 10_000_000, "all": 20_000_000}
-ROOT = (Path("D:/") if os.name == "nt" else Path("/mnt") / "d") / "MFG_V02_R10"
-HOME = ROOT / "billing"
-
-
-# Public release has no independently verified account packet. An account packet
-# must be reviewed out of band. Web inputs cannot add digests or settle bills.
-def trusted(payload, purpose):
-    """Machine administrator's read-only pins for independently checked attestations.
-    Only exact SHA-256 digests, no key material, environment overrides or form inputs.
-    Never create or change machine policy here.
-    """
-    if os.name != "nt" or purpose not in ("final", "account"):
-        return False
-    import winreg
-
-    try:
-        with winreg.OpenKey(
-            winreg.HKEY_LOCAL_MACHINE,
-            r"SOFTWARE\Policies\OmegaManufacturing\R10",
-            0,
-            winreg.KEY_READ | winreg.KEY_WOW64_64KEY,
-        ) as k:
-            pins, kind = winreg.QueryValueEx(k, purpose)
-        return kind == winreg.REG_MULTI_SZ and sha(encode(payload)) in pins
-    except OSError:
-        return False
+# A portable pointer to the one existing reconciled ledger. No creation, no auto-migration.
+ROOT = Path(
+    os.environ.get("MFG_BILLING_HOME", str(Path.home() / ".omega-manufacturing"))
+)
+HOME = ROOT / ROUND
+VERSIONS = {"deepseek": "DeepSeek-V4.1-Flash-1214", "qwen": MODELS["qwen"]}
 
 
 class BLOCK(ValueError):
@@ -102,7 +84,12 @@ class Book:
         self.witness = self.home.parent / (self.home.name + ".witness")
         self.live = self.home == HOME.resolve()
         require(
-            not self.live or (home.absolute() == HOME and self.home == HOME.absolute())
+            not self.live
+            or (
+                HOME.is_absolute()
+                and home.absolute() == HOME
+                and self.home == HOME.absolute()
+            )
         )
 
     @classmethod
@@ -143,15 +130,10 @@ class Book:
             )
             if self.live:
                 require(
-                    (os.name == "nt" or not write)
-                    and self.home == HOME.absolute()
+                    self.home == HOME.absolute()
+                    and HOME.resolve() == HOME
                     and not HOME.is_junction()
                     and not ROOT.is_junction()
-                )
-                lock = json.loads((ROOT / "task.lock").read_bytes())
-                require(
-                    lock["task"] == ROUND
-                    and lock["contract"] == "f2f4d17094486073359c6bf0db8acbad90818c3e"
                 )
             with closing(
                 sqlite3.connect(
@@ -174,8 +156,30 @@ class Book:
                 )
                 require(
                     d["limits"].keys() == CAP.keys()
-                    and all(0 <= v <= CAP[p] for p, v in d["limits"].items())
+                    and all(
+                        type(v) is int and 0 <= v <= CAP[p]
+                        for p, v in d["limits"].items()
+                    )
                 )
+                require(
+                    type(d["sealed"]) is bool
+                    and type(d["revision"]) is int
+                    and d["revision"] >= 0
+                    and type(d["clock"]) is int
+                )
+                for req in d["requests"].values():
+                    require(
+                        req["provider"] in MODELS
+                        and type(req["max"]) is int
+                        and 0 < req["max"] <= CAP[req["provider"]]
+                        and (
+                            req["final"] is None
+                            or (
+                                type(req["final"]) is int
+                                and 0 <= req["final"] <= req["max"]
+                            )
+                        )
+                    )
                 result = fn(d)
                 if write:
                     d["revision"] += 1
@@ -217,8 +221,10 @@ class Book:
 
         self.tx(change)
 
-    def reserve(self, rid, p, n, binding, expiry):
+    def reserve(self, rid, p, n, binding, expiry, witness=None):
         def change(d):
+            if self.live or witness is not None:
+                require(witness == sha(encode(d)))
             require(
                 not d["sealed"]
                 and p in MODELS
@@ -242,6 +248,29 @@ class Book:
 
         self.tx(change)
 
+    def witness_hash(self):
+        return self.tx(lambda d: sha(encode(d)), False)
+
+    def check_dispatch(self, rid, binding, p, n, expected):
+        def check(d):
+            r = d["requests"][rid]
+            t = totals(d)
+            require(
+                not d["sealed"]
+                and expected == sha(encode(d))
+                and r["provider"] == p
+                and r["binding"] == binding
+                and r["max"] == n
+                and r["final"] is None
+                and time.time() < r["expires"]
+                and all(
+                    t[k]["settled"] + t[k]["pending"] <= t[k]["limit"]
+                    for k in (p, "all")
+                )
+            )
+
+        self.tx(check, False)
+
     def settle(self, rid, n, binding, receipt=None):
         def change(d):
             r = d["requests"][rid]
@@ -252,16 +281,18 @@ class Book:
                 and r["binding"] == binding
             )
             if self.live:
+                claims = attestation.verify(receipt, "final", attestation.FINAL_PINS)
                 require(
-                    receipt
-                    == {
-                        "round": ROUND,
-                        "request": rid,
-                        "binding": binding,
-                        "final_micro": n,
-                        "provider": r["provider"],
-                    }
-                    and trusted(receipt, "final")
+                    encode(claims)
+                    == encode(
+                        {
+                            "round": ROUND,
+                            "request": rid,
+                            "binding": binding,
+                            "final_micro": n,
+                            "provider": r["provider"],
+                        }
+                    )
                 )
             r["final"] = n
 
@@ -271,6 +302,7 @@ class Book:
 def quote(p, terms):
     # Unit: 1/1,000,000 CNY. Rates in tenths of CNY per million tokens.
     # Full advertised context even for short prompts, most expensive band.
+    require(p in MODELS)
     a, b = (20, 80) if p == "deepseek" else (12, 120)
     quantum, tax = terms["quantum"], terms["tax_bp"]
     require(
@@ -313,6 +345,8 @@ def plan(v, op, step):
 
 
 async def receive(client, v, url, payload, op, step, stop):
+    if stop.is_set():
+        raise InterruptedError
     async with client.stream(
         "POST",
         url,
@@ -328,17 +362,32 @@ async def receive(client, v, url, payload, op, step, stop):
             and res.headers.get("content-encoding", "identity") == "identity"
         )
         raw = bytearray()
+        cursor = 0
+        partial = ""
         async for chunk in res.aiter_bytes():
             require(not stop.is_set() and len(raw) + len(chunk) <= 65536)
             raw.extend(chunk)
+            if op == "stream":
+                while (end := raw.find(b"\n", cursor)) >= 0:
+                    line = raw[cursor:end].strip()
+                    cursor = end + 1
+                    if not line.startswith(b"data:") or line[5:].strip() == b"[DONE]":
+                        continue
+                    for choice in json.loads(
+                        line[5:], object_pairs_hook=attestation.unique
+                    )["choices"]:
+                        partial += choice["delta"].get("content") or ""
+                        require("OK".startswith(partial.strip()))
+                        # Show only a validated fixed enum. Success still requires finish, usage and DONE.
+                        v.progress = partial.strip()
     if op == "stream":
         rows = [
             s[5:].strip() for s in raw.decode().splitlines() if s.startswith("data:")
         ]
         require(rows.pop() == "[DONE]" and len(rows) >= 2)
-        events = [json.loads(s) for s in rows]
+        events = [json.loads(s, object_pairs_hook=attestation.unique) for s in rows]
     else:
-        events = [json.loads(raw)]
+        events = [json.loads(raw, object_pairs_hook=attestation.unique)]
     rid = events[0]["id"]
     require(isinstance(rid, str) and bool(rid))
     text = ""
@@ -356,6 +405,11 @@ async def receive(client, v, url, payload, op, step, stop):
             finish = c.get("finish_reason") or finish
     if op == "tool" and step < 2:
         require(finish == "tool_calls" and not text and len(calls) == 1)
+        require(
+            set(calls[0]) <= {"id", "type", "function"}
+            and calls[0].get("type", "function") == "function"
+            and re.fullmatch(r"[A-Za-z0-9_-]{1,128}", calls[0]["id"])
+        )
         fn = calls[0]["function"]
         require(
             set(fn) == {"name", "arguments"}
@@ -381,15 +435,14 @@ async def receive(client, v, url, payload, op, step, stop):
 
 
 class Controller:
-    def __init__(self, book, transport=None):
+    def __init__(self, book, transport=None, *, fixture_pins=None):
         self.book = book
         self.transport = transport
         require(
-            transport is None
-            and book.live
-            or not book.live
-            and type(transport) is httpx.MockTransport
+            (transport is None and book.live and fixture_pins is None)
+            or (not book.live and type(transport) is httpx.MockTransport)
         )
+        self.pins = attestation.ACCOUNT_PINS if book.live else fixture_pins
 
     def info(self):
         try:
@@ -401,55 +454,114 @@ class Controller:
         except BLOCK:
             return {"cost": None, "reason": "NO_VERIFIED_LEDGER"}
 
-    def proof(self, v):
-        p = v.provider
+    def challenge(self, v):
+        return {
+            "round": ROUND,
+            "provider": v.provider,
+            "workspace": v.workspace,
+            "binding": v.binding,
+            "model": MODELS[v.provider],
+            "version": VERSIONS[v.provider],
+            "price": PRICE,
+            "witness": self.book.witness_hash(),
+            "ticket_hash": sha(v.ticket.encode()),
+            "mode": v.mode,
+        }
+
+    def import_account(self, v, packet):
+        require(self.pins and v.key and not v.active and not self.book.sealed())
         try:
-            if self.book.live:
-                lock = json.loads((ROOT / "task.lock").read_bytes())
-                require(
-                    os.name == "nt"
-                    and lock["status"] == "running"
-                    and (ROOT / "work").resolve() == Path(__file__).resolve().parents[1]
-                )
-                # Independently reviewed short-lived attestation, bound to this vault generation.
-                # Cannot be submitted through settings, replaced by balance or an API usage line.
-                a = json.loads((HOME / (p + ".attested")).read_bytes())
-                require(
-                    trusted(a, "account")
-                    and a["witness"] == self.book.witness.read_text("ascii")
-                )
-            else:
-                a = {
-                    "account": "virtual-" + p,
-                    "provider": p,
-                    "model": MODELS[p],
-                    "workspace": v.workspace,
-                    "binding": v.binding,
-                    "price": PRICE,
-                    "round": ROUND,
-                    "no_recharge": True,
-                    "hard_stop": True,
-                    "inclusive": True,
-                    "quantum": 1,
-                    "tax_bp": 0,
-                    "expires": int(time.time()) + 60,
-                }
+            claims = attestation.verify(packet, "account", self.pins)
+            origin = self.challenge(v)
+            flags = {
+                "no_recharge",
+                "hard_stop",
+                "inclusive",
+                "cn_only",
+                "reconciled",
+                "sole_writer",
+            }
             require(
-                a["no_recharge"] is True
-                and a["hard_stop"] is True
-                and a["inclusive"] is True
-                and a["account"]
-                and a["round"] == ROUND
-                and a["price"] == PRICE
-                and a["provider"] == p
-                and a["model"] == MODELS[p]
-                and a["binding"] == v.binding
-                and a["workspace"] == v.workspace
-                and time.time() < a["expires"] <= time.time() + 60
+                set(claims)
+                == set(origin)
+                | flags
+                | {"expires", "issued", "account", "quantum", "tax_bp", "operation"}
             )
-            return a
-        except (OSError, KeyError, TypeError, ValueError) as e:
+            require(
+                all(claims[k] == x for k, x in origin.items())
+                and all(claims[f] is True for f in flags)
+            )
+            require(
+                re.fullmatch("[0-9a-f]{64}", claims["account"])
+                and claims["operation"] in ("generate", "stream", "tool")
+                and type(claims["issued"]) is int
+                and type(claims["expires"]) is int
+                and claims["issued"]
+                <= time.time()
+                < claims["expires"]
+                <= claims["issued"] + 180
+            )
+            quote(v.provider, claims)
+            v.attested = claims
+        except (OSError, ValueError, TypeError, KeyError) as e:
             raise BLOCK() from e
+
+    def proof(self, v, op=None, *, witness=None):
+        p = v.provider
+        if self.pins is None:
+            require(not self.book.live)
+            return {
+                "account": "virtual-" + p,
+                "provider": p,
+                "binding": v.binding,
+                "model": MODELS[p],
+                "workspace": v.workspace,
+                "round": ROUND,
+                "price": PRICE,
+                "quantum": 1,
+                "tax_bp": 0,
+                "expires": int(time.time()) + 60,
+            }
+        a = v.attested
+        require(
+            a is not None
+            and a["binding"] == v.binding
+            and a["model"] == MODELS[p]
+            and a["workspace"] == v.workspace
+            and a["mode"] == v.mode
+            and a["issued"] <= time.time() < a["expires"]
+            and (op is None or op == a["operation"])
+            and (witness if witness is not None else a["witness"])
+            == self.book.witness_hash()
+            and not self.book.sealed()
+        )
+        return a
+
+    def preflight(self, v):
+        if not v.key or self.pins is None:
+            return {}
+        try:
+            challenge = self.challenge(v)
+            a = self.proof(v)
+            n = quote(v.provider, a)
+            count = 3 if a["operation"] == "tool" else 1
+            t = self.book.summary()
+            ok = n * count <= min(t[k]["available"] for k in (v.provider, "all"))
+            return {
+                "challenge": challenge,
+                "proofState": "READY" if ok else "INSUFFICIENT",
+                "ceiling": n * count,
+                "operation": a["operation"],
+                "proofExpiry": a["expires"],
+            }
+        except BLOCK:
+            try:
+                return {
+                    "challenge": self.challenge(v),
+                    "proofState": "REQUIRED" if self.pins else "NO_ISSUER",
+                }
+            except BLOCK:
+                return {"proofState": "NO_VERIFIED_LEDGER"}
 
     async def run(self, v, op, ticket, disconnected=None):
         if not v.key or time.monotonic() >= v.expiry:
@@ -459,6 +571,7 @@ class Controller:
         stop = asyncio.Event()
         v.active = stop
         trace = []
+        v.progress = ""
         generation = v.binding
 
         async def check():
@@ -475,9 +588,15 @@ class Controller:
                 follow_redirects=False,
                 timeout=55,
             ) as client:
+                current = None
+                if self.pins is not None:
+                    signed = self.proof(v, op)
+                    require(signed["ticket_hash"] == sha(ticket.encode()))
+                    current = signed["witness"]
+                    require(self.preflight(v).get("proofState") == "READY")
                 for step in range(3 if op == "tool" else 1):
                     await check()
-                    a = self.proof(v)
+                    a = self.proof(v, op, witness=current)
                     url, payload = plan(v, op, step)
                     n = quote(v.provider, a)
                     expires = min(int(time.time()) + 55, a["expires"])
@@ -485,11 +604,27 @@ class Controller:
                     binding = sha(encode([a, op, url, sha(payload), n, expires, rid]))
                     await check()
                     require(plan(v, op, step) == (url, payload))
-                    self.book.reserve(rid, v.provider, n, binding, expires)
+                    self.book.reserve(rid, v.provider, n, binding, expires, current)
+                    current = self.book.witness_hash()
                     await check()
-                    require(time.time() < expires and not self.book.sealed())
+
+                    async def dispatch(current, a, rid, binding, n, step, url, payload):
+                        await asyncio.sleep(0)
+                        # Re-check after the final queue turn. No await before entering the transport.
+                        if (
+                            stop.is_set()
+                            or generation != v.binding
+                            or time.monotonic() >= v.expiry
+                        ):
+                            raise InterruptedError
+                        if self.pins is not None:
+                            require(self.proof(v, op, witness=current) is a)
+                        self.book.check_dispatch(rid, binding, v.provider, n, current)
+                        require(plan(v, op, step) == (url, payload))
+                        return await receive(client, v, url, payload, op, step, stop)
+
                     row = await asyncio.wait_for(
-                        receive(client, v, url, payload, op, step, stop),
+                        dispatch(current, a, rid, binding, n, step, url, payload),
                         timeout=min(59, v.expiry - time.monotonic()),
                     )
                     trace.append(
@@ -545,3 +680,4 @@ class Controller:
                 t.cancel()
             await asyncio.gather(job, cancel, return_exceptions=True)
             v.active = None
+            v.attested = None

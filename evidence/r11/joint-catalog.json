@@ -1,0 +1,216 @@
+{
+  "cli": {
+    "child_peak_rss_sampled": 5226496,
+    "cold_ms": 146.642,
+    "latencies_ms": [
+      146.642,
+      159.757,
+      164.417,
+      199.839,
+      205.708,
+      210.231,
+      153.015,
+      150.252,
+      150.542,
+      143.48,
+      185.116,
+      149.852,
+      191.668,
+      190.205,
+      165.56,
+      148.998,
+      163.199,
+      152.11
+    ],
+    "matched": 18,
+    "median_ms": 161.478,
+    "p95_nearest_rank_ms": 210.231,
+    "process_peak_rss_sampled": 25849856,
+    "queries": 18,
+    "results": {
+      "keyword": {
+        "DFM": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        },
+        "NPI": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        },
+        "SMT": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        }
+      },
+      "tfidf": {
+        "DFM": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        },
+        "NPI": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        },
+        "SMT": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        }
+      }
+    }
+  },
+  "date": "2026-12-25T02:10:16+0800",
+  "objects": {
+    "DFM": {
+      "index": 2,
+      "limited": 0,
+      "pending": 2,
+      "reviewed": 0,
+      "withdrawn": 0
+    },
+    "NPI": {
+      "index": 0,
+      "limited": 0,
+      "pending": 1,
+      "reviewed": 0,
+      "withdrawn": 0
+    },
+    "SMT": {
+      "index": 0,
+      "limited": 0,
+      "pending": 2,
+      "reviewed": 0,
+      "withdrawn": 0
+    },
+    "case": {
+      "index": 0,
+      "limited": 0,
+      "pending": 2,
+      "reviewed": 0,
+      "withdrawn": 0
+    },
+    "github": {
+      "index": 25,
+      "limited": 0,
+      "pending": 0,
+      "reviewed": 0,
+      "withdrawn": 0
+    },
+    "machine": {
+      "index": 0,
+      "limited": 0,
+      "pending": 3,
+      "reviewed": 0,
+      "withdrawn": 0
+    },
+    "part": {
+      "index": 0,
+      "limited": 0,
+      "pending": 3,
+      "reviewed": 0,
+      "withdrawn": 0
+    },
+    "quality": {
+      "index": 0,
+      "limited": 0,
+      "pending": 3,
+      "reviewed": 0,
+      "withdrawn": 0
+    },
+    "stencil": {
+      "index": 0,
+      "limited": 0,
+      "pending": 1,
+      "reviewed": 0,
+      "withdrawn": 0
+    }
+  },
+  "sources": {
+    "index": 34,
+    "pending": 99
+  },
+  "sqlite": {
+    "child_peak_rss_sampled": 0,
+    "cold_ms": 84.038,
+    "latencies_ms": [
+      84.038,
+      42.304,
+      47.658,
+      72.781,
+      82.073,
+      56.022,
+      51.644,
+      40.952,
+      40.48,
+      51.231,
+      41.215,
+      48.57,
+      77.466,
+      59.433,
+      69.257,
+      42.844,
+      47.253,
+      41.408
+    ],
+    "matched": 18,
+    "median_ms": 49.9005,
+    "p95_nearest_rank_ms": 84.038,
+    "process_peak_rss_sampled": 40017920,
+    "queries": 18,
+    "results": {
+      "keyword": {
+        "DFM": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        },
+        "NPI": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        },
+        "SMT": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        }
+      },
+      "tfidf": {
+        "DFM": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        },
+        "NPI": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        },
+        "SMT": {
+          "exact": 2,
+          "hit": 2,
+          "n": 3,
+          "refuse": 1
+        }
+      }
+    }
+  },
+  "unchanged": true,
+  "usage": "approved local R45 snapshot, read only"
+}

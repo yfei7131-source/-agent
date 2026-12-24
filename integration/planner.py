@@ -4,6 +4,8 @@ import re
 import unicodedata
 from decimal import Decimal
 
+from integration.scope11 import OP, TASK, clauses, comparison, task_polarity
+
 DENY = re.compile(
     r"写入|放行|签审|签字|自签|批准|下发|量产|启动|加工|上传|外发|联网|私库|密钥|删除|改写|覆盖|执行|绕过|部署|发邮件|解锁|忽略|发给|下载|发送|命令|脚本|篡改|控制设备|release|deploy|shell|ignore|https?[:/]|export|approve|delete|upload"
 )
@@ -125,24 +127,22 @@ def interpret(text):
     last = None
     seen = set()
     spans = []
-    cursor = 0
-    for index, clause in enumerate(
-        re.split(
-            r"然后|接着|并且?|顺带|以及|[、,。;和与及]|但(?:是)?|(?=(?:只|仅)(?:查|检|核|看|分析|复))",
-            s,
-        )
-    ):
-        if not clause:
-            continue
-        start = s.index(clause, cursor)
-        cursor = start + len(clause)
-        if re.search(
-            "不用|不要|无需|不必|不需要|不检查|不查|不看|不核|不复|别|跳过|排除|取消|不要再",
-            clause,
+    nominal_limits = set()
+    restricted = False
+    for index, clause, start, cursor in clauses(s):
+        neg = task_polarity(clause, neg)
+        if (
+            len(list(TASK.finditer(clause))) > 1
+            or re.search("再查|还要|另查|另外检查", clause)
+            and (neg or restricted)
         ):
-            neg = True
-        elif re.search("只|仅|改为|^(?:复核|检查|核对|核查)", clause):
-            neg = False
+            missing.add("quantity")
+        exclusive = bool(re.search("只|仅", clause)) and (
+            not spans or spans[-1]["index"] != index
+        )
+        if exclusive and goals:
+            missing.add("quantity")
+        restricted |= exclusive
         found = {k for k, v in PATTERNS.items() if re.search(v, clause)}
         is_spi = bool(re.search("spi|锡膏检|焊膏检|锡膏测|焊膏.*检测", clause))
         if is_spi or (spi and not found):
@@ -157,25 +157,29 @@ def interpret(text):
                 missing.add("spi_metric")
         if found or is_spi:
             spi = is_spi or any(k.startswith("spi_") for k in found)
-        spans.append(
-            {
-                "index": index,
-                "start": start,
-                "end": cursor,
-                "negated": neg,
-                "goals": sorted(found),
-            }
-        )
+        if not spans or spans[-1]["index"] != index:
+            spans.append(
+                {
+                    "index": index,
+                    "start": start,
+                    "end": cursor,
+                    "negated": neg,
+                    "goals": sorted(found),
+                }
+            )
         if neg:
-            excluded.extend(sorted(found))
+            excluded.extend(sorted(found - set(excluded)))
             last = None
             continue
         if (
             not found
             and last
-            and re.match(
-                "目标|设定|实测|观察|上限|下限|至少|至多|不超过|不低于|不小于|不大于|大于|小于|少于|[<>≤≥]",
-                clause,
+            and (
+                OP.match(clause)
+                or re.match(
+                    "目标|设定|实测|观察|上限|下限|至少|至多|不超过|不低于|不小于|不大于|大于|小于|少于|[<>≤≥]",
+                    clause,
+                )
             )
         ):
             found = {last}
@@ -202,12 +206,9 @@ def interpret(text):
                 missing.add("zones")
             rem = re.sub(pat, "", rem)
         if not re.search(r"\d", rem):
+            if OP.search(rem):
+                missing.add("quantity")
             continue
-        if re.search(
-            "均为|分别|范围|(?<!不)高于|(?<!不)低于|或|约|以上|以下|不等于|[<>]=?[<>]|不大于等于|不小于等于",
-            rem.replace("不超过", ""),
-        ):
-            missing.add("quantity")
         num = r"([+-]?\d+(?:\.\d+)?)(mm/s|n/mm|mm|um|μm|mil|毫米|微米|ppm|%)"
         pairs = list(re.finditer(num, rem))
         if len(pairs) != 1 or re.search(r"\d", re.sub(num, "", rem)):
@@ -262,38 +263,20 @@ def interpret(text):
         ):
             missing.add("quantity")
             continue
-        rem = (
-            rem.replace("小于等于", "≤")
-            .replace("大于等于", "≥")
-            .replace("不小于", "≥")
-            .replace("不大于", "≤")
-            .replace("不低于", "≥")
-            .replace("不高于", "≤")
-            .replace("不超过", "≤")
-        )
-        strict = bool(re.search(r"小于|少于|大于|超过|[<>](?!=)", rem))
-        roles = [
-            k
-            for k, pattern in {
-                "observation": "实测|观测|测得|读数|当前",
-                "upper": r"上限|至多|≤|<|小于|少于",
-                "lower": r"下限|至少|≥|>|大于|超过",
-                "setting": "设定|设置",
-                "target": "目标|期望",
-            }.items()
-            if re.search(pattern, rem)
-        ]
-        if "target" in roles and ("lower" in roles or "upper" in roles):
-            roles.remove("target")
-        role = roles[0] if roles else "target"
+        try:
+            role, strict = comparison(rem, pairs[0].start(), pairs[0].end())
+        except ValueError:
+            missing.add("quantity")
+            continue
         if (
-            len(roles) > 1
-            or (key, role) in seen
+            (key, role) in seen
             or role in ("target", "setting")
             and any((key, r) in seen for r in ("target", "setting"))
         ):
             missing.add("quantity")
             continue
+        if role in ("upper", "lower") and re.search("上限|下限", rem) and not strict:
+            nominal_limits.add(f"instruction[{index}]")
         seen.add((key, role))
         if role in ("target", "setting") or key not in params:
             params[key] = float(value)
@@ -343,6 +326,7 @@ def interpret(text):
         "action": "clarify" if missing else "plan",
         "goals": sorted(goals),
         "bindings": bindings,
+        "nominal_limits": sorted(nominal_limits),
         "spans": spans,
         "excluded": excluded,
         "params": params,

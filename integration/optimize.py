@@ -134,7 +134,7 @@ def select_run(packet, zones):
     )
 
 
-def constrain(c, bindings, resolution=None):
+def constrain(c, bindings, resolution=None, nominal=()):
     if not bindings:
         return c
     c = dict(c, requests=bindings)
@@ -146,7 +146,11 @@ def constrain(c, bindings, resolution=None):
     if (
         (grid and (not number(resolution) or not 1e-9 <= resolution <= 1e9))
         or not grid
-        and any(t["strict"] for t in bindings)
+        and any(
+            t["strict"]
+            or (t["role"] in ("upper", "lower") and t["source"] not in nominal)
+            for t in bindings
+        )
     ):
         return dict(
             c,
@@ -168,8 +172,8 @@ def constrain(c, bindings, resolution=None):
     if grid:
         a, b = lattice(a, ROUND_CEILING), lattice(b, ROUND_FLOOR)
         c["resolution"] = resolution
-    # Without a measurement step, inherited closed requests refer to the
-    # nominal setting. With a step, apply uncertainty to both measured limits.
+    # R9 上限/下限 explicitly name a nominal limit. All measurement
+    # comparisons require a grid, even when the endpoint is inclusive.
     u = dec(c["uncertainty"]) if grid else 0
     target = None
     role = None
@@ -262,7 +266,14 @@ def optimize_packet(packet, plan):
                 delta=None,
                 reason="zone mismatch or missing curve",
             )
-        checks.append(constrain(c, bound.get(k), packet.get("resolution", {}).get(k)))
+        checks.append(
+            constrain(
+                c,
+                bound.get(k),
+                packet.get("resolution", {}).get(k),
+                plan.get("nominal_limits", ()),
+            )
+        )
     for k in ("purity_pct", "foil_mm"):
         if k in bound or (k == "purity_pct" and "purity" in goals):
             checks.append(

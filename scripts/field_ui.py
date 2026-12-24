@@ -65,6 +65,16 @@ def browser_run(home, folder):
                 page.set_viewport_size({"width": width, "height": 850})
                 page.goto(address)
                 page.get_by_role("button", name="原板复验", exact=True).click()
+                task = page.get_by_label("评审指令")
+                plan = page.get_by_role("button", name="核对计划", exact=True)
+                task.fill("残氧不得超过100")
+                plan.click()
+                expect(page.locator(".r11-dialog")).to_contain_text("本项目可")
+                task.fill("ppm")
+                plan.click()
+                expect(page.locator(".r11-dialog")).to_contain_text("已补全")
+                page.get_by_role("button", name="清除临时记忆", exact=True).click()
+                expect(task).to_have_value("")
                 page.locator("#r6-file").set_input_files(path)
                 page.get_by_label("评审指令").fill("分析走线铜层与间距，复验改版")
                 page.get_by_role("button", name="开始评审", exact=True).click()
@@ -104,6 +114,15 @@ def browser_run(home, folder):
                 page.get_by_role("button", name="保存备注").click()
                 expect(page.get_by_test_id("r6-progress")).to_contain_text("已保存")
                 sizes = {}
+                for link in page.locator(".r11-forms a").all():
+                    with page.expect_download() as item:
+                        link.click()
+                    candidate = item.value
+                    assert candidate.suggested_filename.endswith(".xlsx")
+                    sizes[candidate.suggested_filename.split("-")[0]] = (
+                        candidate.path().stat().st_size
+                    )
+                assert len(sizes) == 5 and min(sizes.values()) > 2500
                 for name in ["XLSX", "DOCX", "CSV", "MD"]:
                     with page.expect_download() as d:
                         page.get_by_role("link", name=name, exact=True).click()

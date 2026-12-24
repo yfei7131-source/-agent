@@ -183,7 +183,16 @@ class Stopped(Exception):
 
 
 async def guarded(task: Awaitable, stop: asyncio.Event):
-    active = asyncio.ensure_future(task)
+    # Check inside the scheduled task as well. Cancellation may arrive
+    # while the caller is suspended yielding an event or before dispatch.
+    async def dispatch():
+        if stop.is_set():
+            if hasattr(task, "close"):
+                task.close()
+            raise Stopped
+        return await task
+
+    active = asyncio.ensure_future(dispatch())
     cancelled = asyncio.create_task(stop.wait())
     try:
         await asyncio.wait({active, cancelled}, return_when=asyncio.FIRST_COMPLETED)

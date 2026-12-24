@@ -21,6 +21,18 @@ type Session = {
   budget: number;
   state?: string;
   id?: string;
+  challenge?: Record<string, string>;
+  proofState?: string;
+  proofExpiry?: number;
+  operation?: string;
+  ceiling?: number;
+  trace?: {
+    step: number;
+    frames: number;
+    tokens: number[];
+    id: string;
+    max_micro: number;
+  }[];
 };
 const modes: Record<string, string> = {
   local: "本地",
@@ -32,6 +44,9 @@ const status: Record<string, string> = {
   BLOCKED_COST: "账户、计价或账本条件未满足，已拦截请求",
   INVALID: "输入无效，请检查模型及北京工作空间编号",
   SUCCESS: "生成验证成功",
+  CANCELLED: "已取消，待结费用保留",
+  TIMEOUT: "已超时，未重试",
+  BUSY: "已有请求运行中",
   FAILED: "调用失败，未重试",
 };
 export function Models() {
@@ -41,13 +56,16 @@ export function Models() {
   const [lower, setLower] = useState("");
   const [scope, setScope] = useState("all");
   const yuan = (n: number) => (n / 1000000).toFixed(6);
+  const [preview, show] = useState("");
+  const [streaming, watch] = useState(false);
   const [msg, notify] = useState("");
   const field = useRef<HTMLInputElement>(null),
     space = useRef<HTMLInputElement>(null);
-  async function request(
-    op = "",
-    params: Record<string, string | number> = {},
-  ) {
+  async function request(op = "", params: Record<string, unknown> = {}) {
+    if (op === "stream") {
+      watch(true);
+      show("");
+    }
     try {
       const r = await fetch("/api/r9/settings", {
         method: op ? "POST" : "GET",
@@ -83,8 +101,37 @@ export function Models() {
       );
     } catch {
       notify("本机服务不可用，未切换到其他线路");
+    } finally {
+      if (op === "stream") {
+        watch(false);
+        show("");
+      }
     }
   }
+  useEffect(() => {
+    if (!streaming || !s) return;
+    const controller = new AbortController();
+    const timer = setInterval(async () => {
+      try {
+        const p = await fetch("/api/r9/progress", {
+          headers: { "X-MFG": "local", "X-Session": s.nonce },
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (p.ok) {
+          const { preview } = await p.json();
+          if (!controller.signal.aborted && ["", "O", "OK"].includes(preview))
+            show(preview);
+        }
+      } catch {
+        if (!controller.signal.aborted) show("");
+      }
+    }, 200);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+    };
+  }, [s, streaming]);
   useEffect(() => {
     void request();
   }, []);
@@ -217,6 +264,80 @@ export function Models() {
                   撤销本机凭据
                 </button>
               </div>
+              {s.configured && (
+                <details style={{ minWidth: 0 }}>
+                  <summary>账户证明与费用预检</summary>
+                  <p>
+                    {s.proofState === "READY"
+                      ? "已核验本次操作，发送前将再次检查"
+                      : s.proofState === "NO_ISSUER"
+                        ? "缺少独立审核方的受信公钥"
+                        : s.proofState === "NO_VERIFIED_LEDGER"
+                          ? "未连接本轮已对账账本，禁止付费"
+                          : s.proofState === "INSUFFICIENT"
+                            ? "本轮可用余额不足"
+                            : "请导入由独立审核方签发、仍在有效期内的账户证明"}
+                  </p>
+                  {s.ceiling !== undefined && (
+                    <p>
+                      {s.operation} · 费用上界 {yuan(s.ceiling)} 元 · 至{" "}
+                      {new Date(
+                        (s.proofExpiry || 0) * 1000,
+                      ).toLocaleTimeString()}
+                    </p>
+                  )}
+                  {s.challenge && (
+                    <>
+                      <p>
+                        本机核验字段，仅供获授权的独立审核方核对。勿上传或发送凭据。
+                      </p>
+                      <code style={{ overflowWrap: "anywhere" }}>
+                        {JSON.stringify(s.challenge)}
+                      </code>
+                    </>
+                  )}
+                  <label style={{ display: "block" }}>
+                    导入签名 JSON
+                    <input
+                      type="file"
+                      style={{ maxWidth: "100%" }}
+                      accept=".json"
+                      onChange={async (e) => {
+                        const f = e.currentTarget.files?.[0];
+                        e.currentTarget.value = "";
+                        if (!f) return;
+                        try {
+                          if (f.size > 5500) throw Error();
+                          const packet = JSON.parse(await f.text());
+                          if (
+                            !packet?.claims ||
+                            typeof packet.public !== "string" ||
+                            typeof packet.signature !== "string"
+                          )
+                            throw Error();
+                          await request("attest", { packet });
+                        } catch {
+                          notify("证明格式错误或过大");
+                        }
+                      }}
+                    />
+                  </label>
+                  <button onClick={() => void request("drop_proof")}>
+                    撤销本次证明
+                  </button>
+                </details>
+              )}
+              {streaming && (
+                <small aria-live="polite">
+                  流式预览（待核验） · {preview || "等待中"}
+                </small>
+              )}
+              {s.trace?.map((t) => (
+                <small key={t.step}>
+                  第 {t.step + 1} 次 · {t.id} · {t.frames} 帧 · {t.tokens[2]}{" "}
+                  token · 预留 {yuan(t.max_micro)} 元
+                </small>
+              ))}
               <small>
                 撤销仅清除本机副本。正式停用请到厂商控制台。探针固定为 OK
                 或两次空参数 ping 和固定 pong。最多 3 个请求，每次输出上限 128
@@ -245,9 +366,11 @@ export function Models() {
             <p>
               {s.reason === "SEALED"
                 ? "本轮已封存，仅允许待结对账。"
-                : s.cost
-                  ? "账户绑定、自动充值状态及计费上界未核准，禁止发送。"
-                  : "未连接经复核的本轮账本，无法查账或计费。"}
+                : s.proofState === "READY"
+                  ? "证明已核验，显示的余额包含独立的厂商上限。"
+                  : s.cost
+                    ? "账户绑定、自动充值状态及计费上界未核准，禁止发送。"
+                    : "未连接经复核的本轮账本，无法查账或计费。"}
             </p>
             {s.cost &&
               Object.entries(s.cost).map(([k, a]) => (
