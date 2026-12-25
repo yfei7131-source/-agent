@@ -1,0 +1,102 @@
+{
+ "round": "MFG-V02-R13",
+ "date": "2026-12-26T05:35:05+0800",
+ "release": false,
+ "hold": true,
+ "syntheticOnly": true,
+ "freshRecheck": {
+  "process": {
+   "command": "python -B scripts/process12.py",
+   "canonicalSha256": "da63e45d0458513f95e5f3cc162ea37d7c7bda191ad42a12baea13c99cb01f97",
+   "r12CanonicalSha256": "da63e45d0458513f95e5f3cc162ea37d7c7bda191ad42a12baea13c99cb01f97",
+   "identical": true,
+   "openings": 250,
+   "specialOpenings": 116,
+   "changedRectangles": 18,
+   "minMarginMm": 0.00146135,
+   "minBridgeMm": 0.40891,
+   "volumeDeltaMm3": -0.057692788,
+   "sides": {
+    "F": {
+     "count": 126,
+     "custom": 58,
+     "changed": 10,
+     "min_margin_mm": 0.001461350434886599,
+     "min_bridge_mm": 0.40891000000000166,
+     "volume_delta_mm3": -0.03205154879500785,
+     "release": false
+    },
+    "B": {
+     "count": 124,
+     "custom": 58,
+     "changed": 8,
+     "min_margin_mm": 0.0016689594500041496,
+     "min_bridge_mm": 0.40891000000000166,
+     "volume_delta_mm3": -0.025641239041271524,
+     "release": false
+    }
+   }
+  },
+  "qualification": {
+   "command": "python -B scripts/qualification.py",
+   "central": {
+    "rows": 446,
+    "status": {
+     "PASS": 429,
+     "FAIL": 17
+    },
+    "before_pending": 446,
+    "effective": 0,
+    "releases": 0
+   },
+   "r12Central": {
+    "before_pending": 446,
+    "effective": 0,
+    "releases": 0,
+    "rows": 446,
+    "status": {
+     "FAIL": 17,
+     "PASS": 429
+    }
+   },
+   "centralIdentical": true,
+   "liveModel": {
+    "status": "BLOCKED",
+    "success": 0,
+    "cancel": 0
+   }
+  },
+  "nineRefusals": {
+   "command": "pytest tests/r12/test_review12.py -k ineffective_lifecycle",
+   "summary": "9 passed, 2 deselected in 0.35s",
+   "passed": 9,
+   "exit": 0
+  }
+ },
+ "inheritedClosedLoop": {
+  "source": "docs/R12_RESULTS.md + evidence/r12/{net,joint-chain,joint-eye,joint-qualification,process,process_cad}.json + evidence/r10/native10.json",
+  "pads": 1494,
+  "designators": 205,
+  "holes": 1081,
+  "missingEvidencePerVersion": 26,
+  "openings": 250,
+  "specialOpenings": 116,
+  "waveWindowMarginMm": 0.01093,
+  "qualificationRows": 446,
+  "qualificationEffective": 0
+ },
+ "blocked": [
+  {
+   "item": "独立批准与独立签审各≥1",
+   "status": "BLOCKED",
+   "reason": "真实资料未齐：两版料表、受控坐标、实际钢网、ECN 与独立标注缺失；签审关闭 0/1",
+   "fabricated": false
+  },
+  {
+   "item": "载具与工艺实体验证（材料、热电偶、SPI、装卸、实物）",
+   "status": "BLOCKED",
+   "reason": "只有合成公差演算与原板几何，没有产线实测与实物",
+   "fabricated": false
+  }
+ ]
+}

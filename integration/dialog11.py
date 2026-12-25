@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from integration.planner import interpret
 from integration.scope11 import OP, VALUE
+from integration.speech12 import AVOID
 
 
 @dataclass(frozen=True)
@@ -59,7 +60,7 @@ def _remember(plan, text, deadline):
 
 
 def _complete(item, text):
-    text = re.sub("^(?:改为|更正为|调整为)", "", text)
+    text = re.sub("^(?:改为|更正为|调整为|改成|更正成|调整成|改到|改至|调整到)", "", text)
     if item.kind == "reflow" and re.fullmatch(
         "(?:8|10|12|八|十|十二)(?:个)?(?:温区|区)?", text
     ):
@@ -75,6 +76,11 @@ def _complete(item, text):
     op = OP.match(text) or re.match("目标|设定|实测", text)
     if op and re.fullmatch(rf"{VALUE}(?:ppm|%)", text[op.end() :]):
         return "残氧" + text
+    avoid = AVOID.match(text)
+    if avoid and OP.search(text[avoid.end() :]):
+        # R13: "防止超过100ppm" completes to "防止残氧超过100ppm" (upper bound);
+        # "残氧防止超过100ppm" would flip the complement to a lower bound.
+        return avoid[0] + "残氧" + text[avoid.end() :]
     return None
 
 

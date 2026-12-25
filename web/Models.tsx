@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { UserModels } from "./UserModels";
 type Session = {
   nonce: string;
   ticket: string;
@@ -62,6 +63,19 @@ const status: Record<string, string> = {
   FAILED: "调用失败，未重试",
 };
 export function Models() {
+  return (
+    <>
+      <UserModels />
+      <details style={{ maxWidth: 660, marginTop: 18 }}>
+        <summary>
+          企业审核（高级，可选）· R12 双公钥签审与零费账本
+        </summary>
+        <EnterpriseModels />
+      </details>
+    </>
+  );
+}
+function EnterpriseModels() {
   const [s, set] = useState<Session>();
   const [mode, change] = useState("local");
   const [model, select] = useState("deepseek-flash");

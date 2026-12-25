@@ -98,6 +98,9 @@ def clauses(s):
             yield index, clause, start, cursor
 
 
+CHECK = r"检查|检验|核对|核查|查看|查|看|核|复查|复核|评审|分析|审查|检测|审|处理|确认"
+
+
 def task_polarity(clause, inherited):
     hit = TASK.search(clause)
     if hit:
@@ -108,6 +111,27 @@ def task_polarity(clause, inherited):
         r"跳过|排除|取消|^(?:无需|不必|不用|不需要|不要|别)(?!" + WORDS + r")", clause
     ):
         return True
+    # R13: verb-object negation ("不做走线检查", "检查免了") and overt positive
+    # follow-ups ("改查钢网", "钢网要查", "需要检查") across coordinated clauses.
+    if re.match(
+        r"^(?:不|别|勿|无需|不必|不用|不需要|不做|不进行|不开展|不实施|免做|免去|免掉|放弃|去掉|删去)",
+        clause,
+    ) and re.search(CHECK, clause):
+        return True
+    if re.search(
+        rf"(?:{CHECK})?(?:就)?(?:免了|免去|免掉|不查了|不看了|不检了|不做了)$", clause
+    ):
+        return True
+    if re.search(
+        r"^(?:改|换|转)(?:为|成)?(?:再)?(?:检查|核查|核对|复核|评审|检测|查|看|核|做)",
+        clause,
+    ):
+        return False
+    if re.search(
+        rf"(?<![不别勿无非没禁严])(?:需要|需|要|必须|务必|还得|仍需|应当|应该|应)(?:{CHECK})",
+        clause,
+    ):
+        return False
     if re.search("只|仅|改为|^(?:复核|检查|核对|核查|查|看|分析|请查)", clause):
         return False
     return inherited

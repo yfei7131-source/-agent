@@ -1,0 +1,70 @@
+{
+ "round": "MFG-V02-R13",
+ "date": "2026-12-26T05:39:47+0800",
+ "fresh": {
+  "command": "pytest tests/r13/test_sem13.py",
+  "exit": 0,
+  "tests": 46,
+  "failures": 0,
+  "skipped": 0,
+  "seconds": 1.58
+ },
+ "inheritedRerun": [
+  {
+   "command": "pytest tests/r12/test_sem_force.py",
+   "exit": 0,
+   "tests": 143,
+   "failures": 0,
+   "skipped": 0,
+   "seconds": 1.78
+  },
+  {
+   "command": "pytest tests/r12/test_sem_trace.py",
+   "exit": 0,
+   "tests": 47,
+   "failures": 0,
+   "skipped": 0,
+   "seconds": 1.56
+  },
+  {
+   "command": "pytest tests/r11",
+   "exit": 0,
+   "tests": 166,
+   "failures": 0,
+   "skipped": 0,
+   "seconds": 6.58
+  }
+ ],
+ "inherited": {
+  "central": "5/5",
+  "oldEight": "8/8",
+  "adversarial": "240/240",
+  "deduplicated": "235/235",
+  "source": "docs/R12_RESULTS.md; evidence/r12/joint-sem.json; evidence/r12/sem-checks.json"
+ },
+ "rootCausesFixed": [
+  "verb-object negation (不做走线检查 / 走线检查免了) and overt positive follow-up (改查钢网 / 钢网要查)",
+  "shared negator after a coordinated list (走线、焊盘间距都不看) retracts every listed item",
+  "AVOID-led bound in a following clause (只查残氧，防止超过100ppm) inherits the previous goal",
+  "multi-verb negated clause no longer asks for a quantity",
+  "dialog follow-ups: 改成… prefix, and 防止超过100ppm completes as 防止残氧超过100ppm (upper bound, not flipped)"
+ ],
+ "blocked": [
+  {
+   "item": "独立 300 题盲测",
+   "status": "BLOCKED",
+   "attempted": 0,
+   "denominator": 300,
+   "reason": "未提供独立题源与人工标注，不能自行声称独立盲测或 ≥95%",
+   "fabricated": false
+  },
+  {
+   "item": "真板本地模型重测 R13-04 第 5 题",
+   "status": "BLOCKED",
+   "reason": "本机没有 llama-server 与 Qwen3-1.7B-Q8_0 权重文件；R12 记录 4/5 保留为继承值",
+   "fabricated": false
+  }
+ ],
+ "ok": true,
+ "release": false
+}

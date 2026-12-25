@@ -1,0 +1,74 @@
+{
+ "round": "MFG-V02-R13",
+ "date": "2026-12-26T05:34:26+0800",
+ "url": "http://127.0.0.1:8765/#models",
+ "browser": "chromium headless 1280x900 (Playwright)",
+ "syntheticOnly": true,
+ "keyRecorded": false,
+ "steps": [
+  {
+   "name": "open",
+   "ok": true,
+   "observed": "普通用户模式面板已渲染"
+  },
+  {
+   "name": "default_local",
+   "ok": true,
+   "observed": "DeepSeek 上限 0.500000 元 · 已结 0.001351 元 · 预留 0.000000 元 · 可用 0.498649 元"
+  },
+  {
+   "name": "key_saved",
+   "ok": true,
+   "observed": "已配置（密钥仅内存，未回显完整值）"
+  },
+  {
+   "name": "limit_set",
+   "ok": true,
+   "observed": "DeepSeek 上限 0.500000 元"
+  },
+  {
+   "name": "local_blocked",
+   "ok": true,
+   "seconds": 0.36,
+   "observed": "本地模式拦截：未发送，费用未变"
+  },
+  {
+   "name": "cloud_test",
+   "ok": true,
+   "seconds": 1.09,
+   "observed": "成功 · 实结 0.000021 元（预留 0.000298 元） · 0.578s | 模型返回：OK | token：输入 17 / 输出 1 · 流帧 1"
+  },
+  {
+   "name": "generate",
+   "ok": true,
+   "seconds": 0.86,
+   "observed": "成功 · 实结 0.000047 元（预留 0.000400 元） · 0.437s | 模型返回：10 | token：输入 43 / 输出 1 · 流帧 1"
+  },
+  {
+   "name": "stream",
+   "ok": true,
+   "seconds": 0.84,
+   "observed": "成功 · 实结 0.000057 元（预留 0.000284 元） · 0.468s | 模型返回：1 2 3 4 5 | token：输入 21 / 输出 9 · 流帧 11"
+  },
+  {
+   "name": "tool_two_rounds",
+   "ok": true,
+   "seconds": 1.36,
+   "observed": "成功 · 实结 0.000488 元（预留 0.001892 元） | 模型返回：DONE | token：输入 650 / 输出 22 · 回合 2 | 多轮明细"
+  },
+  {
+   "name": "reset_local",
+   "ok": true,
+   "observed": "DeepSeek 上限 0.500000 元 · 已结 0.001964 元 · 预留 0.000000 元 · 可用 0.498036 元"
+  }
+ ],
+ "settledBeforeMicro": 1351,
+ "settledAfterMicro": 1964,
+ "deltaMicro": 613,
+ "pageErrors": [
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "screenshot": "evidence/r13/e2e.png",
+ "seconds": 8.79,
+ "release": false
+}

@@ -142,10 +142,36 @@ def interpret(text):
     spans = []
     nominal_limits = set()
     restricted = False
+    prev_plain = None
+    prev_end = 0
     for index, clause, start, cursor in clauses(s):
+        prior_plain, prior_end = prev_plain, prev_end
+        prev_plain = None
+        prev_end = cursor
         neg = task_polarity(clause, neg)
         if (
+            prior_plain
+            and neg
+            and re.search(
+                r"(?:都|均|全部|全都|一律|皆)(?:不|别|勿|没|无|免|不必|不用)",
+                clause,
+            )
+            and re.search(r"[、和与及]$", s[prior_end:start])
+        ):
+            # R13: a shared negator after a coordinated list retracts every
+            # listed item ("走线、焊盘间距都不看"), never just the last one.
+            prior_found, prior_index = prior_plain
+            goals.difference_update(prior_found)
+            excluded.extend(sorted(prior_found - set(excluded)))
+            for sp in reversed(spans):
+                if sp["index"] == prior_index:
+                    sp["goals"] = []
+                    sp["negated"] = True
+                    break
+            last = None
+        if (
             len(list(TASK.finditer(clause))) > 1
+            and not neg
             or re.search("再查|还要|另查|另外检查", clause)
             and (neg or restricted)
         ):
@@ -193,6 +219,7 @@ def interpret(text):
                     "目标|设定|实测|观察|上限|下限|至少|至多|不超过|不低于|不小于|不大于|大于|小于|少于|[<>≤≥]",
                     clause,
                 )
+                or (AVOID.match(clause) and OP.search(clause))
             )
         ):
             found = {last}
@@ -221,6 +248,15 @@ def interpret(text):
         if not re.search(r"\d", rem):
             if OP.search(rem) or AVOID.search(rem):
                 missing.add("quantity")
+            elif (
+                not neg
+                and found
+                and not re.search("只|仅|都|均|全|目标|设定|实测", clause)
+                and not TASK.search(clause)
+                and not OP.search(clause)
+                and not AVOID.search(clause)
+            ):
+                prev_plain = (frozenset(found), index)
             continue
         num = r"([+-]?\d+(?:\.\d+)?)(mm/s|n/mm|mm|um|μm|mil|毫米|微米|ppm|%)"
         pairs = list(re.finditer(num, rem))

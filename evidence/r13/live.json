@@ -1,0 +1,178 @@
+{
+  "round": "MFG-V02-R13",
+  "priceTable": "2026-12-26.R13",
+  "date": "2026-12-26T05:24:33+0800",
+  "provider": "deepseek",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "tasks": "server-defined synthetic only",
+  "keySource": "local user file outside repository (value never logged)",
+  "results": {
+    "test": {
+      "state": "SUCCESS",
+      "attempt": "a-98753a6fd6cb9bb2",
+      "op": "test",
+      "round": 1,
+      "reserved_micro": 298,
+      "cost_micro": 21,
+      "usage": {
+        "prompt_tokens": 17,
+        "completion_tokens": 1,
+        "total_tokens": 18,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 17
+      },
+      "finish": "stop",
+      "frames": 1,
+      "id": "ec2aa60bb3b5",
+      "content": "OK",
+      "seconds": 0.468,
+      "phase": "off",
+      "priceTable": "2026-12-26.R13",
+      "overrun": false,
+      "promptBound": 266
+    },
+    "generate": {
+      "state": "SUCCESS",
+      "attempt": "a-6d6ac6a8d0ea6cd7",
+      "op": "generate",
+      "round": 1,
+      "reserved_micro": 400,
+      "cost_micro": 47,
+      "usage": {
+        "prompt_tokens": 43,
+        "completion_tokens": 1,
+        "total_tokens": 44,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 43
+      },
+      "finish": "stop",
+      "frames": 1,
+      "id": "7c7e06acf12a",
+      "content": "10",
+      "seconds": 0.343,
+      "phase": "off",
+      "priceTable": "2026-12-26.R13",
+      "overrun": false,
+      "promptBound": 368
+    },
+    "stream": {
+      "state": "SUCCESS",
+      "attempt": "a-3db28a70518e0730",
+      "op": "stream",
+      "round": 1,
+      "reserved_micro": 284,
+      "cost_micro": 57,
+      "usage": {
+        "prompt_tokens": 21,
+        "completion_tokens": 9,
+        "total_tokens": 30,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 21
+      },
+      "finish": "stop",
+      "frames": 11,
+      "id": "609848cdba8a",
+      "content": "1 2 3 4 5",
+      "seconds": 0.39,
+      "phase": "off",
+      "priceTable": "2026-12-26.R13",
+      "overrun": false,
+      "promptBound": 220
+    },
+    "tool": {
+      "state": "SUCCESS",
+      "kind": "tool",
+      "roundCount": 2,
+      "content": "DONE",
+      "rounds": [
+        {
+          "state": "SUCCESS",
+          "attempt": "a-3898f7c33ab86b6f",
+          "op": "tool",
+          "round": 1,
+          "reserved_micro": 892,
+          "cost_micro": 388,
+          "usage": {
+            "prompt_tokens": 308,
+            "completion_tokens": 20,
+            "total_tokens": 328,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 308
+          },
+          "finish": "tool_calls",
+          "frames": 1,
+          "id": "5f7788e37fc4",
+          "seconds": 0.406
+        },
+        {
+          "state": "SUCCESS",
+          "attempt": "a-57d1878957e13205",
+          "op": "tool",
+          "round": 2,
+          "reserved_micro": 1000,
+          "cost_micro": 225,
+          "usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 2,
+            "total_tokens": 344,
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 214
+          },
+          "finish": "stop",
+          "frames": 1,
+          "id": "60cdc2a7db68",
+          "seconds": 0.344
+        }
+      ],
+      "cost_micro": 613,
+      "reserved_micro": 1892,
+      "usage": {
+        "prompt_tokens": 650,
+        "completion_tokens": 22,
+        "total_tokens": 672
+      }
+    }
+  },
+  "checks": {
+    "allFourSuccess": true,
+    "streamFrames": 11,
+    "toolRounds": 2,
+    "totalSettledMicro": 738,
+    "totalReservedOpen": 0,
+    "authorizationMicro": 1000000,
+    "withinAuthorization": true,
+    "allRowsSettled": true
+  },
+  "diag": {
+    "time": 1798233873,
+    "host": "api.deepseek.com",
+    "direct": {
+      "host": "api.deepseek.com",
+      "port": 443,
+      "ok": true,
+      "dnsMs": 0,
+      "tcpMs": 16,
+      "tlsMs": 31
+    },
+    "advice": "直连官方接口可用，无需代理。",
+    "envProxyVars": [],
+    "systemProxy": {
+      "supported": true,
+      "enabled": true,
+      "server": "127.0.0.1:15715"
+    },
+    "appProxy": "",
+    "clientTransport": "direct (ignores environment/system proxy)",
+    "auth": {
+      "ok": true,
+      "status": 200,
+      "ms": 172,
+      "models": [
+        "deepseek-flash",
+        "deepseek-v4-pro"
+      ]
+    }
+  },
+  "seconds": 2.33
+}

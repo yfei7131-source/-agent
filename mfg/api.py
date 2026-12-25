@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from integration.access13 import register as access_routes
 from integration.billing import HOME, Book
 from integration.billing import Controller as FeeController
 from integration.providers import register as settings_routes
@@ -63,7 +64,11 @@ class Guard:
         ):
             from starlette.requests import Request
 
-            if app.state.mfg_mode(Request(scope)) == "cloud":
+            holder = scope.get("app", app)
+            r13 = getattr(holder.state, "access13", None)
+            if holder.state.mfg_mode(Request(scope)) == "cloud" or (
+                r13 is not None and r13.engine_mode() == "cloud"
+            ):
                 return await Response(status_code=403)(scope, receive, send)
 
         async def secure(event):
@@ -83,6 +88,7 @@ class Guard:
 
 app.add_middleware(Guard)
 settings_routes(app, FeeController(Book(HOME)))
+access_routes(app)
 
 
 class Store:
