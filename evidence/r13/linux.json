@@ -1,0 +1,156 @@
+{
+ "round": "MFG-V02-R13",
+ "date": "2026-12-26T05:44:45+0800",
+ "platform": "linux",
+ "environment": {
+  "system": "Linux vefaas-0jssvy9z-vytfv37mua-dcnduao1vodm0odq3jh0-sandbox 6.6.95.bck.4-rc6-amd64 #rc6 SMP Debian 6.6.95.bck.4-rc6 Thu Nov 19 15:10:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "python": "3.12.11",
+  "python314": "Python 3.14.0rc1",
+  "node": "v22.24.0",
+  "npm": "10.9.9",
+  "browser": "/usr/local/bin/chromium"
+ },
+ "inherited": {
+  "exit": 0,
+  "counts": {
+   "r2": 77,
+   "r45": 32,
+   "r6": 75,
+   "r7": 124,
+   "r8": 155,
+   "r9": 158,
+   "r10": 170,
+   "r11": 166,
+   "r12": 244,
+   "r3": 18
+  },
+  "verifyChecks": 18,
+  "historical": 993,
+  "r12": 244,
+  "total": 1237,
+  "seconds": 119.22
+ },
+ "r13": {
+  "exit": 0,
+  "tests": 80,
+  "failures": 0,
+  "skipped": 0,
+  "seconds": 4.6
+ },
+ "total": 1317,
+ "ok": true,
+ "commands": [
+  {
+   "command": "npm run check",
+   "cwd": "web",
+   "expected": "TypeScript/Vite exit 0",
+   "exit": 0,
+   "seconds": 0.791,
+   "sampled_tree_rss": 123486208
+  },
+  {
+   "command": "npm run build",
+   "cwd": "web",
+   "expected": "TypeScript/Vite exit 0",
+   "exit": 0,
+   "seconds": 4.186,
+   "sampled_tree_rss": 217440256
+  },
+  {
+   "command": "python -B -m mfg",
+   "cwd": ".",
+   "expected": "P40 four revisions and editable reports",
+   "exit": 0,
+   "seconds": 2.546,
+   "sampled_tree_rss": 67813376
+  },
+  {
+   "command": "python -B -m pytest -q --capture=sys tests/test_browser.py tests/test_review.py tests/test_extended.py tests/test_platform.py --junitxml=runtime/r2.xml",
+   "cwd": ".",
+   "expected": "all pass, zero skips",
+   "exit": 0,
+   "seconds": 30.675,
+   "sampled_tree_rss": 505278464
+  },
+  {
+   "command": "python3.14 -B -m unittest -v test45",
+   "cwd": "manufacturing_data",
+   "expected": "32/32",
+   "exit": 0,
+   "seconds": 1.033,
+   "sampled_tree_rss": 31625216
+  },
+  {
+   "command": "python3.14 -B verify.py",
+   "cwd": "manufacturing_data",
+   "expected": "18/18",
+   "exit": 0,
+   "seconds": 0.308,
+   "sampled_tree_rss": 22237184
+  },
+  {
+   "command": "python -B -m pytest -q --capture=sys tests/integration --junitxml=runtime/r6.xml",
+   "cwd": ".",
+   "expected": "all pass, zero skips",
+   "exit": 0,
+   "seconds": 23.729,
+   "sampled_tree_rss": 504389632
+  },
+  {
+   "command": "python -B scripts/r6_gates.py",
+   "cwd": ".",
+   "expected": "15 manifest/path, 2 identity and 1 chat interruption probes",
+   "exit": 0,
+   "seconds": 1.516,
+   "sampled_tree_rss": 76496896
+  },
+  {
+   "command": "python -B -m pytest -q --capture=sys tests/r7 --junitxml=runtime/r7.xml",
+   "cwd": ".",
+   "expected": "all pass, zero skips",
+   "exit": 0,
+   "seconds": 18.869,
+   "sampled_tree_rss": 517419008
+  },
+  {
+   "command": "python -B -m pytest -q --capture=sys tests/r8 --junitxml=runtime/r8.xml",
+   "cwd": ".",
+   "expected": "all pass, zero skips",
+   "exit": 0,
+   "seconds": 17.84,
+   "sampled_tree_rss": 488972288
+  },
+  {
+   "command": "python -B -m pytest -q --capture=sys tests/r9 --junitxml=runtime/r9.xml",
+   "cwd": ".",
+   "expected": "all pass, zero skips",
+   "exit": 0,
+   "seconds": 2.724,
+   "sampled_tree_rss": 91873280
+  },
+  {
+   "command": "python -B -m pytest -q --capture=sys tests/r10 --junitxml=runtime/r10.xml",
+   "cwd": ".",
+   "expected": "all pass, zero skips",
+   "exit": 0,
+   "seconds": 3.268,
+   "sampled_tree_rss": 92971008
+  },
+  {
+   "command": "python -B -m pytest -q --capture=sys tests/r11 --junitxml=runtime/r11.xml",
+   "cwd": ".",
+   "expected": "all pass, zero skips",
+   "exit": 0,
+   "seconds": 2.974,
+   "sampled_tree_rss": 88788992
+  },
+  {
+   "command": "python -B -m pytest -q --capture=sys tests/r12 --junitxml=runtime/r12.xml",
+   "cwd": ".",
+   "expected": "all pass, zero skips",
+   "exit": 0,
+   "seconds": 3.882,
+   "sampled_tree_rss": 87728128
+  }
+ ]
+}
