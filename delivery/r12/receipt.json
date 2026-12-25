@@ -1,0 +1,30 @@
+{
+  "baseline": "3940a80c1fa3b6553c2711304f55e05c422bbe3b",
+  "bytes": 4628252,
+  "contract": "abecf40f33f1ba0dc23489016890a26956faa9f1",
+  "contract_blob": "4aab503ef4be67ae2373d23f7ad3e8f61be2fb5b",
+  "encoding": "binary",
+  "engineering": "60cbb657e237eca69ee1d9884a1cf2ddfacfa210",
+  "engineering_tree": "b63b0815ed7742af8f71083983cb11e90a32ea64",
+  "members": 581,
+  "norm": "bb0f2c20a6ac91a9c869220bcc581654d509b9e7",
+  "norm_blob": "f185e881b14fe36a1f4a1946603e8e62896df334",
+  "parent_contract": "e2701ca97a4baf7ef353851f7e14959975033684",
+  "parts": [
+    {
+      "blob": "6e6cc4f2e308d08f9cc655dc1c66b270814f858e",
+      "bytes": 4628252,
+      "encoding": "binary",
+      "order": 1,
+      "path": "delivery/r12/MFG_V02_R12_DELIVERY.zip",
+      "sha256": "bf13e9a1ab397f78dd86d69f55ddd348d98a62c131d1598d546839b6bc34d111"
+    }
+  ],
+  "revision": "R12",
+  "sha256": "bf13e9a1ab397f78dd86d69f55ddd348d98a62c131d1598d546839b6bc34d111",
+  "source_count": 578,
+  "storage": "8a1a3c4b1d39853606bc52941c954a3bc0321214",
+  "storage_blob": "1ba1c4bf93be33892ab848ddecb3ce39227cd0ea",
+  "task": "MFG-V02-R12",
+  "zip": "MFG_V02_R12_DELIVERY.zip"
+}
