@@ -24,6 +24,9 @@ python -B scripts/process13.py        # 重跑工艺/钢网/资格闭环对照 R
 python -B scripts/e2e13.py            # 真浏览器 + 真实 DeepSeek 端到端（会真实扣费，封账后勿跑）
 python -B scripts/live13.py --seal    # 真实四类调用并封账（会真实扣费；本轮已封账，勿重跑）
 python -B scripts/seal13.py           # 仅封账并刷新 billing.json（不发包）
+python -B scripts/package13.py archive   # 从已推送的 rd/mfg-v02-r13 构建唯一完整 ZIP 并推 archive/mfg-v02-r13
+python -B scripts/package13.py register  # 远端全量回读 + 临时目录恢复验证 + 推 REGISTER.json 子提交
+python -B scripts/package13.py verify    # 复核 archive 分支：登记子提交只新增 REGISTER.json 且字节一致
 ```
 
 Linux 复验见 `scripts/linux13.py`（需 `python3.14`、Node、npm、Chromium，`MFG_TEST_BROWSER=/usr/local/bin/chromium`），结果写 `evidence/r13/linux.json` 与 `linux-checks.json`。
