@@ -85,4 +85,20 @@
 
 ## 五、结论
 
-R13 合同 + AMENDMENT-01 + ENTRY 经 PROMPT-QA V3.0 40 项与八项否决检查：**40 项通过（含 5 项整改后通过、3 项 T0 现场核验通过），八项否决未触发**。T0 项已于 2026-12-26 完成现场核验。本检查不代表研发已完成，实际结果以交付登记为准。
+R13 合同 + AMENDMENT-01 + ENTRY 经 PROMPT-QA V3.0 40 项与八项否决检查：**40 项通过（含 5 项整改后通过、3 项 T0 现场核验通过），八项否决未触发**。T0 项已于 2026-12-26 完成现场核验。
+
+## 六、执行后实测核对（2026-12-26，工程提交 `64c5c21` 及其后 Linux 证据提交）
+
+| 核对项 | 实测结果 | 证据 |
+|---|---|---|
+| 真实 DeepSeek 接入 | `deepseek-flash` 四类调用全过：测试连接 OK（21）、生成 10（47）、流式 1 2 3 4 5 共 11 帧（57）、两轮工具调用 DONE（388+225=613）；`live13` 合计 738 micro-CNY | `evidence/r13/live.json` |
+| 真实浏览器 E2E | Chrome 无头 `http://127.0.0.1:8765/#models` 全 11 步通过（本地拦截→云端→测试/生成/流式/两轮工具→切回本地）；首次在末步文案等待处退出但前四类已结算 613，修正文案后重跑 613；仅控制台 404（favicon.ico），页面无异常 | `evidence/r13/e2e.json`、`e2e.png` |
+| 费用与封账 | 15 笔全部 settled，合计 **1,964 micro-CNY（¥0.001964）**，预留 0，无 unknown/overrun；授权 1,000,000 micro-CNY，未超；账本 `sealed=1`，`events_head=2ee9df08…` | `evidence/r13/billing.json`、`billing-live13.json` |
+| 语义根因修复 | 5 个根因修复后 `tests/r13/test_sem13.py` 46 项全过；继承语义 central 143、trace 47、r11 166 全过 | `evidence/r13/sem.json` |
+| 专业闭环复算 | `process12.py`/`qualification.py` 输出与 R12 逐字段一致：开口 250、异形 116、改动 18、最小余量 0.001461 mm、最小桥宽 0.40891 mm、名义体积 −0.057693 mm³、资格 446 行（429 PASS/17 FAIL）、有效 0、放行 0；九类失效拒绝 9/9 | `evidence/r13/process.json` |
+| 回归 | Windows：继承 1237 + R13 80 = 1317 全过，0 失败 0 跳过；Linux 云主机：继承 1237 + R13 80 结果见 `evidence/r13/linux.json`、`linux-checks.json` | `evidence/r13/regression.json`、`linux.json` |
+| 凭据安全 | Key 仅存仓库外本机文件与进程内存（TTL 1800s），页面只显示 `…尾4位`；仓库与证据扫描无密钥材料 | `integration/access13.py`、`tests/r13/test_access13.py` |
+| 阻塞项（未关闭） | 独立 300 题盲测 0/300（无题源）；真板本地模型重测（无 llama-server 与权重，继承 R12 4/5）；独立批准/签审各≥1（真实资料缺失，签审关闭 0/1）；载具与工艺实测；外部账户余额未复核 | `evidence/r13/sem.json`、`process.json`、`docs/R13_RESULTS.md` |
+| 未触发否决复核 | 未发生生产部署、设备下发、加工或制造放行；HOLD 保持；R12 封存账本、合同原文与归档未动；单一正式写入者 | `REGISTER.json`、`delivery/r13/receipt.json` |
+
+**执行后结论**：40 项通过结论不变，八项否决均未触发；实测/继承/阻塞分列见 `docs/R13_RESULTS.md`，中央独立验收未完成，HOLD 保持。
