@@ -249,6 +249,8 @@ def push_archive(eng_sha, zip_bytes, receipt_bytes, rcpt_sha, parent=None, regis
     expect = dict(payload)
     expect.update(extra)
     need(got == expect, "archive tree")
+    git(repo, "push", "-q", URL, commit + ":" + ARCH)
+    need(tip(ARCH) == commit, "archive push tip")
     return commit, tree, expect
 
 
