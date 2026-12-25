@@ -184,7 +184,12 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
     @app.get("/api/{p}/r6/{key}")
     async def detail(p: str, key: str):
         result = load(p, key)
-        return {k: v for k, v in result.items() if k != "signature"}
+        from integration.review12 import reading
+
+        return {
+            **{k: v for k, v in result.items() if k != "signature"},
+            "reading": reading(result, catalog_for(p)),
+        }
 
     @app.post("/api/{p}/r6/{key}/note")
     async def annotate(p: str, key: str, body: Note):

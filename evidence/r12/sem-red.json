@@ -1,0 +1,73 @@
+{
+ "commit": "3940a80c1fa3b6553c2711304f55e05c422bbe3b",
+ "solver": "tests/r11/test_sem_scope.py::solve",
+ "synthetic": true,
+ "resolution": 1,
+ "uncertainty": 1,
+ "unit": "ppm",
+ "central": [
+  {
+   "instruction": "请避免残氧超过100ppm",
+   "action": "plan",
+   "role": "lower",
+   "after": 349.0,
+   "before": 400,
+   "feasible": [
+    102.0,
+    349.0
+   ],
+   "expected": "upper inclusive 99"
+  },
+  {
+   "instruction": "防止残氧超过100ppm",
+   "action": "plan",
+   "role": "lower",
+   "after": 349.0,
+   "before": 400,
+   "feasible": [
+    102.0,
+    349.0
+   ],
+   "expected": "upper inclusive 99"
+  },
+  {
+   "instruction": "残氧务必避免超过100ppm",
+   "action": "plan",
+   "role": "lower",
+   "after": 349.0,
+   "before": 400,
+   "feasible": [
+    102.0,
+    349.0
+   ],
+   "expected": "upper inclusive 99"
+  },
+  {
+   "instruction": "残氧未超过100ppm",
+   "action": "plan",
+   "role": "lower",
+   "after": 349.0,
+   "before": 400,
+   "feasible": [
+    102.0,
+    349.0
+   ],
+   "expected": "statement"
+  },
+  {
+   "instruction": "残氧没有超过100ppm",
+   "action": "plan",
+   "role": "lower",
+   "after": 349.0,
+   "before": 400,
+   "feasible": [
+    102.0,
+    349.0
+   ],
+   "expected": "statement"
+  }
+ ],
+ "count": 1000,
+ "parse_ms": 34.542799985501915,
+ "fixed": 240
+}

@@ -1,0 +1,31 @@
+{
+  "platform": "win32",
+  "command": "python -B -m pytest -q tests/r12/test_billing12.py tests/r11/test_billing.py tests/r10/test_cost.py tests/r9/test_routes.py",
+  "exit": 0,
+  "start": "2026-12-25T18:47:25.752838+08:00",
+  "end": "2026-12-25T18:48:00.818570+08:00",
+  "seconds": 35.07,
+  "peak_sample_bytes": 86220800,
+  "pid": 9032,
+  "baseline": "cloud_baseline.json",
+  "candidate": {
+    "signed_fixture_settings": 6,
+    "mock_transport_calls": 10,
+    "total_micro": 0,
+    "result": "87 passed, 1 warning in 33.15s"
+  },
+  "real": {
+    "deepseek": {
+      "attempts": 0,
+      "completed": 0,
+      "target": 3,
+      "reason": "independent issuers and verified active zero charge guarantee unavailable; no authenticated test, no bill or network inference"
+    },
+    "qwen": {
+      "attempts": 0,
+      "completed": 0,
+      "target": 3,
+      "reason": "independent issuers and verified active zero charge guarantee unavailable; no authenticated test, no bill or network inference"
+    }
+  }
+}

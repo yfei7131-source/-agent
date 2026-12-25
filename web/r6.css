@@ -230,3 +230,7 @@
 .r11-dialog button { font-size:12px; }
 .r11-forms { border:1px solid var(--line); border-left:4px solid #117b72; padding:14px 16px; margin:16px 0; border-radius:8px; }
 .r11-forms .r6-bar { margin:6px 0 0; }
+
+.r12-review { border-left: 3px solid #a05b18; background:#fff8ed; color:#543a1d; padding:12px 16px; margin:14px 0; line-height:1.65; overflow-wrap:anywhere; }
+.r12-review p { margin:6px 0; font-size:14px; }
+.r12-review summary { color:#75400a; cursor:pointer; }

@@ -1,3 +1,13 @@
+# Ω-Agent Manufacturing · R12
+
+**PARTIAL / HOLD**。中央独立验收待办，禁止生产部署、加工及制造放行。Windows 先运行 `install.cmd`，再运行 `start.cmd`。Ubuntu 24.04 使用 `sh install.sh`、`sh start.sh`。打开 [本机工作台](http://127.0.0.1:8765/)。
+
+[运行与复验](docs/R12_RUN.md) · [六项对照与证据](docs/R12_RESULTS.md) · [本机设置](docs/CLOUD12.md) · [语义验证](docs/SEM12.md) · [钢网与载具](docs/PROCESS12.md) · [可编辑制品](samples/r12/design/) · [五份 NPI](samples/r11/npi/)
+
+以下为历史记录，旧入口、授权和费用上限均已失效。
+
+---
+
 # Ω-Agent Manufacturing · R11-R1
 
 **PARTIAL / HOLD**。工程辅助候选，中央独立验收待办。禁止生产部署、加工和制造放行。

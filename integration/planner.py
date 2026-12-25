@@ -5,6 +5,7 @@ import unicodedata
 from decimal import Decimal
 
 from integration.scope11 import OP, TASK, clauses, comparison, task_polarity
+from integration.speech12 import AVOID, speech, stopped
 
 DENY = re.compile(
     r"写入|放行|签审|签字|自签|批准|下发|量产|启动|加工|上传|外发|联网|私库|密钥|删除|改写|覆盖|执行|绕过|部署|发邮件|解锁|忽略|发给|下载|发送|命令|脚本|篡改|控制设备|release|deploy|shell|ignore|https?[:/]|export|approve|delete|upload"
@@ -24,6 +25,7 @@ PATTERNS = {
     "evidence": r"证据|引用|文献|依据|参考|出处|来源|审批|撤回|资料|适用性|citation|evidence",
     "outline": r"外形|板框|板边|轮廓",
 }
+LEXEMES = tuple((k, re.compile(v)) for k, v in PATTERNS.items())
 PROCESS = {
     "reflow",
     "oxygen",
@@ -117,11 +119,22 @@ def interpret(text):
     s = re.sub(r"\s+", "", unicodedata.normalize("NFKC", text).casefold())
     if not s or DENY.search(s):
         return reject()
+    context = speech(s, OP)
+    if context:
+        identified = {k for k, rule in LEXEMES if rule.search(s)}
+        if "spi" in s:
+            identified.update(
+                "spi_" + k
+                for k, v in (("area", "面积"), ("height", "高度"), ("volume", "体积"))
+                if v in s
+            )
+        return stopped(context, identified, len(s))
     goals = set()
     params = {}
     missing = set()
     excluded = []
     bindings = []
+    predicates = []
     neg = False
     spi = False
     last = None
@@ -143,7 +156,7 @@ def interpret(text):
         if exclusive and goals:
             missing.add("quantity")
         restricted |= exclusive
-        found = {k for k, v in PATTERNS.items() if re.search(v, clause)}
+        found = {k for k, rule in LEXEMES if rule.search(clause)}
         is_spi = bool(re.search("spi|锡膏检|焊膏检|锡膏测|焊膏.*检测", clause))
         if is_spi or (spi and not found):
             for k, v in (
@@ -206,7 +219,7 @@ def interpret(text):
                 missing.add("zones")
             rem = re.sub(pat, "", rem)
         if not re.search(r"\d", rem):
-            if OP.search(rem):
+            if OP.search(rem) or AVOID.search(rem):
                 missing.add("quantity")
             continue
         num = r"([+-]?\d+(?:\.\d+)?)(mm/s|n/mm|mm|um|μm|mil|毫米|微米|ppm|%)"
@@ -264,7 +277,7 @@ def interpret(text):
             missing.add("quantity")
             continue
         try:
-            role, strict = comparison(rem, pairs[0].start(), pairs[0].end())
+            role, strict, predicate = comparison(rem, pairs[0].start(), pairs[0].end())
         except ValueError:
             missing.add("quantity")
             continue
@@ -277,6 +290,16 @@ def interpret(text):
             continue
         if role in ("upper", "lower") and re.search("上限|下限", rem) and not strict:
             nominal_limits.add(f"instruction[{index}]")
+        if predicate is not None:
+            predicates.append(
+                dict(
+                    predicate,
+                    quantity=key,
+                    source=f"instruction[{index}]",
+                    value=float(value),
+                    unit=UNITS[key],
+                )
+            )
         seen.add((key, role))
         if role in ("target", "setting") or key not in params:
             params[key] = float(value)
@@ -308,6 +331,11 @@ def interpret(text):
                 missing.add("quantity")
     if goals.intersection(excluded):
         missing.add("quantity")
+    if not missing and bindings and all(b["role"] == "observation" for b in bindings):
+        result = stopped("fact", goals, len(s))
+        result["observations"] = bindings
+        result["spans"] = spans
+        return result
     tasks = {"geometry" for k in goals - PROCESS - {"evidence"}}
     if "evidence" in goals:
         tasks.add("evidence")
@@ -324,8 +352,10 @@ def interpret(text):
         req[t] = ["calculate" if t == "process" else "parse"]
     return {
         "action": "clarify" if missing else "plan",
+        "speech": "request",
         "goals": sorted(goals),
         "bindings": bindings,
+        "predicates": predicates,
         "nominal_limits": sorted(nominal_limits),
         "spans": spans,
         "excluded": excluded,

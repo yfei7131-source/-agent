@@ -7,6 +7,8 @@ Only complete interval syntax can distribute a unit over two endpoints.
 
 import re
 
+from integration.speech12 import AVOID, scope
+
 NEG = r"不允许|不需要|不可以|不能|不得|不可|禁止|严禁|不应|不准|不许|不要|不必|不用|无需|并非|不是|别|勿|不"
 NEGATED = re.compile(NEG)
 TASK = re.compile(
@@ -14,11 +16,11 @@ TASK = re.compile(
 )
 BOUND = {
     "upper": {
-        True: ("小于", "少于", "低于", "<"),
+        True: ("小于", "少于", "低于", "不到", "<"),
         False: ("小于或等于", "小于等于", "至多", "最多", "上限", "≤", "<="),
     },
     "lower": {
-        True: ("大于", "超过", "高于", ">"),
+        True: ("大于", "超过", "超出", "高于", ">"),
         False: (
             "达到或超过",
             "大于或等于",
@@ -100,6 +102,8 @@ def task_polarity(clause, inherited):
     hit = TASK.search(clause)
     if hit:
         return negated(hit["prefix"])
+    if AVOID.match(clause) and OP.search(clause):
+        return False
     if re.search(
         r"跳过|排除|取消|^(?:无需|不必|不用|不需要|不要|别)(?!" + WORDS + r")", clause
     ):
@@ -117,9 +121,10 @@ def comparison(rem, start, end):
     # A second comparison must arrive as a separate qualified endpoint.
     if len(hits) > 1 or "==" in rem or re.search(r"[<>≤≥]=+=", rem):
         raise ValueError("multiple comparisons")
+    outer = scope(rem, start, end, hits)
     extra = OP.sub("", TASK.sub("", rem))
     if re.search(
-        rf"{NEG}|均为|分别|范围|区间|或|约|以上|以下|以内|以外|[<>≤≥!]|[≠≮≯≈±]|比.{{0,15}}[高低大小]|[\[\]()]",
+        r"均为|分别|范围|区间|或|约|以上|以下|以内|以外|[<>≤≥!]|[≠≮≯≈±]|比.{0,15}[高低大小]|[\[\]()]",
         extra,
     ):
         raise ValueError("ambiguous comparison")
@@ -133,6 +138,7 @@ def comparison(rem, start, end):
         if re.search(pattern, rem)
     }
     strict = False
+    predicate = None
     if hits:
         h = hits[0]
         token = h["op"]
@@ -151,13 +157,26 @@ def comparison(rem, start, end):
         else:
             raise ValueError("comparison order")
         # Retain the R9 refusal of an unqualified relative comparison.
-        if token in ("高于", "低于") and not h["prefix"]:
+        if (
+            token in ("高于", "低于")
+            and not h["prefix"]
+            and not outer
+            and not re.search("确保|保证|必须|务必", rem[: h.start()])
+        ):
             raise ValueError("reference")
-        if negated(h["prefix"]):
+        predicate = {
+            "symbol": (
+                ("<" if strict else "≤")
+                if role == "upper"
+                else (">" if strict else "≥")
+            ),
+            "complement": outer != negated(h["prefix"]),
+        }
+        if predicate["complement"]:
             role = "lower" if role == "upper" else "upper"
             strict = not strict
         roles.discard("target")
         roles.add(role)
     if len(roles) > 1:
         raise ValueError("role")
-    return next(iter(roles), "target"), strict
+    return next(iter(roles), "target"), strict, predicate

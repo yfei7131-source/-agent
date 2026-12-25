@@ -170,6 +170,20 @@ def main():
         more & set(results[x]) for x in ("r2", "r6", "r7", "r8", "r9", "r10")
     ):
         raise ValueError("new tests")
+    frozen11 = json.loads((ROOT / "evidence/r11/windows.json").read_bytes())
+    if more != set(frozen11["r11"]) or len(more) != 166:
+        raise ValueError("R11 identity")
+    additional = cases("r12", ["tests/r12"])
+    if not additional or any(
+        additional & set(results[k])
+        for k in ("r2", "r45", "r6", "r7", "r8", "r9", "r10", "r11")
+    ):
+        raise ValueError("R12 identity collision")
+    reference12 = ROOT / "evidence/r12/windows.json"
+    if reference12.exists() and additional != set(
+        json.loads(reference12.read_bytes())["r12"]
+    ):
+        raise ValueError("R12 identity")
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )
@@ -178,7 +192,7 @@ def main():
         {
             k: len(v)
             for k, v in results.items()
-            if k in ("r2", "r45", "r6", "r7", "r8", "r9", "r10", "r11")
+            if k in ("r2", "r45", "r6", "r7", "r8", "r9", "r10", "r11", "r12")
         },
         "history",
         len(r3["checks"]),

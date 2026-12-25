@@ -1,0 +1,223 @@
+{
+  "field": {
+    "date": "2026-12-25T19:04:11+0800",
+    "mode": "offline",
+    "platform": "linux",
+    "port_released": true,
+    "projects": "ephemeral, no private snapshot",
+    "tests": [
+      {
+        "download_bytes": {
+          "8D": 12302,
+          "CSV": 20889,
+          "Control": 10930,
+          "DOCX": 40092,
+          "FAI": 10817,
+          "MD": 35439,
+          "PFMEA": 10790,
+          "SOP": 11013,
+          "XLSX": 20190
+        },
+        "fact_stopped": true,
+        "inspections": 32,
+        "net_conflicts": 83,
+        "note": "persisted, no approval",
+        "position": "segment pair, 2D/3D linked ID and XY",
+        "previous_note_pending": false,
+        "seconds": 19.990552635000086,
+        "tracks": 1703,
+        "upper_ppm": 100,
+        "version": "prior",
+        "width": 1440
+      },
+      {
+        "download_bytes": {
+          "8D": 12357,
+          "CSV": 21009,
+          "Control": 10979,
+          "DOCX": 40355,
+          "FAI": 10869,
+          "MD": 36351,
+          "PFMEA": 10839,
+          "SOP": 11122,
+          "XLSX": 20603
+        },
+        "fact_stopped": true,
+        "inspections": 32,
+        "net_conflicts": 83,
+        "note": "persisted, no approval",
+        "position": "segment pair, 2D/3D linked ID and XY",
+        "previous_note_pending": true,
+        "seconds": 18.56586557699984,
+        "tracks": 1697,
+        "upper_ppm": 100,
+        "version": "Sofle",
+        "width": 390
+      }
+    ]
+  },
+  "life": {
+    "boots": [
+      {
+        "elapsed_s": 13.7002,
+        "exit": 0,
+        "pid": 5858,
+        "port_free": true
+      },
+      {
+        "elapsed_s": 6.6382,
+        "exit": 0,
+        "pid": 5968,
+        "port_free": true
+      }
+    ],
+    "control": "2e833b281c1ceb70023e8c4544641d773cf0e5c0559776d58afa93bab4e71ce3",
+    "db_after": "aec02e31c8d59a8192efbb03cf0d7d1d9aed9dcc50e18152d8ac3d3ff84de267",
+    "db_before": "aec02e31c8d59a8192efbb03cf0d7d1d9aed9dcc50e18152d8ac3d3ff84de267",
+    "end_epoch": 1798196718.4745686,
+    "model": "Qwen3-1.7B-Q8_0",
+    "oxygen_ppm": 99.0,
+    "platform": "linux",
+    "quarantined": [
+      ".venv",
+      "web/node_modules",
+      "web/dist"
+    ],
+    "release": false,
+    "restart_equal": true,
+    "start_epoch": 1798196698.1225984,
+    "synthetic": true,
+    "workbooks": {
+      "8D": {
+        "bytes": 12026,
+        "rows": 41,
+        "sha256": "9f38ebdc513eb9e97fe6fd5d3dfd06a46a2343af12fb5d05f96970c6470d11b6"
+      },
+      "Control": {
+        "bytes": 10713,
+        "rows": 41,
+        "sha256": "afab78516dcec7b545ad8bb77299285cfbedcb72e3c81e237f3189ec774b3737"
+      },
+      "FAI": {
+        "bytes": 10745,
+        "rows": 41,
+        "sha256": "c43b7b00f310f0529060a5236998f1b6c5b5353e97f1138a962b9b6639bf1646"
+      },
+      "PFMEA": {
+        "bytes": 10581,
+        "rows": 41,
+        "sha256": "b3dc3095a2ce1daf778202f87e5d29afb5bea36078574bb020208e8ab4b00dba"
+      },
+      "SOP": {
+        "bytes": 10794,
+        "rows": 41,
+        "sha256": "1c7335cb2340fb2a977d5db04e3518d5d9feaa56602c3f8c86d840ecf1ced3c3"
+      }
+    }
+  },
+  "metrics": [
+    {
+      "exit": 0,
+      "peak": 136556544,
+      "pid": 1793,
+      "seconds": 5.61,
+      "start": 1798196294.350813
+    },
+    {
+      "exit": 0,
+      "peak": 126263296,
+      "pid": 4657,
+      "seconds": 3.5,
+      "start": 1798196597.9130547
+    },
+    {
+      "exit": 0,
+      "peak": 152748032,
+      "pid": 4687,
+      "seconds": 49.57,
+      "start": 1798196602.362356
+    },
+    {
+      "exit": 0,
+      "peak": 51822592,
+      "pid": 1822,
+      "seconds": 1.72,
+      "start": 1798196300.2226644
+    },
+    {
+      "exit": 0,
+      "peak": 386228224,
+      "pid": 1227,
+      "seconds": 108.91,
+      "start": 1798196184.778204
+    },
+    {
+      "exit": 0,
+      "peak": 136630272,
+      "pid": 5857,
+      "seconds": 20.62,
+      "start": 1798196697.8955936
+    },
+    {
+      "exit": 0,
+      "peak": 150994944,
+      "pid": 5323,
+      "seconds": 45.33,
+      "start": 1798196652.230806
+    },
+    {
+      "exit": 0,
+      "peak": 386322432,
+      "pid": 1826,
+      "seconds": 294.29,
+      "start": 1798196302.2315474
+    }
+  ],
+  "modes": [
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "local",
+      "seconds": 9.819778026999984,
+      "stop": "abnormal, port free"
+    },
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "cloud",
+      "seconds": 16.11882654299984,
+      "stop": "abnormal, port free"
+    },
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "hybrid",
+      "seconds": 16.28329493299998,
+      "stop": "abnormal, port free"
+    }
+  ]
+}

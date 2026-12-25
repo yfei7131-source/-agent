@@ -496,7 +496,14 @@ async def intent_plan(
             or not 0 < total <= 180
         ):
             raise ValueError("scope")
-        if controller.semantic_sink and provider and controller.structured:
+        if stop.is_set():
+            raise Stopped
+        gate = interpret(prompt) if controller.structured else None
+        if gate and gate["action"] != "plan":
+            workflow = gate
+            if controller.semantic_sink:
+                controller.semantic_sink(workflow)
+        elif controller.semantic_sink and provider and controller.structured:
             from integration.semantic10 import messages, schema, validate
 
             if stop.is_set():
@@ -533,7 +540,7 @@ async def intent_plan(
             if total <= 0:
                 raise TimeoutError()
         else:
-            workflow = interpret(prompt) if controller.structured else None
+            workflow = gate
         if workflow and workflow["action"] != "plan":
             yield {
                 "state": workflow["action"],

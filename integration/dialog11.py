@@ -20,7 +20,7 @@ class Pending:
 
 def _remember(plan, text, deadline):
     if (
-        plan["action"] == "reject"
+        plan["action"] not in ("plan", "clarify")
         or plan.get("excluded")
         or len(plan.get("spans", [])) != 1
     ):

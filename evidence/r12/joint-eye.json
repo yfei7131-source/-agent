@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-25T18:55:52+0800",
+  "eye": {
+    "bom": 104,
+    "drill": {
+      "drill": 840,
+      "eda": 840,
+      "extra": 840,
+      "matched": 0,
+      "miss": 840
+    },
+    "flash_counts_only": {
+      "B_Cu.gbr": 1088,
+      "B_Mask.gbr": 256,
+      "B_Paste.gbr": 252,
+      "B_Silkscreen.gbr": 0,
+      "Edge_Cuts.gbr": 0,
+      "F_Cu.gbr": 1330,
+      "F_Mask.gbr": 81,
+      "F_Paste.gbr": 68,
+      "F_Silkscreen.gbr": 0,
+      "In1_Cu.gbr": 836,
+      "In2_Cu.gbr": 836
+    },
+    "footprints": 119,
+    "gates": "No approved offsets, paste is not foil, require independent ECN",
+    "layers": 4,
+    "pads": 976,
+    "paired": 0,
+    "placed": 104,
+    "reasons": {
+      "xy": 104
+    },
+    "release": false,
+    "same_revision": "BLOCKED",
+    "scope": [
+      "MIT",
+      "FourThirdsEye",
+      "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+      "IMX294"
+    ],
+    "stencil": "BLOCKED",
+    "tool": "9.0.9-9.0.9~ubuntu24.04.1",
+    "translation_hypothesis": {
+      "all_CPL_matched": 104,
+      "controls": 3,
+      "independent_drills_matched": 840,
+      "mm": [
+        -45.8,
+        -28.5
+      ],
+      "status": "candidate only"
+    }
+  },
+  "eye-old": {
+    "bom": 101,
+    "drill": {
+      "drill": 241,
+      "eda": 241,
+      "extra": 0,
+      "matched": 241,
+      "miss": 0
+    },
+    "flash_counts_only": {
+      "B_Cu.gbr": 489,
+      "B_Mask.gbr": 256,
+      "B_Paste.gbr": 252,
+      "B_Silkscreen.gbr": 0,
+      "Edge_Cuts.gbr": 0,
+      "F_Cu.gbr": 321,
+      "F_Mask.gbr": 88,
+      "F_Paste.gbr": 75,
+      "F_Silkscreen.gbr": 0,
+      "In1_Cu.gbr": 237,
+      "In2_Cu.gbr": 237
+    },
+    "footprints": 116,
+    "gates": "No approved offsets, paste is not foil, require independent ECN",
+    "layers": 4,
+    "pads": 542,
+    "paired": 101,
+    "placed": 101,
+    "reasons": {},
+    "release": false,
+    "same_revision": "BLOCKED",
+    "scope": [
+      "MIT",
+      "FourThirdsEye",
+      "51efb00326964772021db846d4a05b9d427dce64",
+      "IMX294"
+    ],
+    "stencil": "BLOCKED",
+    "tool": "9.0.9-9.0.9~ubuntu24.04.1",
+    "translation_hypothesis": {
+      "all_CPL_matched": 101,
+      "controls": 3,
+      "independent_drills_matched": 241,
+      "mm": [
+        0.0,
+        0.0
+      ],
+      "status": "candidate only"
+    }
+  },
+  "seconds": 0.6870000000344589
+}

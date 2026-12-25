@@ -423,6 +423,10 @@ class Joint(Session):
         old = {x["id"]: x for x in self.previous["rows"]} if self.previous else {}
         for row in self.result["rows"]:
             row["ecn"] = track(row, old.pop(row["id"], None))
+        from integration.review12 import design, recheck
+
+        self.extras["design"] = design(self.result)
+        recheck(self.result, self.previous)
         self.result["unmatched"] = {k: "不可比" for k in old}
         self.result["diff"]["closed"] = 0
         self.result["diff"]["review"] = dict(
@@ -440,10 +444,12 @@ class Joint(Session):
             from integration.optimize import optimize_packet
 
             review = optimize_packet(self.packet, self.plan)
-            from integration.process11 import audit
+            from integration.process12 import audit
 
             self.extras["process"] = review
-            self.extras["uncertainty"] = audit(self.packet)
+            self.extras["uncertainty"] = audit(
+                self.packet, scope=self.scope.scope(), digest=self.result["sha256"]
+            )
             return "window checked" if review["complete"] else "missing measurements"
         if name == "geometry":
             self.extras["geometry"] = {

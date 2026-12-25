@@ -1,0 +1,195 @@
+{
+ "retrieved": "2026-12-25",
+ "sources": [
+  {
+   "source": "sofle",
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "path": "LICENSE",
+   "blob": "a4bb125366092b099e1a588d98c3439a8c519840",
+   "url": "https://github.com/josefadamcik/SofleKeyboard/blob/fb294f7c58d0f91c379a9ef339159d4d056643e9/LICENSE",
+   "sha256": "adf1ae4f6308dd0123cf505333f04b5adab16753b076d279dcb6b8a660fc213d",
+   "bytes": 2012,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "rights": "preserve full MIT notice in derivatives",
+   "approved": false
+  },
+  {
+   "source": "sofle",
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "path": "Sofle_v1/PCB/SofleKeyboard.kicad_pcb",
+   "blob": "98ea3c7f780d3d60a2ae350f5768fc2dbce977b3",
+   "url": "https://github.com/josefadamcik/SofleKeyboard/blob/fb294f7c58d0f91c379a9ef339159d4d056643e9/Sofle_v1/PCB/SofleKeyboard.kicad_pcb",
+   "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+   "bytes": 1173304,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "rights": "preserve full MIT notice in derivatives",
+   "approved": false
+  },
+  {
+   "source": "sofle",
+   "version": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "path": "Sofle_v1/PCB/SofleKeyboard.net",
+   "blob": "6f3f231c722ebc6969c98572073fb689d4cd5fa7",
+   "url": "https://github.com/josefadamcik/SofleKeyboard/blob/fb294f7c58d0f91c379a9ef339159d4d056643e9/Sofle_v1/PCB/SofleKeyboard.net",
+   "sha256": "20b73603d51929fdebd6faa74d53992c5c6749ae39f0f012a1c6bc41b648128e",
+   "bytes": 31942,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "rights": "preserve full MIT notice in derivatives",
+   "approved": false
+  },
+  {
+   "source": "prior",
+   "version": "b6e29d175789286c9074263842a9c832a8b0a57a",
+   "path": "LICENSE",
+   "blob": "a4bb125366092b099e1a588d98c3439a8c519840",
+   "url": "https://github.com/josefadamcik/SofleKeyboard/blob/b6e29d175789286c9074263842a9c832a8b0a57a/LICENSE",
+   "sha256": "adf1ae4f6308dd0123cf505333f04b5adab16753b076d279dcb6b8a660fc213d",
+   "bytes": 2012,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "rights": "preserve full MIT notice in derivatives",
+   "approved": false
+  },
+  {
+   "source": "prior",
+   "version": "b6e29d175789286c9074263842a9c832a8b0a57a",
+   "path": "PCB/SofleKeyboard.kicad_pcb",
+   "blob": "9fbe27f9bc36dc82f53c2bf99213a71c1b8f86a0",
+   "url": "https://github.com/josefadamcik/SofleKeyboard/blob/b6e29d175789286c9074263842a9c832a8b0a57a/PCB/SofleKeyboard.kicad_pcb",
+   "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+   "bytes": 1174504,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "rights": "preserve full MIT notice in derivatives",
+   "approved": false
+  },
+  {
+   "source": "prior",
+   "version": "b6e29d175789286c9074263842a9c832a8b0a57a",
+   "path": "PCB/SofleKeyboard.net",
+   "blob": "6f3f231c722ebc6969c98572073fb689d4cd5fa7",
+   "url": "https://github.com/josefadamcik/SofleKeyboard/blob/b6e29d175789286c9074263842a9c832a8b0a57a/PCB/SofleKeyboard.net",
+   "sha256": "20b73603d51929fdebd6faa74d53992c5c6749ae39f0f012a1c6bc41b648128e",
+   "bytes": 31942,
+   "license": "MIT",
+   "author": "Josef Adamcik and contributors",
+   "rights": "preserve full MIT notice in derivatives",
+   "approved": false
+  },
+  {
+   "source": "kicad",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew.adoc",
+   "blob": "3f229e6882e4a032c3af8bd4365e205ee6557025",
+   "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew.adoc",
+   "sha256": "0e88a8e51c7c221483f10d0cb94d972c3c8bad48132f7188a3f271a893b73fc3",
+   "bytes": 1649,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "rights": "metadata only; redistribution requires attribution and license terms",
+   "approved": false
+  },
+  {
+   "source": "kicad",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew_creating_editing_footprints.adoc",
+   "blob": "1e261ea6ce0d19b6147e4dffb0b1874d6add86fa",
+   "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_creating_editing_footprints.adoc",
+   "sha256": "243093d4384670e914ec50a7b181948d4157f07d57905a9d10ce09cf373c884b",
+   "bytes": 20557,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "rights": "metadata only; redistribution requires attribution and license terms",
+   "approved": false
+  },
+  {
+   "source": "kicad",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew_fabrication_files.adoc",
+   "blob": "74dd78c8356e406cee9ee27ca08c80c831b62b87",
+   "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc",
+   "sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+   "bytes": 9633,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "rights": "metadata only; redistribution requires attribution and license terms",
+   "approved": false
+  },
+  {
+   "source": "kicad",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew_footprint_placement.adoc",
+   "blob": "548213b5c15e3643cc84591081a7d99b5ff8c470",
+   "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_footprint_placement.adoc",
+   "sha256": "ec6161fff187a3a9dcd1a5fb70d407e23a48a1b5c67632db1628b75773ca1f3f",
+   "bytes": 6306,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "rights": "metadata only; redistribution requires attribution and license terms",
+   "approved": false
+  },
+  {
+   "source": "kicad",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "path": "src/pcbnew/pcbnew_routing.adoc",
+   "blob": "ac9e88aed20daf0565202c31406c6b309e2ce3af",
+   "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_routing.adoc",
+   "sha256": "b1c94873b9a9a6e4186e021e2d83cfbaa4f5d1785ada41efbd5198487bc450c5",
+   "bytes": 11168,
+   "license": "CC BY 3.0 or later",
+   "author": "KiCad team and contributors",
+   "rights": "metadata only; redistribution requires attribution and license terms",
+   "approved": false
+  }
+ ],
+ "cards": [
+  {
+   "id": "KICAD-SMT-L191",
+   "domain": "SMT",
+   "rule": "paste",
+   "condition": "钢网开口偏移，需核对全局、封装和焊盘设置",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "filename": "pcbnew_fabrication_files.adoc",
+   "lines": [
+    191,
+    195
+   ],
+   "span_sha256": "4ae5fcebe6c52f3160f24fc18a5ebdeaab0e55049225b7863e6bd7d3830af7f9",
+   "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L191-L195",
+   "approved": false
+  },
+  {
+   "id": "KICAD-DFM-L219",
+   "domain": "DFM",
+   "rule": "profile",
+   "condition": "钻孔坐标核对，需核对绘图和钻孔原点",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "filename": "pcbnew_fabrication_files.adoc",
+   "lines": [
+    219,
+    225
+   ],
+   "span_sha256": "a168f0da31c99faf91919c101b0cc0eadd7def9d668d6e7a7dff16157df3e814",
+   "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L219-L225",
+   "approved": false
+  },
+  {
+   "id": "KICAD-NPI-L235",
+   "domain": "NPI",
+   "rule": "files",
+   "condition": "核对贴装输出时需区分面别与可贴装属性",
+   "version": "28032ed940afc8b813c83a852f60482268c4d853",
+   "filename": "pcbnew_fabrication_files.adoc",
+   "lines": [
+    235,
+    242
+   ],
+   "span_sha256": "8c2e32ae6d828672f216088d76f33c3364d7c7cb962b6b2e53d056dfd8b338d4",
+   "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L235-L242",
+   "approved": false
+  }
+ ]
+}

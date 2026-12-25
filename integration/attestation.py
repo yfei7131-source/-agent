@@ -8,10 +8,14 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-# An independently reviewed distribution supplies SHA-256 fingerprints of DER SubjectPublicKeyInfo.
-# No R11 account or final billing authority has been established in the public engineering build.
-ACCOUNT_PINS: frozenset[str] = frozenset()
-FINAL_PINS: frozenset[str] = frozenset()
+
+def __getattr__(name):
+
+    if name in ("ACCOUNT_PINS", "FINAL_PINS"):
+        from integration.trust12 import pins
+
+        return pins(name.split("_")[0].lower())
+    raise AttributeError(name)
 
 
 def unique(pairs):
@@ -46,7 +50,7 @@ def verify(packet, purpose, pins):
     """Authenticate only. Application validation, expiry and revocation remain mandatory."""
     if (
         not pins
-        or purpose not in {"account", "final"}
+        or purpose not in {"account", "final", "activation"}
         or not isinstance(packet, dict)
         or packet.keys() != {"public", "signature", "claims"}
         or not isinstance(packet["claims"], dict)

@@ -1,0 +1,86 @@
+[
+  {
+    "cost": {
+      "all": {
+        "available": 1,
+        "limit": 10000000,
+        "pending": 9999999,
+        "reserved": 9999999,
+        "settled": 0
+      },
+      "deepseek": {
+        "available": 1,
+        "limit": 10000000,
+        "pending": 9999999,
+        "reserved": 9999999,
+        "settled": 0
+      },
+      "qwen": {
+        "available": 10000000,
+        "limit": 10000000,
+        "pending": 0,
+        "reserved": 0,
+        "settled": 0
+      }
+    },
+    "isolated": true,
+    "phase": "create",
+    "platform": "win32"
+  },
+  {
+    "cost": {
+      "all": {
+        "available": 0,
+        "limit": 10000000,
+        "pending": 10000000,
+        "reserved": 10000000,
+        "settled": 0
+      },
+      "deepseek": {
+        "available": 1,
+        "limit": 10000000,
+        "pending": 9999999,
+        "reserved": 9999999,
+        "settled": 0
+      },
+      "qwen": {
+        "available": 9999999,
+        "limit": 10000000,
+        "pending": 1,
+        "reserved": 1,
+        "settled": 0
+      }
+    },
+    "isolated": true,
+    "phase": "continue",
+    "platform": "linux"
+  },
+  {
+    "cost": {
+      "all": {
+        "available": 0,
+        "limit": 10000000,
+        "pending": 10000000,
+        "reserved": 10000000,
+        "settled": 0
+      },
+      "deepseek": {
+        "available": 0,
+        "limit": 10000000,
+        "pending": 9999999,
+        "reserved": 9999999,
+        "settled": 0
+      },
+      "qwen": {
+        "available": 0,
+        "limit": 10000000,
+        "pending": 1,
+        "reserved": 1,
+        "settled": 0
+      }
+    },
+    "isolated": true,
+    "phase": "check",
+    "platform": "win32"
+  }
+]

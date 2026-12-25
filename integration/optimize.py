@@ -224,13 +224,77 @@ def constrain(c, bindings, resolution=None, nominal=()):
     )
 
 
+def _check_predicates(plan):
+    # Independent truth table. A changed direction or changed source must
+    # fail even if a forged plan retains identical flattened parameters.
+    relations = {
+        "<": ("upper", True),
+        "≤": ("upper", False),
+        ">": ("lower", True),
+        "≥": ("lower", False),
+    }
+    inverse = {"<": "≥", "≤": ">", ">": "≤", "≥": "<"}
+    predicates = plan.get("predicates", [])
+    bounds = [b for b in plan.get("bindings", []) if b["role"] in {"upper", "lower"}]
+    for b, p in zip(bounds, predicates, strict=True):
+        op = p.get("symbol")
+        if op not in relations or type(p.get("complement")) is not bool:
+            raise ValueError("invalid predicate")
+        if p["complement"]:
+            op = inverse[op]
+        if relations[op] != (b["role"], b["strict"]) or any(
+            p.get(k) != b[k] for k in ("source", "quantity", "value", "unit")
+        ):
+            raise ValueError("changed predicate")
+
+
+def _observation(packet, plan):
+    """R9 readback only. No candidate, trial, optimization or state mutation."""
+    from integration.joint import process_rows
+
+    metrics = set()
+    for req in plan["observations"]:
+        if req["role"] != "observation":
+            raise ValueError("mixed statement")
+        key = req["quantity"]
+        metrics.add("oxygen" if key == "oxygen_ppm" else key)
+    checked = []
+    for row in process_rows(packet):
+        k = row["metric"]
+        if k not in metrics:
+            continue
+        trace = {
+            "metric": k,
+            "unit": row["unit"],
+            "before": row["value"],
+            "after": None,
+            "state": "OBSERVED",
+            "reason": "unverified observation; trace unchanged",
+            "release": False,
+        }
+        u = packet.get("uncertainty", {}).get(k)
+        if row["window"] and number(u) and u >= 0:
+            lo, hi = row["window"]
+            if lo + u <= hi - u:
+                trace["band"] = [lo + u, hi - u]
+        checked.append(trace)
+    return {"checked": checked, "thermal": None, "complete": False, "release": False}
+
+
 def optimize_packet(packet, plan):
     from integration.joint import process_rows
     from integration.planner import bind
 
+    if (
+        plan.get("action") == "statement"
+        and plan.get("observations")
+        and not plan.get("requires")
+    ):
+        return _observation(packet, plan)
     goals = plan["goals"]
     if plan.get("action", "plan") != "plan":
         raise ValueError("unresolved")
+    _check_predicates(plan)
     bound = {}
     flattened = {}
     for r in plan.get("bindings", []):

@@ -1,0 +1,238 @@
+{
+  "measured": [
+    {
+      "exit": 0,
+      "peak": 98160640,
+      "pid": 20508,
+      "seconds": 2.651,
+      "sha256": "8d035e47b9f2d1ba153d1dd6c167c1c1a615f93646599ecd575bac53de48c363",
+      "start": 1798196113.4026747,
+      "tag": "cam"
+    },
+    {
+      "exit": 0,
+      "peak": 307101696,
+      "pid": 6448,
+      "seconds": 10.937,
+      "sha256": "ac367c300b1c118498b0c657ba172f7302039620e88baae704f67bdcd640f671",
+      "start": 1798196171.9653065,
+      "tag": "carrier"
+    },
+    {
+      "exit": 0,
+      "peak": 78405632,
+      "pid": 6132,
+      "seconds": 8.933,
+      "sha256": "4572fb20c73c211bc313d7ea226255a1aa671f387f2f99e6fc7c9ae4a878a335",
+      "start": 1798196153.1353853,
+      "tag": "catalog"
+    },
+    {
+      "exit": 0,
+      "peak": 146239488,
+      "pid": 31612,
+      "seconds": 7.504,
+      "sha256": "3b24c5c9aefaff269b3850b73bcf67974dcc38b2e8ecf6152855338b2e09be3c",
+      "start": 1798196094.6055276,
+      "tag": "chain"
+    },
+    {
+      "exit": 0,
+      "peak": 99323904,
+      "pid": 30520,
+      "seconds": 3.26,
+      "sha256": "a03c527d3d5d1774620bdfb1ef8518712a5dda535173f642ea1d0d8669fed0c6",
+      "start": 1798196110.1424506,
+      "tag": "dossier"
+    },
+    {
+      "exit": 0,
+      "peak": 112148480,
+      "pid": 22060,
+      "seconds": 4.104,
+      "sha256": "d7114ee64892584463d0b73efdc0cbfa7630d44a8ae20755bce015abe364a387",
+      "start": 1798196146.1721137,
+      "tag": "eda"
+    },
+    {
+      "exit": 0,
+      "peak": 81281024,
+      "pid": 22648,
+      "seconds": 2.859,
+      "sha256": "055332133561f793dd4172de55ada598e32bd55755e96837e40d7c1e8e1ed930",
+      "start": 1798196150.2761867,
+      "tag": "eye"
+    },
+    {
+      "exit": 0,
+      "peak": 307658752,
+      "pid": 21180,
+      "seconds": 16.52,
+      "sha256": "357cb12f0e6155475b02be6a05f07816e3e2e82c6e93560b95de83206776ebf3",
+      "start": 1798196184.1589375,
+      "tag": "fixture"
+    },
+    {
+      "exit": 0,
+      "peak": 308154368,
+      "pid": 24552,
+      "seconds": 19.276,
+      "sha256": "06dbaa931bfe28c476cfe31b9de66dc9a2983f86e699ed488122dd1624e9722c",
+      "start": 1798196120.604197,
+      "tag": "fixture12"
+    },
+    {
+      "exit": 0,
+      "peak": 32428032,
+      "pid": 18300,
+      "seconds": 0.523,
+      "sha256": "1a0aa764d61089cad866358c419a65a41d284dbef4a64e2c649ae7426144d3ac",
+      "start": 1798196204.113158,
+      "tag": "internal"
+    },
+    {
+      "exit": 0,
+      "peak": 2679402496,
+      "pid": 6448,
+      "seconds": 131.86,
+      "sha256": "7654dbc9d3a68f338558ab3a3b98cff21a8e053ffb72d6652f3b43e2a615f428",
+      "start": 1798196663.943984,
+      "tag": "lead"
+    },
+    {
+      "exit": 0,
+      "peak": 2751488000,
+      "pid": 27096,
+      "seconds": 133.493,
+      "sha256": "b3257d43af58d3f8c04e5b75b964000404bcd1465fec70328f4c96739235aa6f",
+      "start": 1798196889.266455,
+      "tag": "live"
+    },
+    {
+      "exit": 0,
+      "peak": 54304768,
+      "pid": 4092,
+      "seconds": 6.288,
+      "sha256": "e8948a2cb9b0faff206c95fd8910d1ab480c4dd4f1f2e598e29774f09652216c",
+      "start": 1798196139.8829484,
+      "tag": "native"
+    },
+    {
+      "exit": 0,
+      "peak": 54407168,
+      "pid": 28920,
+      "seconds": 1.257,
+      "sha256": "6d1ae470c1ba2f24fb953adad2d761a827211307afaa8d84faeb2a93a2186ff3",
+      "start": 1798196182.9022243,
+      "tag": "paste"
+    },
+    {
+      "exit": 0,
+      "peak": 84975616,
+      "pid": 10676,
+      "seconds": 3.431,
+      "sha256": "529269e382278d860cefd17e5408b9ab030738d20d955f68417088bcf0c51acd",
+      "start": 1798196200.6784956,
+      "tag": "process"
+    },
+    {
+      "exit": 0,
+      "peak": 86765568,
+      "pid": 17976,
+      "seconds": 4.546,
+      "sha256": "311b6cda996c4e02d38141ba8290e1a7db2b2b769e7389f66b56f56c5d8cd64a",
+      "start": 1798196116.0547662,
+      "tag": "process12"
+    },
+    {
+      "exit": 0,
+      "peak": 110776320,
+      "pid": 7808,
+      "seconds": 2.341,
+      "sha256": "3121ae9e0e7f848f87c5cd3cf5d9f9fa7d0ef7bc49383259d26b74e84d902482",
+      "start": 1798196209.812277,
+      "tag": "public"
+    },
+    {
+      "exit": 0,
+      "peak": 108171264,
+      "pid": 28224,
+      "seconds": 4.863,
+      "sha256": "80ee890402a76ee9b7d63a30b48d91d13f49bccc0f09706d4e0ddbc47998925a",
+      "start": 1798196162.0704708,
+      "tag": "qualification"
+    },
+    {
+      "exit": 0,
+      "peak": 2881474560,
+      "pid": 27348,
+      "seconds": 46.39,
+      "sha256": "d5352553592ab9fe468901fdcab6951c2344af189f142fbe66dd834cd40effe2",
+      "start": 1798197022.7591512,
+      "tag": "roi"
+    },
+    {
+      "exit": 0,
+      "peak": 104775680,
+      "pid": 692,
+      "seconds": 8.031,
+      "sha256": "24b45588629386bdbf9deebb618d7eede6ac158bcc8ae3e0a68be3ad65ff8bd2",
+      "start": 1798196102.1110785,
+      "tag": "sem"
+    },
+    {
+      "exit": 0,
+      "peak": 103415808,
+      "pid": 2188,
+      "seconds": 5.032,
+      "sha256": "fcad728228bedcd2a8ec6606128b699bc6b814cfb32c8d17f4ee5c0cd0ed96f8",
+      "start": 1798196166.9331617,
+      "tag": "study"
+    },
+    {
+      "exit": 0,
+      "peak": 97959936,
+      "pid": 676,
+      "seconds": 5.172,
+      "sha256": "094a887f096a9c512955fcdc7653c781dd3beead6cb6309699acad36b8458135",
+      "start": 1798196204.6379561,
+      "tag": "vector"
+    },
+    {
+      "exit": 0,
+      "peak": 3059421184,
+      "pid": 25724,
+      "seconds": 93.463,
+      "sha256": "a9004099578b25998c5175ecbed44b976e50d1d297fddf347bc2f7e703a73a89",
+      "start": 1798196795.8037906,
+      "tag": "vision"
+    }
+  ],
+  "readbacks": {
+    "carrier": [
+      "wave 0.15529556811548365 [{'x_mm': 115, 'min_contact_mm2': 1.3658221536994617, 'component_planar_gap_mm': 2.9083264259449724, 'park_gap_mm': 0.655315822968124}, {'x_mm': 141, 'min_contact_mm2': 1.3657565281747353, 'component_planar_gap_mm': 2.1553102364013257, 'park_gap_mm': 0.6553376981430326}]",
+      "reflow 0.15529556811548365 [{'x_mm': 115, 'min_contact_mm2': 1.3658221536994617, 'component_planar_gap_mm': 2.9083264259449724, 'park_gap_mm': 0.655315822968124}, {'x_mm': 141, 'min_contact_mm2': 1.3657565281747353, 'component_planar_gap_mm': 2.1553102364013257, 'park_gap_mm': 0.6553376981430326}]"
+    ],
+    "native": [
+      "prior 9.0.9-9.0.9~ubuntu24.04.1 747 95 59",
+      "Sofle 9.0.9-9.0.9~ubuntu24.04.1 747 95 59",
+      "eye 119 976 840",
+      "eye-old 116 542 241",
+      "9.0.9-9.0.9~ubuntu24.04.1 250"
+    ],
+    "paste": [
+      "F {'count': 126, 'custom': 58, 'bridge_mm': 0.4102100000000064, 'max_error_mm': 0.0037588181811601088, 'rejected': [], 'release': False}",
+      "B {'count': 124, 'custom': 58, 'bridge_mm': 0.4102100000000064, 'max_error_mm': 0.0037585820043801103, 'rejected': [], 'release': False}"
+    ],
+    "public": [
+      "Verified unique objects 41"
+    ],
+    "vector": [
+      "prior fixed blob, SHA256 and R45 stats verified. R2 rejected ValueError",
+      "Sofle fixed blob, SHA256 and R45 stats verified. R2 rejected ValueError",
+      "KB2040 fixed blob, SHA256 and R45 stats verified. R2 rejected AssertionError"
+    ]
+  },
+  "resource_blocks": [],
+  "snapshot_unchanged": true
+}

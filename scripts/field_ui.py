@@ -67,6 +67,16 @@ def browser_run(home, folder):
                 page.get_by_role("button", name="原板复验", exact=True).click()
                 task = page.get_by_label("评审指令")
                 plan = page.get_by_role("button", name="核对计划", exact=True)
+                task.fill("残氧没有超过100ppm")
+                plan.click()
+                expect(page.get_by_test_id("r8-plan").first).to_contain_text(
+                    "事实陈述，未执行"
+                )
+                task.fill("请避免残氧超过100ppm")
+                plan.click()
+                expect(page.get_by_test_id("r8-plan").first).to_contain_text(
+                    "≤ 100 ppm"
+                )
                 task.fill("残氧不得超过100")
                 plan.click()
                 expect(page.locator(".r11-dialog")).to_contain_text("本项目可")
@@ -83,6 +93,8 @@ def browser_run(home, folder):
                 )
                 expect(page.locator(".r6-stats")).to_contain_text(str(n))
                 expect(page.locator(".r6-check")).to_have_count(32)
+                expect(page.locator(".r12-review")).to_contain_text("83 个同名位号")
+                expect(page.locator(".r12-review summary")).to_contain_text("未批准")
                 page.locator(".r6-check").filter(has_text="异网铜距").click()
                 expect(page.get_by_test_id("r6-marker")).to_be_visible()
                 expect(page.get_by_test_id("r6-location")).to_contain_text("segment")
@@ -110,6 +122,8 @@ def browser_run(home, folder):
                 page.get_by_text("三维定位 · 板面投影", exact=True).click()
                 if k == "Sofle":
                     expect(page.locator(".r6")).to_contain_text("铜段 +1 / −7")
+                if k == "Sofle":
+                    expect(page.get_by_test_id("recheck")).to_contain_text("未关闭")
                 page.get_by_label("人工复核备注").fill("待补板厂公差")
                 page.get_by_role("button", name="保存备注").click()
                 expect(page.get_by_test_id("r6-progress")).to_contain_text("已保存")
@@ -140,6 +154,10 @@ def browser_run(home, folder):
                         "version": k,
                         "width": width,
                         "inspections": 32,
+                        "fact_stopped": True,
+                        "upper_ppm": 100,
+                        "net_conflicts": 83,
+                        "previous_note_pending": k == "Sofle",
                         "tracks": n,
                         "position": "segment pair, 2D/3D linked ID and XY",
                         "note": "persisted, no approval",

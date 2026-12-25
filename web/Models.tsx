@@ -26,6 +26,18 @@ type Session = {
   proofExpiry?: number;
   operation?: string;
   ceiling?: number;
+  listedCeiling?: number;
+  zeroOnly?: boolean;
+  trusted?: boolean;
+  activation?: Record<string, unknown>;
+  disabled?: string[];
+  requestCount?: number;
+  pendingRequests?: {
+    provider: string;
+    request: string;
+    binding: string;
+    usage?: { time: number; tokens: number[]; id: string };
+  }[];
   trace?: {
     step: number;
     frames: number;
@@ -146,6 +158,37 @@ export function Models() {
     );
     return () => clearTimeout(t);
   }, [s]);
+  function packetPicker(op: "activate" | "settle" | "attest", label: string) {
+    return (
+      <label style={{ display: "grid", gap: 5, minWidth: 0 }}>
+        {label}
+        <input
+          type="file"
+          accept=".json"
+          style={{ width: "100%", minWidth: 0 }}
+          onChange={async (e) => {
+            const file = e.currentTarget.files?.[0];
+            e.currentTarget.value = "";
+            if (!file) return;
+            try {
+              if (file.size > 5500) throw Error();
+              const packet = JSON.parse(await file.text());
+              if (
+                typeof packet?.public !== "string" ||
+                typeof packet.signature !== "string" ||
+                !packet.claims ||
+                Object.keys(packet).length !== 3
+              )
+                throw Error();
+              await request(op, { packet });
+            } catch {
+              notify("证明格式错误或过大");
+            }
+          }}
+        />
+      </label>
+    );
+  }
   function clear() {
     if (field.current) field.current.value = "";
   }
@@ -232,6 +275,10 @@ export function Models() {
           </button>
           {s.mode !== "local" && s.mode === mode && s.model === model && (
             <>
+              <p>
+                本轮付费限额为 0
+                元。只有厂商已生效的零扣费硬限制和独立签名都通过核验，才能手动复验。绝不充值。
+              </p>
               <label>
                 API Key · {s.configured ? "已临时配置" : "未配置"}
                 <input
@@ -271,12 +318,14 @@ export function Models() {
                     {s.proofState === "READY"
                       ? "已核验本次操作，发送前将再次检查"
                       : s.proofState === "NO_ISSUER"
-                        ? "缺少独立审核方的受信公钥"
-                        : s.proofState === "NO_VERIFIED_LEDGER"
-                          ? "未连接本轮已对账账本，禁止付费"
-                          : s.proofState === "INSUFFICIENT"
-                            ? "本轮可用余额不足"
-                            : "请导入由独立审核方签发、仍在有效期内的账户证明"}
+                        ? "请联系独立管理员安装或更新信任策略"
+                        : s.proofState === "DISABLED"
+                          ? "本轮已停用，禁止发送"
+                          : s.proofState === "NO_VERIFIED_LEDGER"
+                            ? "未连接本轮已对账账本，禁止付费"
+                            : s.proofState === "INSUFFICIENT"
+                              ? "本轮可用余额不足"
+                              : "请导入由独立审核方签发、仍在有效期内的账户证明"}
                   </p>
                   {s.ceiling !== undefined && (
                     <p>
@@ -284,6 +333,12 @@ export function Models() {
                       {new Date(
                         (s.proofExpiry || 0) * 1000,
                       ).toLocaleTimeString()}
+                      {s.listedCeiling !== undefined && (
+                        <>
+                          。按价目计算的含税保守上界为 {yuan(s.listedCeiling)}{" "}
+                          元。仅允许已核验的免费路径。
+                        </>
+                      )}
                     </p>
                   )}
                   {s.challenge && (
@@ -296,32 +351,7 @@ export function Models() {
                       </code>
                     </>
                   )}
-                  <label style={{ display: "block" }}>
-                    导入签名 JSON
-                    <input
-                      type="file"
-                      style={{ maxWidth: "100%" }}
-                      accept=".json"
-                      onChange={async (e) => {
-                        const f = e.currentTarget.files?.[0];
-                        e.currentTarget.value = "";
-                        if (!f) return;
-                        try {
-                          if (f.size > 5500) throw Error();
-                          const packet = JSON.parse(await f.text());
-                          if (
-                            !packet?.claims ||
-                            typeof packet.public !== "string" ||
-                            typeof packet.signature !== "string"
-                          )
-                            throw Error();
-                          await request("attest", { packet });
-                        } catch {
-                          notify("证明格式错误或过大");
-                        }
-                      }}
-                    />
-                  </label>
+                  {s.challenge && packetPicker("attest", "导入零扣费签名证明")}
                   <button onClick={() => void request("drop_proof")}>
                     撤销本次证明
                   </button>
@@ -363,6 +393,60 @@ export function Models() {
           )}
           <fieldset style={{ minWidth: 0, display: "grid", gap: 10 }}>
             <legend>本轮费用 · 人民币</legend>
+            {s.zeroOnly && (
+              <>
+                <strong>R12 · 总付费上限 0.000000 元</strong>
+                <span>
+                  {s.trusted
+                    ? "已连接独立审核策略"
+                    : "信任策略缺失、到期或被撤销。请由独立管理员按 docs/CLOUD12.md 处理。"}
+                </span>
+                {s.activation && (
+                  <details style={{ minWidth: 0 }}>
+                    <summary>首次启用零费账本</summary>
+                    <p>
+                      已存在历史请求、未决记录或既有账本时不可重新启用。请先由独立账务审核方核对以下字段。
+                    </p>
+                    <code style={{ overflowWrap: "anywhere" }}>
+                      {JSON.stringify(s.activation)}
+                    </code>
+                    {packetPicker("activate", "导入首次启用签名")}
+                  </details>
+                )}
+                {s.pendingRequests && (
+                  <>
+                    <span>
+                      累计请求 {s.requestCount} · 待结{" "}
+                      {s.pendingRequests.length} 笔
+                    </span>
+                    {!!s.disabled?.length && (
+                      <span>已停用 {s.disabled.join(" / ")}</span>
+                    )}
+                    {!!s.pendingRequests.length && (
+                      <details style={{ minWidth: 0 }}>
+                        <summary>核对待结记录</summary>
+                        {s.pendingRequests.map((row) => (
+                          <div
+                            key={row.request}
+                            style={{ overflowWrap: "anywhere" }}
+                          >
+                            <strong>
+                              {row.provider} ·{" "}
+                              {row.usage
+                                ? row.usage.tokens[2] + " token"
+                                : "未取回完整用量"}
+                            </strong>
+                            <p>请求 {row.request}</p>
+                            <p>绑定 {row.binding}</p>
+                          </div>
+                        ))}
+                        {packetPicker("settle", "导入独立签名终账")}
+                      </details>
+                    )}
+                  </>
+                )}
+              </>
+            )}
             <p>
               {s.reason === "SEALED"
                 ? "本轮已封存，仅允许待结对账。"
@@ -392,7 +476,7 @@ export function Models() {
                 </div>
               ))}
             <small>
-              待结按最高可能费用占用，余额不代表发送许可。下调限额本轮不可撤销。
+              待结按最高可能费用占用，余额不代表发送许可。停用或调低限额后本轮不可撤销。
             </small>
             <div className="row flex-wrap">
               <select
@@ -404,30 +488,34 @@ export function Models() {
                 <option value="deepseek">DeepSeek</option>
                 <option value="qwen">通义千问</option>
               </select>
-              <input
-                style={{ width: 120 }}
-                aria-label="降低限额"
-                inputMode="decimal"
-                placeholder="元"
-                value={lower}
-                onChange={(e) => setLower(e.target.value)}
-              />
-              <button
-                disabled={
-                  !s.cost ||
-                  s.reason === "SEALED" ||
-                  !/^\d{1,2}(\.\d{1,6})?$/.test(lower) ||
-                  Number(lower) * 1000000 > s.cost[scope].limit
-                }
-                onClick={() =>
-                  void request("lower", {
-                    provider: scope,
-                    micro: Math.round(Number(lower) * 1000000),
-                  })
-                }
-              >
-                调低上限
-              </button>
+              {!s.zeroOnly && (
+                <>
+                  <input
+                    style={{ width: 120 }}
+                    aria-label="降低限额"
+                    inputMode="decimal"
+                    placeholder="元"
+                    value={lower}
+                    onChange={(e) => setLower(e.target.value)}
+                  />
+                  <button
+                    disabled={
+                      !s.cost ||
+                      s.reason === "SEALED" ||
+                      !/^\d{1,2}(\.\d{1,6})?$/.test(lower) ||
+                      Number(lower) * 1000000 > s.cost[scope].limit
+                    }
+                    onClick={() =>
+                      void request("lower", {
+                        provider: scope,
+                        micro: Math.round(Number(lower) * 1000000),
+                      })
+                    }
+                  >
+                    调低上限
+                  </button>
+                </>
+              )}
               <button
                 disabled={!s.cost || s.reason === "SEALED"}
                 onClick={() =>

@@ -1,10 +1,11 @@
-"""R11. One authoritative ledger, no creation or refill on service startup."""
+"""R12. One authoritative ledger, no creation or refill on service startup."""
 
 import asyncio
 import hashlib
 import json
 import os
 import re
+import secrets
 import sqlite3
 import time
 from contextlib import closing
@@ -12,12 +13,13 @@ from pathlib import Path
 
 import httpx
 
-from integration import attestation
+from integration import attestation, trust12
 from integration.providers import MODELS, fixed
 
-ROUND = "MFG-V02-R11"
-PRICE = "2026-12-25.1"
-CAP = {"deepseek": 10_000_000, "qwen": 10_000_000, "all": 20_000_000}
+ROUND = trust12.ROUND
+PRICE = "2026-12-25.R12"
+CAP = {"deepseek": 0, "qwen": 0, "all": 0}
+FIXTURE_CAP = {"deepseek": 10_000_000, "qwen": 10_000_000, "all": 20_000_000}
 # A portable pointer to the one existing reconciled ledger. No creation, no auto-migration.
 ROOT = Path(
     os.environ.get("MFG_BILLING_HOME", str(Path.home() / ".omega-manufacturing"))
@@ -78,11 +80,20 @@ class Book:
     """Use SQLite's write lock while checking a second, independent high water mark.
     A crash in between commits deliberately requires reconciliation."""
 
-    def __init__(self, home):
+    def __init__(self, home, *, fixture_policy=None):
         self.home = home.resolve()
         self.db = self.home / "round.sqlite"
         self.witness = self.home.parent / (self.home.name + ".witness")
         self.live = self.home == HOME.resolve()
+        require(not self.live or fixture_policy is None)
+        self.fixture_policy = fixture_policy
+        self.free_only = self.live or fixture_policy is not None
+        self.limits = CAP if self.free_only else FIXTURE_CAP
+        self.setup_nonce = (
+            secrets.token_hex(32)
+            if self.free_only and not self.home.exists() and not self.witness.exists()
+            else None
+        )
         require(
             not self.live
             or (
@@ -99,10 +110,55 @@ class Book:
         b._initialize()
         return b
 
-    def _initialize(self):
-        require(not self.live)  # runtime cannot provision or replace a live round
+    def policy(self):
+        try:
+            return trust12.read(self.fixture_policy)
+        except (OSError, ValueError, TypeError) as exc:
+            raise BLOCK() from exc
+
+    def activation(self):
+        require(
+            self.free_only
+            and self.setup_nonce is not None
+            and not self.home.exists()
+            and not self.witness.exists()
+        )
+        p = self.policy()
+        return {
+            "installation": p["installation"],
+            "generation": p["generation"],
+            "round": ROUND,
+            "limits": CAP,
+            "challenge": self.setup_nonce,
+            "first_use": True,
+            "sole_writer": True,
+            "no_prior_requests": True,
+            "unsealed": True,
+        }
+
+    def activate(self, packet):
+        try:
+            expected = self.activation()
+            policy = self.policy()
+            signed = attestation.verify(packet, "activation", {policy["final"]})
+            expires = signed.pop("expires")
+            require(
+                encode(expected) == encode(signed)
+                and type(expires) is int
+                and time.time() < expires <= time.time() + 180
+            )
+            require(self.policy() == policy)
+            self.setup_nonce = None
+            self._initialize(policy)
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
+            raise BLOCK() from exc
+
+    def _initialize(self, policy=None):
+        require(not self.free_only or (policy is not None and policy == self.policy()))
         require(not self.witness.exists() and not self.home.exists())
-        self.home.mkdir()
+        if self.free_only:
+            self.home.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self.home.mkdir(mode=0o700)
         data = encode(
             {
                 "round": ROUND,
@@ -110,7 +166,9 @@ class Book:
                 "revision": 0,
                 "clock": int(time.time()),
                 "sealed": False,
-                "limits": CAP,
+                "limits": self.limits,
+                "installation": policy["installation"] if self.free_only else None,
+                "disabled": [],
                 "requests": {},
             }
         )
@@ -148,7 +206,16 @@ class Book:
                 (row,) = c.execute("SELECT body FROM book").fetchall()
                 data = row[0]
                 require(sha(data).encode() == self.witness.read_bytes())
-                d = json.loads(data)
+                d = json.loads(data, object_pairs_hook=attestation.unique)
+                if self.free_only:
+                    require(
+                        isinstance(d.get("installation"), str)
+                        and len(d["installation"]) == 64
+                    )
+                    require(
+                        isinstance(d.get("disabled"), list)
+                        and set(d["disabled"]) <= CAP.keys()
+                    )
                 require(
                     d["round"] == ROUND
                     and d["live"] == self.live
@@ -157,7 +224,7 @@ class Book:
                 require(
                     d["limits"].keys() == CAP.keys()
                     and all(
-                        type(v) is int and 0 <= v <= CAP[p]
+                        type(v) is int and 0 <= v <= self.limits[p]
                         for p, v in d["limits"].items()
                     )
                 )
@@ -171,7 +238,13 @@ class Book:
                     require(
                         req["provider"] in MODELS
                         and type(req["max"]) is int
-                        and 0 < req["max"] <= CAP[req["provider"]]
+                        and (
+                            (req["max"] == 0 and self.free_only)
+                            or (
+                                not self.free_only
+                                and 0 < req["max"] <= self.limits[req["provider"]]
+                            )
+                        )
                         and (
                             req["final"] is None
                             or (
@@ -181,7 +254,7 @@ class Book:
                         )
                     )
                 result = fn(d)
-                if write:
+                if write and encode(d) != data:
                     d["revision"] += 1
                     d["clock"] = int(time.time())
                     data = encode(d)
@@ -218,18 +291,25 @@ class Book:
                 and 0 <= amount <= d["limits"][provider]
             )
             d["limits"][provider] = amount
+            if self.free_only and amount == 0 and provider not in d["disabled"]:
+                d["disabled"].append(provider)
 
         self.tx(change)
 
     def reserve(self, rid, p, n, binding, expiry, witness=None):
         def change(d):
-            if self.live or witness is not None:
+            if self.free_only:
+                require(
+                    self.policy()["installation"] == d["installation"]
+                    and not {"all", p}.intersection(d["disabled"])
+                )
+            if self.free_only or witness is not None:
                 require(witness == sha(encode(d)))
             require(
                 not d["sealed"]
                 and p in MODELS
                 and type(n) is int
-                and n > 0
+                and (n == 0 if self.free_only else n > 0)
                 and rid
                 and binding
                 and rid not in d["requests"]
@@ -245,6 +325,14 @@ class Book:
                 "expires": expiry,
                 "issued": int(time.time()),
             }
+
+        self.tx(change)
+
+    def record_usage(self, rid, binding, row):
+        def change(d):
+            r = d["requests"][rid]
+            require("usage" not in r and r["binding"] == binding)
+            r["usage"] = {k: row[k] for k in ("id", "time", "tokens", "frames", "step")}
 
         self.tx(change)
 
@@ -280,8 +368,10 @@ class Book:
                 and r["final"] in (None, n)
                 and r["binding"] == binding
             )
-            if self.live:
-                claims = attestation.verify(receipt, "final", attestation.FINAL_PINS)
+            if self.free_only:
+                policy = self.policy()
+                require(policy["installation"] == d["installation"])
+                claims = attestation.verify(receipt, "final", {policy["final"]})
                 require(
                     encode(claims)
                     == encode(
@@ -442,7 +532,57 @@ class Controller:
             (transport is None and book.live and fixture_pins is None)
             or (not book.live and type(transport) is httpx.MockTransport)
         )
-        self.pins = attestation.ACCOUNT_PINS if book.live else fixture_pins
+        require(not book.free_only or fixture_pins is None)
+        self.fixture_pins = fixture_pins
+
+    @property
+    def pins(self):
+        if self.book.free_only:
+            try:
+                return frozenset([self.book.policy()["account"]])
+            except BLOCK:
+                return frozenset()
+        return self.fixture_pins
+
+    def trust_status(self):
+        if not self.book.free_only:
+            return {}
+        extra = {"zeroOnly": True, "trusted": bool(self.pins)}
+        try:
+            extra["activation"] = self.book.activation()
+        except BLOCK:
+            pass
+        try:
+            extra.update(
+                self.book.tx(
+                    lambda d: {
+                        "disabled": d["disabled"],
+                        "pendingRequests": [
+                            {
+                                "request": rid,
+                                "provider": r["provider"],
+                                "binding": r["binding"],
+                                "usage": r.get("usage"),
+                            }
+                            for rid, r in d["requests"].items()
+                            if r["final"] is None
+                        ],
+                        "requestCount": len(d["requests"]),
+                    },
+                    False,
+                )
+            )
+        except BLOCK:
+            pass
+        return extra
+
+    def settle_packet(self, packet):
+        require(self.book.free_only and isinstance(packet, dict))
+        claims = packet.get("claims")
+        require(isinstance(claims, dict))
+        self.book.settle(
+            claims["request"], claims["final_micro"], claims["binding"], packet
+        )
 
     def info(self):
         try:
@@ -466,12 +606,23 @@ class Controller:
             "witness": self.book.witness_hash(),
             "ticket_hash": sha(v.ticket.encode()),
             "mode": v.mode,
+            **(
+                {
+                    "policy": self.book.policy()["generation"],
+                    "installation": self.book.policy()["installation"],
+                }
+                if self.book.free_only
+                else {}
+            ),
         }
 
     def import_account(self, v, packet):
         require(self.pins and v.key and not v.active and not self.book.sealed())
         try:
-            claims = attestation.verify(packet, "account", self.pins)
+            v.attested = None
+            issuer = self.pins
+            claims = attestation.verify(packet, "account", issuer)
+            require(issuer == self.pins)
             origin = self.challenge(v)
             flags = {
                 "no_recharge",
@@ -481,6 +632,20 @@ class Controller:
                 "reconciled",
                 "sole_writer",
             }
+            if self.book.free_only:
+                flags.update(
+                    {
+                        "nonbillable",
+                        "no_overage",
+                        "no_paid_credit",
+                        "active_hard_stop",
+                        "credential_checked",
+                    }
+                )
+                origin["max_micro"] = 0
+                require(type(claims["max_micro"]) is int)
+                require(re.fullmatch("[0-9a-f]{64}", claims["guarantee_ref"]))
+                origin["guarantee_ref"] = claims["guarantee_ref"]
             require(
                 set(claims)
                 == set(origin)
@@ -502,6 +667,16 @@ class Controller:
                 <= claims["issued"] + 180
             )
             quote(v.provider, claims)
+            if self.book.free_only:
+                require(
+                    self.book.tx(
+                        lambda d: (
+                            d["installation"] == claims["installation"]
+                            and not {"all", v.provider}.intersection(d["disabled"])
+                        ),
+                        False,
+                    )
+                )
             v.attested = claims
         except (OSError, ValueError, TypeError, KeyError) as e:
             raise BLOCK() from e
@@ -523,6 +698,14 @@ class Controller:
                 "expires": int(time.time()) + 60,
             }
         a = v.attested
+        if self.book.free_only:
+            policy = self.book.policy()
+            require(
+                a is not None
+                and a["policy"] == policy["generation"]
+                and a["installation"] == policy["installation"]
+                and a["max_micro"] == 0
+            )
         require(
             a is not None
             and a["binding"] == v.binding
@@ -540,10 +723,22 @@ class Controller:
     def preflight(self, v):
         if not v.key or self.pins is None:
             return {}
+        if self.book.free_only and not self.pins:
+            return {"proofState": "NO_ISSUER"}
+        if self.book.free_only:
+            try:
+                if self.book.tx(
+                    lambda d: bool({"all", v.provider}.intersection(d["disabled"])),
+                    False,
+                ):
+                    return {"proofState": "DISABLED"}
+            except BLOCK:
+                return {"proofState": "NO_VERIFIED_LEDGER"}
         try:
             challenge = self.challenge(v)
             a = self.proof(v)
-            n = quote(v.provider, a)
+            listed = quote(v.provider, a)
+            n = 0 if self.book.free_only else listed
             count = 3 if a["operation"] == "tool" else 1
             t = self.book.summary()
             ok = n * count <= min(t[k]["available"] for k in (v.provider, "all"))
@@ -551,6 +746,7 @@ class Controller:
                 "challenge": challenge,
                 "proofState": "READY" if ok else "INSUFFICIENT",
                 "ceiling": n * count,
+                "listedCeiling": listed * count,
                 "operation": a["operation"],
                 "proofExpiry": a["expires"],
             }
@@ -598,7 +794,7 @@ class Controller:
                     await check()
                     a = self.proof(v, op, witness=current)
                     url, payload = plan(v, op, step)
-                    n = quote(v.provider, a)
+                    n = 0 if self.book.free_only else quote(v.provider, a)
                     expires = min(int(time.time()) + 55, a["expires"])
                     rid = sha(encode([ROUND, ticket, step]))
                     binding = sha(encode([a, op, url, sha(payload), n, expires, rid]))
@@ -627,6 +823,9 @@ class Controller:
                         dispatch(current, a, rid, binding, n, step, url, payload),
                         timeout=min(59, v.expiry - time.monotonic()),
                     )
+                    if self.book.free_only:
+                        self.book.record_usage(rid, binding, row)
+                        current = self.book.witness_hash()
                     trace.append(
                         dict(
                             row,

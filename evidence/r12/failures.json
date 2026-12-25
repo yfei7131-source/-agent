@@ -1,0 +1,38 @@
+{
+  "activation": {
+    "fix": "single-use activation per process; startup with either ledger member forbids reinitialization",
+    "green": 0,
+    "log_digest": "d5e6b1bfd116764d9f0aaabc7f787a56d0e7a5fc21a10b8ca8d8fb715e8c18da",
+    "probe": "test_challenge_spent_after_loss",
+    "red": 1
+  },
+  "holds": [
+    "no issuer or verified account cap",
+    "no independent blind family, citation authority, human visual annotations or ECN",
+    "R11 compound planner requires clarification. Two trials failed, rolled back",
+    "netlist and CAM incompatible; no controlled placement, physical foil, factory measurements or fixture clearances"
+  ],
+  "port_conflict": {
+    "cause": "loopback 8765 occupied while WSL browser service active",
+    "errors": 2,
+    "fix": "serialize WSL and Windows loopback tests",
+    "log_digest": "38bb3fe24c3a344e9848e084fb0e57f7897fa927e2d75a94a33db6e3c4ba703e",
+    "passed": 73,
+    "retest": {
+      "exit": 0,
+      "peak": 1150238720,
+      "pid": 9508,
+      "seconds": 325.32,
+      "start": 1798196723.2501786,
+      "tag": "suite"
+    },
+    "windows": {
+      "exit": 1,
+      "peak": 1105371136,
+      "pid": 30612,
+      "seconds": 104.84,
+      "start": 1798196261.183442,
+      "tag": "suite"
+    }
+  }
+}

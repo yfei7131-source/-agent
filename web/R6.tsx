@@ -19,6 +19,7 @@ type Check = {
   locator: string;
   evidence: string;
   review?: string;
+  followup?: {source:string; target:string; prior:string; status:string; owner:string; method:string};
   limit: number | number[] | null;
   citation?: { source: string; location: string };
 };
@@ -37,13 +38,17 @@ type Plan = {
   params: Record<string, number>;
   units: Record<string, string>;
   questions: string[];
+  bindings?: {quantity:string; role:string; unit:string; value:number; strict:boolean}[];
+  excluded?: string[];
   requires: Record<string, string[]>;
 };
 type Report = {
+  reading?: {id:string; rule:string; condition:string; version:string; lines:number[]}[];
   thickness?: number;
   plan?: Plan;
   extras?: {
-    uncertainty?: { rows: {metric:string; state:string; unit:string; interval?:number[]; reason?:string}[] };
+    design?: {status:string; modules:number; symbols:number; comparisons:Record<string,number>};
+    uncertainty?: { coupled?: {metric:string; state:string; unit:string; interval?:number[]; reason?:string}[]; rows: {metric:string; state:string; unit:string; interval?:number[]; reason?:string}[] };
     process?: {
       complete: boolean;
       checked: {
@@ -142,7 +147,7 @@ function PlanView({ plan }: { plan: Plan }) {
           ? "评审计划"
           : plan.action === "clarify"
             ? "需要补充"
-            : "已拒绝"}
+            : plan.action === "statement" ? "事实陈述，未执行" : "已拒绝"}
       </strong>
       <span>
         {plan.goals.map((k) => label[k] || k).join(" · ")}{" "}
@@ -154,6 +159,10 @@ function PlanView({ plan }: { plan: Plan }) {
           )
           .join(" / ")}
       </span>
+      {plan.bindings?.map((b,i)=><span key={i}>
+        {b.quantity==="oxygen_ppm"?"残氧":label[b.quantity] || b.quantity} {b.role==="upper"?(b.strict?"<":"≤"):b.role==="lower"?(b.strict?">":"≥"):({observation:"实测",target:"目标",setting:"设定"} as Record<string,string>)[b.role] || b.role} {b.value} {b.unit}
+      </span>)}
+      {!!plan.excluded?.length && <span>排除 {plan.excluded.map(g=>label[g] || g).join("、")}</span>}
       {plan.questions.map((q) => (
         <span key={q}>{q}</span>
       ))}
@@ -630,6 +639,13 @@ export function R6({ p }: { p: string }) {
               </a>
             ))}
           </div>
+          {r.extras?.design && <section className="r12-review">
+            <strong>网表拒合 · 设计坐标已独立核对</strong>
+            <p>PCB 共 {r.extras.design.modules} 个封装，网表共 {r.extras.design.symbols} 个元件。{r.extras.design.comparisons.package_conflict} 个同名位号封装标识不一致。禁止将模块原点作为机器贴装中心。</p>
+            {!!r.reading?.length && <details><summary>候选资料 · 未批准</summary>
+            {r.reading.map(c=><p key={c.id}>{c.condition}<br/><small>KiCad pcbnew · {c.version.slice(0,10)} · L{c.lines.join("–")}</small></p>)}
+            </details>}
+          </section>}
           {r.plan && <section className="r11-forms">
             <strong>试产准备 · HOLD</strong>
             <p>当前版 {r.sha256.slice(0,12)} · {r.rows.filter(x=>x.status!=="PASS").length} 项仍需核查。实测和签审栏待补，所有文件均为可编辑草案。</p>
@@ -658,8 +674,8 @@ export function R6({ p }: { p: string }) {
             </details>
           )}
           {r.extras?.uncertainty && <details>
-            <summary>测量不确定度 · 13 项独立复算</summary>
-            {r.extras.uncertainty.rows.map(x=><p key={x.metric}>{label[x.metric] || x.metric} · {x.state} · {x.interval ? x.interval.join(" ～ ") + " " + x.unit : x.reason || "待补实测"}</p>)}
+            <summary>测量不确定度与同批工艺复算</summary>
+            {[...r.extras.uncertainty.rows, ...(r.extras.uncertainty.coupled || [])].map(x=><p key={x.metric}>{label[x.metric] || x.metric} · {x.state} · {x.interval ? x.interval.join(" ～ ") + " " + x.unit : x.reason || "待补实测"}</p>)}
           </details>}
           {r.meta[2] === "synthetic" && (
             <p className="warn">合成演示 · 所有工艺窗口和观测仅用于软件测试</p>
@@ -764,6 +780,7 @@ export function R6({ p }: { p: string }) {
                 <div className="r7-action">
                   <b>改版 · {row.ecn}</b>
                   <p>{row.fix}</p>
+                  {row.followup && <p data-testid="recheck">前次已备注 · {row.followup.prior} → {row.status} · {row.followup.status} · 未关闭</p>}
                 </div>
               )}
               <small>证据 · {row.evidence}</small>

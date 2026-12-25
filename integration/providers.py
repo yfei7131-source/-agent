@@ -289,7 +289,12 @@ def register(app, controller=None):
     app.state.billing = controller
 
     def view(v):
-        return {**v.state(), **controller.info(), **controller.preflight(v)}
+        return {
+            **v.state(),
+            **controller.info(),
+            **controller.trust_status(),
+            **controller.preflight(v),
+        }
 
     sessions = {}
     default = deployment()
@@ -376,7 +381,8 @@ def register(app, controller=None):
                 raise ValueError()
             data = json.loads(raw, object_pairs_hook=unique)
             if not isinstance(data, dict) or (
-                data.get("op") != "attest" and len(raw) > 1024
+                data.get("op") not in ("attest", "activate", "settle")
+                and len(raw) > 1024
             ):
                 raise ValueError()
             op = data.pop("op")
@@ -386,6 +392,10 @@ def register(app, controller=None):
                 v.nonce = secrets.token_urlsafe(32)
             elif op == "replace" and set(data) == {"credential"}:
                 v.replace(data.pop("credential"))
+            elif op == "activate" and set(data) == {"packet"}:
+                controller.book.activate(data["packet"])
+            elif op == "settle" and set(data) == {"packet"}:
+                controller.settle_packet(data["packet"])
             elif op == "attest" and set(data) == {"packet"}:
                 controller.import_account(v, data["packet"])
             elif op == "lower" and set(data) == {"provider", "micro"}:
