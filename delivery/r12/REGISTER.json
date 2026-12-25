@@ -1,0 +1,570 @@
+{
+  "additional_checks": [
+    {
+      "exit": 0,
+      "peak": 100098048,
+      "pid": 15272,
+      "seconds": 1.61,
+      "sha256": "8d035e47b9f2d1ba153d1dd6c167c1c1a615f93646599ecd575bac53de48c363",
+      "start": 1798197964.4509168,
+      "tag": "cam"
+    },
+    {
+      "exit": 0,
+      "peak": 303828992,
+      "pid": 7804,
+      "seconds": 4.808,
+      "sha256": "ac367c300b1c118498b0c657ba172f7302039620e88baae704f67bdcd640f671",
+      "start": 1798197991.096063,
+      "tag": "carrier"
+    },
+    {
+      "exit": 0,
+      "peak": 73187328,
+      "pid": 16212,
+      "seconds": 4.499,
+      "sha256": "bc83568e857c24da4358d201169cf57c81ddac7b94e3bef2adf0ffdabb9933fb",
+      "start": 1798197982.2826407,
+      "tag": "catalog"
+    },
+    {
+      "exit": 0,
+      "peak": 141176832,
+      "pid": 20908,
+      "seconds": 4.456,
+      "sha256": "a8ee8515bb39b8fc7bebf2f35b96203b1693c576561aa405c4ff0bcbd63135a6",
+      "start": 1798197954.0676472,
+      "tag": "chain"
+    },
+    {
+      "exit": 0,
+      "peak": 98775040,
+      "pid": 26856,
+      "seconds": 2.246,
+      "sha256": "a03c527d3d5d1774620bdfb1ef8518712a5dda535173f642ea1d0d8669fed0c6",
+      "start": 1798197962.2051148,
+      "tag": "dossier"
+    },
+    {
+      "exit": 0,
+      "peak": 104165376,
+      "pid": 27992,
+      "seconds": 2.081,
+      "sha256": "fd1ec55cec0549fce1098e65385d2d4beabb8a54477591111cbfa3536810d310",
+      "start": 1798197978.768728,
+      "tag": "eda"
+    },
+    {
+      "exit": 0,
+      "peak": 81027072,
+      "pid": 13040,
+      "seconds": 1.433,
+      "sha256": "e9a9c5a4a12716f2519c0a95b0b9787e1f4442f84919acbd5bfce8249ce3e2d1",
+      "start": 1798197980.8492606,
+      "tag": "eye"
+    },
+    {
+      "exit": 0,
+      "peak": 307834880,
+      "pid": 11800,
+      "seconds": 7.373,
+      "sha256": "357cb12f0e6155475b02be6a05f07816e3e2e82c6e93560b95de83206776ebf3",
+      "start": 1798197996.5435672,
+      "tag": "fixture"
+    },
+    {
+      "exit": 0,
+      "peak": 308830208,
+      "pid": 19180,
+      "seconds": 8.542,
+      "sha256": "06dbaa931bfe28c476cfe31b9de66dc9a2983f86e699ed488122dd1624e9722c",
+      "start": 1798197967.8256118,
+      "tag": "fixture12"
+    },
+    {
+      "exit": 0,
+      "peak": 10264576,
+      "pid": 11352,
+      "seconds": 0.163,
+      "sha256": "6d77131db2f92c1c1069dffad92b77577b903ced497cdb110269d82a2edc18d8",
+      "start": 1798198005.5197246,
+      "tag": "internal"
+    },
+    {
+      "exit": 0,
+      "peak": 54177792,
+      "pid": 20400,
+      "seconds": 2.4,
+      "sha256": "e8948a2cb9b0faff206c95fd8910d1ab480c4dd4f1f2e598e29774f09652216c",
+      "start": 1798197976.367797,
+      "tag": "native"
+    },
+    {
+      "exit": 0,
+      "peak": 53739520,
+      "pid": 31452,
+      "seconds": 0.64,
+      "sha256": "6d1ae470c1ba2f24fb953adad2d761a827211307afaa8d84faeb2a93a2186ff3",
+      "start": 1798197995.9036126,
+      "tag": "paste"
+    },
+    {
+      "exit": 0,
+      "peak": 111747072,
+      "pid": 3340,
+      "seconds": 1.603,
+      "sha256": "8140c57a5a0c57f69741a1d3f7cf04390f790ae07299103f6d8e5f9a3bb6d4fb",
+      "start": 1798198003.9164517,
+      "tag": "process"
+    },
+    {
+      "exit": 0,
+      "peak": 85274624,
+      "pid": 15432,
+      "seconds": 1.764,
+      "sha256": "311b6cda996c4e02d38141ba8290e1a7db2b2b769e7389f66b56f56c5d8cd64a",
+      "start": 1798197966.0605993,
+      "tag": "process12"
+    },
+    {
+      "exit": 0,
+      "peak": 107339776,
+      "pid": 30508,
+      "seconds": 1.129,
+      "sha256": "3121ae9e0e7f848f87c5cd3cf5d9f9fa7d0ef7bc49383259d26b74e84d902482",
+      "start": 1798198007.766816,
+      "tag": "public"
+    },
+    {
+      "exit": 0,
+      "peak": 108335104,
+      "pid": 16452,
+      "seconds": 2.07,
+      "sha256": "024a908abb34d7448a58825ec443b50432592da8387108069e10ac42065f77b3",
+      "start": 1798197986.782104,
+      "tag": "qualification"
+    },
+    {
+      "exit": 0,
+      "peak": 104824832,
+      "pid": 28412,
+      "seconds": 3.682,
+      "sha256": "a2e982c6a1eb2b066ab8333b62e558f19a4f4a035d40e76ce7ec14fd8649972c",
+      "start": 1798197958.523474,
+      "tag": "sem"
+    },
+    {
+      "exit": 0,
+      "peak": 107970560,
+      "pid": 19832,
+      "seconds": 2.243,
+      "sha256": "b134a1859da6d105d5505ad8d1696b615a900c080a25088a0ae4849dea596766",
+      "start": 1798197988.8526034,
+      "tag": "study"
+    },
+    {
+      "exit": 0,
+      "peak": 96534528,
+      "pid": 30712,
+      "seconds": 2.081,
+      "sha256": "094a887f096a9c512955fcdc7653c781dd3beead6cb6309699acad36b8458135",
+      "start": 1798198005.684207,
+      "tag": "vector"
+    }
+  ],
+  "approval": "independent central decision pending; never release to manufacturing",
+  "archive": {
+    "commit": "02ed57def07f860c93ef384bbd0df94d33155e3a",
+    "expected": 511,
+    "index_sha256": "a0d541d80db6232e4f28587231d44d81ed3bafe4ec9093d1bc468ba4974b047f",
+    "tree": "73ab71153fe85d11fdac19383fd53a88a93cbe92",
+    "verified": 511
+  },
+  "billing": {
+    "deepseek": {
+      "attempts": 0,
+      "limit": 0,
+      "pending_ceiling": 0,
+      "required": 3,
+      "settled": 0,
+      "success": 0
+    },
+    "prior": "R11 sealed zero-spend receipt. No supplier final invoice.",
+    "qwen": {
+      "attempts": 0,
+      "limit": 0,
+      "pending_ceiling": 0,
+      "required": 3,
+      "settled": 0,
+      "success": 0
+    },
+    "sealed": true,
+    "total_limit": 0,
+    "unit": "micro CNY"
+  },
+  "central": "PENDING independent review",
+  "checks": {
+    "bytes": {
+      "expected": 4628252,
+      "verified": 4628252
+    },
+    "crc": {
+      "expected": 581,
+      "verified": 581
+    },
+    "dimensions": [
+      "recursive relative paths",
+      "mode",
+      "blob",
+      "bytes",
+      "sha256"
+    ],
+    "equal": true,
+    "manifest": {
+      "expected": 579,
+      "verified": 579
+    },
+    "parts": {
+      "expected": 1,
+      "verified": 1
+    },
+    "paths": {
+      "expected": 581,
+      "verified": 581
+    },
+    "receipt": {
+      "expected": 1,
+      "verified": 1
+    },
+    "registration_target": {
+      "parent": "02ed57def07f860c93ef384bbd0df94d33155e3a",
+      "sole_change": "delivery/r12/REGISTER.json",
+      "verify_after_commit": true
+    },
+    "sha256sums": {
+      "expected": 580,
+      "verified": 580
+    },
+    "source_files_in_zip": {
+      "expected": 578,
+      "verified": 578
+    }
+  },
+  "contract": "abecf40f33f1ba0dc23489016890a26956faa9f1",
+  "contract_blob": "4aab503ef4be67ae2373d23f7ad3e8f61be2fb5b",
+  "encoding": "binary",
+  "engineering": {
+    "commit": "60cbb657e237eca69ee1d9884a1cf2ddfacfa210",
+    "expected": 578,
+    "index_sha256": "2c6a63af2c4b8bf35368c52eebddbdde50e6f57d859df5b892dc1f9e1353e14c",
+    "tree": "b63b0815ed7742af8f71083983cb11e90a32ea64",
+    "verified": 578
+  },
+  "engineering_branch": "rd/mfg-v02-r12",
+  "evidence_sha256": {
+    "evidence/r12/baseline.json": "b571c6fd58b1dc284251f87a32611ee53bbbb2a33ae5d9db3c3e8a21f4456c08",
+    "evidence/r12/cloud.json": "7e06edec144d07ec779937e7377c9461334c93255d0a04f6f5dc66f5139a4e10",
+    "evidence/r12/cloud_baseline.json": "5cfd119896e026d95eb7759cf9e742738991f7189a2f930784de647076932bae",
+    "evidence/r12/failures.json": "a8a25ab5a7a219e22be46184e91b3b834d8e04ded705c0447d9de0c195f88928",
+    "evidence/r12/freeze.json": "f4088b113e7f84669235d48c9f00e8906501415a236dc1a95f9dab6efe6bdad3",
+    "evidence/r12/handoff.json": "8452c479227ba575653ae77e6ea32d280b62abcf81412116f636efa9791d095d",
+    "evidence/r12/isolation.json": "86466b4679660bad8f6ac8c5b28a93f3b83f24f65f38a67ba18da14ab10b3d23",
+    "evidence/r12/joint-cam.json": "acd2576c47fd731c678d96bb1b2ae424181fa47a1e460c150160fc04101635c5",
+    "evidence/r12/joint-catalog.json": "9c58d6962c76b59793a051413de3d4137777f6a31acb3fc7183924ee8d61c24e",
+    "evidence/r12/joint-chain.json": "07e049b3bc458168a8d7c46844b72cd4c9930e6373b9a0470298177fec0cf030",
+    "evidence/r12/joint-eda.json": "52ce2461a85029280f084f790844a922709ef41c98453ccea46432c197b3cfaa",
+    "evidence/r12/joint-eye.json": "e98ec3b44b48ca1ae8e346661621d01282be3e78b8bcd43aa610d44fe3fa06d9",
+    "evidence/r12/joint-fixture.json": "92c5c2abc466a0323b0077e796689071b9aa1b9cc04bd9b9024e63ad2037db1d",
+    "evidence/r12/joint-internal.json": "12c8afa218b778ed9f2cc1eed04a0821f0bb190c5209cc28dbfe85b363028f64",
+    "evidence/r12/joint-lead.json": "d536a017c8fef692013ddc69063df3f1b28e73c83b7f84c7726e837f87281d25",
+    "evidence/r12/joint-live.json": "c830b531ac60c28724198396826e452c08e0e5da26fb6b868bac2532be55c786",
+    "evidence/r12/joint-metrics.json": "c72933e6832e6868429668e0fcbe29d184a0fb37b60a311a68caeedadbaa4aff",
+    "evidence/r12/joint-process.json": "d4134f698876fccfbf98a9264aeae1c7a807739c581750565549a92988116ac9",
+    "evidence/r12/joint-process12.json": "0ab0cd59882658e9e9490c963425e4ee7c8cadfc4f81c1c34d7769a92b342942",
+    "evidence/r12/joint-qualification.json": "2c17fe1f85cc0909473a986b0221d27e21b8743378fdec68698a588db7364f93",
+    "evidence/r12/joint-roi.json": "864ae63a00b9557c7def09fbe2cf51705f831027d9c126c63aff107dd2b2e767",
+    "evidence/r12/joint-sem.json": "9c9d347ceb9308b15c6c0117303b264624169a44bac89e9c88cbaf6a55542623",
+    "evidence/r12/joint-study.json": "7a51ab4af0ad94eda0ed5117fb38180c1144c9360a5cc0b9e23ee3608559dbf2",
+    "evidence/r12/joint-vision.json": "c1fb33d6cc08cb64c284ddc4e79604ad95cbec33e3b77b14546cd925f7ce074d",
+    "evidence/r12/ledger.json": "a3dd91369d95abdbfb65c4857b58b8e554d91a4cb532d4b16f13c316c28ee499",
+    "evidence/r12/linux-checks.json": "1ae8e5ede1f3a28a0e836fb7a863bbf43c14dee0f1730e27c79565128844c374",
+    "evidence/r12/linux.json": "2a54bcce48d6d9176acc256873dedc17c12173ef399e4cfa41cf04992e570ee4",
+    "evidence/r12/local-comparison.json": "ab37a33c6e88edafa02226c7d071b2fd7a018be631dc1e78049e9b7c81ede2d6",
+    "evidence/r12/net.json": "7771f23a41b5f737befe94e18309216fbaeb42ffa0a275a9c769ad1db1285e74",
+    "evidence/r12/npi.json": "7e14899c5e07ae1e7567bd93cbadefc3178113c28f2870c5726c74a02881f6e3",
+    "evidence/r12/process.json": "649fcf89908b6c22d1641ba626c395246c8e4dd160b8179c8d1319e34529abc7",
+    "evidence/r12/process_cad.json": "4963802c780d9f41d3e18caf98f5162f80572ad06c56959691f68b0b4eaef24c",
+    "evidence/r12/process_red.json": "74e7588a9d75c97a823b1f26aad5faa0148b5a3387c8bcb9715dd45e36dfe6da",
+    "evidence/r12/process_run.json": "9a96618188529879a2047655741a0e78527cc495a046a9de35cfa937c2db0dd0",
+    "evidence/r12/sem-checks.json": "f07888dbd17fd42f94e895673d51475d6611faf3809121ae7b3f608383e9827f",
+    "evidence/r12/sem-final.json": "6bf50aa93c243927e2ffd3da2b72f39d400faccdd9407f57002b0dc0fd23d0dd",
+    "evidence/r12/sem-process.json": "d83f40e5cb9fda6c5df4fbcaca8800f991b59ec9927a8cbb244d31ec51ccfc30",
+    "evidence/r12/sem-red.json": "3d78f935ccb0c7b5be47b7cc5173b800c2326998b7a20f861395142024f4d7a9",
+    "evidence/r12/windows-checks.json": "a39a064ab2d72ebecad12d57e317e55742f6ee93175f16b6d9ce2b34b557ad97",
+    "evidence/r12/windows.json": "8e73a94d49aefb5950cdf7a2aaa308a4c9b8acbe310314a26a74172b6f3768cf"
+  },
+  "exits": {
+    "expected": 19,
+    "verified": 19
+  },
+  "failures": [
+    "No independent issuer, verified current ledger, credential confirmation or account conditions. Official API tests blocked.",
+    "No independent 300-item corpus, approved positive citation or independent visual labels.",
+    "One compound exclusion requires clarification. Low confidence vision 9/9 manual.",
+    "CAM conflict. Missing complete double-revision kit, field TC, SPI and material records, signed ECN and independent closure.",
+    "Retained failures and recovery in evidence/r12/failures.json and docs/R12_RESULTS.md"
+  ],
+  "independent_offline": {
+    "cam_mismatch_rejected": true,
+    "exit": 0,
+    "fields": 1280,
+    "npi_books": 5,
+    "npi_rows": 160,
+    "pid": 6612,
+    "reports": 256,
+    "seconds": 3.7184648999827914,
+    "solver_oracle_pairs": 79800
+  },
+  "manufacturing": "HOLD",
+  "norm": "bb0f2c20a6ac91a9c869220bcc581654d509b9e7",
+  "norm_blob": "f185e881b14fe36a1f4a1946603e8e62896df334",
+  "offline": {
+    "linux_wsl": {
+      "board_versions": {
+        "expected": 2,
+        "verified": 2
+      },
+      "desktop_and_mobile_modes": {
+        "expected": 6,
+        "verified": 6
+      },
+      "downloads": {
+        "expected": 18,
+        "verified": 18
+      },
+      "exit": 0,
+      "isolated_uninstall": "three dependencies quarantined, database unchanged",
+      "legacy": {
+        "expected": 993,
+        "verified": 993
+      },
+      "measurements": {
+        "boot": {
+          "exit": 0,
+          "peak": 136372224,
+          "pid": 1284,
+          "seconds": 2.62,
+          "start": 1798197420.2677822
+        },
+        "demo": {
+          "exit": 0,
+          "peak": 126337024,
+          "pid": 3953,
+          "seconds": 1.29,
+          "start": 1798197575.4474366
+        },
+        "field": {
+          "exit": 0,
+          "peak": 154361856,
+          "pid": 3970,
+          "seconds": 23.4,
+          "start": 1798197576.8599088
+        },
+        "handoff": {
+          "exit": 0,
+          "peak": 51703808,
+          "pid": 1320,
+          "seconds": 0.95,
+          "start": 1798197423.0413823
+        },
+        "install": {
+          "exit": 0,
+          "peak": 392818688,
+          "pid": 832,
+          "seconds": 30.58,
+          "start": 1798197389.4203863
+        },
+        "life": {
+          "exit": 0,
+          "peak": 136298496,
+          "pid": 4742,
+          "seconds": 7.53,
+          "start": 1798197614.1521013
+        },
+        "modes": {
+          "exit": 0,
+          "peak": 148443136,
+          "pid": 4357,
+          "seconds": 13.67,
+          "start": 1798197600.3895862
+        },
+        "suite": {
+          "exit": 0,
+          "peak": 395001856,
+          "pid": 1344,
+          "seconds": 151.18,
+          "start": 1798197424.1452255
+        }
+      },
+      "new": {
+        "expected": 244,
+        "verified": 244
+      },
+      "restart_equal": true,
+      "tests_sha256": "1f164ca3b0d3fe7fc71cde530b638c84086ee9aa1c1c8426e83b7638cda50c73"
+    },
+    "windows": {
+      "board_versions": {
+        "expected": 2,
+        "verified": 2
+      },
+      "desktop_and_mobile_modes": {
+        "expected": 6,
+        "verified": 6
+      },
+      "downloads": {
+        "expected": 18,
+        "verified": 18
+      },
+      "exit": 0,
+      "isolated_uninstall": "three dependencies quarantined, database unchanged",
+      "legacy": {
+        "expected": 993,
+        "verified": 993
+      },
+      "measurements": {
+        "cad": {
+          "exit": 0,
+          "peak": 10440704,
+          "pid": 30024,
+          "seconds": 0.19,
+          "start": 1798197953.7690523,
+          "tag": "cad"
+        },
+        "demo": {
+          "exit": 0,
+          "peak": 123772928,
+          "pid": 22544,
+          "seconds": 1.91,
+          "start": 1798197951.6694474,
+          "tag": "demo"
+        },
+        "external": {
+          "exit": 0,
+          "peak": 344399872,
+          "pid": 28292,
+          "seconds": 54.97,
+          "start": 1798197953.9642053,
+          "tag": "external"
+        },
+        "field": {
+          "exit": 0,
+          "peak": 984211456,
+          "pid": 24524,
+          "seconds": 36.47,
+          "start": 1798197915.202727,
+          "tag": "field"
+        },
+        "install": {
+          "exit": 0,
+          "peak": 354926592,
+          "pid": 3388,
+          "seconds": 14.03,
+          "start": 1798197416.2743814,
+          "tag": "install"
+        },
+        "life": {
+          "exit": 0,
+          "peak": 204840960,
+          "pid": 29036,
+          "seconds": 12.87,
+          "start": 1798198008.951684,
+          "tag": "life"
+        },
+        "modes": {
+          "exit": 0,
+          "peak": 862068736,
+          "pid": 3568,
+          "seconds": 27.45,
+          "start": 1798197887.7485685,
+          "tag": "modes"
+        },
+        "suite": {
+          "exit": 0,
+          "peak": 1112457216,
+          "pid": 30420,
+          "seconds": 194.39,
+          "start": 1798197693.3612232,
+          "tag": "suite"
+        },
+        "vision": {
+          "exit": 0,
+          "peak": 9613312,
+          "pid": 20132,
+          "seconds": 0.19,
+          "start": 1798197953.575536,
+          "tag": "vision"
+        }
+      },
+      "new": {
+        "expected": 244,
+        "verified": 244
+      },
+      "restart_equal": true,
+      "tests_sha256": "afc685dac03f3b3889f17e4dabb1a68adc1eecc925cc938309eb715d3753ab1f"
+    }
+  },
+  "offline_finished_utc": "2026-12-25T11:20:21Z",
+  "original_archive_parent": "3940a80c1fa3b6553c2711304f55e05c422bbe3b",
+  "original_branch": "archive/mfg-v02-r12",
+  "post_commit_check": "Verify parent + sole change + full tree + exact register, results outside registration to prevent self-reference.",
+  "protocol": "MFG-V02-R12 CODEX_CONTINUITY_V1_1",
+  "receipt_sha256": "ea321cdc3782b57f242637387d1b0fab2e4e302f809cd9f7a67a74efc586b4f5",
+  "release": false,
+  "reports": {
+    "fields": {
+      "expected": 1280,
+      "verified": 1280
+    },
+    "npi": {
+      "expected": 5,
+      "verified": 5
+    },
+    "npi_rows": {
+      "expected": 160,
+      "verified": 160
+    },
+    "report_rows": {
+      "expected": 256,
+      "verified": 256
+    }
+  },
+  "repository": "https://github.com/yfei7131-source/-agent.git",
+  "resume": "Use the fixed engineering and original archive commits above. Verify the registration-only child and all blobs. No repack or new billing. Central decision pending.",
+  "revision": "R12",
+  "status": "PARTIAL",
+  "storage": "8a1a3c4b1d39853606bc52941c954a3bc0321214",
+  "storage_blob": "1ba1c4bf93be33892ab848ddecb3ce39227cd0ea",
+  "synthetic_handoff": {
+    "both_platforms": true,
+    "ceiling_micro": 10000000,
+    "real_cost": 0
+  },
+  "task": "MFG-V02-R12",
+  "task_status": "PARTIAL / HOLD",
+  "zip": {
+    "bytes": 4628252,
+    "parts": [
+      {
+        "blob": "6e6cc4f2e308d08f9cc655dc1c66b270814f858e",
+        "bytes": 4628252,
+        "encoding": "binary",
+        "order": 1,
+        "path": "delivery/r12/MFG_V02_R12_DELIVERY.zip",
+        "sha256": "bf13e9a1ab397f78dd86d69f55ddd348d98a62c131d1598d546839b6bc34d111"
+      }
+    ],
+    "sha256": "bf13e9a1ab397f78dd86d69f55ddd348d98a62c131d1598d546839b6bc34d111",
+    "zip": "MFG_V02_R12_DELIVERY.zip"
+  }
+}
