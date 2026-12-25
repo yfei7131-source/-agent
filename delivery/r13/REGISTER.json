@@ -1,0 +1,252 @@
+{
+ "task": "MFG-V02-R13",
+ "revision": "R13",
+ "protocol": "MFG-V02-R13 contract + AMENDMENT-01; ZYD-AUTONOMOUS-RD V1.0/V1.1; ADA Workflow; CORE-ENGINEERING-FIRST; V2.1",
+ "repository": "https://github.com/yfei7131-source/-agent.git",
+ "engineering_branch": "rd/mfg-v02-r13",
+ "engineering": {
+  "commit": "6c5f68c2798cb529dd24de39954fc36c2964243d",
+  "tree": "3341fcf7d9a3344fff7a096c1539a49b489dbbb7",
+  "expected": 603,
+  "verified": 603,
+  "index_sha256": "91cf486bed828e3c9f90acbe93e22feef7fbf5ad03012a25799447c675ae31b4"
+ },
+ "contract": "d9cf2849543cc5d9556c53ac7c4efc6fc089ff17",
+ "contract_blob": "356a666e6e33b1e993988d6e73731324d0de6404",
+ "governance": {
+  "branch": "governance/mfg-v02-r13",
+  "commit": "d3e31ef62f8e92485b657484739602d202f6c8ee",
+  "amendment_blob": "cfdfb249994c0f3bda751f142626575839c42416",
+  "qa_blob": "b373200dbc4a56d77f9da2d42f56711b40e0c929"
+ },
+ "baseline": "60cbb657e237eca69ee1d9884a1cf2ddfacfa210",
+ "storage": "8a1a3c4b1d39853606bc52941c954a3bc0321214",
+ "zip": {
+  "zip": "MFG_V02_R13_DELIVERY.zip",
+  "bytes": 4742004,
+  "sha256": "e2e69bfb669687adb4fef41d5d25f93ce904204bf5b4630b229934a88ade51a1",
+  "members": 606,
+  "parts": [
+   {
+    "order": 1,
+    "path": "delivery/r13/MFG_V02_R13_DELIVERY.zip",
+    "blob": "3e9e57277fc49888208279717901180e85d1a83b",
+    "bytes": 4742004,
+    "sha256": "e2e69bfb669687adb4fef41d5d25f93ce904204bf5b4630b229934a88ade51a1",
+    "encoding": "binary"
+   }
+  ]
+ },
+ "receipt_sha256": "69ae20a88c83eef9ae6160f510f1234211c19595c1b0bc0edb79e8187d160c09",
+ "receipt_blob": "feadbf8fb6fe46f3fdc0f366b6f70bd6af633cb6",
+ "archive": {
+  "branch": "archive/mfg-v02-r13",
+  "commit": "b20e3c6c24d177df67182f9d2cf27a8b6920b2c0",
+  "tree": "32d5170557b06197718944ee0a4e27ef57b82310",
+  "expected": 605,
+  "verified": 605,
+  "index_sha256": "397b87825be36f00574b7e1aaff7058944bd39b7443e834f714b000e9b7b282d"
+ },
+ "checks": {
+  "archive_files": {
+   "expected": 605,
+   "verified": 605
+  },
+  "crc": {
+   "expected": 606,
+   "verified": 606
+  },
+  "members": {
+   "expected": 606,
+   "verified": 606
+  },
+  "manifest": {
+   "expected": 604,
+   "verified": 604
+  },
+  "sums": {
+   "expected": 605,
+   "verified": 605
+  },
+  "zip_bytes": {
+   "expected": 4742004,
+   "verified": 4742004
+  },
+  "zip_sha256": "e2e69bfb669687adb4fef41d5d25f93ce904204bf5b4630b229934a88ade51a1",
+  "tree_equal": {
+   "expected": 603,
+   "verified": 603
+  },
+  "parts": {
+   "expected": 1,
+   "verified": 1
+  }
+ },
+ "billing": {
+  "unit": "micro CNY",
+  "authorized": {
+   "deepseek": 1000000,
+   "qwen": 0
+  },
+  "cap_set_in_ledger": 500000,
+  "spent": 1964,
+  "reserved": 0,
+  "requests": 15,
+  "sealed": true,
+  "ledger_sha256_prefix": "38e170daf491bef6",
+  "events_head": "2ee9df08664ab40fee01f36728033b08631f700547a2b7de5f9b948a605f682f",
+  "breakdown": {
+   "live13": 738,
+   "e2e_attempt1": 613,
+   "e2e_complete": 613,
+   "total": 1964
+  },
+  "prior": "R12 sealed zero-spend ledger untouched; no re-open, no auto top-up"
+ },
+ "regression": {
+  "windows": {
+   "inherited": 1237,
+   "r13": 80,
+   "total": 1317,
+   "failures": 0,
+   "skipped": 0
+  },
+  "linux": {
+   "inherited": 1237,
+   "r13": 80,
+   "total": 1317,
+   "failures": 0,
+   "skipped": 0,
+   "python": "3.12.11",
+   "python314": "Python 3.14.0rc1",
+   "node": "v22.24.0",
+   "browser": "/usr/local/bin/chromium"
+  }
+ },
+ "restore": {
+  "dir": "r13restore_ubzg0744",
+  "platform": "win32",
+  "checks": [
+   {
+    "tag": "restore_pytest_r13",
+    "exit": 0,
+    "seconds": 7.78,
+    "tail": [
+     "",
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "80 passed, 1 warning in 6.59s"
+    ],
+    "tests": 80,
+    "failures": 0,
+    "skipped": 0
+   },
+   {
+    "tag": "restore_pytest_r12",
+    "exit": 0,
+    "seconds": 11.62,
+    "tail": [
+     "",
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "244 passed, 1 warning in 10.45s"
+    ],
+    "tests": 244,
+    "failures": 0,
+    "skipped": 0
+   },
+   {
+    "tag": "restore_pytest_r11",
+    "exit": 0,
+    "seconds": 6.45,
+    "tail": [
+     "",
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "166 passed, 1 warning in 5.46s"
+    ],
+    "tests": 166,
+    "failures": 0,
+    "skipped": 0
+   },
+   {
+    "tag": "restore_pytest_r10",
+    "exit": 0,
+    "seconds": 5.16,
+    "tail": [
+     "",
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "170 passed, 1 warning in 4.16s"
+    ],
+    "tests": 170,
+    "failures": 0,
+    "skipped": 0
+   },
+   {
+    "tag": "restore_pytest_r9",
+    "exit": 0,
+    "seconds": 3.33,
+    "tail": [
+     "",
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "158 passed, 1 warning in 2.38s"
+    ],
+    "tests": 158,
+    "failures": 0,
+    "skipped": 0
+   },
+   {
+    "tag": "restore_test45",
+    "exit": 0,
+    "seconds": 2.3,
+    "tail": [
+     "Ran 32 tests in 1.195s",
+     "",
+     "OK"
+    ]
+   },
+   {
+    "tag": "restore_verify18",
+    "exit": 0,
+    "seconds": 0.39,
+    "tail": [
+     "{\"checks\": {\"allowlist\": true, \"approval\": true, \"conflict\": true, \"default_empty\": true, \"denied_metadata\": true, \"duplicate\": true, \"incremental\": true, \"isolation\": true, \"project\": true, \"redirect\": true, \"reviewer\": true, \"revision\": true, \"rights\": true, \"unit\": true, \"unknown_license\": true, \"untrusted\": true, \"withdrawal\": true, \"withdrawn_web\": true}, \"command\": \"python -B verify.py\", \"failures\": [], \"keyword\": {\"abstain\": [3, 3], \"citation\": [6, 6], \"hit@3\": [6, 6]}, \"peak_python_bytes\": 177116, \"python\": \"3.14.6\", \"seconds\": 0.01794530003098771, \"tfidf\": {\"abstain\": [3, 3], \"citation\": [6, 6], \"hit@3\": [6, 6]}, \"type\": \"synthetic only\"}"
+    ]
+   },
+   {
+    "tag": "restore_process13",
+    "exit": 0,
+    "seconds": 4.03,
+    "tail": [
+     "{\"process_identical\": true, \"openings\": 250, \"special\": 116, \"changed\": 18, \"min_margin\": 0.001461350434886599, \"bridge\": 0.40891000000000166, \"delta\": -0.057693, \"central\": {\"rows\": 446, \"status\": {\"PASS\": 429, \"FAIL\": 17}, \"before_pending\": 446, \"effective\": 0, \"releases\": 0}, \"central_identical\": true, \"nine\": \"9 passed, 2 deselected in 0.27s\"}"
+    ]
+   }
+  ],
+  "manifest_verified": 604,
+  "tests_total": 818,
+  "ok": true
+ },
+ "evidence_sha256": {
+  "billing-live13.json": "0b998917b5e7564fa2bf054ad1759409512c9627fdd5600478961d17b124e30b",
+  "billing.json": "cbd54e9753065ee96636cf4b2df7e90bf8a3fa61815af6520496e8379095f923",
+  "e2e.json": "cfa9cdbcc0d7085f9ebfc64727c21f685b83e22f95c9717dec047d5aebec6e71",
+  "e2e.png": "e28200d2095635a810558cf0ced1eedb76d2f90471b7eb0e62784112c272d2c0",
+  "linux-checks.json": "81f67c1b93372532902a8f0440142e606b1649c19db77de77fc1d7c9d4badd26",
+  "linux.json": "828c8d78c2d8dcbc3a0da1ef7497b7a1f3300cd92bee6ceb2336d1b8b3afd61b",
+  "live.json": "451a2406804aaee94bdd91c0c1386af0282153b6eab171f868c93efdcccf2879",
+  "process.json": "9e4c885f0441f44edb0c85ff6eebe36d77fedf92ff75a46b2f937f89c1497b5e",
+  "regression.json": "c0596071951b82745be30b43da7b58bb8e38d75de5e4efa22410041426015b6f",
+  "sem.json": "66b6b6f97cd4d2490c0b2d6a1f47f6ce9cd95693c70741cd75a12846d307cf7f"
+ },
+ "failures": [
+  "Independent 300-item blind corpus 0/300: no third-party corpus or labels supplied.",
+  "Local board model re-test: no llama-server and no Qwen3-1.7B-Q8_0 weights on this host; R12 4/5 kept as inherited.",
+  "Independent approval and independent sign-off >= 1 each: two BOM revisions, controlled coordinates, actual stencil, ECN and independent labels not available; sign-off closure 0/1.",
+  "Carrier, material, TC, SPI, loading and physical verification not executed.",
+  "External DeepSeek account balance not re-queried after spend; software ledger and official usage are the record."
+ ],
+ "manufacturing": "HOLD",
+ "release": false,
+ "approval": "independent central decision pending; never release to manufacturing",
+ "central": "PENDING independent review",
+ "status": "PARTIAL / HOLD",
+ "task_status": "DUAL-PLATFORM PASS 1317; REAL DEEPSEEK VERIFIED 1964 micro-CNY; CORE ITEMS 1-6 PASS; 7-8 PARTIAL WITH HONEST BLOCKERS; HOLD",
+ "resume": "Engineering commit, governance commit and archive commit above are fixed. Registration is one child commit adding only delivery/r13/REGISTER.json. Re-verify all blobs; no repack, no new billing. Central decision pending."
+}
