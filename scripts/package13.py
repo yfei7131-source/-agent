@@ -210,7 +210,7 @@ def build_payload(eng_sha):
 
 
 def put_blob(repo, data):
-    return git_text(repo, "hash-object", "-w", "--stdin", stdin=data)
+    return git(repo, "hash-object", "-w", "--stdin", stdin=data).decode().strip()
 
 
 def push_archive(eng_sha, zip_bytes, receipt_bytes, rcpt_sha, parent=None, register_bytes=None):
