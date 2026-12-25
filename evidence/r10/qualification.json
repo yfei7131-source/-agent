@@ -1,0 +1,123 @@
+{
+ "date": "2026-12-23T20:37:27+0800",
+ "command": "python -B scripts/qualification.py",
+ "syntheticP40": {
+  "files": 56,
+  "transitions": {
+   "A": {},
+   "B": {
+    "新增": 17
+   },
+   "C": {
+    "候选解决": 17
+   },
+   "D": {
+    "候选解决": 16,
+    "回归": 1
+   }
+  },
+  "DFM": {
+   "TP": 9,
+   "FP": 0,
+   "FN": 0,
+   "TN": 831
+  },
+  "stencil": {
+   "TP": 9,
+   "FP": 0,
+   "FN": 0,
+   "TN": 432
+  }
+ },
+ "central": {
+  "rows": 446,
+  "status": {
+   "PASS": 429,
+   "FAIL": 17
+  },
+  "before_pending": 446,
+  "effective": 0,
+  "releases": 0
+ },
+ "mock_success": {
+  "mock_http": true,
+  "requests": 6,
+  "trace": [
+   {
+    "state": "tool",
+    "step": "parse",
+    "args": "{}",
+    "ms": 0.0
+   },
+   {
+    "state": "tool",
+    "step": "retrieve",
+    "args": "{}",
+    "ms": 0.0
+   },
+   {
+    "state": "tool",
+    "step": "calculate",
+    "args": "{}",
+    "ms": 0.0
+   },
+   {
+    "state": "tool",
+    "step": "cite",
+    "args": "{}",
+    "ms": 0.0
+   },
+   {
+    "state": "tool",
+    "step": "report",
+    "args": "{}",
+    "ms": 94.0
+   },
+   {
+    "state": "stream",
+    "turn": 6,
+    "chars": 4
+   },
+   {
+    "state": "complete",
+    "mode": "model",
+    "calls": 5,
+    "turns": 6,
+    "release": false
+   }
+  ],
+  "post_cancel": "N/A"
+ },
+ "mock_cancel": {
+  "mock_http": true,
+  "requests": 2,
+  "trace": [
+   {
+    "state": "tool",
+    "step": "parse",
+    "args": "{}",
+    "ms": 15.0
+   },
+   {
+    "state": "tool",
+    "step": "retrieve",
+    "args": "{}",
+    "ms": 0.0
+   },
+   {
+    "state": "cancelled",
+    "mode": "model",
+    "calls": 2,
+    "turns": 2,
+    "release": false
+   }
+  ],
+  "post_cancel": 0
+ },
+ "live_model": {
+  "status": "BLOCKED",
+  "success": 0,
+  "cancel": 0
+ },
+ "seconds": 0.343
+}

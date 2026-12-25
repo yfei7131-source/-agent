@@ -1,0 +1,22 @@
+{
+  "8D": {
+    "rows": 32,
+    "sha256": "bdd84684c7e78dcd6b9a48f1a76c614d7c07ffc7f22726657e1a1e53218dda41"
+  },
+  "Control": {
+    "rows": 32,
+    "sha256": "791d860b66f97dc9410d0c5303b81f69c4759bd5a9ccfff81d66ca3e8970af5a"
+  },
+  "FAI": {
+    "rows": 32,
+    "sha256": "ba12b3e292123cfa56c1e1ae7cb6d00a40d0680c3b3b27f3233728e196f52b1a"
+  },
+  "PFMEA": {
+    "rows": 32,
+    "sha256": "bb507cdd464ca84bf10fe4e21ccd0a4dd8581ddbe7fc34ddd67ea6b74492a5f0"
+  },
+  "SOP": {
+    "rows": 32,
+    "sha256": "86a24fedca8319fb12fc9c3815304838825bc4851b4fe426ff318ef6a3454d78"
+  }
+}

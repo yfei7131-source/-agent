@@ -1,0 +1,30 @@
+{
+  "autocharge": false,
+  "ceiling": 0,
+  "pending": [],
+  "policy": false,
+  "previous": "sealed",
+  "providers": {
+    "deepseek": {
+      "attempts": 0,
+      "ceiling": 0,
+      "pending": 0,
+      "reserved": 0,
+      "settled": 0,
+      "success": 0,
+      "target": 3
+    },
+    "qwen": {
+      "attempts": 0,
+      "ceiling": 0,
+      "pending": 0,
+      "reserved": 0,
+      "settled": 0,
+      "success": 0,
+      "target": 3
+    }
+  },
+  "requests": [],
+  "settled": 0,
+  "status": "sealed R12 zero requests, independent issuers absent; no reopening"
+}

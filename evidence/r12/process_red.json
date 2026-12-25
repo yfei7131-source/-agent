@@ -1,0 +1,136 @@
+{
+  "expected": "SPI mean-height closure impossible, O2 transient/multiple-TC excursion and impulse lost. R11 has no coupled checks. Synthetic study.",
+  "before": {
+    "speed": [
+      8.0,
+      "RISK"
+    ],
+    "line_force": [
+      0.5,
+      "RISK"
+    ],
+    "separation": [
+      2.0,
+      "INSIDE"
+    ],
+    "oxygen": [
+      90.0,
+      "INSIDE"
+    ],
+    "spi_volume": [
+      100.0,
+      "INSIDE"
+    ],
+    "spi_area": [
+      100.0,
+      "INSIDE"
+    ],
+    "spi_height": [
+      100.0,
+      "INSIDE"
+    ],
+    "peak": [
+      220.0,
+      "INSIDE"
+    ],
+    "tal": [
+      20.0,
+      "INSIDE"
+    ],
+    "ramp": [
+      10.0,
+      "INSIDE"
+    ],
+    "ratio": [
+      0.6666666666666666,
+      "INSIDE"
+    ],
+    "volume": [
+      0.008,
+      "INSIDE"
+    ],
+    "bridge": [
+      0.1,
+      "RISK"
+    ]
+  },
+  "result_keys": [
+    "status",
+    "release",
+    "rows",
+    "zones"
+  ],
+  "reflow": {
+    "R11_inside": true,
+    "pivot_mm": [
+      205.8,
+      100.0
+    ],
+    "residual_after_rotating_joint_deg_mm_count": [
+      [
+        0,
+        0.16064876884712567,
+        0
+      ],
+      [
+        0.01,
+        0.16383614574558805,
+        0
+      ],
+      [
+        0.03,
+        0.17022157291800724,
+        0
+      ],
+      [
+        0.05,
+        0.17662123060908833,
+        0
+      ],
+      [
+        0.1,
+        0.19268262823461188,
+        0
+      ]
+    ]
+  },
+  "wave": {
+    "R11_inside": true,
+    "pivot_mm": [
+      205.8,
+      100.0
+    ],
+    "residual_after_rotating_joint_deg_mm_count": [
+      [
+        0,
+        0.010295568115461274,
+        0
+      ],
+      [
+        0.01,
+        -0.010089569019175081,
+        104
+      ],
+      [
+        0.03,
+        -0.0508579902538346,
+        132
+      ],
+      [
+        0.05,
+        -0.09162393663602891,
+        140
+      ],
+      [
+        0.1,
+        -0.19352794251551889,
+        140
+      ]
+    ]
+  },
+  "pid": 23708,
+  "start": "2026-12-25T18:41:08.018339+08:00",
+  "finish": "2026-12-25T18:41:08.635942+08:00",
+  "peak": 45527040,
+  "exit": 0
+}

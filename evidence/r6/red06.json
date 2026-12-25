@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "date": "2026-12-22T12:50:03.1146267+08:00",
+  "failure": "ModuleNotFoundError: No module named 'verify_r6'",
+  "command": "python -B gate_test.py (isolated dictionary probe, no ZIP)"
+}

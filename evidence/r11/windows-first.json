@@ -1,0 +1,16 @@
+{
+  "delta": [
+    "tests/r11/test_delivery11.py"
+  ],
+  "failed": {
+    "command": "python.exe -B -m pytest -q tests/r11 --junitxml=runtime/r11.xml",
+    "cwd": ".",
+    "exit": 1,
+    "expected": "all pass, zero skips",
+    "sampled_tree_rss": 139571200,
+    "seconds": 16.469
+  },
+  "from_tree": "845af69b681e4611f1a40e07bf4ac2c913b04e18",
+  "scope": "unchanged historical inputs; only R11 fixture missing rule, all R11 tests rerun",
+  "to_tree": "38dc04c5b51da64d6fe0f8d0114859ec20f18087"
+}

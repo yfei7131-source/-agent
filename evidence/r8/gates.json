@@ -1,0 +1,104 @@
+{
+ "asof": "2026-12-23T12:58:51+0800",
+ "release": false,
+ "mode": "HOLD",
+ "same_source_manufacturing": "BLOCKED",
+ "author": "single writer, no independent manual review",
+ "scoring_commit": "5652b75b4a296e0dd547e9fa194e35edbe119131",
+ "code_commit": "45dc483aeb5c7f052d8bf48e26044037ed70e64c",
+ "regression": {
+  "baseline": {
+   "n": 344, "cases_and_history": 326, "extra_probes": 18,
+   "seconds": 112.795,
+   "peak": 960098304
+  },
+  "Windows": {
+   "n": 499, "cases_and_history": 481, "extra_probes": 18,
+   "seconds": 121.626,
+   "peak": 945106944
+  },
+  "Linux": {
+   "n": 499, "cases_and_history": 481, "extra_probes": 18,
+   "seconds": 310.522,
+   "peak": 889630720
+  }
+ },
+ "Linux_boot": [
+  "installed 87",
+  "start.sh fresh UI/API 200/200 free 5.57",
+  "offline 417",
+  "field 490"
+ ],
+ "history_names_equal": true,
+ "new_names_equal": true,
+ "process_measurements_fixture_only": true,
+ "process_failure": {
+  "initial": "3 failed 92 passed in 1.20s",
+  "observed": [
+   220,
+   10,
+   20
+  ],
+  "first_positional_expected": [
+   220,
+   20,
+   10
+  ],
+  "correction": "labeled comparison peak=220, tal=20, ramp=10, no value changes"
+ },
+ "static": {
+  "changed_ruff": 0,
+  "format": 0,
+  "tsc": 0,
+  "broad_ruff": 1,
+  "inherited_counts": {
+   "scripts/clean_test.py": 2,
+   "scripts/deliver.py": 4,
+   "scripts/evaluate.py": 5
+  }
+ },
+ "commands": {
+  "01": {
+   "inputs": "scripts/score8.py samples/r8/holdout.json + scripts/local7.py --bundle LOCAL --authorized BOARDS --snapshot SNAPSHOT",
+   "exit": 0,
+   "production_approval": false
+  },
+  "02": {
+   "inputs": "scripts/compare.py SNAPSHOT + scripts/qualification.py + integration.queue.candidates(Catalog)",
+   "exit": 0,
+   "production_approval": false
+  },
+  "03": {
+   "inputs": "scripts/public_inputs.py CAM + scripts/eda_reference.py BOARDS + scripts/eye_reference.py EYE + scripts/native_audit.py BOARDS CAM + scripts/eye_audit.py EYE",
+   "exit": 0,
+   "production_approval": false
+  },
+  "04": {
+   "inputs": "scripts/study8.py + pytest tests/r8/test_engine.py",
+   "exit": 0,
+   "production_approval": false
+  },
+  "05": {
+   "inputs": "-m integration.run7 --authorized BOARDS --snapshot SNAPSHOT + pytest tests/r7/test_joint.py",
+   "exit": 0,
+   "production_approval": false
+  },
+  "06": {
+   "inputs": "scripts/study8.py + pytest tests/r8/test_design.py",
+   "exit": 0,
+   "production_approval": false
+  },
+  "07": {
+   "inputs": "scripts/field_ui.py --authorized BOARDS + pytest tests/r8/test_workbench.py",
+   "exit": 0,
+   "production_approval": false
+  },
+  "08": {
+   "inputs": "scripts/regression.py + -m integration.run7",
+   "exit": 0,
+   "production_approval": false
+  }
+ },
+ "model_rss_during_run": 2532818944,
+ "notes": "RSS in bytes sampled during loopback. Public snapshots are not installed or redistributed. Resource time for standalone probes not instrumented is N/A."
+}

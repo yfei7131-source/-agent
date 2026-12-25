@@ -1,0 +1,56 @@
+{
+  "Sofle": {
+    "copper": true,
+    "gbl": 272,
+    "gbo": 0,
+    "gbs": 330,
+    "gerber": {
+      "board": 95,
+      "curves_excluded": 1,
+      "lines": 23,
+      "matched": 0
+    },
+    "gtl": 270,
+    "gto": 0,
+    "gts": 328,
+    "holes": {
+      "drill": 475,
+      "eda": 686,
+      "extra": 399,
+      "matched": 76,
+      "miss": 610
+    },
+    "indexed": 3406,
+    "max_mm": 5.24153510212657e-07,
+    "nets": true,
+    "over_1e_6": 0,
+    "pad_errors": {},
+    "pads": 747,
+    "parts": true,
+    "profile": true,
+    "thickness": true,
+    "tool": "9.0.9-9.0.9~ubuntu24.04.1",
+    "tracks": true,
+    "vias": true,
+    "zone_fill": "excluded, legacy fill is converted by native reader"
+  },
+  "cam": "HOLD, no revision assertion or independent controls",
+  "date": "2026-12-25T18:55:50+0800",
+  "prior": {
+    "copper": true,
+    "indexed": 3412,
+    "max_mm": 5.24153510212657e-07,
+    "nets": true,
+    "over_1e_6": 0,
+    "pad_errors": {},
+    "pads": 747,
+    "parts": true,
+    "profile": true,
+    "thickness": true,
+    "tool": "9.0.9-9.0.9~ubuntu24.04.1",
+    "tracks": true,
+    "vias": true,
+    "zone_fill": "excluded, legacy fill is converted by native reader"
+  },
+  "seconds": 1.843
+}

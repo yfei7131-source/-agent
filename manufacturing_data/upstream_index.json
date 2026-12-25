@@ -1,0 +1,53 @@
+{
+  "mode": "index_only",
+  "rights": {
+    "download": false,
+    "index_body": false,
+    "redistribute_body": false,
+    "train": false
+  },
+  "verification": "External metadata only. Not an end-to-end network test of the collector. No content copied, no license compatibility or maintenance guarantee.",
+  "references": [
+    [
+      "SMT",
+      "https://www.ti.com/lit/an/slua271c/slua271c.pdf#page=10",
+      "SLUA271C"
+    ],
+    [
+      "DFM",
+      "https://docs.kicad.org/master/en/pcbnew/pcbnew.pdf#page=167",
+      "moving master"
+    ],
+    [
+      "NPI",
+      "https://www.ipc.org/system/files/technical_resource/E17%26S08-1.pdf#page=12",
+      "conference article"
+    ]
+  ],
+  "repos": [
+    {
+      "repository": "openscopeproject/InteractiveHtmlBom",
+      "revision": "e014cadb1be0d5b6e8484423d0fd6defacf10cce",
+      "license_url": "https://github.com/openscopeproject/InteractiveHtmlBom/blob/e014cadb1be0d5b6e8484423d0fd6defacf10cce/LICENSE",
+      "license_header": "MIT",
+      "archived": false,
+      "candidate": "board/BOM visualization"
+    },
+    {
+      "repository": "INTI-CMNB/KiBot",
+      "revision": "b81caf648b7eaf687b14c4290cc7e50d66eede33",
+      "license_url": "https://github.com/INTI-CMNB/KiBot/blob/b81caf648b7eaf687b14c4290cc7e50d66eede33/LICENSE",
+      "license_header": "AGPL v3",
+      "archived": false,
+      "candidate": "manufacturing exports"
+    },
+    {
+      "repository": "Argmaster/pygerber",
+      "revision": "5446d44d424897e1b1a68c48c160ed9b4e828f44",
+      "license_url": "https://github.com/Argmaster/pygerber/blob/5446d44d424897e1b1a68c48c160ed9b4e828f44/LICENSE.md",
+      "license_header": "permissive text; review required",
+      "archived": false,
+      "candidate": "Gerber parser"
+    }
+  ]
+}

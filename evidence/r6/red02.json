@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T12:19:27.8460012+08:00",
+  "command": "python -B -m pytest -q tests/integration/test_links.py --tb=short",
+  "exit": 2,
+  "failure": "E   ModuleNotFoundError: No module named 'integration'"
+}

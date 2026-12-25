@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T14:39:10.4047042+08:00",
+  "command": "python -B -m pytest -q tests/r7/test_platform7.py --tb=short",
+  "exit": 2,
+  "failure": "E   ImportError: cannot import name 'peak_rss' from 'tests.test_review'"
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-22",
+  "platform": "Ubuntu 24.04.5 WSL2, CPython 3.12.3, Playwright 1.66.1, headless Chromium 161.0.8219.4",
+  "before": [
+    {
+      "command": "python -B -m pytest -q tests/test_review.py::test_four",
+      "exit": 1,
+      "detail": "AttributeError pmem.peak_wset after 4.47 seconds",
+      "change": "Windows peak working set, Linux getrusage ru_maxrss KiB, macOS bytes"
+    },
+    {
+      "command": "python -B -m pytest -q tests/r7/test_ui.py tests/test_review.py::test_four tests/r7/test_platform7.py",
+      "exit": 1,
+      "detail": "DrvFS pytest capture tmpfile.truncate after unlink, ENOENT",
+      "change": "capture via sys for POSIX, all assertions retained",
+      "after": "5/5 passed in 51.23 seconds"
+    },
+    {
+      "command": "python -B scripts/regression.py",
+      "exit": 1,
+      "detail": "75/77 Linux R2. Both browser downloads canceled, 12000-byte isolated HTTP control left 12000-byte crdownload. Same on short path. tmpfs control succeeded, all bytes available.",
+      "change": "private TemporaryDirectory for browser downloads in shared memory where accessible, removed at teardown"
+    },
+    {
+      "command": "python -B scripts/regression.py",
+      "exit": 1,
+      "detail": "75/77 Linux R2. Both demo clicks during project refresh dropped, no persisted B record on restart.",
+      "change": "disable revision buttons during active task, preserve timeouts, assert visible project on restart"
+    }
+  ]
+}

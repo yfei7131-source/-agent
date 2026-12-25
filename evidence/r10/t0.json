@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-23T19:44:25+08:00",
+ "project": 1505493218,
+ "branch": "rd/mfg-v02-r10",
+ "baseline": {
+  "commit": "134fd73027f7dfd47b8a06e678e5df7cc6dbcf8c",
+  "tree": "a50dd7958aa67d5246d353403f9c4252465a75d1",
+  "archive": "6aa7096003330f8c672dc943927e2432a8fdbebc",
+  "archive_tree": "0d2c1b936d0a81f7ec36023c8d5b712a29554aca",
+  "zip": "7701a589b9b54f591040f8f8f47313579b16273b26170b590b0243c683be7bfa",
+  "bytes": 1787400,
+  "blobs": 372,
+  "crc": 375,
+  "manifests": [
+   373,
+   374
+  ]
+ },
+ "contract": "f2f4d17094486073359c6bf0db8acbad90818c3e",
+ "governance": "5573821e28a84481cc3c0311dc66a51b5acb2435",
+ "files": [
+  "3b55af3d1f711727477e721ce9904801fa627255",
+  "c549df4855b1ff1a9f7171ad4a954b2c4a4fd27b",
+  "d0bae2531d9f2978f38a79f1907cca0cdb9d8851",
+  "ae54b867daed1ffdef0484bb2ad4908953eef766",
+  "9dfa8823962e5e57bbe73ff24be7391d17d12892",
+  "9ad35aa20515e5055aad381e1cff4ad30ec340c1"
+ ],
+ "inherited": {
+  "v02/R9/R1/CONTRACT.md": "4a4d5cbce3703a2a9b56ad7a3dddd073d0f085a5",
+  "v02/R9/R1/DECISIONS.md": "11359b906f6b055ec8905be4f93f1ecbb2023b43",
+  "v02/R8/CONTRACT.md": "7f51464bf6bd2ad57039e0f6028e1f6b451cf5e9",
+  "v02/R7/CONTRACT.md": "a5f5aa91af5ef2d23176f32b4e7d2487a852c76b",
+  "v02/R6/CONTRACT.md": "ebc0839e0c517f226354318626cb0409d5380b16",
+  "AGENTS.md": "8378e6aa554c931f7bc09d4960bc2c203cb03ec6",
+  "CONTEXT.md": "63d03ed0f2807748e84a8e30a64b62a70451f7a1",
+  "PLAN.md": "04e3c90224db8ab9007abba5f68a19c0f6a178a4",
+  "DECISIONS.md": "c1ddbeb2ba933194613050cc75ca288b250e5dc3",
+  "ZYD_AUTONOMOUS_RD_V1.0.md": "9df99be123eb0665b45df6dc8b0692abe557cbe3"
+ },
+ "PQ25": "Codex development only, serving identity and quota UNVERIFIED. Application pinned Qwen3-1.7B Q8_0 and Qwen3-VL-2B Q4_K_M + projector Q8_0 hashes rechecked per r7/engine and r9/vision-source. Reuse external only. 4096/2048 context; 1 CPU process 4 threads 3GiB cap, isolated workspace 10GiB.",
+ "PQ26": [
+  "Core 5 210H 12 logical",
+  "Intel Graphics adapter reports 2147479552 bytes, dedicated memory UNVERIFIED, CPU only",
+  "16495480 KiB RAM, free 505096 KiB -> 5105090560 bytes, D free 15416532992 bytes, link 130 Mbps",
+  "Git 2.56 GPL, gh 2.103.3 MIT, Node 26.15.0 MIT npm 11.21.3 Artistic-2, uv 0.13.7 MIT/Apache, Python 3.14.6/3.12.16 PSF, Ubuntu 24.04 WSL Python 3.12.3, KiCad 9.0.9 GPL"
+ ],
+ "PQ27": "Git/API push permission true. Issues 0. Same R9 owner, exclusive R10 lock, new branches from fixed baseline. No pre-existing R10 receipts, attempts, ledger or conflicting writer identified in scope. No credential discovery. Local only until gates."
+}

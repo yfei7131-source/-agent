@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-22T14:43:54+0800",
+  "scope": "demo",
+  "runs": [
+    {
+      "intent": "geometry",
+      "trace": [
+        {
+          "state": "tool",
+          "turn": 1,
+          "step": "parse",
+          "available": [
+            "parse"
+          ],
+          "chunks": 0,
+          "response_ms": 0.0,
+          "ms": 0.0,
+          "feedback": "done"
+        },
+        {
+          "state": "tool",
+          "turn": 2,
+          "step": "geometry",
+          "available": [
+            "calculate",
+            "evidence",
+            "geometry",
+            "retrieve"
+          ],
+          "chunks": 0,
+          "response_ms": 0.0,
+          "ms": 0.0,
+          "feedback": "copper layers indexed"
+        },
+        {
+          "state": "tool",
+          "turn": 3,
+          "step": "calculate",
+          "available": [
+            "calculate",
+            "retrieve"
+          ],
+          "chunks": 0,
+          "response_ms": 0.0,
+          "ms": 0.0,
+          "feedback": "done"
+        },
+        {
+          "state": "tool",
+          "turn": 4,
+          "step": "retrieve",
+          "available": [
+            "retrieve"
+          ],
+          "chunks": 0,
+          "response_ms": 0.0,
+          "ms": 0.0,
+          "feedback": "unavailable"
+        },
+        {
+          "state": "tool",
+          "turn": 5,
+          "step": "cite",
+          "available": [
+            "cite"
+          ],
+          "chunks": 0,
+          "response_ms": 0.0,
+          "ms": 0.0,
+          "feedback": "approval missing"
+        },
+        {
+          "state": "tool",
+          "turn": 6,
+          "step": "report",
+          "available": [
+            "report"
+          ],
+          "chunks": 0,
+          "response_ms": 0.0,
+          "ms": 63.0,
+          "feedback": "HOLD reports rendered"
+        },
+        {
+          "state": "complete",
+          "turns": 6,
+          "calls": 6,
+          "mode": "offline",
+          "release": false,
+          "seconds": 0.063
+        }
+      ],
+      "mode": "offline",
+      "state": "complete",
+      "steps": [
+        "parse",
+        "geometry",
+        "calculate",
+        "retrieve",
+        "cite",
+        "report"
+      ],
+      "frames": 0,
+      "release": false,
+      "sha256": "2e833b281c1ceb70023e8c4544641d773cf0e5c0559776d58afa93bab4e71ce3",
+      "indexed": 5,
+      "coverage": {
+        "pads": 1,
+        "parts": 1,
+        "holes": 1,
+        "tracks": 1,
+        "vias": 1,
+        "paste": 1,
+        "nets": 2,
+        "outline": 4,
+        "layers": 5
+      },
+      "diff": {
+        "state": "baseline",
+        "closed": 0,
+        "review": {
+          "\u4e0d\u53ef\u6bd4": 14,
+          "\u57fa\u51c6": 14,
+          "\u65b0\u589e": 2
+        }
+      },
+      "effective": 0,
+      "domains": {
+        "DFM": 7,
+        "SMT": 12,
+        "stencil": 5,
+        "NPI": 4,
+        "DFA": 1,
+        "DFT": 1
+      },
+      "states": {
+        "FAIL": 3,
+        "PASS": 16,
+        "UNKNOWN": 8,
+        "BLOCKED": 3
+      },
+      "five_field_rows": {
+        "xlsx": 30,
+        "docx": 30,
+        "csv": 30,
+        "md": 30
+      },
+      "clearance": null
+    }
+  ],
+  "output": "r7-1797921834612350200",
+  "gate": "HOLD"
+}

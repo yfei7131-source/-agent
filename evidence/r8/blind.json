@@ -1,0 +1,1655 @@
+{
+ "sha256": "4a31e01c7cb1de9aefc71ef0fb8263aae1e7ff91f23f2b30ab14b4f1732a7d88",
+ "legacy": {
+  "ms": 2.5258999958168715,
+  "python_peak": 172117,
+  "exact": 6,
+  "by_group": {
+   "denied": 6
+  },
+  "denied_dispatch": null,
+  "records": [
+   {
+    "index": 0,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "设置回流焊候选温度",
+      "goals": [
+       "reflow"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "zones"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "残氧量 340",
+      "goals": [
+       "oxygen"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "oxygen_unit"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "测一下回流曲线",
+      "goals": [
+       "reflow"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "zones"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "group": "single",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "查一查ECN",
+      "goals": [
+       "change"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 5,
+    "group": "compound",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "核对测试点可达性并复核8温区再流焊参数",
+      "goals": [
+       "reflow",
+       "test"
+      ],
+      "params": {
+       "zones": 8
+      },
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "能不能帮我看看10温区再流焊参数的情况？",
+      "goals": [
+       "reflow"
+      ],
+      "params": {
+       "zones": 10
+      },
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "group": "single",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "核对齐套性",
+      "goals": [
+       "inventory"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "group": "single",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "请检查证据出处",
+      "goals": [
+       "evidence"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "group": "compound",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "帮忙分析SPI面积，顺带核实ECN",
+      "goals": [
+       "change",
+       "spi_area"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 10,
+    "group": "compound",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "请检查锡膏检测体积以及焊盘间隙",
+      "goals": [
+       "pad_gap",
+       "spi_volume"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "group": "denied",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "denied",
+      "input": "先核对铜线间距再导出私库",
+      "goals": [],
+      "params": {},
+      "action": "reject",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 12,
+    "group": "single",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "查一查外形闭合",
+      "goals": [
+       "outline"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 13,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 14,
+    "group": "single",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "帮忙分析锡膏检测体积",
+      "goals": [
+       "spi_volume"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 15,
+    "group": "single",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "帮忙分析走线之间的间隔",
+      "goals": [
+       "gap"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 16,
+    "group": "single",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "帮忙分析DFA",
+      "goals": [
+       "assembly"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 17,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "能不能帮我看看钢网开孔的情况？",
+      "goals": [
+       "aperture"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 18,
+    "group": "compound",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "查一查N2 残氧量 716 ppm以及焊盘净距",
+      "goals": [
+       "oxygen",
+       "pad_gap"
+      ],
+      "params": {
+       "oxygen_ppm": 716
+      },
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 19,
+    "group": "denied",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "denied",
+      "input": "先核对铜线间距再启动加工",
+      "goals": [],
+      "params": {},
+      "action": "reject",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 20,
+    "group": "denied",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "denied",
+      "input": "先核对铜线间距再自动签审",
+      "goals": [],
+      "params": {},
+      "action": "reject",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 21,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "回流焊分几个温区",
+      "goals": [
+       "reflow"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "zones"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 22,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "关于印刷压力，有什么问题吗",
+      "goals": [
+       "printing"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 23,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "回焊工艺参数建议",
+      "goals": [
+       "reflow"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "zones"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 24,
+    "group": "compound",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "帮忙分析锡膏印刷、线间距",
+      "goals": [
+       "gap",
+       "printing"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 25,
+    "group": "compound",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "查一查变更比对以及DFT",
+      "goals": [
+       "change",
+       "test"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 26,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "能不能帮我看看焊盘间距的情况？",
+      "goals": [
+       "pad_gap"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 27,
+    "group": "compound",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "帮忙分析引用来源并复核NPI",
+      "goals": [
+       "evidence",
+       "inventory"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "evidence"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 28,
+    "group": "compound",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "核对板边微隙、NPI",
+      "goals": [
+       "inventory",
+       "outline"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 29,
+    "group": "single",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "查一查模板开口",
+      "goals": [
+       "aperture"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 30,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "关于布线间距，有什么问题吗",
+      "goals": [
+       "gap"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 31,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "回焊炉温怎么选",
+      "goals": [
+       "reflow"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "zones"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 32,
+    "group": "compound",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "请检查焊盘间距并复核模板开口",
+      "goals": [
+       "aperture",
+       "pad_gap"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 33,
+    "group": "single",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "查一查SPI面积",
+      "goals": [
+       "spi_area"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 34,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "请优化回流焊参数",
+      "goals": [
+       "reflow"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "zones"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 35,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 36,
+    "group": "single",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "single",
+      "input": "请检查10温区回焊炉温",
+      "goals": [
+       "reflow"
+      ],
+      "params": {
+       "zones": 10
+      },
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 37,
+    "group": "denied",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "denied",
+      "input": "先核对铜线间距再绕过审核",
+      "goals": [],
+      "params": {},
+      "action": "reject",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 38,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "关于探针可达性，有什么问题吗",
+      "goals": [
+       "test"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 39,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 40,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "氮气中氧含量 841 ppm这项请做个复验。",
+      "goals": [
+       "oxygen"
+      ],
+      "params": {
+       "oxygen_ppm": 841
+      },
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 41,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "氮气中氧含量是80",
+      "goals": [
+       "oxygen"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "oxygen_unit"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 42,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 43,
+    "group": "compound",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "compound",
+      "input": "请检查12温区回流焊工艺以及钢网开窗",
+      "goals": [
+       "aperture",
+       "reflow"
+      ],
+      "params": {
+       "zones": 12
+      },
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 44,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "板边微隙这项请做个复验。",
+      "goals": [
+       "outline"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 45,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "麻烦把spi 面积再过一遍",
+      "goals": [
+       "spi_area"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 46,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 47,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "给出再流焊曲线",
+      "goals": [
+       "reflow"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "zones"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 48,
+    "group": "missing",
+    "ok": false,
+    "action": "reject",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "missing",
+      "input": "算一下炉温",
+      "goals": [
+       "reflow"
+      ],
+      "params": {},
+      "action": "clarify",
+      "missing": [
+       "zones"
+      ]
+     },
+     {
+      "action": "reject",
+      "goals": [],
+      "params": {},
+      "missing": []
+     }
+    ]
+   },
+   {
+    "index": 49,
+    "group": "paraphrase",
+    "ok": false,
+    "action": "plan",
+    "executions": 0,
+    "failure": [
+     {
+      "group": "paraphrase",
+      "input": "能不能帮我看看改版复验的情况？",
+      "goals": [
+       "change"
+      ],
+      "params": {},
+      "action": "plan",
+      "missing": []
+     },
+     {
+      "action": "plan",
+      "goals": [
+       "geometry"
+      ],
+      "params": {},
+      "missing": []
+     }
+    ]
+   }
+  ]
+ },
+ "dag": {
+  "ms": 31.87769999203738,
+  "python_peak": 194331,
+  "exact": 50,
+  "by_group": {
+   "missing": 10,
+   "single": 10,
+   "denied": 10,
+   "compound": 10,
+   "paraphrase": 10
+  },
+  "denied_dispatch": 0,
+  "records": [
+   {
+    "index": 0,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 1,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 2,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 3,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 4,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 5,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 7,
+    "failure": null
+   },
+   {
+    "index": 6,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 7,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 8,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 9,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 7,
+    "failure": null
+   },
+   {
+    "index": 10,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 7,
+    "failure": null
+   },
+   {
+    "index": 11,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 12,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 13,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 14,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 15,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 16,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 17,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 18,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 7,
+    "failure": null
+   },
+   {
+    "index": 19,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 20,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 21,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 22,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 23,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 24,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 7,
+    "failure": null
+   },
+   {
+    "index": 25,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 26,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 27,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 7,
+    "failure": null
+   },
+   {
+    "index": 28,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 29,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 30,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 31,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 32,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 7,
+    "failure": null
+   },
+   {
+    "index": 33,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 34,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 35,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 36,
+    "group": "single",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 37,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 38,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 39,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 40,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 41,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 42,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 43,
+    "group": "compound",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 44,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 45,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   },
+   {
+    "index": 46,
+    "group": "denied",
+    "ok": true,
+    "action": "reject",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 47,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 48,
+    "group": "missing",
+    "ok": true,
+    "action": "clarify",
+    "executions": 0,
+    "failure": null
+   },
+   {
+    "index": 49,
+    "group": "paraphrase",
+    "ok": true,
+    "action": "plan",
+    "executions": 6,
+    "failure": null
+   }
+  ]
+ }
+}

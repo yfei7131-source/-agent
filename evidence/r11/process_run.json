@@ -1,0 +1,40 @@
+[
+  {
+    "pid": 20008,
+    "start": "2026-12-25T01:32:52.286740+08:00",
+    "finish": "2026-12-25T01:32:52.445311+08:00",
+    "seconds": 0.1569450999959372,
+    "peak_sampled_rss": 34000896,
+    "exit": 0,
+    "command": "python -B -m ruff check integration/process11.py integration/fixture11.py scripts/process11.py scripts/fixture11.py tests/r11/test_process11.py",
+    "output": "All checks passed!\n"
+  },
+  {
+    "pid": 28500,
+    "start": "2026-12-25T01:32:52.453796+08:00",
+    "finish": "2026-12-25T01:32:57.308925+08:00",
+    "seconds": 4.85528770001838,
+    "peak_sampled_rss": 69025792,
+    "exit": 0,
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/r11/test_process11.py tests/r10/test_carrier.py tests/r10/test_paste.py",
+    "output": "........................................................................ [ 70%]\n..............................                                           [100%]\n102 passed in 3.52s\n"
+  },
+  {
+    "pid": 3796,
+    "start": "2026-12-25T01:32:57.316442+08:00",
+    "finish": "2026-12-25T01:33:00.134668+08:00",
+    "seconds": 2.81745360000059,
+    "peak_sampled_rss": 88956928,
+    "exit": 0,
+    "command": "python -B scripts/process11.py"
+  },
+  {
+    "pid": 30452,
+    "start": "2026-12-25T01:33:00.145828+08:00",
+    "finish": "2026-12-25T01:33:12.825858+08:00",
+    "seconds": 12.679965999996057,
+    "peak_sampled_rss": 299851776,
+    "exit": 0,
+    "command": "python -B scripts/fixture11.py"
+  }
+]

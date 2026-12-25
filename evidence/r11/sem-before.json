@@ -1,0 +1,105 @@
+{
+ "source": "R10 e67ef4737f0824e924c5b9f458adef9a3b828c87",
+ "role": "isolated candidate, not the joint release",
+ "red": {
+  "不": 99.0,
+  "不能": 349.0,
+  "不得": 349.0,
+  "不可": 349.0,
+  "不允许": 349.0,
+  "禁止": 349.0,
+  "严禁": 349.0,
+  "不应": 349.0
+ },
+ "before": "measured resolution 1 ppm, uncertainty 1 ppm, observation 400 ppm",
+ "red_internal": "53 failed, 15 passed in 4.55s",
+ "red_followup": [
+  "FAILED tests/r11/test_sem_dialog.py::test_model_strict - AssertionError: asse...",
+  "FAILED tests/r11/test_sem_dialog.py::test_cancel_during_semantic_stream - Ass...",
+  "FAILED tests/r11/test_sem_dialog.py::test_missing_resolution - AssertionError...",
+  "3 failed, 8 passed, 1 warning in 4.70s"
+ ],
+ "checks": [
+  {
+   "name": "static",
+   "pid": 26516,
+   "start_epoch": 1798133399.6218777,
+   "end_epoch": 1798133399.8846183,
+   "elapsed_s": 0.2627,
+   "exit": 0,
+   "sampled_tree_rss": 31436800,
+   "command": [
+    "python",
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "integration/agent.py",
+    "integration/planner.py",
+    "integration/scope11.py",
+    "integration/semantic10.py",
+    "integration/optimize.py",
+    "integration/routes.py",
+    "integration/dialog11.py",
+    "tests/r11/test_sem_scope.py",
+    "tests/r11/test_sem_dialog.py",
+    "scripts/sem11.py"
+   ]
+  },
+  {
+   "name": "oracle",
+   "pid": 27672,
+   "start_epoch": 1798133399.8846183,
+   "end_epoch": 1798133405.274618,
+   "elapsed_s": 5.39,
+   "exit": 0,
+   "sampled_tree_rss": 99975168,
+   "command": [
+    "python",
+    "-B",
+    "scripts/sem11.py",
+    "../challenge.json"
+   ]
+  },
+  {
+   "name": "targeted",
+   "pid": 20100,
+   "start_epoch": 1798133405.274618,
+   "end_epoch": 1798133415.402482,
+   "elapsed_s": 10.1279,
+   "exit": 0,
+   "sampled_tree_rss": 141164544,
+   "command": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/r11/test_sem_scope.py",
+    "tests/r11/test_sem_dialog.py",
+    "tests/r9/test_binding.py",
+    "tests/r10/test_semantics.py",
+    "tests/r10/test_chain10.py",
+    "tests/r8/test_contract.py",
+    "tests/r8/test_engine.py",
+    "tests/r7/test_intent.py",
+    "tests/integration/test_agent.py",
+    "--tb=short"
+   ]
+  }
+ ],
+ "result": "346 passed, 1 warning in 6.51s",
+ "sources": {
+  "integration/agent.py": "1c8fb56ae493019ba330d1130b09cb67c1a15ef3e5eff2764aa861dec4507be5",
+  "integration/planner.py": "e8c6a1e42c25969eef8d7c6f404a2ae90d78ddc3ac84b96910a8ea4a57a89ae2",
+  "integration/scope11.py": "550ff86885d79c3a50535ddc55442b4d2e5a8ce2aa12522b702798be864e27b5",
+  "integration/semantic10.py": "d7edf38b7878525605ef479e1557092d07c486fac5880747dcd80ce3eee9dca0",
+  "integration/optimize.py": "7de4cd71b116fbfb6260168e829ffefa47440d160c0d788f8ef773f7893d5f81",
+  "integration/routes.py": "3a530ab9ae8c489369a47a70ff2521cb0bed7fbd793bcbe54b90091883081205",
+  "integration/dialog11.py": "9065b05e72fe0bd033fead45eda7be825cad203c3ec0881494e42ad6307a0552",
+  "tests/r11/test_sem_scope.py": "acf049d41d2f8ac9b3f061e9c4eab1f99b42a044caaac0374d4109d085453e86",
+  "tests/r11/test_sem_dialog.py": "0e0823808dcac514aec66f36c5631e15b85082922b6b6b0b89863915663dfabc",
+  "scripts/sem11.py": "710969360aa8ca62169b1baf33b8083606d6e399ef12eeaf95027a94f0f0f87e"
+ },
+ "production_release": false
+}

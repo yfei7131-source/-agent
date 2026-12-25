@@ -1,0 +1,551 @@
+{
+  "input": "samples/r11/process.json",
+  "synthetic": {
+    "status": "HOLD",
+    "release": false,
+    "rows": [
+      {
+        "metric": "speed",
+        "unit": "mm/s",
+        "before": 10.0,
+        "interval": [
+          9.75,
+          10.25
+        ],
+        "window": [
+          8.0,
+          14.0
+        ],
+        "feasible": [
+          8.25,
+          13.75
+        ],
+        "source": [
+          "fixture sensor",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "feasible_unit": "mm/s",
+        "margin": 1.75,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "line_force",
+        "unit": "N/mm",
+        "before": 0.4,
+        "interval": [
+          0.39,
+          0.41
+        ],
+        "window": [
+          0.2,
+          0.5
+        ],
+        "feasible": [
+          0.21,
+          0.49
+        ],
+        "source": [
+          "fixture sensor",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "feasible_unit": "N/mm",
+        "margin": 0.09,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "separation",
+        "unit": "mm/s",
+        "before": 2.0,
+        "interval": [
+          1.95,
+          2.05
+        ],
+        "window": [
+          1.0,
+          4.0
+        ],
+        "feasible": [
+          1.05,
+          3.95
+        ],
+        "source": [
+          "fixture sensor",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "feasible_unit": "mm/s",
+        "margin": 0.95,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "oxygen",
+        "unit": "ppm",
+        "before": 400.0,
+        "interval": [
+          399.0,
+          401.0
+        ],
+        "window": [
+          0.0,
+          350.0
+        ],
+        "feasible": [
+          1.0,
+          349.0
+        ],
+        "source": [
+          "fixture sensor",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "entire interval outside window",
+        "state": "OUTSIDE",
+        "release": false,
+        "feasible_unit": "ppm",
+        "margin": -51.0,
+        "nominal_R10": "FAIL"
+      },
+      {
+        "metric": "spi_volume",
+        "unit": "%",
+        "before": 100.0,
+        "interval": [
+          96.29629629629629,
+          103.79746835443038
+        ],
+        "window": [
+          95.0,
+          105.0
+        ],
+        "feasible": [
+          0.007895,
+          0.008095
+        ],
+        "source": [
+          "fixture sensor",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "feasible_unit": "mm³",
+        "margin": 1.2025316455696202,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "spi_area",
+        "unit": "%",
+        "before": 100.0,
+        "interval": [
+          93.90243902439025,
+          106.41025641025641
+        ],
+        "window": [
+          95.0,
+          105.0
+        ],
+        "feasible": null,
+        "source": [
+          "fixture sensor",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "uncertainty exhausts measurement window",
+        "state": "INFEASIBLE",
+        "release": false,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "spi_height",
+        "unit": "%",
+        "before": 100.0,
+        "interval": [
+          98.01980198019803,
+          102.02020202020202
+        ],
+        "window": [
+          95.0,
+          105.0
+        ],
+        "feasible": [
+          0.09695,
+          0.10295
+        ],
+        "source": [
+          "fixture sensor",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "feasible_unit": "mm",
+        "margin": 2.9797979797979797,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "peak",
+        "unit": "°C",
+        "before": 220.0,
+        "interval": [
+          219.0,
+          221.0
+        ],
+        "window": [
+          210.0,
+          230.0
+        ],
+        "feasible": null,
+        "source": [
+          "fixture curve",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "margin": 9.0,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "tal",
+        "unit": "s",
+        "before": 20.0,
+        "interval": [
+          19.0,
+          20.6
+        ],
+        "window": [
+          15.0,
+          25.0
+        ],
+        "feasible": null,
+        "source": [
+          "fixture curve",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "margin": 4.0,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "ramp",
+        "unit": "°C/s",
+        "before": 10.0,
+        "interval": [
+          9.8,
+          10.2
+        ],
+        "window": [
+          0.0,
+          12.0
+        ],
+        "feasible": null,
+        "source": [
+          "fixture curve",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "margin": 1.8,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "ratio",
+        "unit": "1",
+        "before": 0.6666666666666666,
+        "interval": [
+          0.6535947712418301,
+          0.6802721088435374
+        ],
+        "window": [
+          0.65,
+          0.75
+        ],
+        "feasible": null,
+        "source": [
+          "fixture foil-1",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "margin": 0.003594771241830065,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "volume",
+        "unit": "mm³",
+        "before": 0.008,
+        "interval": [
+          0.00784,
+          0.00816
+        ],
+        "window": [
+          0.007,
+          0.009
+        ],
+        "feasible": null,
+        "source": [
+          "fixture foil-1",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "bounded response inside supplied limits",
+        "state": "INSIDE",
+        "release": false,
+        "margin": 0.00084,
+        "nominal_R10": "PASS"
+      },
+      {
+        "metric": "bridge",
+        "unit": "mm",
+        "before": 0.1,
+        "interval": [
+          0.09,
+          0.11
+        ],
+        "window": [
+          0.1,
+          0.3
+        ],
+        "feasible": null,
+        "source": [
+          "fixture foil-1",
+          "DEMO-M1",
+          "DEMO-E1"
+        ],
+        "reason": "boundary crossing possible",
+        "state": "RISK",
+        "release": false,
+        "margin": -0.01,
+        "nominal_R10": "PASS"
+      }
+    ],
+    "zones": 10
+  },
+  "ramp_benchmark": {
+    "samples": 400,
+    "pairs": 79800,
+    "exact_bound_C_per_s": "742/5",
+    "all_pairs_seconds": 0.3497635999810882,
+    "hull_seconds": 0.008313700003782287
+  },
+  "geometric": {
+    "wave": {
+      "process": "wave",
+      "oversize_mm": 0.225,
+      "drift_mm": 0.1947044318845163,
+      "min_reserve_mm": {
+        "port": 0.010295568115461274,
+        "between_holes": 0.010000000000011368,
+        "support": 0.13529556811548368,
+        "pocket": 0.4352955681154837,
+        "pin_board": 0.23529556811548344,
+        "pin_tool": 0.1713325080099544,
+        "flex": 0.14999999999999997,
+        "loading": 0.7
+      },
+      "ports": 92,
+      "checked": 140,
+      "rejected_indices": [],
+      "limiting_joint": 12,
+      "constraints_met": true,
+      "status": "HOLD",
+      "release": false,
+      "assumed_obstacles_mm": [
+        [
+          120,
+          35,
+          6,
+          122,
+          37,
+          8
+        ],
+        [
+          114,
+          36,
+          6.2,
+          115,
+          37,
+          7
+        ],
+        [
+          114,
+          33.4,
+          9,
+          115,
+          33.6,
+          9.2
+        ]
+      ],
+      "contacts": [
+        {
+          "shoe": 1,
+          "layer": 1,
+          "obstacle": 1,
+          "stage": "lift",
+          "forward": [
+            0.15000000000000013,
+            0.6000000000000001
+          ],
+          "reverse": [
+            0.3999999999999999,
+            0.8499999999999999
+          ]
+        },
+        {
+          "shoe": 1,
+          "layer": 1,
+          "obstacle": 2,
+          "stage": "slide",
+          "forward": [
+            0.4836033333333347,
+            1.0
+          ],
+          "reverse": [
+            0.0,
+            0.5163966666666653
+          ]
+        }
+      ]
+    },
+    "reflow": {
+      "process": "reflow",
+      "oversize_mm": 0.12,
+      "drift_mm": 0.1947044318845163,
+      "min_reserve_mm": {
+        "port": 0.16064876884712567,
+        "between_holes": 0.8098334582413694,
+        "support": 0.13529556811548368,
+        "pocket": 0.4352955681154837,
+        "pin_board": 0.23529556811548344,
+        "pin_tool": 0.1713325080099544,
+        "flex": 0.14999999999999997,
+        "loading": 0.7
+      },
+      "ports": 1,
+      "checked": 140,
+      "rejected_indices": [],
+      "limiting_joint": 64,
+      "constraints_met": true,
+      "status": "HOLD",
+      "release": false,
+      "assumed_obstacles_mm": [
+        [
+          120,
+          35,
+          6,
+          122,
+          37,
+          8
+        ],
+        [
+          114,
+          36,
+          6.2,
+          115,
+          37,
+          7
+        ],
+        [
+          114,
+          33.4,
+          9,
+          115,
+          33.6,
+          9.2
+        ]
+      ],
+      "contacts": [
+        {
+          "shoe": 1,
+          "layer": 1,
+          "obstacle": 1,
+          "stage": "lift",
+          "forward": [
+            0.15000000000000013,
+            0.6000000000000001
+          ],
+          "reverse": [
+            0.3999999999999999,
+            0.8499999999999999
+          ]
+        },
+        {
+          "shoe": 1,
+          "layer": 1,
+          "obstacle": 2,
+          "stage": "slide",
+          "forward": [
+            0.4836033333333347,
+            1.0
+          ],
+          "reverse": [
+            0.0,
+            0.5163966666666653
+          ]
+        }
+      ]
+    },
+    "F": {
+      "count": 126,
+      "custom": 58,
+      "bridge_mm": 0.4102100000000064,
+      "max_error_mm": 0.0037588181811601088,
+      "rejected": [],
+      "release": false,
+      "study": "Nominal openings, synthetic thickness/XY errors only. No transfer-efficiency or material qualification.",
+      "foil_mm": [
+        0.118,
+        0.122
+      ],
+      "aperture_shift_radius_mm": 0.005,
+      "worst_min_area_ratio": 1.555898711942581,
+      "volume_range_mm3": [
+        0.07407435185094255,
+        0.8358221471612487
+      ],
+      "worst_min_bridge_mm": 0.4002100000000064
+    },
+    "B": {
+      "count": 124,
+      "custom": 58,
+      "bridge_mm": 0.4102100000000064,
+      "max_error_mm": 0.0037585820043801103,
+      "rejected": [],
+      "release": false,
+      "study": "Nominal openings, synthetic thickness/XY errors only. No transfer-efficiency or material qualification.",
+      "foil_mm": [
+        0.118,
+        0.122
+      ],
+      "aperture_shift_radius_mm": 0.005,
+      "worst_min_area_ratio": 1.5558987119425942,
+      "volume_range_mm3": [
+        0.07407435185094255,
+        0.8233053075435309
+      ],
+      "worst_min_bridge_mm": 0.4002100000000064
+    }
+  },
+  "release": false
+}

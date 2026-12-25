@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-22",
+  "priority": "T0/01→02,03,05→04→06",
+  "T0": {
+    "scope": "Authorized replacement session. Exclusive local lock. Zero existing R6 engineering/archive heads. No issues. Single writer. No training or release.",
+    "PQ25": "Codex Desktop. Exact backend model/context quota UNVERIFIED. No MFG_BASE_URL or MFG_MODEL, no Ollama or LM Studio command, no listener 11434/1234/8000/8080. Live tool runs BLOCKED. No credentials inspected.",
+    "PQ26": "Windows 11 Pro, Git 2.56.0.windows.4 GPL-2.0, gh 2.103.3 MIT, GitHub API read and push permission, Python 3.12.16/3.14.6 PSF, uv 0.13.7, npm 11.21.3, Node 26.15.0, Chrome 159.0.8154.108 headless installed. No kicad-cli. Only installed use, no executable redistribution. See tools.json and lock metadata. 37/37 Python pins, 204 npm license entries. No legal certification.",
+    "PQ27": {
+      "freeDisk": 68531326976,
+      "freeRAMKiB": 3318324,
+      "timeBudget": "UNVERIFIED",
+      "limits": "Single writer, no added cost, 8 calls 60s/180s, technical/validation/evidence/overhead 70/20/7/3."
+    }
+  },
+  "installation": "install.cmd, seeded download caches only, UV_OFFLINE=true npm_config_offline=true, new venv + npm ci, exit 0. Vite directive and Starlette deprecation warnings.",
+  "reference": {
+    "fixed": "central ACCEPTANCE.md snippet with two path substitutions only, .venv Python -B, exit 0",
+    "pending": 446,
+    "rows": 446,
+    "release": 0,
+    "ref": "695cd5c344abe7849aee32666215d496e3688b32",
+    "rejected": [
+      "stale",
+      "foreign_missing",
+      "withdrawn"
+    ],
+    "targetEffective": 0,
+    "positive": "independent synthetic holdout: sandbox/P40/B/STD width/T1 LAB-1 mm DFM etched-line, mock family copper-lab issue V7 L2 only. Never admit as real.",
+    "negative": "every key mismatch, expiry, missing body or rights, pending, changed, cross-project collision, conflict, withdrawn. No effective re-export.",
+    "retrieval": "R45 blind.json frozen 6 hit and exact line, 3 refusals per mode, identical CLI/SQLite. No training.",
+    "board": "Existing R45 Sofle and KB2040 structural counts. R2 must reject both. Compare original coordinates and object inventory before admitting anything. 1e-6 mm max transformation residual. No silently inferred layers.",
+    "model": "Only authorized local endpoint. One real streamed success, one mid-run cancel, zero later calls. Mock separately.",
+    "P40": "original fixed 56 file digests, 840 DFM and 441 stencil object oracles, transitions 17/17/1. No production release."
+  }
+}

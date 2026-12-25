@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T15:06:22.7408216+08:00",
+  "command": "python -B -m pytest -q tests/r7/test_scope.py --tb=short",
+  "exit": 2,
+  "failure": "E   ModuleNotFoundError: No module named 'integration.observations'"
+}

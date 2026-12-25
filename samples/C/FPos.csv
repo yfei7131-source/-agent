@@ -1,0 +1,4 @@
+board,revision,variant,ref,x,y,angle,side,unit
+P40,C,STD,R2,14,10,0,F,mm
+P40,C,STD,U1,24,15,0,F,mm
+P40,C,STD,R1,10,10,0,F,mm

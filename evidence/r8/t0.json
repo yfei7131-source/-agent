@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-23T12:19:09+0800",
+ "repository": 1505493218,
+ "formal": "efc0a8f57b2841edc5f232ab551da74ce97c6bd1",
+ "governance": "b428a0a608e7e4ff4d75f1cb2579b9c863d9341a",
+ "entry": "278863d6535af271637ed47451c1d248a55fa234",
+ "blobs": [
+  "7f51464bf6bd2ad57039e0f6028e1f6b451cf5e9",
+  "b94cc0adfad6ad20aa2eb09992d4166613ccdc1c",
+  "c1dfcf6a966b9fda01e4fef0d0962285bfc25580",
+  "ae3eaa9678d36d13d1ce2f8010c75b2afebfaa35"
+ ],
+ "R7": {
+  "baseline": "192401f0c9133b90df6a2b14b47c1a1a33257674",
+  "bytes": 596219,
+  "contract": "b021152c80249aa7ef559de9e583c76b48cddd6f",
+  "contract_blob": "a5f5aa91af5ef2d23176f32b4e7d2487a852c76b",
+  "encoding": "binary",
+  "engineering": "f0a533f89236d0ad3e013c3db35df95fc6ef27ae",
+  "engineering_tree": "91ea75938f3d2a8006b2ed6491b21fac0d56826b",
+  "members": 271,
+  "parts": [
+   {
+    "blob": "9e1196732db0563e95986e764c66865d40696e70",
+    "bytes": 596219,
+    "order": 1,
+    "path": "delivery/r7/MFG_V02_R7_DELIVERY.zip",
+    "sha256": "9f1de64bbe18d6327d3f772a530bd8a1dfff213dc87ab23ce5e942d083480c42"
+   }
+  ],
+  "sha256": "9f1de64bbe18d6327d3f772a530bd8a1dfff213dc87ab23ce5e942d083480c42",
+  "source_count": 268,
+  "task": "MFG-V02-R7",
+  "zip": "MFG_V02_R7_DELIVERY.zip"
+ },
+ "archive": "93f8a31e9f99509a99d6b1ad1b44922c5de80411",
+ "archive_tree": "198d9bed008a7e50a5cff9076174a3cc440ec860",
+ "verified": [
+  268,
+  271,
+  269,
+  270
+ ],
+ "workflow_inputs": {
+  "AGENTS.md": "8378e6aa554c931f7bc09d4960bc2c203cb03ec6",
+  "CONTEXT.md": "63d03ed0f2807748e84a8e30a64b62a70451f7a1",
+  "PLAN.md": "04e3c90224db8ab9007abba5f68a19c0f6a178a4",
+  "DECISIONS.md": "c1ddbeb2ba933194613050cc75ca288b250e5dc3",
+  "ZYD_AUTONOMOUS_RD_V1.0.md": "9df99be123eb0665b45df6dc8b0692abe557cbe3",
+  "governance/DATA_BASELINE_V1.md": "e924a60ec170087061c35ff59c01be93eb94a6e3",
+  "governance/DATA_R5_PLAN.md": "02171a4edfe4620dd859ef30b8e60820540f5f79",
+  "v02/CENTRAL/ACCEPTANCE.md": "7ac25cc4935a6eb2173b2e772c0138e191feb02a",
+  "v02/CENTRAL/VERIFY.json": "0c511dea643bc6462e0eb61ec0a2c31894fea155",
+  "v02/R2/CONTRACT.md": "fcc61e965d6c43dd72946a9f2f5c4109f05cdfcc",
+  "v02/DATA_R45/CONTRACT.md": "d49f636b342a076b5b6ccffa9fd8333961093dd7",
+  "v02/R6/CONTRACT.md": "ebc0839e0c517f226354318626cb0409d5380b16",
+  "v02/R6/ENTRY.md": "c82bffeef8655732103e9f5b02b483f719cd77b5",
+  "v02/R6/QA.md": "3e938d68a71cfc72c8dd9cfe88a0a8bc84e6b444"
+ },
+ "QA": "37P 3U, 99 design only",
+ "PQ25": "Codex desktop exact backend and quota UNVERIFIED, Qwen3 Q8+CPU b13598 all hashes verified per R7, no initial endpoint",
+ "PQ26": "HTTPS gh read and push permission verified. git 2.56 GPL, gh 2.103.3 MIT, uv 0.13.7, Node 26.15 npm 11.21, Python PSF, Chrome local, KiCad GPL. Existing licensed programs only.",
+ "PQ27": {
+  "available_ram": 4097114112,
+  "free_disk": 42422038528,
+  "logical": 12,
+  "model_threads": 4,
+  "workflow": [
+   8,
+   60,
+   180
+  ],
+  "new_weights": 0,
+  "paid": 0
+ }
+}

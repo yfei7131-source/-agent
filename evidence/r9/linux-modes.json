@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "local",
+  "health": 200,
+  "desktop": 1440,
+  "mobile": 390,
+  "external_browser_requests": 0,
+  "stop": "abnormal, port free",
+  "account": "none",
+  "cost_gate": "BLOCKED",
+  "seconds": 3.923528888000021
+ },
+ {
+  "mode": "cloud",
+  "health": 200,
+  "desktop": 1440,
+  "mobile": 390,
+  "external_browser_requests": 0,
+  "stop": "abnormal, port free",
+  "account": "none",
+  "cost_gate": "BLOCKED",
+  "seconds": 4.167930656999999
+ },
+ {
+  "mode": "hybrid",
+  "health": 200,
+  "desktop": 1440,
+  "mobile": 390,
+  "external_browser_requests": 0,
+  "stop": "abnormal, port free",
+  "account": "none",
+  "cost_gate": "BLOCKED",
+  "seconds": 4.22086733499998
+ }
+]

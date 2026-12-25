@@ -1,0 +1,359 @@
+{
+ "date": "2026-12-22T12:56:32+0800",
+ "type": "real design",
+ "model": "offline",
+ "runs": [
+  {
+   "version": "prior",
+   "input": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+   "trace": [
+    {
+     "state": "tool",
+     "step": "parse",
+     "args": "{}",
+     "ms": 328.0
+    },
+    {
+     "state": "tool",
+     "step": "calculate",
+     "args": "{}",
+     "ms": 0.0
+    },
+    {
+     "state": "tool",
+     "step": "retrieve",
+     "args": "{}",
+     "ms": 766.0
+    },
+    {
+     "state": "tool",
+     "step": "cite",
+     "args": "{}",
+     "ms": 0.0
+    },
+    {
+     "state": "tool",
+     "step": "report",
+     "args": "{}",
+     "ms": 78.0
+    },
+    {
+     "state": "complete",
+     "mode": "offline",
+     "calls": 5,
+     "turns": 0,
+     "release": false
+    }
+   ],
+   "fidelity": {
+    "raw_decimal_fields": "equal",
+    "max_xy_delta_mm": 3.1776437161565096e-14,
+    "pad_transforms": 747,
+    "original_version": 20171130,
+    "file_converted": false,
+    "native_cad": "BLOCKED",
+    "human": "BLOCKED",
+    "limit": "Raw identifiers, layer declarations, outline, nets, holes, tracks and pad positions only. Complex pad geometry, stack materials and zone fills not certified.",
+    "reports": {
+     "xlsx": {
+      "bytes": 14631,
+      "row_ids": 15
+     },
+     "docx": {
+      "bytes": 39433,
+      "row_ids": 15
+     },
+     "csv": {
+      "bytes": 6637,
+      "row_ids": 15
+     },
+     "md": {
+      "bytes": 10186,
+      "row_ids": 15
+     }
+    }
+   },
+   "diff": {
+    "state": "baseline"
+   },
+   "counts": {
+    "pads": 747,
+    "parts": 87,
+    "holes": 686,
+    "tracks": 1703,
+    "vias": 189,
+    "paste": 250,
+    "nets": 59,
+    "outline": 95,
+    "layers": 20
+   },
+   "retrieval": "candidates",
+   "candidates": {
+    "DFM": 3,
+    "SMT": 3,
+    "stencil": 3,
+    "NPI": 1
+   },
+   "effective": 0,
+   "profile_gap_mm": 0.0005908265396856059,
+   "checks": [
+    [
+     "width",
+     "PASS"
+    ],
+    [
+     "via-drill",
+     "PASS"
+    ],
+    [
+     "via-size",
+     "PASS"
+    ],
+    [
+     "ring",
+     "UNKNOWN"
+    ],
+    [
+     "profile",
+     "FAIL"
+    ],
+    [
+     "zones",
+     "UNKNOWN"
+    ],
+    [
+     "duplicate-ref",
+     "REVIEW"
+    ],
+    [
+     "duplicate-ref",
+     "REVIEW"
+    ],
+    [
+     "placement",
+     "UNKNOWN"
+    ],
+    [
+     "placement",
+     "UNKNOWN"
+    ],
+    [
+     "paste",
+     "UNKNOWN"
+    ],
+    [
+     "paste",
+     "UNKNOWN"
+    ],
+    [
+     "files",
+     "BLOCKED"
+    ],
+    [
+     "trial",
+     "BLOCKED"
+    ],
+    [
+     "release",
+     "BLOCKED"
+    ]
+   ],
+   "release": false,
+   "seconds": 1.328,
+   "rss_high_water": 99622912
+  },
+  {
+   "version": "Sofle",
+   "input": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+   "trace": [
+    {
+     "state": "tool",
+     "step": "parse",
+     "args": "{}",
+     "ms": 312.0
+    },
+    {
+     "state": "tool",
+     "step": "calculate",
+     "args": "{}",
+     "ms": 16.0
+    },
+    {
+     "state": "tool",
+     "step": "retrieve",
+     "args": "{}",
+     "ms": 734.0
+    },
+    {
+     "state": "tool",
+     "step": "cite",
+     "args": "{}",
+     "ms": 0.0
+    },
+    {
+     "state": "tool",
+     "step": "report",
+     "args": "{}",
+     "ms": 63.0
+    },
+    {
+     "state": "complete",
+     "mode": "offline",
+     "calls": 5,
+     "turns": 0,
+     "release": false
+    }
+   ],
+   "fidelity": {
+    "raw_decimal_fields": "equal",
+    "max_xy_delta_mm": 3.1776437161565096e-14,
+    "pad_transforms": 747,
+    "original_version": 20171130,
+    "file_converted": false,
+    "native_cad": "BLOCKED",
+    "human": "BLOCKED",
+    "limit": "Raw identifiers, layer declarations, outline, nets, holes, tracks and pad positions only. Complex pad geometry, stack materials and zone fills not certified.",
+    "reports": {
+     "xlsx": {
+      "bytes": 14898,
+      "row_ids": 15
+     },
+     "docx": {
+      "bytes": 39645,
+      "row_ids": 15
+     },
+     "csv": {
+      "bytes": 6607,
+      "row_ids": 15
+     },
+     "md": {
+      "bytes": 10813,
+      "row_ids": 15
+     }
+    }
+   },
+   "diff": {
+    "state": "review",
+    "from": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+    "objects": {
+     "tracks": {
+      "added": 1,
+      "removed": 7,
+      "same": 1696
+     },
+     "vias": {
+      "added": 0,
+      "removed": 0,
+      "same": 189
+     },
+     "parts": {
+      "added": 2,
+      "removed": 2,
+      "same": 85
+     },
+     "pads": {
+      "added": 0,
+      "removed": 0,
+      "same": 747
+     },
+     "holes": {
+      "added": 0,
+      "removed": 0,
+      "same": 686
+     }
+    },
+    "outline_same": true,
+    "layers_same": false,
+    "layer_roles_same": true,
+    "net_table_same": true,
+    "board_thickness_same": true,
+    "closed": 0
+   },
+   "counts": {
+    "pads": 747,
+    "parts": 87,
+    "holes": 686,
+    "tracks": 1697,
+    "vias": 189,
+    "paste": 250,
+    "nets": 59,
+    "outline": 95,
+    "layers": 20
+   },
+   "retrieval": "candidates",
+   "candidates": {
+    "DFM": 3,
+    "SMT": 3,
+    "stencil": 3,
+    "NPI": 1
+   },
+   "effective": 0,
+   "profile_gap_mm": 0.0005908265396856059,
+   "checks": [
+    [
+     "width",
+     "PASS"
+    ],
+    [
+     "via-drill",
+     "PASS"
+    ],
+    [
+     "via-size",
+     "PASS"
+    ],
+    [
+     "ring",
+     "UNKNOWN"
+    ],
+    [
+     "profile",
+     "FAIL"
+    ],
+    [
+     "zones",
+     "UNKNOWN"
+    ],
+    [
+     "duplicate-ref",
+     "REVIEW"
+    ],
+    [
+     "duplicate-ref",
+     "REVIEW"
+    ],
+    [
+     "placement",
+     "UNKNOWN"
+    ],
+    [
+     "placement",
+     "UNKNOWN"
+    ],
+    [
+     "paste",
+     "UNKNOWN"
+    ],
+    [
+     "paste",
+     "UNKNOWN"
+    ],
+    [
+     "files",
+     "BLOCKED"
+    ],
+    [
+     "trial",
+     "BLOCKED"
+    ],
+    [
+     "release",
+     "BLOCKED"
+    ]
+   ],
+   "release": false,
+   "seconds": 1.375,
+   "rss_high_water": 101380096
+  }
+ ]
+}

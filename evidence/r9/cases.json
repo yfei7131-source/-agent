@@ -1,0 +1,1023 @@
+[
+ {
+  "text": "不检查走线，只检查钢网",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "aperture"
+   ],
+   "bindings": [],
+   "excluded": [
+    "gap"
+   ],
+   "params": {},
+   "units": {},
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "ratio",
+     "unit": "1",
+     "before": 0.6666666666666669,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    },
+    {
+     "metric": "volume",
+     "unit": "mm³",
+     "before": 0.008000000000000002,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    },
+    {
+     "metric": "bridge",
+     "unit": "mm",
+     "before": 0.09999999999999998,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "核查氮气纯度99.999%",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "purity"
+   ],
+   "bindings": [
+    {
+     "object": "nitrogen",
+     "process": "purity",
+     "quantity": "purity_pct",
+     "value": 99.999,
+     "unit": "%",
+     "role": "target",
+     "source": "instruction[0]",
+     "negated": false
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "purity_pct": 99.999
+   },
+   "units": {
+    "purity_pct": "%"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "purity_pct",
+     "unit": "%",
+     "before": null,
+     "after": null,
+     "requests": [
+      {
+       "object": "nitrogen",
+       "process": "purity",
+       "quantity": "purity_pct",
+       "value": 99.999,
+       "unit": "%",
+       "role": "target",
+       "source": "instruction[0]",
+       "negated": false
+      }
+     ],
+     "state": "BLOCKED",
+     "reason": "independent validated limits required",
+     "release": false
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "检查残氧量及SPI体积80%",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen",
+    "spi_volume"
+   ],
+   "bindings": [
+    {
+     "object": "deposit",
+     "process": "spi_volume",
+     "quantity": "spi_volume",
+     "value": 80.0,
+     "unit": "%",
+     "role": "target",
+     "source": "instruction[1]",
+     "negated": false
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "spi_volume": 80.0
+   },
+   "units": {
+    "spi_volume": "%"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 349,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "OUTSIDE",
+     "reason": "target response only, verify by trial",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -51
+    },
+    {
+     "metric": "spi_volume",
+     "unit": "%",
+     "before": 100.0,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false,
+     "requests": [
+      {
+       "object": "deposit",
+       "process": "spi_volume",
+       "quantity": "spi_volume",
+       "value": 80.0,
+       "unit": "%",
+       "role": "target",
+       "source": "instruction[1]",
+       "negated": false
+      }
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "复核钢网厚度0.12mm与焊盘间距",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "aperture",
+    "pad_gap"
+   ],
+   "bindings": [
+    {
+     "object": "foil",
+     "process": "aperture",
+     "quantity": "foil_mm",
+     "value": 0.12,
+     "unit": "mm",
+     "role": "target",
+     "source": "instruction[0]",
+     "negated": false
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "foil_mm": 0.12
+   },
+   "units": {
+    "foil_mm": "mm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "geometry",
+     "process"
+    ],
+    "geometry": [
+     "parse"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "ratio",
+     "unit": "1",
+     "before": 0.6666666666666669,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    },
+    {
+     "metric": "volume",
+     "unit": "mm³",
+     "before": 0.008000000000000002,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    },
+    {
+     "metric": "bridge",
+     "unit": "mm",
+     "before": 0.09999999999999998,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture foil-1",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    },
+    {
+     "metric": "foil_mm",
+     "unit": "mm",
+     "before": 0.1,
+     "after": null,
+     "requests": [
+      {
+       "object": "foil",
+       "process": "aperture",
+       "quantity": "foil_mm",
+       "value": 0.12,
+       "unit": "mm",
+       "role": "target",
+       "source": "instruction[0]",
+       "negated": false
+      }
+     ],
+     "state": "BLOCKED",
+     "reason": "independent validated limits required",
+     "release": false
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "检查刮刀速度50mm/s并核查脱模",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "printing"
+   ],
+   "bindings": [
+    {
+     "object": "squeegee",
+     "process": "printing",
+     "quantity": "speed",
+     "value": 50.0,
+     "unit": "mm/s",
+     "role": "target",
+     "source": "instruction[0]",
+     "negated": false
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "speed": 50.0
+   },
+   "units": {
+    "speed": "mm/s"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "speed",
+     "unit": "mm/s",
+     "before": 10,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false,
+     "requests": [
+      {
+       "object": "squeegee",
+       "process": "printing",
+       "quantity": "speed",
+       "value": 50.0,
+       "unit": "mm/s",
+       "role": "target",
+       "source": "instruction[0]",
+       "negated": false
+      }
+     ]
+    },
+    {
+     "metric": "line_force",
+     "unit": "N/mm",
+     "before": 0.4,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    },
+    {
+     "metric": "separation",
+     "unit": "mm/s",
+     "before": 2,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "别检查板框，只核查引用",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "evidence"
+   ],
+   "bindings": [],
+   "excluded": [
+    "outline"
+   ],
+   "params": {},
+   "units": {},
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "evidence"
+    ],
+    "evidence": [
+     "parse"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "不需要SPI体积，只核对SPI面积",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "spi_area"
+   ],
+   "bindings": [],
+   "excluded": [
+    "spi_volume"
+   ],
+   "params": {},
+   "units": {},
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "spi_area",
+     "unit": "%",
+     "before": 100.0,
+     "after": null,
+     "uncertainty": null,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "BLOCKED",
+     "reason": "missing trace, bounds or absolute uncertainty in output units",
+     "release": false
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧目标100ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 100.0,
+     "unit": "ppm",
+     "role": "target",
+     "source": "instruction[0]",
+     "negated": false
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 100.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 100.0,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "TARGET",
+     "reason": "request checked; not production settings",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -300.0,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 100.0,
+       "unit": "ppm",
+       "role": "target",
+       "source": "instruction[0]",
+       "negated": false
+      }
+     ],
+     "feasible": [
+      1,
+      349
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": true,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧目标800ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 800.0,
+     "unit": "ppm",
+     "role": "target",
+     "source": "instruction[0]",
+     "negated": false
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 800.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": null,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "INFEASIBLE",
+     "reason": "hard request outside safe band",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": null,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 800.0,
+       "unit": "ppm",
+       "role": "target",
+       "source": "instruction[0]",
+       "negated": false
+      }
+     ],
+     "feasible": [
+      1,
+      349
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧上限100ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 100.0,
+     "unit": "ppm",
+     "role": "upper",
+     "source": "instruction[0]",
+     "negated": false
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 100.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 100.0,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "LIMIT",
+     "reason": "request checked; not production settings",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -300.0,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 100.0,
+       "unit": "ppm",
+       "role": "upper",
+       "source": "instruction[0]",
+       "negated": false
+      }
+     ],
+     "feasible": [
+      1,
+      100.0
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": true,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧实测800ppm",
+  "plan": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [
+    {
+     "object": "atmosphere",
+     "process": "oxygen",
+     "quantity": "oxygen_ppm",
+     "value": 800.0,
+     "unit": "ppm",
+     "role": "observation",
+     "source": "instruction[0]",
+     "negated": false
+    }
+   ],
+   "excluded": [],
+   "params": {
+    "oxygen_ppm": 800.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "synthetic": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": null,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "OBSERVED",
+     "reason": "unverified observation; trace unchanged",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": null,
+     "requests": [
+      {
+       "object": "atmosphere",
+       "process": "oxygen",
+       "quantity": "oxygen_ppm",
+       "value": 800.0,
+       "unit": "ppm",
+       "role": "observation",
+       "source": "instruction[0]",
+       "negated": false
+      }
+     ],
+     "feasible": [
+      1,
+      349
+     ]
+    }
+   ],
+   "thermal": null,
+   "complete": false,
+   "release": false
+  }
+ },
+ {
+  "text": "残氧目标100",
+  "plan": {
+   "action": "clarify",
+   "goals": [
+    "oxygen"
+   ],
+   "bindings": [],
+   "excluded": [],
+   "params": {},
+   "units": {},
+   "missing": [
+    "oxygen_unit"
+   ],
+   "questions": [
+    "请给出残氧单位 ppm 或 %"
+   ],
+   "requires": {},
+   "release": false
+  },
+  "synthetic": null
+ }
+]

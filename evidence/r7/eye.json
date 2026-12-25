@@ -1,0 +1,186 @@
+{
+  "eye": {
+    "repo": "will127534/FourThirdsEye",
+    "commit": "639ca88151ef9a35b2e2d8368aaa0787ec894a21",
+    "license": "MIT",
+    "files": {
+      "FourThirdsEye.kicad_pcb": {
+        "blob": "6829da0791c380dc4562770c1572fd1bb5e7e1c0",
+        "bytes": 1844235,
+        "sha256": "f92140868697e5f9f3f4deef3bddb34d4c8903ee871770301efab11b88f68b76"
+      },
+      "Gerber/BOM_IMX294.xlsx": {
+        "blob": "19fd846888c6aa49ab1493bc975e36e97d2c5370",
+        "bytes": 12977,
+        "sha256": "4f67e586750a84d2c6b7389b0a0dc70f5a48d3b52732f284aadf7f33367ee894"
+      },
+      "Gerber/CPL_IMX294.xlsx": {
+        "blob": "75e6354dd3df1c662cdfb62bdb6f6d68aeb72935",
+        "bytes": 13587,
+        "sha256": "7f0f99fa2821beab0e5e47e7fb5c84773a77275113f10aa9c5381ce0a8f8a5cf"
+      },
+      "Gerber/FourThirdsEye-B_Cu.gbr": {
+        "blob": "a70f147dc2eb918ddb5166819e902fcd47a6c2e1",
+        "bytes": 376170,
+        "sha256": "c9dcce0d0d603429cf0853fcef87e62765b75fcd9008f45c43f306552b85d12b"
+      },
+      "Gerber/FourThirdsEye-B_Mask.gbr": {
+        "blob": "7e60455a2ca31c13c77cb0486c653646eb753e76",
+        "bytes": 7528,
+        "sha256": "48c7f09fe7032d86ce6e7bf52b22c363cdbb127a1158e3b6b87b47adc635f653"
+      },
+      "Gerber/FourThirdsEye-B_Paste.gbr": {
+        "blob": "a7f36b4675433df9c8c5d76af5f1a0bbd1bb109d",
+        "bytes": 7267,
+        "sha256": "1ecdecc47759925d42d4ed4efec639a8d78e08527dc5bade564dd0e9615e9acb"
+      },
+      "Gerber/FourThirdsEye-B_Silkscreen.gbr": {
+        "blob": "8b311c2fc1bd2f07c42cf01eb701680bc9dbc2eb",
+        "bytes": 1978,
+        "sha256": "5d86e2ef280de04c77b9fbd7e9179ee1424370223728943cba25a3fd53711e62"
+      },
+      "Gerber/FourThirdsEye-Edge_Cuts.gbr": {
+        "blob": "478409dec0182501215e2b89abf13131c0c202fe",
+        "bytes": 1725,
+        "sha256": "5d5ccbefccb429cd42bd10f53f4314463335aa4ea549a41e9dd84c9df3367528"
+      },
+      "Gerber/FourThirdsEye-F_Cu.gbr": {
+        "blob": "22098e64a8de8bf75920691211c6ecee45693478",
+        "bytes": 365094,
+        "sha256": "48e15b29b557d646233fe79a9b0e40a28839bde8f38c401e18104a0a44610f04"
+      },
+      "Gerber/FourThirdsEye-F_Mask.gbr": {
+        "blob": "3a19c8d594db2f9c208d0bf57816df5d55491ba6",
+        "bytes": 178384,
+        "sha256": "a37ba6c04b1976884c4deab64709e2b58f2f0735753d1b942e32d6e5425a7d37"
+      },
+      "Gerber/FourThirdsEye-F_Paste.gbr": {
+        "blob": "e1df3b6ff540179a349a4d3ff3f398f0d4ddd0e2",
+        "bytes": 87768,
+        "sha256": "b5eb84480bf4d3973146d8a5d60afae89c20da9ce9332467e982ac871d4c83ae"
+      },
+      "Gerber/FourThirdsEye-F_Silkscreen.gbr": {
+        "blob": "6174fa39b904d7676d7f08baacb5a614383c017d",
+        "bytes": 298847,
+        "sha256": "1210c689f5bacefc1650bc9137b9965bb90c4ce2375baee4ec529248f40ad676"
+      },
+      "Gerber/FourThirdsEye-In1_Cu.gbr": {
+        "blob": "9317f555510839078fa93d1546a098d8cd5c83b2",
+        "bytes": 117352,
+        "sha256": "d114f7a00469a9524bbf3df8c4438aa27fc94062ef298daf0bc0086c7ce886cb"
+      },
+      "Gerber/FourThirdsEye-In2_Cu.gbr": {
+        "blob": "468ef0c5d3e2e6403fd824b252f77253c0925c1a",
+        "bytes": 300394,
+        "sha256": "2bef8a3eeb7dc4ccaae3e3c9abf1bf5e3a6236855fd166033017b1db4e42fced"
+      },
+      "Gerber/FourThirdsEye-NPTH.drl": {
+        "blob": "0b3b40cd910605659d57bcedd122fa526ca55625",
+        "bytes": 411,
+        "sha256": "d77fa899db36ef9302740625a6c3e4ec381c28d6f8c4c343bb2148fc71f7a119"
+      },
+      "Gerber/FourThirdsEye-PTH.drl": {
+        "blob": "29c80c3e924d273f54e0b1b27c47f482d72c5b84",
+        "bytes": 14366,
+        "sha256": "ad5c866f55616d29df1c860dbab49b9daedf070fcd45288b82ea01066c459d0c"
+      },
+      "LICENSE": {
+        "blob": "f583667b72b1006d75f0a3a7c1e1ea8f833dc7d9",
+        "bytes": 1067,
+        "sha256": "b583747239e2a4a2355f1868cbdf47218e740ed38228633cbbac2408d541861c"
+      }
+    }
+  },
+  "eye-old": {
+    "repo": "will127534/FourThirdsEye",
+    "commit": "51efb00326964772021db846d4a05b9d427dce64",
+    "license": "MIT",
+    "files": {
+      "FourThirdsEye.kicad_pcb": {
+        "blob": "a408700a7490810c8651ef1a86d5355b73c796dc",
+        "bytes": 2250892,
+        "sha256": "ab69f80c32b89f0e87eacaab2e8e8907c80441ba5a6e42b0c57cf42e5a376d46"
+      },
+      "Gerber/BOM_IMX294.xlsx": {
+        "blob": "47c5f03a3cea37931fa3a7a1ba9f2b1b4b9de9ce",
+        "bytes": 12926,
+        "sha256": "53bc25c8b81ddd83a0e23b12c4efe0f670c41511e89ea9fa33b8812bc19bc349"
+      },
+      "Gerber/CPL_IMX294.xlsx": {
+        "blob": "c646d9e84cecc9ace9c2c76a2e91891723ffd2e3",
+        "bytes": 13588,
+        "sha256": "70c41ef3921508e6028e8574a997a3df3e56ad10a6e2dde07a353c65e3eb4915"
+      },
+      "Gerber/FourThirdsEye-B_Cu.gbr": {
+        "blob": "e9e58c5ca8fd32ea0bcb2b17dcdd5c7ec651b1cf",
+        "bytes": 564994,
+        "sha256": "cfabccd858f7a6413843fdcc7bc17bc8b93d0ede2aa93a287cda38682b2b3815"
+      },
+      "Gerber/FourThirdsEye-B_Mask.gbr": {
+        "blob": "32bc5c2680103325a87de08dbc1ded9ff6ea6f6c",
+        "bytes": 7539,
+        "sha256": "bd77d2c827a886b90fd3c6fb22b49125815b1c0e3a9465fce496f6e8cac184f0"
+      },
+      "Gerber/FourThirdsEye-B_Paste.gbr": {
+        "blob": "16850dbcd2ee2467499d7ac733ed80ec4ea03926",
+        "bytes": 7278,
+        "sha256": "670f6e789fcb48c49b7143c71c0b95915ba4bb7b0105502096817bd6c7072064"
+      },
+      "Gerber/FourThirdsEye-B_Silkscreen.gbr": {
+        "blob": "402d3c44438778b9da89be680182cfabce1a2822",
+        "bytes": 1574,
+        "sha256": "c660058968e83f81bcbf3ade4a48f58082bd59d931b5885d5d74056e7aefeec4"
+      },
+      "Gerber/FourThirdsEye-Edge_Cuts.gbr": {
+        "blob": "3733f799c46057f43b4dee4a366616528c66e2a3",
+        "bytes": 1748,
+        "sha256": "8406a7ce2911d60421a6af1951190ab5e4841afdb94a084de4e5b67eecbe4b9f"
+      },
+      "Gerber/FourThirdsEye-F_Cu.gbr": {
+        "blob": "935eb2fe3eb3561d799d96579a05482cc992d9b5",
+        "bytes": 405920,
+        "sha256": "dd529b59f5bf882f21ca745c60fbba423799a03e7f8d913c2ed41e4db08bac12"
+      },
+      "Gerber/FourThirdsEye-F_Mask.gbr": {
+        "blob": "fdc64da2c34ba6a83714ea5888f9ecc3c45dc902",
+        "bytes": 79800,
+        "sha256": "129a3a3955ceec37e84e7c291567fdef0737acdce3b881d49986e460c3ca4180"
+      },
+      "Gerber/FourThirdsEye-F_Paste.gbr": {
+        "blob": "5aa427f9adde89cfa6d70702b19c281716b8fda5",
+        "bytes": 79226,
+        "sha256": "bd9422229917d9a664d16c769490527f167b6d3a6da9cb9c4d86c8aff3a540b6"
+      },
+      "Gerber/FourThirdsEye-F_Silkscreen.gbr": {
+        "blob": "09314dcac7792cca9cd72993c36306260eeea7dc",
+        "bytes": 154828,
+        "sha256": "2e005e3e842e3fbfdc2ec9a3cde74d3ca3da830e1bc8374eebf46c7331a41a98"
+      },
+      "Gerber/FourThirdsEye-In1_Cu.gbr": {
+        "blob": "15571107076cfb8718e9ef22d14f634564e4cf27",
+        "bytes": 185063,
+        "sha256": "bf5b218f0cc126aa6147f7e0159250bc5df932522e55ca71dc4d30981f64f681"
+      },
+      "Gerber/FourThirdsEye-In2_Cu.gbr": {
+        "blob": "7927bc3f57f21a8e258088012649703af036a131",
+        "bytes": 329417,
+        "sha256": "082f0d0f34381b2178c03d1a31c4c2adcae3390f4833a75c71ea5023047746a4"
+      },
+      "Gerber/FourThirdsEye-NPTH.drl": {
+        "blob": "e7717cb2fad3793461be9cc7d03c0af79b741acd",
+        "bytes": 415,
+        "sha256": "3487b99b0b08aae829eb868e77944dc89d33578770108e7ddaf45e056ae2fa48"
+      },
+      "Gerber/FourThirdsEye-PTH.drl": {
+        "blob": "774cf19321114938a269892d7e6114ad02769183",
+        "bytes": 4355,
+        "sha256": "abb20e2af19bb9ef3b812f532bb53cf21308b3c8ae17fd888a9843738caf71cc"
+      },
+      "LICENSE": {
+        "blob": "f583667b72b1006d75f0a3a7c1e1ea8f833dc7d9",
+        "bytes": 1067,
+        "sha256": "b583747239e2a4a2355f1868cbdf47218e740ed38228633cbbac2408d541861c"
+      }
+    }
+  }
+}

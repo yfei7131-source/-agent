@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-22T14:50:45.298644+08:00",
+  "model": "Qwen3-1.7B-Q8_0",
+  "identity": "Qwen/Qwen3-1.7B-GGUF @ 90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "provider": "llama.cpp b13598 MIT win-cpu-x64",
+  "executable_sha256": "6da0582d2ddf3761b6242b27ed802cbc6facf536b5dbea565150e78ebed394c7",
+  "source": "ModelScope, equal to official pinned Hugging Face LFS SHA256",
+  "loopback": "127.0.0.1 ephemeral, no web UI, 4 CPU threads, 4096 tokens",
+  "peak_rss": 2417827840,
+  "load_sec": 1.0460000000002765,
+  "cpu_seconds": 113.421875,
+  "seconds": 38.03100000000086,
+  "exit": 0,
+  "download_budget_bytes": 2147483648,
+  "artifacts_bytes": 1862175417,
+  "transfer_notes": "Range resumes only. 2 x 1 MiB and 256 KiB range probes plus four 16-byte signatures. 32 MiB reserve for metadata and interrupted buffer.",
+  "upper_bound": 1898089209
+}

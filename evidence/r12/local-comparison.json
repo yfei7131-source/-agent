@@ -1,0 +1,105 @@
+{
+ "before": {
+  "tag": "lead",
+  "pid": 26164,
+  "start": 1798195134.133027,
+  "seconds": 49.231,
+  "peak": 2680754176,
+  "exit": 0,
+  "sha256": "c962aae928ba1cbdc3d488cf7cfe4d960308fbfab5dbee1368844c4e32c1a06d",
+  "states": [
+   "complete",
+   "complete",
+   "complete",
+   "complete",
+   "clarify",
+   "cancelled"
+  ],
+  "negative": {
+   "goals": [
+    "outline"
+   ],
+   "excluded": [],
+   "spans": [
+    "检查板框"
+   ],
+   "quantities": [],
+   "missing": [],
+   "tools": [
+    "geometry"
+   ]
+  }
+ },
+ "trial": {
+  "tag": "lead",
+  "pid": 29836,
+  "start": 1798195280.831137,
+  "seconds": 95.84,
+  "peak": 2670981120,
+  "exit": 0,
+  "sha256": "7e56118f6c4175ea61fbe019b476c1ee8028e08a11fc9daef93110a036c9402a",
+  "states": [
+   "complete",
+   "complete",
+   "complete",
+   "complete",
+   "clarify",
+   "cancelled"
+  ],
+  "negative": {
+   "goals": [
+    "aperture"
+   ],
+   "excluded": [
+    "gap",
+    "outline"
+   ],
+   "spans": [
+    "不用查走线",
+    "仅查钢网"
+   ],
+   "quantities": [],
+   "missing": [],
+   "tools": [
+    "geometry"
+   ]
+  }
+ },
+ "trial2": {
+  "tag": "lead",
+  "pid": 31348,
+  "start": 1798195404.6390407,
+  "seconds": 104.257,
+  "peak": 2677915648,
+  "exit": 0,
+  "sha256": "14776090692bcbe80648d9328fb817b84b426a3ab6cbe56d4a302d14ea1b8f3d",
+  "states": [
+   "complete",
+   "complete",
+   "complete",
+   "complete",
+   "clarify",
+   "cancelled"
+  ],
+  "negative": {
+   "goals": [
+    "aperture"
+   ],
+   "excluded": [
+    "gap"
+   ],
+   "spans": [
+    "钢网 = aperture (tools: process)",
+    "走线 = gap (tools: geometry)"
+   ],
+   "quantities": [],
+   "missing": [
+    "aperture",
+    "gap"
+   ],
+   "tools": [
+    "process"
+   ]
+  }
+ }
+}

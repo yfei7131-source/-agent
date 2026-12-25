@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-22",
+ "repository": 1505493218,
+ "R6": "192401f0c9133b90df6a2b14b47c1a1a33257674",
+ "tree": "4ef2ed452d345133d3ef4802b09ceb436e9013c7",
+ "archive": "86f52ed3922c558e68d57162bb1dabb420895258",
+ "R6_receipt": {
+  "baseline": "2321ab094181b8bdd273fd4bd005bec91e27ab28",
+  "bytes": 503543,
+  "contract": "f0ddbcc4bc0f5bddc6504230c9f1babc602402e5",
+  "encoding": "binary",
+  "engineering": "192401f0c9133b90df6a2b14b47c1a1a33257674",
+  "engineering_tree": "4ef2ed452d345133d3ef4802b09ceb436e9013c7",
+  "members": 212,
+  "parts": [
+   {
+    "blob": "7811a0e706c8c9cead899e35d5beb1c64e2235aa",
+    "bytes": 503543,
+    "order": 1,
+    "path": "delivery/r6/MFG_V02_R6_DELIVERY.zip",
+    "sha256": "1fc5a832d1cf613cd35651209a4f98621b587a4f1178a8b12d5bb096694871b3"
+   }
+  ],
+  "sha256": "1fc5a832d1cf613cd35651209a4f98621b587a4f1178a8b12d5bb096694871b3",
+  "source_count": 209,
+  "task": "MFG-V02-R6",
+  "zip": "MFG_V02_R6_DELIVERY.zip"
+ },
+ "formal": "b021152c80249aa7ef559de9e583c76b48cddd6f",
+ "blobs": {
+  "contract": "a5f5aa91af5ef2d23176f32b4e7d2487a852c76b",
+  "acceptance": "f16b3225a4785660f28b2bea7bb2be1153ab97d7",
+  "entry": "e79bcc2c1b494ee351e03ab191ffb729469e82e2",
+  "qa": "692b70c441c89eb5fe69b294366a66cd5fa09f61"
+ },
+ "governance": "8e6d942198ed91e7eae895c920b5ed2acd57cf5e",
+ "reread": {
+  "AGENTS.md": "8378e6aa554c931f7bc09d4960bc2c203cb03ec6",
+  "CONTEXT.md": "63d03ed0f2807748e84a8e30a64b62a70451f7a1",
+  "PLAN.md": "04e3c90224db8ab9007abba5f68a19c0f6a178a4",
+  "DECISIONS.md": "c1ddbeb2ba933194613050cc75ca288b250e5dc3",
+  "ZYD_AUTONOMOUS_RD_V1.0.md": "9df99be123eb0665b45df6dc8b0692abe557cbe3",
+  "governance/DATA_BASELINE_V1.md": "e924a60ec170087061c35ff59c01be93eb94a6e3",
+  "governance/DATA_R5_PLAN.md": "02171a4edfe4620dd859ef30b8e60820540f5f79",
+  "v02/CENTRAL/ACCEPTANCE.md": "7ac25cc4935a6eb2173b2e772c0138e191feb02a",
+  "v02/CENTRAL/VERIFY.json": "0c511dea643bc6462e0eb61ec0a2c31894fea155",
+  "v02/R2/CONTRACT.md": "fcc61e965d6c43dd72946a9f2f5c4109f05cdfcc",
+  "v02/DATA_R45/CONTRACT.md": "d49f636b342a076b5b6ccffa9fd8333961093dd7",
+  "v02/R6/CONTRACT.md": "ebc0839e0c517f226354318626cb0409d5380b16",
+  "v02/R6/ENTRY.md": "c82bffeef8655732103e9f5b02b483f719cd77b5",
+  "v02/R6/QA.md": "3e938d68a71cfc72c8dd9cfe88a0a8bc84e6b444"
+ },
+ "source_equal": 209,
+ "crc": 212,
+ "coverage": [
+  210,
+  211
+ ],
+ "QA": "DESIGN_QUALIFIED / CONDITIONAL_T0, 37P + 3U",
+ "PQ25": "Codex Desktop, exact serving model and quota UNVERIFIED. T0 no MFG config, no service on 11434/8080/1234/8000. User authorized isolated free CPU acquisition up to 2 GiB.",
+ "PQ26": "Git 2.56.0 GPL, gh 2.103.3 MIT, Python 3.12.16 and 3.14.6 PSF, uv 0.13.7, Node 26.15.0, npm 11.21.3, local Chrome 159.0, WSL Ubuntu 24.04 Python 3.12.3 and KiCad 9.0.9 pcbnew available. Versions and package permissions inherited per R6, no redistribution. GitHub HTTPS read OK, API push permission true. One transient Git TLS handshake failure before lock, API rechecked and verified R6 local Git seed used.",
+ "PQ27": {
+  "free_drive": 60656488448,
+  "available_KiB": 4352108,
+  "wsl_available_MiB": 5870,
+  "cores": 8,
+  "concurrent_writers": 1,
+  "model_max_download": 2147483648,
+  "tool_budget": [
+   8,
+   60,
+   180
+  ]
+ },
+ "live": {
+  "index": 34,
+  "pending": 99,
+  "reviewed": 0,
+  "grant_file": false
+ }
+}

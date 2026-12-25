@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T14:35:32.6607356+08:00",
+  "command": "python -B -m pytest -q tests/r7/test_intent.py --tb=short",
+  "exit": 2,
+  "failure": "E   ImportError: cannot import name 'intent_plan' from 'integration.agent'"
+}

@@ -1,0 +1,56 @@
+{
+ "prior": {
+  "tool": "9.0.9-9.0.9~ubuntu24.04.1",
+  "pads": 747,
+  "max_mm": 5.24153510212657e-07,
+  "over_1e_6": 0,
+  "pad_errors": {},
+  "profile": true,
+  "tracks": true,
+  "vias": true,
+  "copper": true,
+  "thickness": true,
+  "parts": true,
+  "nets": true,
+  "zone_fill": "excluded, legacy fill is converted by native reader",
+  "indexed": 3412
+ },
+ "Sofle": {
+  "tool": "9.0.9-9.0.9~ubuntu24.04.1",
+  "pads": 747,
+  "max_mm": 5.24153510212657e-07,
+  "over_1e_6": 0,
+  "pad_errors": {},
+  "profile": true,
+  "tracks": true,
+  "vias": true,
+  "copper": true,
+  "thickness": true,
+  "parts": true,
+  "nets": true,
+  "zone_fill": "excluded, legacy fill is converted by native reader",
+  "indexed": 3406,
+  "gbl": 272,
+  "gbs": 330,
+  "gbo": 0,
+  "gerber": {
+   "board": 95,
+   "lines": 23,
+   "matched": 0,
+   "curves_excluded": 1
+  },
+  "gtl": 270,
+  "gts": 328,
+  "gto": 0,
+  "holes": {
+   "eda": 686,
+   "drill": 475,
+   "matched": 76,
+   "miss": 610,
+   "extra": 399
+  }
+ },
+ "seconds": 0.953,
+ "date": "2026-12-23T12:26:25+0800",
+ "cam": "HOLD, no revision assertion or independent controls"
+}

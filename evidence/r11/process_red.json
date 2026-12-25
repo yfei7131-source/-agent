@@ -1,0 +1,8 @@
+{
+  "counterexample": "local candidate before fix. Rectangular aperture upper X overwrote thickness uncertainty. Renamed coordinates, unchanged expected analytical reference.",
+  "pid": 5664,
+  "exit": 1,
+  "seconds": 6.292155,
+  "peak_sampled_rss": 70197248,
+  "output": "................................................................F....... [ 70%]\n..............................                                           [100%]\n================================== FAILURES ===================================\n__________________________________ test_foil __________________________________\n\npacket = {'scope': ['demo', 'DEMO-R6', 'control', 'synthetic'], 'type': 'fixture', 'source': 'Synthetic boundary study only. De...'zones': 10, 'samples': [[0, 100], [10, 200], [20, 220], [40, 180]], 'channel': 'TC-board', 'liquidus': 200, ...}, ...}\n\n    def test_foil(packet):\n        r = rows(packet)\n        assert r[\"bridge\"][\"state\"] == \"RISK\"\n>       assert r[\"volume\"][\"interval\"] == pytest.approx([0.08 * 0.098, 0.08 * 0.102])\nE       assert [-0.024, 0.04] == approx([0.007...99 \u00b1 8.2e-09])\nE         \nE         comparison failed. Mismatched elements: 2 / 2:\nE         Max absolute difference: 0.03184\nE         Max relative difference: 1.3266666666666667\nE         Index | Obtained | Expected                      \nE         0     | -0.024   | 0.00784 \u00b1 7.8e-09             \nE         1     | 0.04     | 0.008159999999999999 \u00b1 8.2e-09\n\ntests\\r11\\test_process11.py:160: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/r11/test_process11.py::test_foil - assert [-0.024, 0.04] == appr...\n1 failed, 101 passed in 4.90s\n"
+}

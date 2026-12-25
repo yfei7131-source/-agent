@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T14:15:19.4061108+08:00",
+  "command": "python -B -m pytest -q tests/r7/test_links.py --tb=short",
+  "exit": 1,
+  "failure": "E   AssertionError: assert not True"
+}

@@ -1,0 +1,71 @@
+{
+  "source": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+  "basis": "R12 geometric study only. Every bottom paste land is provisionally protected. Synthetic edge, alignment, temperature, clearance and CTE tolerances. No release.",
+  "angle_deg": 0.01,
+  "cut_mm": 0.02,
+  "variants": {
+    "R11": {
+      "oversize_mm": 0.225
+    },
+    "wider": {
+      "oversize_mm": 0.3
+    },
+    "balanced": {
+      "oversize_mm": 0.125
+    },
+    "controlled": {
+      "oversize_mm": 0.125,
+      "placement_mm": 0.04,
+      "cte_tool": 17
+    }
+  },
+  "shoe_error_mm": [
+    0.05,
+    0.05,
+    0.1
+  ],
+  "obstacles_mm": [
+    [
+      120,
+      35,
+      6,
+      122,
+      37,
+      8
+    ],
+    [
+      114,
+      36,
+      6.2,
+      115,
+      37,
+      7
+    ],
+    [
+      114,
+      33.4,
+      9,
+      115,
+      33.6,
+      9.2
+    ],
+    [
+      116.53,
+      36.2,
+      6.2,
+      117.6,
+      36.4,
+      6.8
+    ]
+  ],
+  "paste": {
+    "pivot_mm": [
+      205.8,
+      100
+    ],
+    "xy_drift_mm": 0.005,
+    "edge_mm": 0.002,
+    "alternate_scale": 0.91,
+    "foil_error_mm": 0.002
+  }
+}

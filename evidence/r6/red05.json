@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T12:25:38.4852797+08:00",
+  "command": "python -B -m pytest -q tests/integration/test_agent.py --tb=short",
+  "exit": 2,
+  "failure": "E   ModuleNotFoundError: No module named 'integration.agent'"
+}

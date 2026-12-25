@@ -1,0 +1,166 @@
+{
+  "python": "3.12.16",
+  "python_distributions": {
+    "annotated-doc": [
+      "0.0.7",
+      "MIT"
+    ],
+    "annotated-types": [
+      "0.8.0",
+      "MIT"
+    ],
+    "anyio": [
+      "4.16.0",
+      "MIT"
+    ],
+    "certifi": [
+      "2026.11.20",
+      "MPL-2.0"
+    ],
+    "click": [
+      "8.5.1",
+      "BSD-3-Clause"
+    ],
+    "colorama": [
+      "0.4.6",
+      "BSD (classifier)"
+    ],
+    "defusedxml": [
+      "0.7.1",
+      "PSFL"
+    ],
+    "et_xmlfile": [
+      "2.0.0",
+      "MIT"
+    ],
+    "fastapi": [
+      "0.168.3",
+      "MIT"
+    ],
+    "greenlet": [
+      "3.5.6",
+      "MIT AND PSF-2.0"
+    ],
+    "h11": [
+      "0.16.0",
+      "MIT"
+    ],
+    "httpcore": [
+      "1.0.9",
+      "BSD-3-Clause"
+    ],
+    "httpx": [
+      "0.29.0",
+      "BSD-3-Clause"
+    ],
+    "idna": [
+      "3.22",
+      "BSD-3-Clause"
+    ],
+    "iniconfig": [
+      "2.3.1",
+      "MIT"
+    ],
+    "lxml": [
+      "6.2.1",
+      "BSD-3-Clause"
+    ],
+    "numpy": [
+      "2.5.5",
+      "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    ],
+    "openpyxl": [
+      "3.1.5",
+      "MIT"
+    ],
+    "opentelemetry-api": [
+      "1.46.2",
+      "Apache-2.0"
+    ],
+    "packaging": [
+      "26.4",
+      "Apache-2.0 OR BSD-2-Clause"
+    ],
+    "playwright": [
+      "1.66.1",
+      "Apache-2.0"
+    ],
+    "pluggy": [
+      "1.7.0",
+      "MIT"
+    ],
+    "psutil": [
+      "7.2.2",
+      "BSD-3-Clause"
+    ],
+    "pydantic": [
+      "2.14.4",
+      "MIT"
+    ],
+    "pydantic_core": [
+      "2.50.5",
+      "MIT"
+    ],
+    "Pygments": [
+      "2.21.0",
+      "BSD-2-Clause"
+    ],
+    "pypdf": [
+      "7.4.2",
+      "BSD-3-Clause"
+    ],
+    "pytest": [
+      "9.2.0",
+      "MIT"
+    ],
+    "python-docx": [
+      "1.2.0",
+      "MIT"
+    ],
+    "python-multipart": [
+      "0.0.37",
+      "Apache-2.0"
+    ],
+    "ruff": [
+      "0.17.8",
+      "MIT"
+    ],
+    "sexpdata": [
+      "1.0.2",
+      "BSD 2-Clause License"
+    ],
+    "shapely": [
+      "2.2.0",
+      "BSD-3-Clause"
+    ],
+    "starlette": [
+      "1.11.2",
+      "BSD-3-Clause"
+    ],
+    "typing_extensions": [
+      "4.16.0",
+      "PSF-2.0"
+    ],
+    "typing-inspection": [
+      "0.4.5",
+      "MIT"
+    ],
+    "uvicorn": [
+      "0.58.0",
+      "BSD-3-Clause"
+    ]
+  },
+  "npm_licenses": {
+    "MIT": 163,
+    "0BSD": 1,
+    "Apache-2.0": 23,
+    "ISC": 3,
+    "BlueOak-1.0.0": 1,
+    "MPL-2.0": 12,
+    "BSD-3-Clause": 1
+  },
+  "node": "v26.15.0",
+  "memory_bytes": 16891371520,
+  "available_bytes": 1760989184,
+  "free_disk_bytes": 75944865792
+}

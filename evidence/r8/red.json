@@ -1,0 +1,27 @@
+{
+  "source": "R7",
+  "central": {
+    "给出10温区回流焊参数": "未识别工程意图",
+    "检查SPI体积和高度": "未识别工程意图",
+    "分析氮气残氧量": "未识别工程意图",
+    "检查钢网开口": "geometry",
+    "检查焊盘间距并核查引用来源": "evidence"
+  },
+  "command": "python -B -m pytest -q tests/r8 --tb=no",
+  "exit": 1,
+  "failed": [
+    "FAILED tests/r8/test_contract.py::test_public_interface[planner-interpret] - ...",
+    "FAILED tests/r8/test_contract.py::test_public_interface[queue-ReviewQueue] - ...",
+    "FAILED tests/r8/test_contract.py::test_public_interface[kit-pair] - ModuleNot...",
+    "FAILED tests/r8/test_contract.py::test_public_interface[optimize-candidate]",
+    "FAILED tests/r8/test_contract.py::test_public_interface[adjudication-assess_row]",
+    "FAILED tests/r8/test_contract.py::test_public_interface[tooling-generate] - M...",
+    "FAILED tests/r8/test_contract.py::test_planning_api - AssertionError: assert ...",
+    "FAILED tests/r8/test_contract.py::test_regression_matrix - assert 'cases(\"r8\"...",
+    "FAILED tests/r8/test_contract.py::test_central[\\u7ed9\\u51fa10\\u6e29\\u533a\\u56de\\u6d41\\u710a\\u53c2\\u6570-expected0]",
+    "FAILED tests/r8/test_contract.py::test_central[\\u68c0\\u67e5SPI\\u4f53\\u79ef\\u548c\\u9ad8\\u5ea6-expected1]",
+    "FAILED tests/r8/test_contract.py::test_central[\\u5206\\u6790\\u6c2e\\u6c14\\u6b8b\\u6c27\\u91cf-expected2]",
+    "FAILED tests/r8/test_contract.py::test_central[\\u68c0\\u67e5\\u94a2\\u7f51\\u5f00\\u53e3-expected3]",
+    "FAILED tests/r8/test_contract.py::test_central[\\u68c0\\u67e5\\u710a\\u76d8\\u95f4\\u8ddd\\u5e76\\u6838\\u67e5\\u5f15\\u7528\\u6765\\u6e90-expected4]"
+  ]
+}

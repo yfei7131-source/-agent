@@ -1,0 +1,21 @@
+{
+ "task":"MFG-V02-R2",
+ "base_and_main":"521f432751dce8299c3c91eb862b37e96ba7e436",
+ "contract":"bfecdc5107fd942de632ee6ad8f65876edf2303c",
+ "governance_read_only":"d9fd79ce961211e319af698a3af556d48ca90ea8",
+ "isolation":"Untracked dotfiles at original worktree. Created separate worktree. No existing R2 engineering or archive heads at preflight. Original offline index unchanged.",
+ "PQ25":{"status":"BLOCKED","coding_agent":"Codex, exact serving model id and context limit unknown","observed":"CLI, Git, Python, Node and headless test tools, full frozen contract read","backend_probe":{"endpoint":"","model":"","ready":false},"credential_present":false,"live_model_requests":0,"mock":"SSE fragments, multi-turn, consent, allowlist, cancellation and step bounds tested separately","resume":"Supply a trusted authorized OpenAI-compatible endpoint and model through backend environment. With synthetic text only, confirm each request, check streaming fragments, a proposed read-only tool, continued turn, history and stop during an active request."},
+ "PQ26":{"status":"TESTED_LIMITED","os":"Windows 11 Pro 10.0.26200","git":"2.56.0.windows.4","uv":"0.13.7","npm":"11.21.3","chrome":"159.0.8154.108 headless","python_source":"PyPI via uv","node_source":"https://registry.npmjs.org/","license_scope":"Metadata of installed Python packages and npm lock entries in tools.json. No legal or transitive native licensing certification. No runtime dependency bundle shipped.","kicad_cli":"BLOCKED absent; no native interoperability claim","git_access":"fetch, incremental normal push and remote ls-remote confirmed"},
+ "PQ27":{"status":"MEASURED","initial_free_disk_bytes":82461925376,"initial_available_memory_kib":2446480,"time_quota":"unknown","concurrency":"one parser subprocess; sequential tests and archive","performance_file":"matrix.json"},
+ "incidents":[
+ {"command":"python -m mfg","exit":0,"observed":"A contained unexpected part/R2. Combined BOM line used an alternative approved only for R1.","action":"Declared the synthetic alternate for both intended references. Reran four revisions."},
+ {"command":"python -m pytest -q tests/test_review.py","exit":1,"observed":"43 passed, one failed. fid/F1+T4 expected 0.5, observed 0.4 mm. Fixture omitted line radius from clearance.","action":"Changed B segment center to 18.9 mm with same oracle, recomputed matching copper Gerber. Focused and full checks passed."},
+ {"command":"python -m pytest -q tests/test_browser.py","exit":1,"observed":"3 passed, teardown occupied loopback port after launcher termination.","action":"Waited for graceful server exit before restart. Browser and restart retest passed."},
+ {"command":"python scripts/clean_test.py","exit":1,"observed":"Fresh dependency download stalled after retries. Stopped only that isolated uv install.","action":"New empty folder with copied package download caches, fresh venv, uv offline, npm ci prefer offline. See clean.json."},
+ {"command":"git push origin rd/mfg-v02-r2","observed":"Transient TLS handshake failure","action":"Verified remote head. Normal HTTP/1.1 Git push succeeded with certificate verification enabled."}
+ ],
+ "warnings":["Starlette TestClient deprecation warning for httpx","Vite warns about client directives in lucide-react. Type check, build and browser tests pass."],
+ "reuse":"Original offline index unchanged. New Python geometry, cross-checks, policy, stencil, NPI, local service and React workspace, fixtures and regression suite.",
+ "deferred":["New equipment statistics","Native EDA interoperability","Unsupported CAM syntax, arbitrary geometries, stepped stencil and physical validation","Real authorized model test"],
+ "acceptance":"PARTIAL"
+}

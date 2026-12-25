@@ -1,0 +1,8 @@
+{
+  "origin": "samples/r10/design/parameters.json",
+  "revision": "Sofle e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+  "assumptions": "Synthetic edge, height and heating tolerances. Same board, nominal reflow body and shoes. Not a manufacturing prescription. HOLD.",
+  "cut_edge_error_mm": 0.02,
+  "wave_oversize_mm": 0.225,
+  "test_alternatives_mm": [0.21, 0.22, 0.225, 0.23, 0.24]
+}

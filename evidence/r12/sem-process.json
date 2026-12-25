@@ -1,0 +1,186 @@
+[
+ {
+  "name": "red",
+  "pid": 22768,
+  "start_epoch": 1798195259.238368,
+  "end_epoch": 1798195261.5930977,
+  "elapsed_s": 2.3547,
+  "exit": 0,
+  "sampled_tree_rss": 91668480,
+  "command": [
+   "python",
+   "-B",
+   "baseline.py"
+  ]
+ },
+ {
+  "name": "negative",
+  "pid": 22540,
+  "start_epoch": 1798195338.897102,
+  "end_epoch": 1798195344.5728798,
+  "elapsed_s": 5.6758,
+  "exit": 1,
+  "sampled_tree_rss": 131616768,
+  "command": [
+   "python",
+   "-B",
+   "-m",
+   "pytest",
+   "tests/r12/test_sem_force.py",
+   "--tb=no",
+   "-q"
+  ]
+ },
+ {
+  "name": "scope1",
+  "pid": 23360,
+  "start_epoch": 1798195411.466944,
+  "end_epoch": 1798195418.4513793,
+  "elapsed_s": 6.9844,
+  "exit": 1,
+  "sampled_tree_rss": 137793536,
+  "command": [
+   "python",
+   "-B",
+   "-m",
+   "pytest",
+   "-q",
+   "tests/r12/test_sem_force.py",
+   "tests/r11/test_sem_scope.py",
+   "tests/r11/test_sem_dialog.py",
+   "tests/r10/test_semantics.py",
+   "tests/r9/test_binding.py",
+   "tests/r8/test_oracle.py",
+   "--tb=short"
+  ]
+ },
+ {
+  "name": "relation_repro",
+  "pid": 21064,
+  "start_epoch": 1798195483.5272648,
+  "end_epoch": 1798195488.4300125,
+  "elapsed_s": 4.9027,
+  "exit": 1,
+  "sampled_tree_rss": 121917440,
+  "command": [
+   "python",
+   "-B",
+   "-m",
+   "pytest",
+   "tests/r12/test_sem_trace.py",
+   "--tb=no",
+   "-q"
+  ]
+ },
+ {
+  "name": "scope2",
+  "pid": 22640,
+  "start_epoch": 1798195627.9280493,
+  "end_epoch": 1798195642.9459352,
+  "elapsed_s": 15.0179,
+  "exit": 0,
+  "sampled_tree_rss": 136368128,
+  "command": [
+   "python",
+   "-B",
+   "-m",
+   "pytest",
+   "-q",
+   "tests/r12/test_sem_force.py",
+   "tests/r12/test_sem_trace.py",
+   "tests/r11/test_sem_scope.py",
+   "tests/r11/test_sem_dialog.py",
+   "tests/r10/test_semantics.py",
+   "tests/r9/test_binding.py",
+   "tests/r8/test_oracle.py",
+   "tests/r8/test_engine.py",
+   "tests/r9/test_chain.py",
+   "tests/r10/test_chain10.py",
+   "--tb=short"
+  ]
+ },
+ {
+  "name": "trace",
+  "pid": 11864,
+  "start_epoch": 1798195682.912923,
+  "end_epoch": 1798195692.033283,
+  "elapsed_s": 9.1204,
+  "exit": 0,
+  "sampled_tree_rss": 96874496,
+  "command": [
+   "python",
+   "-B",
+   "scripts/sem12.py",
+   "../challenge.json"
+  ]
+ },
+ {
+  "name": "static",
+  "pid": 25088,
+  "start_epoch": 1798195748.8916795,
+  "end_epoch": 1798195749.0873961,
+  "elapsed_s": 0.1957,
+  "exit": 0,
+  "sampled_tree_rss": 36847616,
+  "command": [
+   "python",
+   "-B",
+   "-m",
+   "ruff",
+   "check",
+   "integration/agent.py",
+   "integration/planner.py",
+   "integration/scope11.py",
+   "integration/speech12.py",
+   "integration/optimize.py",
+   "integration/dialog11.py",
+   "tests/r12/test_sem_trace.py",
+   "tests/r12/test_sem_force.py",
+   "scripts/sem12.py"
+  ]
+ },
+ {
+  "name": "final_trace",
+  "pid": 5360,
+  "start_epoch": 1798195749.2863338,
+  "end_epoch": 1798195758.084646,
+  "elapsed_s": 8.7983,
+  "exit": 0,
+  "sampled_tree_rss": 100147200,
+  "command": [
+   "python",
+   "-B",
+   "scripts/sem12.py",
+   "../challenge.json"
+  ]
+ },
+ {
+  "name": "final_validation",
+  "pid": 3372,
+  "start_epoch": 1798195758.263026,
+  "end_epoch": 1798195773.2978272,
+  "elapsed_s": 15.0348,
+  "exit": 0,
+  "sampled_tree_rss": 141852672,
+  "command": [
+   "python",
+   "-B",
+   "-m",
+   "pytest",
+   "-q",
+   "tests/r12/test_sem_force.py",
+   "tests/r12/test_sem_trace.py",
+   "tests/r11/test_sem_scope.py",
+   "tests/r11/test_sem_dialog.py",
+   "tests/r10/test_semantics.py",
+   "tests/r9/test_binding.py",
+   "tests/r8/test_oracle.py",
+   "tests/r8/test_engine.py",
+   "tests/r9/test_chain.py",
+   "tests/r10/test_chain10.py",
+   "tests/r7/test_intent.py",
+   "tests/integration/test_agent.py",
+   "--tb=short"
+  ]
+ }
+]

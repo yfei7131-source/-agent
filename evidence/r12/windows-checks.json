@@ -1,0 +1,215 @@
+{
+  "field": {
+    "date": "2026-12-25T19:12:20+0800",
+    "mode": "offline",
+    "platform": "win32",
+    "port_released": true,
+    "projects": "ephemeral, no private snapshot",
+    "tests": [
+      {
+        "download_bytes": {
+          "8D": 12303,
+          "CSV": 20889,
+          "Control": 10930,
+          "DOCX": 40092,
+          "FAI": 10815,
+          "MD": 35439,
+          "PFMEA": 10789,
+          "SOP": 11013,
+          "XLSX": 20194
+        },
+        "fact_stopped": true,
+        "inspections": 32,
+        "net_conflicts": 83,
+        "note": "persisted, no approval",
+        "position": "segment pair, 2D/3D linked ID and XY",
+        "previous_note_pending": false,
+        "seconds": 21.43699999997625,
+        "tracks": 1703,
+        "upper_ppm": 100,
+        "version": "prior",
+        "width": 1440
+      },
+      {
+        "download_bytes": {
+          "8D": 12357,
+          "CSV": 21009,
+          "Control": 10979,
+          "DOCX": 40355,
+          "FAI": 10869,
+          "MD": 36351,
+          "PFMEA": 10839,
+          "SOP": 11122,
+          "XLSX": 20603
+        },
+        "fact_stopped": true,
+        "inspections": 32,
+        "net_conflicts": 83,
+        "note": "persisted, no approval",
+        "position": "segment pair, 2D/3D linked ID and XY",
+        "previous_note_pending": true,
+        "seconds": 20.89100000000326,
+        "tracks": 1697,
+        "upper_ppm": 100,
+        "version": "Sofle",
+        "width": 390
+      }
+    ]
+  },
+  "life": {
+    "boots": [
+      {
+        "elapsed_s": 13.594,
+        "exit": 0,
+        "pid": 8212,
+        "port_free": true
+      },
+      {
+        "elapsed_s": 3.687,
+        "exit": 0,
+        "pid": 30392,
+        "port_free": true
+      }
+    ],
+    "control": "2e833b281c1ceb70023e8c4544641d773cf0e5c0559776d58afa93bab4e71ce3",
+    "db_after": "e09887f20e13bb939bb892ce5f02e9558aa98cc24102cf9903c6e041c38be90f",
+    "db_before": "e09887f20e13bb939bb892ce5f02e9558aa98cc24102cf9903c6e041c38be90f",
+    "end_epoch": 1798197161.8995457,
+    "model": "Qwen3-1.7B-Q8_0",
+    "oxygen_ppm": 99.0,
+    "platform": "win32",
+    "quarantined": [
+      ".venv",
+      "web/node_modules",
+      "web/dist"
+    ],
+    "release": false,
+    "restart_equal": true,
+    "start_epoch": 1798197143.5958428,
+    "synthetic": true,
+    "workbooks": {
+      "8D": {
+        "bytes": 12023,
+        "rows": 41,
+        "sha256": "65b1154f029eae1c86f6cf59631acdb7aab4189ee825b063f6d43e05413a53c7"
+      },
+      "Control": {
+        "bytes": 10713,
+        "rows": 41,
+        "sha256": "c671cf74a977ce43154d3fab35aa3ead394153916ec14c7a876b9bfe1b000fc6"
+      },
+      "FAI": {
+        "bytes": 10745,
+        "rows": 41,
+        "sha256": "a665c7f1f63748da1dfd2f6ac028aff88f64d9ff3cd8bdd9d821b288b65dfaf7"
+      },
+      "PFMEA": {
+        "bytes": 10581,
+        "rows": 41,
+        "sha256": "b85a53b0702decfba122b315c6fe7985b66b1de8c9ce26bb1ebcc89d0589054b"
+      },
+      "SOP": {
+        "bytes": 10794,
+        "rows": 41,
+        "sha256": "47ac4ad13b8d16ffc84a64283694f7b61b230a47a377dd4940a4348180e9a58b"
+      }
+    }
+  },
+  "metrics": [
+    {
+      "exit": 0,
+      "peak": 102719488,
+      "pid": 16100,
+      "seconds": 2.91,
+      "start": 1798197140.509142,
+      "tag": "demo"
+    },
+    {
+      "exit": 0,
+      "peak": 992272384,
+      "pid": 2216,
+      "seconds": 54.88,
+      "start": 1798197085.6278052,
+      "tag": "field"
+    },
+    {
+      "exit": 0,
+      "peak": 347922432,
+      "pid": 24756,
+      "seconds": 33.85,
+      "start": 1798196227.3345335,
+      "tag": "install"
+    },
+    {
+      "exit": 0,
+      "peak": 210931712,
+      "pid": 684,
+      "seconds": 18.58,
+      "start": 1798197143.4440806,
+      "tag": "life"
+    },
+    {
+      "exit": 0,
+      "peak": 855375872,
+      "pid": 20440,
+      "seconds": 37.06,
+      "start": 1798197048.5686953,
+      "tag": "modes"
+    },
+    {
+      "exit": 0,
+      "peak": 1150238720,
+      "pid": 9508,
+      "seconds": 325.32,
+      "start": 1798196723.2501786,
+      "tag": "suite"
+    }
+  ],
+  "modes": [
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "local",
+      "seconds": 9.922000000020489,
+      "stop": "abnormal, port free"
+    },
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "cloud",
+      "seconds": 8.60999999998603,
+      "stop": "abnormal, port free"
+    },
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "hybrid",
+      "seconds": 8.75,
+      "stop": "abnormal, port free"
+    }
+  ]
+}

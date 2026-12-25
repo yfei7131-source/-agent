@@ -1,0 +1,115 @@
+{
+  "round": "MFG-V02-R13",
+  "priceTable": "2026-12-26.R13",
+  "unit": "micro CNY",
+  "authorization": {
+    "deepseek": 1000000,
+    "qwen": 0,
+    "total": 1000000
+  },
+  "caps": {
+    "deepseek": 1000000,
+    "qwen": 0,
+    "total": 1000000
+  },
+  "settled": 738,
+  "reserved": 0,
+  "available": 999262,
+  "sealed": false,
+  "byProvider": {
+    "deepseek": {
+      "cap": 1000000,
+      "settled": 738,
+      "reserved": 0,
+      "available": 999262
+    },
+    "qwen": {
+      "cap": 0,
+      "settled": 0,
+      "reserved": 0,
+      "available": 0
+    }
+  },
+  "requests": [
+    {
+      "attempt": "a-57d1878957e13205",
+      "op": "tool",
+      "round": 2,
+      "model": "deepseek-flash",
+      "phase": "off",
+      "state": "settled",
+      "reserved_micro": 1000,
+      "settled_micro": 225,
+      "prompt_tokens": 342,
+      "completion_tokens": 2,
+      "hit_tokens": 128,
+      "miss_tokens": 214,
+      "ts": 1798233872
+    },
+    {
+      "attempt": "a-3898f7c33ab86b6f",
+      "op": "tool",
+      "round": 1,
+      "model": "deepseek-flash",
+      "phase": "off",
+      "state": "settled",
+      "reserved_micro": 892,
+      "settled_micro": 388,
+      "prompt_tokens": 308,
+      "completion_tokens": 20,
+      "hit_tokens": 0,
+      "miss_tokens": 308,
+      "ts": 1798233872
+    },
+    {
+      "attempt": "a-3db28a70518e0730",
+      "op": "stream",
+      "round": 1,
+      "model": "deepseek-flash",
+      "phase": "off",
+      "state": "settled",
+      "reserved_micro": 284,
+      "settled_micro": 57,
+      "prompt_tokens": 21,
+      "completion_tokens": 9,
+      "hit_tokens": 0,
+      "miss_tokens": 21,
+      "ts": 1798233872
+    },
+    {
+      "attempt": "a-6d6ac6a8d0ea6cd7",
+      "op": "generate",
+      "round": 1,
+      "model": "deepseek-flash",
+      "phase": "off",
+      "state": "settled",
+      "reserved_micro": 400,
+      "settled_micro": 47,
+      "prompt_tokens": 43,
+      "completion_tokens": 1,
+      "hit_tokens": 0,
+      "miss_tokens": 43,
+      "ts": 1798233871
+    },
+    {
+      "attempt": "a-98753a6fd6cb9bb2",
+      "op": "test",
+      "round": 1,
+      "model": "deepseek-flash",
+      "phase": "off",
+      "state": "settled",
+      "reserved_micro": 298,
+      "settled_micro": 21,
+      "prompt_tokens": 17,
+      "completion_tokens": 1,
+      "hit_tokens": 0,
+      "miss_tokens": 17,
+      "ts": 1798233871
+    }
+  ],
+  "eventsHead": "3f0048e1c8554cb2c5aff81e9f07046cb49f7642cf583854673c9ae0e6122f5e",
+  "ledgerFile": "C:\\Users\\Admin（无密码）\\.omega-manufacturing\\MFG-V02-R13\\round.sqlite",
+  "ledgerSha256": "89a55c7cc6c0533ba3197409f11a893176b50ef6203a874f7a85e2fcfa92730c",
+  "seal": "open during verification",
+  "note": "snapshot after scripts/live13.py (before E2E runs and before sealing)"
+}

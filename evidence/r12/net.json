@@ -1,0 +1,2130 @@
+{
+ "prior": {
+  "net_origin": "Lily58_Socket",
+  "origin_conflict": true,
+  "modules": 87,
+  "symbols": 83,
+  "comparisons": {
+   "ambiguous": 2,
+   "package_conflict": 83,
+   "unmapped": 2
+  },
+  "net_only": 0,
+  "status": "REJECT_NET",
+  "placement": "board module anchors, not machine centroids",
+  "objects": [
+   {
+    "module": 0,
+    "ref": "Ref**",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:SofleLogoSmall",
+    "origin_mm": [
+     96.58,
+     125.74
+    ],
+    "angle_deg": 180,
+    "comparison": "ambiguous"
+   },
+   {
+    "module": 1,
+    "ref": "Ref**",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:SofleLogoSmall",
+    "origin_mm": [
+     97.92,
+     125.86
+    ],
+    "angle_deg": 0,
+    "comparison": "ambiguous"
+   },
+   {
+    "module": 2,
+    "ref": "TH2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:M2_HOLE_PCB",
+    "origin_mm": [
+     107,
+     93.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 3,
+    "ref": "TH1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:M2_HOLE_PCB",
+    "origin_mm": [
+     91.5,
+     93.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 4,
+    "ref": "J3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:OLED_4Pin",
+    "origin_mm": [
+     96.7,
+     74.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 5,
+    "ref": "D29",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     162,
+     115.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 6,
+    "ref": "D28",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     142.9,
+     115.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 7,
+    "ref": "D27",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     123.9,
+     118
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 8,
+    "ref": "D26",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     109.8,
+     119.3
+    ],
+    "angle_deg": 300,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 9,
+    "ref": "D25",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     107,
+     97
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 10,
+    "ref": "D24",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     221.9,
+     103.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 11,
+    "ref": "D23",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     190.6,
+     101.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 12,
+    "ref": "D22",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     171.5,
+     96.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 13,
+    "ref": "D21",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     152.5,
+     95.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 14,
+    "ref": "D20",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     135.3,
+     96.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 15,
+    "ref": "D19",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     114.4,
+     99.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 16,
+    "ref": "D18",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     221.8,
+     99.9
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 17,
+    "ref": "D17",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     190.6,
+     98.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 18,
+    "ref": "D16",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     171.5,
+     93.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 19,
+    "ref": "D15",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     152.5,
+     92.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 20,
+    "ref": "D14",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     134.3,
+     93.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 21,
+    "ref": "D13",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     114.4,
+     96
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 22,
+    "ref": "D12",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     221.8,
+     64.9
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 23,
+    "ref": "D11",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     190.6,
+     63.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 24,
+    "ref": "D10",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     171.5,
+     58.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 25,
+    "ref": "D9",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     152.6,
+     57.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 26,
+    "ref": "D8",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     135.3,
+     58.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 27,
+    "ref": "D7",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     114.4,
+     61.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 28,
+    "ref": "D6",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     221.8,
+     61.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 29,
+    "ref": "D5",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     190.6,
+     60.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 30,
+    "ref": "D4",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     171.5,
+     55.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 31,
+    "ref": "D3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     152.5,
+     54.2
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 32,
+    "ref": "D2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     134.3,
+     55.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 33,
+    "ref": "D1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     114.4,
+     58
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 34,
+    "ref": "W1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:jumper_data",
+    "origin_mm": [
+     94,
+     75
+    ],
+    "angle_deg": 270,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 35,
+    "ref": "RSW1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:TACT_SWITCH_TVBP06",
+    "origin_mm": [
+     90,
+     77.5
+    ],
+    "angle_deg": 270,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 36,
+    "ref": "JP8",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     96.7,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 37,
+    "ref": "JP7",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     99.2,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 38,
+    "ref": "JP6",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     101.7,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 39,
+    "ref": "JP5",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     104.3,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 40,
+    "ref": "JP4",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     96.7,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 41,
+    "ref": "JP3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     99.2,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 42,
+    "ref": "JP2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     101.7,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 43,
+    "ref": "JP1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     104.3,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 44,
+    "ref": "R1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:RESISTOR_mini",
+    "origin_mm": [
+     98.039272,
+     80.311965
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 45,
+    "ref": "R2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:RESISTOR_mini",
+    "origin_mm": [
+     98.039272,
+     78.061965
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 46,
+    "ref": "P2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:1pin_conn",
+    "origin_mm": [
+     102.7,
+     78.1
+    ],
+    "angle_deg": 270,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 47,
+    "ref": "P1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:1pin_conn",
+    "origin_mm": [
+     102.7,
+     80.3
+    ],
+    "angle_deg": 270,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 48,
+    "ref": "TH6",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     205.8,
+     100
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 49,
+    "ref": "TH5",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     129.6,
+     97.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 50,
+    "ref": "TH3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     129.6,
+     59.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 51,
+    "ref": "D30",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     180.9,
+     119.4
+    ],
+    "angle_deg": 0,
+    "comparison": "unmapped"
+   },
+   {
+    "module": 52,
+    "ref": "SW1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     120.5,
+     50
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 53,
+    "ref": "SW2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     139.5,
+     47.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 54,
+    "ref": "SW3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     158.6,
+     46.21
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 55,
+    "ref": "SW4",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     177.6,
+     47.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 56,
+    "ref": "SW5",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     196.7,
+     52.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 57,
+    "ref": "SW6",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     215.7,
+     53.9
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 58,
+    "ref": "SW7",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     120.5,
+     69.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 59,
+    "ref": "SW8",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     139.5,
+     66.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 60,
+    "ref": "SW9",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     158.6,
+     65.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 61,
+    "ref": "SW10",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     177.6,
+     66.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 62,
+    "ref": "SW11",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     196.7,
+     71.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 63,
+    "ref": "SW12",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     215.7,
+     72.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 64,
+    "ref": "SW13",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     120.5,
+     88.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 65,
+    "ref": "SW14",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     139.5,
+     85.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 66,
+    "ref": "SW15",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     158.6,
+     84.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 67,
+    "ref": "SW16",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     177.6,
+     85.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 68,
+    "ref": "SW17",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     196.7,
+     90.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 69,
+    "ref": "SW18",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     215.7,
+     92
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 70,
+    "ref": "SW19",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     120.5,
+     107.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 71,
+    "ref": "SW20",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     139.5,
+     104.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 72,
+    "ref": "SW21",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     158.6,
+     103.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 73,
+    "ref": "SW22",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     177.6,
+     104.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 74,
+    "ref": "SW23",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     196.7,
+     109.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 75,
+    "ref": "SW24",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     215.75,
+     111
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 76,
+    "ref": "SW26",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+    "origin_mm": [
+     105.96,
+     130.07
+    ],
+    "angle_deg": 300,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 77,
+    "ref": "SW27",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     127.88,
+     126.42
+    ],
+    "angle_deg": 15,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 78,
+    "ref": "SW28",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     149,
+     123.75
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 79,
+    "ref": "SW29",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     168.1,
+     123.75
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 80,
+    "ref": "SW30",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     187.2,
+     127.9
+    ],
+    "angle_deg": 0,
+    "comparison": "unmapped"
+   },
+   {
+    "module": 81,
+    "ref": "SW25",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm-keebio_modified",
+    "origin_mm": [
+     100,
+     104.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 82,
+    "ref": "TH7",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     105,
+     114.8
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 83,
+    "ref": "TH4",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     205.8,
+     61.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 84,
+    "ref": "J1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:LED",
+    "origin_mm": [
+     107.9,
+     81.1
+    ],
+    "angle_deg": 180,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 85,
+    "ref": "J2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:MJ-4PP-9",
+    "origin_mm": [
+     88,
+     85.65
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 86,
+    "ref": "U1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:ProMicro",
+    "origin_mm": [
+     101,
+     56
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   }
+  ],
+  "release": false,
+  "revision": "b6e29d175789286c9074263842a9c832a8b0a57a",
+  "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+  "net_sha256": "20b73603d51929fdebd6faa74d53992c5c6749ae39f0f012a1c6bc41b648128e"
+ },
+ "sofle": {
+  "net_origin": "Lily58_Socket",
+  "origin_conflict": true,
+  "modules": 87,
+  "symbols": 83,
+  "comparisons": {
+   "ambiguous": 2,
+   "package_conflict": 83,
+   "unmapped": 2
+  },
+  "net_only": 0,
+  "status": "REJECT_NET",
+  "placement": "board module anchors, not machine centroids",
+  "objects": [
+   {
+    "module": 0,
+    "ref": "Ref**",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:SofleLogoSmall",
+    "origin_mm": [
+     95.81,
+     124.55
+    ],
+    "angle_deg": 180,
+    "comparison": "ambiguous"
+   },
+   {
+    "module": 1,
+    "ref": "Ref**",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:SofleLogoSmall",
+    "origin_mm": [
+     96.77,
+     124.61
+    ],
+    "angle_deg": 0,
+    "comparison": "ambiguous"
+   },
+   {
+    "module": 2,
+    "ref": "TH2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:M2_HOLE_PCB",
+    "origin_mm": [
+     107,
+     93.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 3,
+    "ref": "TH1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:M2_HOLE_PCB",
+    "origin_mm": [
+     91.5,
+     93.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 4,
+    "ref": "J3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:OLED_4Pin",
+    "origin_mm": [
+     96.7,
+     74.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 5,
+    "ref": "D29",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     162,
+     115.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 6,
+    "ref": "D28",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     142.9,
+     115.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 7,
+    "ref": "D27",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     123.9,
+     118
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 8,
+    "ref": "D26",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     109.8,
+     119.3
+    ],
+    "angle_deg": 300,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 9,
+    "ref": "D25",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     107,
+     97
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 10,
+    "ref": "D24",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     221.9,
+     103.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 11,
+    "ref": "D23",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     190.6,
+     101.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 12,
+    "ref": "D22",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     171.5,
+     96.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 13,
+    "ref": "D21",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     152.5,
+     95.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 14,
+    "ref": "D20",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     135.3,
+     96.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 15,
+    "ref": "D19",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     114.4,
+     99.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 16,
+    "ref": "D18",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     221.8,
+     99.9
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 17,
+    "ref": "D17",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     190.6,
+     98.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 18,
+    "ref": "D16",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     171.5,
+     93.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 19,
+    "ref": "D15",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     152.5,
+     92.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 20,
+    "ref": "D14",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     134.3,
+     93.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 21,
+    "ref": "D13",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     114.4,
+     96
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 22,
+    "ref": "D12",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     221.8,
+     64.9
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 23,
+    "ref": "D11",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     190.6,
+     63.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 24,
+    "ref": "D10",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     171.5,
+     58.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 25,
+    "ref": "D9",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     152.6,
+     57.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 26,
+    "ref": "D8",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     135.3,
+     58.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 27,
+    "ref": "D7",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     114.4,
+     61.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 28,
+    "ref": "D6",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     221.8,
+     61.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 29,
+    "ref": "D5",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     190.6,
+     60.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 30,
+    "ref": "D4",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     171.5,
+     55.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 31,
+    "ref": "D3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     152.5,
+     54.2
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 32,
+    "ref": "D2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     134.3,
+     55.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 33,
+    "ref": "D1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     114.4,
+     58
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 34,
+    "ref": "W1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:jumper_data",
+    "origin_mm": [
+     94,
+     75
+    ],
+    "angle_deg": 270,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 35,
+    "ref": "RSW1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:TACT_SWITCH_TVBP06",
+    "origin_mm": [
+     90,
+     77.5
+    ],
+    "angle_deg": 270,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 36,
+    "ref": "JP8",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     96.7,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 37,
+    "ref": "JP7",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     99.2,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 38,
+    "ref": "JP6",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     101.7,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 39,
+    "ref": "JP5",
+    "side": "B.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     104.3,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 40,
+    "ref": "JP4",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     96.7,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 41,
+    "ref": "JP3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     99.2,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 42,
+    "ref": "JP2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     101.7,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 43,
+    "ref": "JP1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Jumper",
+    "origin_mm": [
+     104.3,
+     69.3
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 44,
+    "ref": "R1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:RESISTOR_mini",
+    "origin_mm": [
+     98.039272,
+     80.311965
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 45,
+    "ref": "R2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:RESISTOR_mini",
+    "origin_mm": [
+     98.039272,
+     78.061965
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 46,
+    "ref": "P2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:1pin_conn",
+    "origin_mm": [
+     102.7,
+     78.1
+    ],
+    "angle_deg": 270,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 47,
+    "ref": "P1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:1pin_conn",
+    "origin_mm": [
+     102.7,
+     80.3
+    ],
+    "angle_deg": 270,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 48,
+    "ref": "TH6",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     205.8,
+     100
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 49,
+    "ref": "TH5",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     129.6,
+     97.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 50,
+    "ref": "TH3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     129.6,
+     59.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 51,
+    "ref": "D30",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:Diode_SOD123",
+    "origin_mm": [
+     180.9,
+     119.4
+    ],
+    "angle_deg": 0,
+    "comparison": "unmapped"
+   },
+   {
+    "module": 52,
+    "ref": "SW1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     120.5,
+     50
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 53,
+    "ref": "SW2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     139.5,
+     47.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 54,
+    "ref": "SW3",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     158.6,
+     46.21
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 55,
+    "ref": "SW4",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     177.6,
+     47.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 56,
+    "ref": "SW5",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     196.7,
+     52.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 57,
+    "ref": "SW6",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     215.7,
+     53.9
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 58,
+    "ref": "SW7",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     120.5,
+     69.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 59,
+    "ref": "SW8",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     139.5,
+     66.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 60,
+    "ref": "SW9",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     158.6,
+     65.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 61,
+    "ref": "SW10",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     177.6,
+     66.6
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 62,
+    "ref": "SW11",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     196.7,
+     71.3
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 63,
+    "ref": "SW12",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     215.7,
+     72.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 64,
+    "ref": "SW13",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     120.5,
+     88.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 65,
+    "ref": "SW14",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     139.5,
+     85.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 66,
+    "ref": "SW15",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     158.6,
+     84.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 67,
+    "ref": "SW16",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     177.6,
+     85.7
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 68,
+    "ref": "SW17",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     196.7,
+     90.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 69,
+    "ref": "SW18",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     215.7,
+     92
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 70,
+    "ref": "SW19",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     120.5,
+     107.1
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 71,
+    "ref": "SW20",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     139.5,
+     104.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 72,
+    "ref": "SW21",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     158.6,
+     103.4
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 73,
+    "ref": "SW22",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     177.6,
+     104.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 74,
+    "ref": "SW23",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     196.7,
+     109.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 75,
+    "ref": "SW24",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     215.75,
+     111
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 76,
+    "ref": "SW26",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5",
+    "origin_mm": [
+     105.96,
+     130.07
+    ],
+    "angle_deg": 300,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 77,
+    "ref": "SW27",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     127.88,
+     126.42
+    ],
+    "angle_deg": 15,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 78,
+    "ref": "SW28",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     149,
+     123.75
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 79,
+    "ref": "SW29",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     168.1,
+     123.75
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 80,
+    "ref": "SW30",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap",
+    "origin_mm": [
+     187.2,
+     127.9
+    ],
+    "angle_deg": 0,
+    "comparison": "unmapped"
+   },
+   {
+    "module": 81,
+    "ref": "SW25",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm-keebio_modified",
+    "origin_mm": [
+     100,
+     104.5
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 82,
+    "ref": "TH7",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     105,
+     114.8
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 83,
+    "ref": "TH4",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:HOLE_M2_TH",
+    "origin_mm": [
+     205.8,
+     61.8
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 84,
+    "ref": "J1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:LED",
+    "origin_mm": [
+     107.9,
+     81.1
+    ],
+    "angle_deg": 180,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 85,
+    "ref": "J2",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:MJ-4PP-9",
+    "origin_mm": [
+     88,
+     85.65
+    ],
+    "angle_deg": 90,
+    "comparison": "package_conflict"
+   },
+   {
+    "module": 86,
+    "ref": "U1",
+    "side": "F.Cu",
+    "package": "SofleKeyboard-footprint:ProMicro",
+    "origin_mm": [
+     101,
+     56
+    ],
+    "angle_deg": 0,
+    "comparison": "package_conflict"
+   }
+  ],
+  "release": false,
+  "revision": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+  "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+  "net_sha256": "20b73603d51929fdebd6faa74d53992c5c6749ae39f0f012a1c6bc41b648128e"
+ }
+}

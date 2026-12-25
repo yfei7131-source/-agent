@@ -1,0 +1,292 @@
+{
+ "wave": {
+  "kind": "wave",
+  "board_area": 13129.419094796418,
+  "gap_mm": 0.0005908265396856059,
+  "closure": "endpoint midpoint for study only",
+  "locator_xy": [
+   [
+    205.8,
+    100.0
+   ],
+   [
+    205.8,
+    61.8
+   ]
+  ],
+  "window_area": 516.3734374356532,
+  "targets": 140,
+  "support_area": 12592.81869277412,
+  "thermal_allowance_used": 0.19470443188451633,
+  "status": "HOLD",
+  "assembly_interference": "BLOCKED: missing heights, tolerances, loading path and measured CTE",
+  "release": false,
+  "shoes": [
+   {
+    "x_mm": 115,
+    "min_contact_mm2": 1.3658221536994617,
+    "component_planar_gap_mm": 2.9083264259449724,
+    "park_gap_mm": 0.655315822968124
+   },
+   {
+    "x_mm": 141,
+    "min_contact_mm2": 1.3657565281747353,
+    "component_planar_gap_mm": 2.1553102364013257,
+    "park_gap_mm": 0.6553376981430326
+   }
+  ],
+  "min_support_mm": 0.15529556811548365,
+  "locator_gap_mm": 0.2552955681154834,
+  "vertical_gap_mm": 0.6999999999999996,
+  "flex_reserve_mm": 0.14999999999999997,
+  "travel": "Raise by lift, retract by slide, remove shoes vertically, load board, reverse. Continuous swept boxes with assumed tolerances.",
+  "qualification": "HOLD, board envelope and assumed component proxies only. No measured preload, 3D courtyards or thermal warp.",
+  "body": {
+   "step": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 48455.09833349104,
+    "expected_mm3": 48455.098333497015,
+    "bounds_mm": [
+     82.273851495358,
+     31.325404746142336,
+     0.0,
+     231.4702822545175,
+     152.59491178049,
+     3.8
+    ],
+    "max_error_mm": 4.007461029686965e-12,
+    "section_points": 97
+   },
+   "brep": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 48455.09833349711,
+    "expected_mm3": 48455.098333497015,
+    "bounds_mm": [
+     82.27385149535844,
+     31.325404746142794,
+     0.0,
+     231.47028225451885,
+     152.59491178049402,
+     3.8
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 97
+   }
+  },
+  "shoe-a": {
+   "step": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 14.549999999999994,
+    "expected_mm3": 14.549999999999995,
+    "bounds_mm": [
+     113.5,
+     34.325405,
+     3.8,
+     116.5,
+     37.975405,
+     5.6
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 2
+   },
+   "brep": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 14.549999999999999,
+    "expected_mm3": 14.549999999999995,
+    "bounds_mm": [
+     113.5,
+     34.325405,
+     3.8,
+     116.5,
+     37.975405,
+     5.6
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 2
+   }
+  },
+  "shoe-b": {
+   "step": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 14.549999999999994,
+    "expected_mm3": 14.549999999999995,
+    "bounds_mm": [
+     139.5,
+     34.325405,
+     3.8,
+     142.5,
+     37.975405,
+     5.6
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 2
+   },
+   "brep": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 14.549999999999999,
+    "expected_mm3": 14.549999999999995,
+    "bounds_mm": [
+     139.5,
+     34.325405,
+     3.8,
+     142.5,
+     37.975405,
+     5.6
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 2
+   }
+  }
+ },
+ "reflow": {
+  "kind": "reflow",
+  "board_area": 13129.419094796418,
+  "gap_mm": 0.0005908265396856059,
+  "closure": "endpoint midpoint for study only",
+  "locator_xy": [
+   [
+    205.8,
+    100.0
+   ],
+   [
+    205.8,
+    61.8
+   ]
+  ],
+  "window_area": 12724.767208131838,
+  "targets": 140,
+  "support_area": 384.4249220779553,
+  "thermal_allowance_used": 0.19470443188451633,
+  "status": "HOLD",
+  "assembly_interference": "BLOCKED: missing heights, tolerances, loading path and measured CTE",
+  "release": false,
+  "shoes": [
+   {
+    "x_mm": 115,
+    "min_contact_mm2": 1.3658221536994617,
+    "component_planar_gap_mm": 2.9083264259449724,
+    "park_gap_mm": 0.655315822968124
+   },
+   {
+    "x_mm": 141,
+    "min_contact_mm2": 1.3657565281747353,
+    "component_planar_gap_mm": 2.1553102364013257,
+    "park_gap_mm": 0.6553376981430326
+   }
+  ],
+  "min_support_mm": 0.15529556811548365,
+  "locator_gap_mm": 0.2552955681154834,
+  "vertical_gap_mm": 0.6999999999999996,
+  "flex_reserve_mm": 0.14999999999999997,
+  "travel": "Raise by lift, retract by slide, remove shoes vertically, load board, reverse. Continuous swept boxes with assumed tolerances.",
+  "qualification": "HOLD, board envelope and assumed component proxies only. No measured preload, 3D courtyards or thermal warp.",
+  "body": {
+   "step": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 11829.917021407715,
+    "expected_mm3": 11829.917021408497,
+    "bounds_mm": [
+     82.273851495358,
+     31.325404746142336,
+     0.0,
+     231.4702822545175,
+     152.59491178049,
+     3.8
+    ],
+    "max_error_mm": 4.007461029686965e-12,
+    "section_points": 6
+   },
+   "brep": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 11829.917021408502,
+    "expected_mm3": 11829.917021408497,
+    "bounds_mm": [
+     82.27385149535844,
+     31.325404746142794,
+     0.0,
+     231.47028225451885,
+     152.59491178049402,
+     3.8
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 6
+   }
+  },
+  "shoe-a": {
+   "step": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 14.549999999999994,
+    "expected_mm3": 14.549999999999995,
+    "bounds_mm": [
+     113.5,
+     34.325405,
+     3.8,
+     116.5,
+     37.975405,
+     5.6
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 2
+   },
+   "brep": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 14.549999999999999,
+    "expected_mm3": 14.549999999999995,
+    "bounds_mm": [
+     113.5,
+     34.325405,
+     3.8,
+     116.5,
+     37.975405,
+     5.6
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 2
+   }
+  },
+  "shoe-b": {
+   "step": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 14.549999999999994,
+    "expected_mm3": 14.549999999999995,
+    "bounds_mm": [
+     139.5,
+     34.325405,
+     3.8,
+     142.5,
+     37.975405,
+     5.6
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 2
+   },
+   "brep": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 14.549999999999999,
+    "expected_mm3": 14.549999999999995,
+    "bounds_mm": [
+     139.5,
+     34.325405,
+     3.8,
+     142.5,
+     37.975405,
+     5.6
+    ],
+    "max_error_mm": 0.0,
+    "section_points": 2
+   }
+  }
+ }
+}

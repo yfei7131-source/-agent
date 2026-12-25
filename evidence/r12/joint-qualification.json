@@ -1,0 +1,123 @@
+{
+  "central": {
+    "before_pending": 446,
+    "effective": 0,
+    "releases": 0,
+    "rows": 446,
+    "status": {
+      "FAIL": 17,
+      "PASS": 429
+    }
+  },
+  "command": "python -B scripts/qualification.py",
+  "date": "2026-12-25T18:56:06+0800",
+  "live_model": {
+    "cancel": 0,
+    "status": "BLOCKED",
+    "success": 0
+  },
+  "mock_cancel": {
+    "mock_http": true,
+    "post_cancel": 0,
+    "requests": 2,
+    "trace": [
+      {
+        "args": "{}",
+        "ms": 0.0,
+        "state": "tool",
+        "step": "parse"
+      },
+      {
+        "args": "{}",
+        "ms": 0.0,
+        "state": "tool",
+        "step": "retrieve"
+      },
+      {
+        "calls": 2,
+        "mode": "model",
+        "release": false,
+        "state": "cancelled",
+        "turns": 2
+      }
+    ]
+  },
+  "mock_success": {
+    "mock_http": true,
+    "post_cancel": "N/A",
+    "requests": 6,
+    "trace": [
+      {
+        "args": "{}",
+        "ms": 0.0,
+        "state": "tool",
+        "step": "parse"
+      },
+      {
+        "args": "{}",
+        "ms": 0.0,
+        "state": "tool",
+        "step": "retrieve"
+      },
+      {
+        "args": "{}",
+        "ms": 0.0,
+        "state": "tool",
+        "step": "calculate"
+      },
+      {
+        "args": "{}",
+        "ms": 0.0,
+        "state": "tool",
+        "step": "cite"
+      },
+      {
+        "args": "{}",
+        "ms": 172.0,
+        "state": "tool",
+        "step": "report"
+      },
+      {
+        "chars": 4,
+        "state": "stream",
+        "turn": 6
+      },
+      {
+        "calls": 5,
+        "mode": "model",
+        "release": false,
+        "state": "complete",
+        "turns": 6
+      }
+    ]
+  },
+  "seconds": 0.703,
+  "syntheticP40": {
+    "DFM": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 831,
+      "TP": 9
+    },
+    "files": 56,
+    "stencil": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 432,
+      "TP": 9
+    },
+    "transitions": {
+      "A": {},
+      "B": {
+        "新增": 17
+      },
+      "C": {
+        "候选解决": 17
+      },
+      "D": {
+        "候选解决": 16,
+        "回归": 1
+      }
+    }
+  }
+}

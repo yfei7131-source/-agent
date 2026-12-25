@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-23T12:58:36+0800",
+ "platform": "linux",
+ "mode": "offline",
+ "projects": "ephemeral, no private snapshot",
+ "port_released": true,
+ "tests": [
+  {
+   "version": "prior",
+   "width": 1440,
+   "inspections": 32,
+   "tracks": 1703,
+   "position": "segment pair",
+   "note": "persisted, no approval",
+   "download_bytes": {
+    "XLSX": 19368,
+    "DOCX": 40034,
+    "CSV": 20506,
+    "MD": 34253
+   },
+   "seconds": 27.955903680999995
+  },
+  {
+   "version": "Sofle",
+   "width": 390,
+   "inspections": 32,
+   "tracks": 1697,
+   "position": "segment pair",
+   "note": "persisted, no approval",
+   "download_bytes": {
+    "XLSX": 19602,
+    "DOCX": 40230,
+    "CSV": 20506,
+    "MD": 34925
+   },
+   "seconds": 31.546410621999996
+  }
+ ]
+}

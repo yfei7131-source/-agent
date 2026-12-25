@@ -1,0 +1,1167 @@
+{
+  "date": "2026-12-25T02:10:08+0800",
+  "gate": "HOLD",
+  "output": "r7-1798135805684391900",
+  "runs": [
+    {
+      "clearance": 0.200009335,
+      "coverage": {
+        "holes": 686,
+        "layers": 20,
+        "nets": 59,
+        "outline": 95,
+        "pads": 747,
+        "parts": 87,
+        "paste": 250,
+        "tracks": 1703,
+        "vias": 189
+      },
+      "decision_count": 26,
+      "diff": {
+        "closed": 0,
+        "review": {
+          "不可比": 31,
+          "新增": 1
+        },
+        "state": "baseline"
+      },
+      "dispositions": [
+        {
+          "action": "核实间距、板厂能力和铺铜后重跑 DRC",
+          "human_approval": null,
+          "id": "ring/via[0]",
+          "locator": "via[0]",
+          "object": "via[0]",
+          "state": "UNKNOWN",
+          "xy": [
+            123.299992,
+            53.5
+          ]
+        },
+        {
+          "action": "核实间距、板厂能力和铺铜后重跑 DRC",
+          "human_approval": null,
+          "id": "zones/copper",
+          "locator": "zone",
+          "object": "copper",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "placement/F.Cu",
+          "locator": "module.layer",
+          "object": "F.Cu",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "placement/B.Cu",
+          "locator": "module.layer",
+          "object": "B.Cu",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "paste/F",
+          "locator": "module[34].pad[0]",
+          "object": "F",
+          "state": "UNKNOWN",
+          "xy": [
+            94.0,
+            74.49962
+          ]
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "paste/B",
+          "locator": "module[36].pad[0]",
+          "object": "B",
+          "state": "UNKNOWN",
+          "xy": [
+            96.7,
+            68.79961999999999
+          ]
+        },
+        {
+          "action": "补齐同版签审资料，复查变更单与首件",
+          "human_approval": null,
+          "id": "files/board",
+          "locator": "source.sha256",
+          "object": "board",
+          "state": "BLOCKED",
+          "xy": null
+        },
+        {
+          "action": "补齐同版签审资料，复查变更单与首件",
+          "human_approval": null,
+          "id": "trial/board",
+          "locator": "source.sha256",
+          "object": "board",
+          "state": "BLOCKED",
+          "xy": null
+        },
+        {
+          "action": "补齐同版签审资料，复查变更单与首件",
+          "human_approval": null,
+          "id": "release/board",
+          "locator": "source.sha256",
+          "object": "board",
+          "state": "BLOCKED",
+          "xy": null
+        },
+        {
+          "action": "核实间距、板厂能力和铺铜后重跑 DRC",
+          "human_approval": null,
+          "id": "clearance/board",
+          "locator": "segment[745] + segment[1463]",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": [
+            100.60330450000001,
+            69.0032965
+          ]
+        },
+        {
+          "action": "逐位号复核 BOM、替代料、面别与贴片程序",
+          "human_approval": null,
+          "id": "assembly/board",
+          "locator": "module × BOM × CPL",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对探针直径、阻焊开窗、针距及禁布区",
+          "human_approval": null,
+          "id": "access/board",
+          "locator": "testpoints",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "补齐同版签审资料，复查变更单与首件",
+          "human_approval": null,
+          "id": "inventory/board",
+          "locator": "14 input roles",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "speed/board",
+          "locator": "process/speed",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "line_force/board",
+          "locator": "process/line_force",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "separation/board",
+          "locator": "process/separation",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "oxygen/board",
+          "locator": "process/oxygen",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "spi_volume/board",
+          "locator": "process/spi_volume",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "spi_area/board",
+          "locator": "process/spi_area",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "spi_height/board",
+          "locator": "process/spi_height",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "peak/board",
+          "locator": "process/peak",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "tal/board",
+          "locator": "process/tal",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "ramp/board",
+          "locator": "process/ramp",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "ratio/board",
+          "locator": "process/ratio",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "volume/board",
+          "locator": "process/volume",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "bridge/board",
+          "locator": "process/bridge",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        }
+      ],
+      "domains": {
+        "DFA": 1,
+        "DFM": 7,
+        "DFT": 1,
+        "NPI": 4,
+        "SMT": 14,
+        "stencil": 5
+      },
+      "effective": 0,
+      "five_field_rows": {
+        "csv": 32,
+        "docx": 32,
+        "md": 32,
+        "xlsx": 32
+      },
+      "frames": 0,
+      "indexed": 3412,
+      "intent": [
+        "gap"
+      ],
+      "microgap_mm": 0.0005908265396856059,
+      "mode": "offline",
+      "open_rows": [
+        {
+          "rule": "ring/via[0]",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "zones/copper",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "duplicate-ref/module[0]",
+          "state": "REVIEW"
+        },
+        {
+          "rule": "duplicate-ref/module[1]",
+          "state": "REVIEW"
+        },
+        {
+          "rule": "placement/F.Cu",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "placement/B.Cu",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "paste/F",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "paste/B",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "files/board",
+          "state": "BLOCKED"
+        },
+        {
+          "rule": "trial/board",
+          "state": "BLOCKED"
+        },
+        {
+          "rule": "release/board",
+          "state": "BLOCKED"
+        },
+        {
+          "rule": "clearance/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "assembly/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "access/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "inventory/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "speed/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "line_force/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "separation/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "oxygen/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "spi_volume/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "spi_area/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "spi_height/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "peak/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "tal/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "ramp/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "ratio/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "volume/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "bridge/board",
+          "state": "UNKNOWN"
+        }
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "gap"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {},
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "geometry": [
+            "parse"
+          ],
+          "parse": [],
+          "report": [
+            "cite",
+            "geometry"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 8,
+            "goals": [
+              "gap"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          },
+          {
+            "end": 11,
+            "goals": [],
+            "index": 1,
+            "negated": false,
+            "start": 9
+          }
+        ],
+        "units": {}
+      },
+      "process_complete": null,
+      "release": false,
+      "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+      "state": "complete",
+      "states": {
+        "BLOCKED": 3,
+        "FAIL": 1,
+        "PASS": 3,
+        "REVIEW": 2,
+        "UNKNOWN": 23
+      },
+      "steps": [
+        "parse",
+        "calculate",
+        "geometry",
+        "retrieve",
+        "cite",
+        "report"
+      ],
+      "trace": [
+        {
+          "available": [
+            "parse"
+          ],
+          "chunks": 0,
+          "feedback": "done",
+          "ms": 328.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "parse",
+          "turn": 1
+        },
+        {
+          "available": [
+            "calculate",
+            "geometry",
+            "retrieve"
+          ],
+          "chunks": 0,
+          "feedback": "done",
+          "ms": 47.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "calculate",
+          "turn": 2
+        },
+        {
+          "available": [
+            "geometry",
+            "retrieve"
+          ],
+          "chunks": 0,
+          "feedback": "copper layers indexed",
+          "ms": 0.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "geometry",
+          "turn": 3
+        },
+        {
+          "available": [
+            "retrieve"
+          ],
+          "chunks": 0,
+          "feedback": "candidates",
+          "ms": 625.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "retrieve",
+          "turn": 4
+        },
+        {
+          "available": [
+            "cite"
+          ],
+          "chunks": 0,
+          "feedback": "approval missing",
+          "ms": 15.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "cite",
+          "turn": 5
+        },
+        {
+          "available": [
+            "report"
+          ],
+          "chunks": 0,
+          "feedback": "HOLD reports rendered",
+          "ms": 94.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "report",
+          "turn": 6
+        },
+        {
+          "calls": 6,
+          "mode": "offline",
+          "release": false,
+          "seconds": 1.109,
+          "state": "complete",
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "clearance": 0.200009335,
+      "coverage": {
+        "holes": 686,
+        "layers": 20,
+        "nets": 59,
+        "outline": 95,
+        "pads": 747,
+        "parts": 87,
+        "paste": 250,
+        "tracks": 1697,
+        "vias": 189
+      },
+      "decision_count": 26,
+      "diff": {
+        "board_thickness_same": true,
+        "closed": 0,
+        "from": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+        "layer_roles_same": true,
+        "layers_same": false,
+        "net_table_same": true,
+        "objects": {
+          "holes": {
+            "added": 0,
+            "removed": 0,
+            "same": 686
+          },
+          "pads": {
+            "added": 0,
+            "removed": 0,
+            "same": 747
+          },
+          "parts": {
+            "added": 2,
+            "removed": 2,
+            "same": 85
+          },
+          "tracks": {
+            "added": 1,
+            "removed": 7,
+            "same": 1696
+          },
+          "vias": {
+            "added": 0,
+            "removed": 0,
+            "same": 189
+          }
+        },
+        "outline_same": true,
+        "review": {
+          "不可比": 31,
+          "保留": 1
+        },
+        "state": "review"
+      },
+      "dispositions": [
+        {
+          "action": "核实间距、板厂能力和铺铜后重跑 DRC",
+          "human_approval": null,
+          "id": "ring/via[0]",
+          "locator": "via[0]",
+          "object": "via[0]",
+          "state": "UNKNOWN",
+          "xy": [
+            123.299992,
+            53.5
+          ]
+        },
+        {
+          "action": "核实间距、板厂能力和铺铜后重跑 DRC",
+          "human_approval": null,
+          "id": "zones/copper",
+          "locator": "zone",
+          "object": "copper",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "placement/F.Cu",
+          "locator": "module.layer",
+          "object": "F.Cu",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "placement/B.Cu",
+          "locator": "module.layer",
+          "object": "B.Cu",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "paste/F",
+          "locator": "module[34].pad[0]",
+          "object": "F",
+          "state": "UNKNOWN",
+          "xy": [
+            94.0,
+            74.49962
+          ]
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "paste/B",
+          "locator": "module[36].pad[0]",
+          "object": "B",
+          "state": "UNKNOWN",
+          "xy": [
+            96.7,
+            68.79961999999999
+          ]
+        },
+        {
+          "action": "补齐同版签审资料，复查变更单与首件",
+          "human_approval": null,
+          "id": "files/board",
+          "locator": "source.sha256",
+          "object": "board",
+          "state": "BLOCKED",
+          "xy": null
+        },
+        {
+          "action": "补齐同版签审资料，复查变更单与首件",
+          "human_approval": null,
+          "id": "trial/board",
+          "locator": "source.sha256",
+          "object": "board",
+          "state": "BLOCKED",
+          "xy": null
+        },
+        {
+          "action": "补齐同版签审资料，复查变更单与首件",
+          "human_approval": null,
+          "id": "release/board",
+          "locator": "source.sha256",
+          "object": "board",
+          "state": "BLOCKED",
+          "xy": null
+        },
+        {
+          "action": "核实间距、板厂能力和铺铜后重跑 DRC",
+          "human_approval": null,
+          "id": "clearance/board",
+          "locator": "segment[745] + segment[1463]",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": [
+            100.60330450000001,
+            69.0032965
+          ]
+        },
+        {
+          "action": "逐位号复核 BOM、替代料、面别与贴片程序",
+          "human_approval": null,
+          "id": "assembly/board",
+          "locator": "module × BOM × CPL",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对探针直径、阻焊开窗、针距及禁布区",
+          "human_approval": null,
+          "id": "access/board",
+          "locator": "testpoints",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "补齐同版签审资料，复查变更单与首件",
+          "human_approval": null,
+          "id": "inventory/board",
+          "locator": "14 input roles",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "speed/board",
+          "locator": "process/speed",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "line_force/board",
+          "locator": "process/line_force",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "separation/board",
+          "locator": "process/separation",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "oxygen/board",
+          "locator": "process/oxygen",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "spi_volume/board",
+          "locator": "process/spi_volume",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "spi_area/board",
+          "locator": "process/spi_area",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "spi_height/board",
+          "locator": "process/spi_height",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "peak/board",
+          "locator": "process/peak",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "tal/board",
+          "locator": "process/tal",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "比对材料批次、设备能力和实测数据，人工复核首件",
+          "human_approval": null,
+          "id": "ramp/board",
+          "locator": "process/ramp",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "ratio/board",
+          "locator": "process/ratio",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "volume/board",
+          "locator": "process/volume",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        },
+        {
+          "action": "核对受控开口、局部厚度与锡量实测",
+          "human_approval": null,
+          "id": "bridge/board",
+          "locator": "process/bridge",
+          "object": "board",
+          "state": "UNKNOWN",
+          "xy": null
+        }
+      ],
+      "domains": {
+        "DFA": 1,
+        "DFM": 7,
+        "DFT": 1,
+        "NPI": 4,
+        "SMT": 14,
+        "stencil": 5
+      },
+      "effective": 0,
+      "five_field_rows": {
+        "csv": 32,
+        "docx": 32,
+        "md": 32,
+        "xlsx": 32
+      },
+      "frames": 0,
+      "indexed": 3406,
+      "intent": [
+        "gap"
+      ],
+      "microgap_mm": 0.0005908265396856059,
+      "mode": "offline",
+      "open_rows": [
+        {
+          "rule": "ring/via[0]",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "zones/copper",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "duplicate-ref/module[0]",
+          "state": "REVIEW"
+        },
+        {
+          "rule": "duplicate-ref/module[1]",
+          "state": "REVIEW"
+        },
+        {
+          "rule": "placement/F.Cu",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "placement/B.Cu",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "paste/F",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "paste/B",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "files/board",
+          "state": "BLOCKED"
+        },
+        {
+          "rule": "trial/board",
+          "state": "BLOCKED"
+        },
+        {
+          "rule": "release/board",
+          "state": "BLOCKED"
+        },
+        {
+          "rule": "clearance/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "assembly/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "access/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "inventory/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "speed/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "line_force/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "separation/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "oxygen/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "spi_volume/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "spi_area/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "spi_height/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "peak/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "tal/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "ramp/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "ratio/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "volume/board",
+          "state": "UNKNOWN"
+        },
+        {
+          "rule": "bridge/board",
+          "state": "UNKNOWN"
+        }
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "gap"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {},
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "geometry": [
+            "parse"
+          ],
+          "parse": [],
+          "report": [
+            "cite",
+            "geometry"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 8,
+            "goals": [
+              "gap"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          },
+          {
+            "end": 11,
+            "goals": [],
+            "index": 1,
+            "negated": false,
+            "start": 9
+          }
+        ],
+        "units": {}
+      },
+      "process_complete": null,
+      "release": false,
+      "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+      "state": "complete",
+      "states": {
+        "BLOCKED": 3,
+        "FAIL": 1,
+        "PASS": 3,
+        "REVIEW": 2,
+        "UNKNOWN": 23
+      },
+      "steps": [
+        "parse",
+        "calculate",
+        "geometry",
+        "retrieve",
+        "cite",
+        "report"
+      ],
+      "trace": [
+        {
+          "available": [
+            "parse"
+          ],
+          "chunks": 0,
+          "feedback": "done",
+          "ms": 360.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "parse",
+          "turn": 1
+        },
+        {
+          "available": [
+            "calculate",
+            "geometry",
+            "retrieve"
+          ],
+          "chunks": 0,
+          "feedback": "done",
+          "ms": 31.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "calculate",
+          "turn": 2
+        },
+        {
+          "available": [
+            "geometry",
+            "retrieve"
+          ],
+          "chunks": 0,
+          "feedback": "copper layers indexed",
+          "ms": 0.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "geometry",
+          "turn": 3
+        },
+        {
+          "available": [
+            "retrieve"
+          ],
+          "chunks": 0,
+          "feedback": "candidates",
+          "ms": 640.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "retrieve",
+          "turn": 4
+        },
+        {
+          "available": [
+            "cite"
+          ],
+          "chunks": 0,
+          "feedback": "approval missing",
+          "ms": 16.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "cite",
+          "turn": 5
+        },
+        {
+          "available": [
+            "report"
+          ],
+          "chunks": 0,
+          "feedback": "HOLD reports rendered",
+          "ms": 94.0,
+          "response_ms": 0.0,
+          "state": "tool",
+          "step": "report",
+          "turn": 6
+        },
+        {
+          "calls": 6,
+          "mode": "offline",
+          "release": false,
+          "seconds": 1.141,
+          "state": "complete",
+          "turns": 6
+        }
+      ]
+    }
+  ],
+  "scope": "live"
+}

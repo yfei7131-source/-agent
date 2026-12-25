@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-23T14:12:38+0800",
+ "project": 1505493218,
+ "identity": "Current manufacturing project thread explicitly confirmed by user. Prior R6-R8 thread idle. New atomic lock, no prior R9 work/remote branches or receipt.",
+ "contract": "f30bc0bae59e00831347d5fbb8b8dfcc2be7a283",
+ "governance": "a2152555ae58d471ed272eae3a87eb041e3373e3",
+ "blobs": [
+  "4a4d5cbce3703a2a9b56ad7a3dddd073d0f085a5",
+  "11359b906f6b055ec8905be4f93f1ecbb2023b43",
+  "17e1efb3b59a42d56ba5de7af25323c0989e5821",
+  "dd00ed3d811d1c0030ef4f70e67dcd9a4785fa4f",
+  "1df08058026e09bf9275afcfd6d3e5565ae47a82"
+ ],
+ "inputs": {
+  "v02/CENTRAL/ACCEPTANCE.md": "7ac25cc4935a6eb2173b2e772c0138e191feb02a",
+  "v02/CENTRAL/VERIFY.json": "0c511dea643bc6462e0eb61ec0a2c31894fea155",
+  "governance/DATA_BASELINE_V1.md": "e924a60ec170087061c35ff59c01be93eb94a6e3",
+  "governance/DATA_R5_PLAN.md": "02171a4edfe4620dd859ef30b8e60820540f5f79",
+  "v02/R2/CONTRACT.md": "fcc61e965d6c43dd72946a9f2f5c4109f05cdfcc",
+  "v02/DATA_R45/CONTRACT.md": "d49f636b342a076b5b6ccffa9fd8333961093dd7",
+  "v02/R7/ACCEPTANCE.md": "f16b3225a4785660f28b2bea7bb2be1153ab97d7",
+  "v02/R8/ACCEPTANCE.md": "b94cc0adfad6ad20aa2eb09992d4166613ccdc1c"
+ },
+ "workflow": {
+  "AGENTS.md": "8378e6aa554c931f7bc09d4960bc2c203cb03ec6",
+  "CONTEXT.md": "63d03ed0f2807748e84a8e30a64b62a70451f7a1",
+  "PLAN.md": "04e3c90224db8ab9007abba5f68a19c0f6a178a4",
+  "DECISIONS.md": "c1ddbeb2ba933194613050cc75ca288b250e5dc3",
+  "ZYD_AUTONOMOUS_RD_V1.0.md": "9df99be123eb0665b45df6dc8b0692abe557cbe3",
+  "governance/DATA_BASELINE_V1.md": "e924a60ec170087061c35ff59c01be93eb94a6e3",
+  "governance/DATA_R5_PLAN.md": "02171a4edfe4620dd859ef30b8e60820540f5f79",
+  "v02/CENTRAL/ACCEPTANCE.md": "7ac25cc4935a6eb2173b2e772c0138e191feb02a",
+  "v02/CENTRAL/VERIFY.json": "0c511dea643bc6462e0eb61ec0a2c31894fea155",
+  "v02/R2/CONTRACT.md": "fcc61e965d6c43dd72946a9f2f5c4109f05cdfcc",
+  "v02/DATA_R45/CONTRACT.md": "d49f636b342a076b5b6ccffa9fd8333961093dd7",
+  "v02/R6/CONTRACT.md": "ebc0839e0c517f226354318626cb0409d5380b16",
+  "v02/R6/ENTRY.md": "c82bffeef8655732103e9f5b02b483f719cd77b5",
+  "v02/R6/QA.md": "3e938d68a71cfc72c8dd9cfe88a0a8bc84e6b444"
+ },
+ "R8": {
+  "baseline": "f0a533f89236d0ad3e013c3db35df95fc6ef27ae",
+  "bytes": 682697,
+  "contract": "efc0a8f57b2841edc5f232ab551da74ce97c6bd1",
+  "contract_blob": "7f51464bf6bd2ad57039e0f6028e1f6b451cf5e9",
+  "encoding": "binary",
+  "engineering": "a0cefa16645f9782148040fdf3d604c73db92016",
+  "engineering_tree": "5f36763b831aca969f0390ad45ec2f4add6582ed",
+  "members": 316,
+  "parts": [
+   {
+    "blob": "6628bfc03fbe8472931fb73240bf8184e3082a76",
+    "bytes": 682697,
+    "order": 1,
+    "path": "delivery/r8/MFG_V02_R8_DELIVERY.zip",
+    "sha256": "be7b562e55f86428900fbbeb2d8612247b75ffe837c08cb8181a1d20b90cda2c"
+   }
+  ],
+  "sha256": "be7b562e55f86428900fbbeb2d8612247b75ffe837c08cb8181a1d20b90cda2c",
+  "source_count": 313,
+  "task": "MFG-V02-R8",
+  "zip": "MFG_V02_R8_DELIVERY.zip"
+ },
+ "archive": "d90c8c50ff166d2c943ee36b5f8ae96b75438560",
+ "archive_tree": "75dca0430cf056004761bbfd170013de6a946f5b",
+ "verified": "Remote trees, git cat-file and ZIP equality 313, CRC 316, coverage 314/315. 9 checkout-only CRLF differences.",
+ "PQ25": "Codex app metadata gpt-6.3-astra, hosting and quota UNVERIFIED. Qwen3 Q8 1834426016 bytes and b13598 CPU hashes rechecked via local7.check_bundle. No initial local listener on standard ports. No provider fee guarantee.",
+ "PQ26": "gh 2.103.3 MIT push permission true, git 2.56 GPL, uv 0.13.7 MIT/Apache, Python 3.14.6 PSF, Node 26.15 MIT, npm 11.21.3, WSL Ubuntu 24.04 registered. No global change.",
+ "PQ27": {
+  "free_KiB": 3958600,
+  "logical_cpu": 12,
+  "integrated": "Intel Graphics, dedicated acceleration not assumed",
+  "link_Mbps": 110,
+  "wan_throughput": "UNVERIFIED",
+  "disk_free": 32123195392,
+  "disk_limit_GiB": 10,
+  "threads": 4,
+  "context": 4096,
+  "concurrency": 1,
+  "estimated_KV_MiB": 448,
+  "prior_peak": 2532818944,
+  "model_limit_GiB": 3,
+  "time_limits": [
+   8,
+   60,
+   180
+  ],
+  "paid": 0
+ }
+}

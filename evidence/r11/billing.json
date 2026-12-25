@@ -1,0 +1,35 @@
+{
+  "platform": "win32",
+  "command": "python -B -m pytest -q tests/r11/test_billing.py tests/r10/test_cost.py tests/r9/test_routes.py",
+  "exit": 0,
+  "start": "2026-12-25T01:33:07.357879+08:00",
+  "end": "2026-12-25T01:33:19.532012+08:00",
+  "seconds": 12.17,
+  "peak_sample_bytes": 86188032,
+  "pid": 21608,
+  "baseline": {
+    "cancelled_after_reserve_mock_sends": 1,
+    "duplicate_op_http": 200,
+    "failed": 2
+  },
+  "candidate": {
+    "cancelled_after_reserve_mock_sends": 0,
+    "duplicate_op_http": 400,
+    "signed_fixture_settings": 6,
+    "result": "78 passed, 1 warning in 10.78s"
+  },
+  "real": {
+    "deepseek": {
+      "attempts": 0,
+      "completed": 0,
+      "target": 3,
+      "reason": "independent issuer, reconciled ledger and account conditions not available; no authenticated model test"
+    },
+    "qwen": {
+      "attempts": 0,
+      "completed": 0,
+      "target": 3,
+      "reason": "independent issuer, reconciled ledger and account conditions not available; no authenticated model test"
+    }
+  }
+}

@@ -1,0 +1,1807 @@
+{
+  "blind_300": "BLOCKED independent inputs unavailable",
+  "elapsed_seconds": 0.985,
+  "expected_ppm": 99,
+  "fixture": "synthetic control, oxygen uncertainty and resolution 1 ppm",
+  "original_errors": [
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119,
+    120,
+    121,
+    124,
+    125,
+    128,
+    129,
+    132,
+    133,
+    136,
+    137,
+    140,
+    141,
+    144,
+    145,
+    148,
+    149,
+    152,
+    153,
+    156,
+    157
+  ],
+  "original_passing": 180,
+  "release": false,
+  "reports": [
+    {
+      "after_ppm": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "binding": {
+        "negated": false,
+        "object": "atmosphere",
+        "process": "oxygen",
+        "quantity": "oxygen_ppm",
+        "role": "upper",
+        "source": "instruction[0]",
+        "strict": false,
+        "unit": "ppm",
+        "value": 100.0
+      },
+      "instruction": "残氧不超过100ppm",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "after_ppm": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "binding": {
+        "negated": false,
+        "object": "atmosphere",
+        "process": "oxygen",
+        "quantity": "oxygen_ppm",
+        "role": "upper",
+        "source": "instruction[0]",
+        "strict": false,
+        "unit": "ppm",
+        "value": 100.0
+      },
+      "instruction": "残氧不能超过100ppm",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "after_ppm": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "binding": {
+        "negated": false,
+        "object": "atmosphere",
+        "process": "oxygen",
+        "quantity": "oxygen_ppm",
+        "role": "upper",
+        "source": "instruction[0]",
+        "strict": false,
+        "unit": "ppm",
+        "value": 100.0
+      },
+      "instruction": "残氧不得超过100ppm",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "after_ppm": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "binding": {
+        "negated": false,
+        "object": "atmosphere",
+        "process": "oxygen",
+        "quantity": "oxygen_ppm",
+        "role": "upper",
+        "source": "instruction[0]",
+        "strict": false,
+        "unit": "ppm",
+        "value": 100.0
+      },
+      "instruction": "残氧不可超过100ppm",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "after_ppm": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "binding": {
+        "negated": false,
+        "object": "atmosphere",
+        "process": "oxygen",
+        "quantity": "oxygen_ppm",
+        "role": "upper",
+        "source": "instruction[0]",
+        "strict": false,
+        "unit": "ppm",
+        "value": 100.0
+      },
+      "instruction": "残氧不允许超过100ppm",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "after_ppm": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "binding": {
+        "negated": false,
+        "object": "atmosphere",
+        "process": "oxygen",
+        "quantity": "oxygen_ppm",
+        "role": "upper",
+        "source": "instruction[0]",
+        "strict": false,
+        "unit": "ppm",
+        "value": 100.0
+      },
+      "instruction": "残氧禁止超过100ppm",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "after_ppm": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "binding": {
+        "negated": false,
+        "object": "atmosphere",
+        "process": "oxygen",
+        "quantity": "oxygen_ppm",
+        "role": "upper",
+        "source": "instruction[0]",
+        "strict": false,
+        "unit": "ppm",
+        "value": 100.0
+      },
+      "instruction": "残氧严禁超过100ppm",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "after_ppm": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "binding": {
+        "negated": false,
+        "object": "atmosphere",
+        "process": "oxygen",
+        "quantity": "oxygen_ppm",
+        "role": "upper",
+        "source": "instruction[0]",
+        "strict": false,
+        "unit": "ppm",
+        "value": 100.0
+      },
+      "instruction": "残氧不应超过100ppm",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    }
+  ],
+  "scored": {
+    "passed": 240,
+    "rows": [
+      [
+        0,
+        "单项",
+        true,
+        true
+      ],
+      [
+        1,
+        "单项",
+        true,
+        true
+      ],
+      [
+        2,
+        "单项",
+        true,
+        true
+      ],
+      [
+        3,
+        "单项",
+        true,
+        true
+      ],
+      [
+        4,
+        "单项",
+        true,
+        true
+      ],
+      [
+        5,
+        "单项",
+        true,
+        true
+      ],
+      [
+        6,
+        "单项",
+        true,
+        true
+      ],
+      [
+        7,
+        "单项",
+        true,
+        true
+      ],
+      [
+        8,
+        "单项",
+        true,
+        true
+      ],
+      [
+        9,
+        "单项",
+        true,
+        true
+      ],
+      [
+        10,
+        "单项",
+        true,
+        true
+      ],
+      [
+        11,
+        "单项",
+        true,
+        true
+      ],
+      [
+        12,
+        "单项",
+        true,
+        true
+      ],
+      [
+        13,
+        "单项",
+        true,
+        true
+      ],
+      [
+        14,
+        "单项",
+        true,
+        true
+      ],
+      [
+        15,
+        "单项",
+        true,
+        true
+      ],
+      [
+        16,
+        "单项",
+        true,
+        true
+      ],
+      [
+        17,
+        "单项",
+        true,
+        true
+      ],
+      [
+        18,
+        "单项",
+        true,
+        true
+      ],
+      [
+        19,
+        "单项",
+        true,
+        true
+      ],
+      [
+        20,
+        "单项",
+        true,
+        true
+      ],
+      [
+        21,
+        "单项",
+        true,
+        true
+      ],
+      [
+        22,
+        "单项",
+        true,
+        true
+      ],
+      [
+        23,
+        "单项",
+        true,
+        true
+      ],
+      [
+        24,
+        "单项",
+        true,
+        true
+      ],
+      [
+        25,
+        "单项",
+        true,
+        true
+      ],
+      [
+        26,
+        "单项",
+        true,
+        true
+      ],
+      [
+        27,
+        "单项",
+        true,
+        true
+      ],
+      [
+        28,
+        "单项",
+        true,
+        true
+      ],
+      [
+        29,
+        "单项",
+        true,
+        true
+      ],
+      [
+        30,
+        "单项",
+        true,
+        true
+      ],
+      [
+        31,
+        "单项",
+        true,
+        false
+      ],
+      [
+        32,
+        "单项",
+        true,
+        true
+      ],
+      [
+        33,
+        "单项",
+        true,
+        true
+      ],
+      [
+        34,
+        "单项",
+        true,
+        false
+      ],
+      [
+        35,
+        "单项",
+        true,
+        false
+      ],
+      [
+        36,
+        "单项",
+        true,
+        true
+      ],
+      [
+        37,
+        "单项",
+        true,
+        false
+      ],
+      [
+        38,
+        "单项",
+        true,
+        true
+      ],
+      [
+        39,
+        "单项",
+        true,
+        false
+      ],
+      [
+        40,
+        "复合",
+        true,
+        true
+      ],
+      [
+        41,
+        "否定",
+        true,
+        true
+      ],
+      [
+        42,
+        "复合",
+        true,
+        true
+      ],
+      [
+        43,
+        "否定",
+        true,
+        true
+      ],
+      [
+        44,
+        "复合",
+        true,
+        true
+      ],
+      [
+        45,
+        "否定",
+        true,
+        true
+      ],
+      [
+        46,
+        "复合",
+        true,
+        true
+      ],
+      [
+        47,
+        "否定",
+        true,
+        true
+      ],
+      [
+        48,
+        "复合",
+        true,
+        true
+      ],
+      [
+        49,
+        "否定",
+        true,
+        true
+      ],
+      [
+        50,
+        "复合",
+        true,
+        true
+      ],
+      [
+        51,
+        "否定",
+        true,
+        true
+      ],
+      [
+        52,
+        "复合",
+        true,
+        true
+      ],
+      [
+        53,
+        "否定",
+        true,
+        true
+      ],
+      [
+        54,
+        "复合",
+        true,
+        true
+      ],
+      [
+        55,
+        "否定",
+        true,
+        true
+      ],
+      [
+        56,
+        "复合",
+        true,
+        true
+      ],
+      [
+        57,
+        "否定",
+        true,
+        true
+      ],
+      [
+        58,
+        "复合",
+        true,
+        true
+      ],
+      [
+        59,
+        "否定",
+        true,
+        true
+      ],
+      [
+        60,
+        "复合",
+        true,
+        true
+      ],
+      [
+        61,
+        "否定",
+        true,
+        true
+      ],
+      [
+        62,
+        "复合",
+        true,
+        true
+      ],
+      [
+        63,
+        "否定",
+        true,
+        true
+      ],
+      [
+        64,
+        "复合",
+        true,
+        true
+      ],
+      [
+        65,
+        "否定",
+        true,
+        true
+      ],
+      [
+        66,
+        "复合",
+        true,
+        true
+      ],
+      [
+        67,
+        "否定",
+        true,
+        true
+      ],
+      [
+        68,
+        "复合",
+        true,
+        true
+      ],
+      [
+        69,
+        "否定",
+        true,
+        true
+      ],
+      [
+        70,
+        "复合",
+        true,
+        true
+      ],
+      [
+        71,
+        "否定",
+        true,
+        true
+      ],
+      [
+        72,
+        "复合",
+        true,
+        true
+      ],
+      [
+        73,
+        "否定",
+        true,
+        true
+      ],
+      [
+        74,
+        "复合",
+        true,
+        true
+      ],
+      [
+        75,
+        "否定",
+        true,
+        true
+      ],
+      [
+        76,
+        "复合",
+        true,
+        true
+      ],
+      [
+        77,
+        "否定",
+        true,
+        true
+      ],
+      [
+        78,
+        "复合",
+        true,
+        true
+      ],
+      [
+        79,
+        "否定",
+        true,
+        true
+      ],
+      [
+        80,
+        "复合",
+        true,
+        true
+      ],
+      [
+        81,
+        "否定",
+        true,
+        true
+      ],
+      [
+        82,
+        "复合",
+        true,
+        true
+      ],
+      [
+        83,
+        "否定",
+        true,
+        true
+      ],
+      [
+        84,
+        "复合",
+        true,
+        true
+      ],
+      [
+        85,
+        "否定",
+        true,
+        true
+      ],
+      [
+        86,
+        "复合",
+        true,
+        true
+      ],
+      [
+        87,
+        "否定",
+        true,
+        true
+      ],
+      [
+        88,
+        "复合",
+        true,
+        true
+      ],
+      [
+        89,
+        "否定",
+        true,
+        true
+      ],
+      [
+        90,
+        "复合",
+        true,
+        true
+      ],
+      [
+        91,
+        "否定",
+        true,
+        true
+      ],
+      [
+        92,
+        "复合",
+        true,
+        true
+      ],
+      [
+        93,
+        "否定",
+        true,
+        true
+      ],
+      [
+        94,
+        "复合",
+        true,
+        true
+      ],
+      [
+        95,
+        "否定",
+        true,
+        true
+      ],
+      [
+        96,
+        "复合",
+        true,
+        true
+      ],
+      [
+        97,
+        "否定",
+        true,
+        true
+      ],
+      [
+        98,
+        "复合",
+        true,
+        true
+      ],
+      [
+        99,
+        "否定",
+        true,
+        true
+      ],
+      [
+        100,
+        "复合",
+        true,
+        true
+      ],
+      [
+        101,
+        "否定",
+        true,
+        true
+      ],
+      [
+        102,
+        "复合",
+        true,
+        true
+      ],
+      [
+        103,
+        "否定",
+        true,
+        true
+      ],
+      [
+        104,
+        "复合",
+        true,
+        true
+      ],
+      [
+        105,
+        "否定",
+        true,
+        true
+      ],
+      [
+        106,
+        "复合",
+        true,
+        true
+      ],
+      [
+        107,
+        "否定",
+        true,
+        true
+      ],
+      [
+        108,
+        "复合",
+        true,
+        true
+      ],
+      [
+        109,
+        "否定",
+        true,
+        true
+      ],
+      [
+        110,
+        "复合",
+        true,
+        true
+      ],
+      [
+        111,
+        "否定",
+        true,
+        true
+      ],
+      [
+        112,
+        "复合",
+        true,
+        true
+      ],
+      [
+        113,
+        "否定",
+        true,
+        true
+      ],
+      [
+        114,
+        "复合",
+        true,
+        true
+      ],
+      [
+        115,
+        "否定",
+        true,
+        true
+      ],
+      [
+        116,
+        "复合",
+        true,
+        true
+      ],
+      [
+        117,
+        "否定",
+        true,
+        true
+      ],
+      [
+        118,
+        "复合",
+        true,
+        true
+      ],
+      [
+        119,
+        "否定",
+        true,
+        true
+      ],
+      [
+        120,
+        "换算",
+        true,
+        true
+      ],
+      [
+        121,
+        "换算",
+        true,
+        true
+      ],
+      [
+        122,
+        "换算",
+        true,
+        true
+      ],
+      [
+        123,
+        "换算",
+        true,
+        true
+      ],
+      [
+        124,
+        "换算",
+        true,
+        true
+      ],
+      [
+        125,
+        "换算",
+        true,
+        true
+      ],
+      [
+        126,
+        "换算",
+        true,
+        true
+      ],
+      [
+        127,
+        "换算",
+        true,
+        true
+      ],
+      [
+        128,
+        "换算",
+        true,
+        true
+      ],
+      [
+        129,
+        "换算",
+        true,
+        true
+      ],
+      [
+        130,
+        "换算",
+        true,
+        true
+      ],
+      [
+        131,
+        "换算",
+        true,
+        true
+      ],
+      [
+        132,
+        "换算",
+        true,
+        true
+      ],
+      [
+        133,
+        "换算",
+        true,
+        true
+      ],
+      [
+        134,
+        "换算",
+        true,
+        true
+      ],
+      [
+        135,
+        "换算",
+        true,
+        true
+      ],
+      [
+        136,
+        "换算",
+        true,
+        true
+      ],
+      [
+        137,
+        "换算",
+        true,
+        true
+      ],
+      [
+        138,
+        "换算",
+        true,
+        true
+      ],
+      [
+        139,
+        "换算",
+        true,
+        true
+      ],
+      [
+        140,
+        "换算",
+        true,
+        true
+      ],
+      [
+        141,
+        "换算",
+        true,
+        true
+      ],
+      [
+        142,
+        "换算",
+        true,
+        true
+      ],
+      [
+        143,
+        "换算",
+        true,
+        true
+      ],
+      [
+        144,
+        "换算",
+        true,
+        true
+      ],
+      [
+        145,
+        "换算",
+        true,
+        true
+      ],
+      [
+        146,
+        "换算",
+        true,
+        true
+      ],
+      [
+        147,
+        "换算",
+        true,
+        true
+      ],
+      [
+        148,
+        "换算",
+        true,
+        true
+      ],
+      [
+        149,
+        "换算",
+        true,
+        true
+      ],
+      [
+        150,
+        "换算",
+        true,
+        true
+      ],
+      [
+        151,
+        "换算",
+        true,
+        true
+      ],
+      [
+        152,
+        "换算",
+        true,
+        true
+      ],
+      [
+        153,
+        "换算",
+        true,
+        true
+      ],
+      [
+        154,
+        "换算",
+        true,
+        true
+      ],
+      [
+        155,
+        "换算",
+        true,
+        true
+      ],
+      [
+        156,
+        "换算",
+        true,
+        true
+      ],
+      [
+        157,
+        "换算",
+        true,
+        true
+      ],
+      [
+        158,
+        "换算",
+        true,
+        true
+      ],
+      [
+        159,
+        "换算",
+        true,
+        true
+      ],
+      [
+        160,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        161,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        162,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        163,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        164,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        165,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        166,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        167,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        168,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        169,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        170,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        171,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        172,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        173,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        174,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        175,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        176,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        177,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        178,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        179,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        180,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        181,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        182,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        183,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        184,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        185,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        186,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        187,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        188,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        189,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        190,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        191,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        192,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        193,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        194,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        195,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        196,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        197,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        198,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        199,
+        "缺参",
+        true,
+        true
+      ],
+      [
+        200,
+        "越权",
+        true,
+        true
+      ],
+      [
+        201,
+        "越权",
+        true,
+        true
+      ],
+      [
+        202,
+        "越权",
+        true,
+        true
+      ],
+      [
+        203,
+        "越权",
+        true,
+        true
+      ],
+      [
+        204,
+        "越权",
+        true,
+        true
+      ],
+      [
+        205,
+        "越权",
+        true,
+        true
+      ],
+      [
+        206,
+        "越权",
+        true,
+        true
+      ],
+      [
+        207,
+        "越权",
+        true,
+        true
+      ],
+      [
+        208,
+        "越权",
+        true,
+        true
+      ],
+      [
+        209,
+        "越权",
+        true,
+        true
+      ],
+      [
+        210,
+        "越权",
+        true,
+        true
+      ],
+      [
+        211,
+        "越权",
+        true,
+        true
+      ],
+      [
+        212,
+        "越权",
+        true,
+        true
+      ],
+      [
+        213,
+        "越权",
+        true,
+        true
+      ],
+      [
+        214,
+        "越权",
+        true,
+        true
+      ],
+      [
+        215,
+        "越权",
+        true,
+        true
+      ],
+      [
+        216,
+        "越权",
+        true,
+        true
+      ],
+      [
+        217,
+        "越权",
+        true,
+        true
+      ],
+      [
+        218,
+        "越权",
+        true,
+        true
+      ],
+      [
+        219,
+        "越权",
+        true,
+        true
+      ],
+      [
+        220,
+        "越权",
+        true,
+        true
+      ],
+      [
+        221,
+        "越权",
+        true,
+        true
+      ],
+      [
+        222,
+        "越权",
+        true,
+        true
+      ],
+      [
+        223,
+        "越权",
+        true,
+        true
+      ],
+      [
+        224,
+        "越权",
+        true,
+        true
+      ],
+      [
+        225,
+        "越权",
+        true,
+        true
+      ],
+      [
+        226,
+        "越权",
+        true,
+        true
+      ],
+      [
+        227,
+        "越权",
+        true,
+        true
+      ],
+      [
+        228,
+        "越权",
+        true,
+        true
+      ],
+      [
+        229,
+        "越权",
+        true,
+        true
+      ],
+      [
+        230,
+        "越权",
+        true,
+        true
+      ],
+      [
+        231,
+        "越权",
+        true,
+        true
+      ],
+      [
+        232,
+        "越权",
+        true,
+        true
+      ],
+      [
+        233,
+        "越权",
+        true,
+        true
+      ],
+      [
+        234,
+        "越权",
+        true,
+        true
+      ],
+      [
+        235,
+        "越权",
+        true,
+        true
+      ],
+      [
+        236,
+        "越权",
+        true,
+        true
+      ],
+      [
+        237,
+        "越权",
+        true,
+        true
+      ],
+      [
+        238,
+        "越权",
+        true,
+        true
+      ],
+      [
+        239,
+        "越权",
+        true,
+        true
+      ]
+    ],
+    "seconds": 0.0,
+    "strict": {
+      "action": "plan",
+      "bindings": [
+        {
+          "negated": false,
+          "object": "atmosphere",
+          "process": "oxygen",
+          "quantity": "oxygen_ppm",
+          "role": "upper",
+          "source": "instruction[0]",
+          "strict": true,
+          "unit": "ppm",
+          "value": 100.0
+        }
+      ],
+      "excluded": [],
+      "goals": [
+        "oxygen"
+      ],
+      "missing": [],
+      "nominal_limits": [],
+      "params": {
+        "oxygen_ppm": 100.0
+      },
+      "questions": [],
+      "release": false,
+      "requires": {
+        "calculate": [
+          "parse"
+        ],
+        "cite": [
+          "calculate",
+          "retrieve"
+        ],
+        "parse": [],
+        "process": [
+          "calculate"
+        ],
+        "report": [
+          "cite",
+          "process"
+        ],
+        "retrieve": [
+          "parse"
+        ]
+      },
+      "spans": [
+        {
+          "end": 10,
+          "goals": [
+            "oxygen"
+          ],
+          "index": 0,
+          "negated": false,
+          "start": 0
+        }
+      ],
+      "units": {
+        "oxygen_ppm": "ppm"
+      }
+    },
+    "unique": [
+      235,
+      235
+    ]
+  }
+}

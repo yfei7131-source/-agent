@@ -1,0 +1,12 @@
+{
+  "usage": "authorized local immutable snapshot. line and content hash checked, candidate only",
+  "counts": {
+    "SMT": 3,
+    "DFM": 3,
+    "NPI": 1
+  },
+  "state": {
+    "pending": 7
+  },
+  "effective": 0
+}

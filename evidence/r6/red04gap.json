@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-22T12:31:21.6963456+08:00",
+  "command": "python -B -m pytest -q tests/integration/test_native.py --tb=short",
+  "exit": 1,
+  "failure": "E   KeyError: 'gap_mm'"
+}

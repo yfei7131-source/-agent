@@ -1,0 +1,317 @@
+{
+ "central": {
+  "不检查走线，只检查钢网": {
+   "action": "plan",
+   "goals": [
+    "aperture",
+    "gap"
+   ],
+   "params": {},
+   "units": {},
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "geometry",
+     "process"
+    ],
+    "geometry": [
+     "parse"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "核查氮气纯度99.999%": {
+   "action": "plan",
+   "goals": [
+    "oxygen"
+   ],
+   "params": {
+    "oxygen_ppm": 999990.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "检查残氧量及SPI体积80%": {
+   "action": "plan",
+   "goals": [
+    "oxygen",
+    "spi_volume"
+   ],
+   "params": {
+    "oxygen_ppm": 800000.0
+   },
+   "units": {
+    "oxygen_ppm": "ppm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "复核钢网厚度0.12mm与焊盘间距": {
+   "action": "plan",
+   "goals": [
+    "aperture",
+    "pad_gap"
+   ],
+   "params": {
+    "pad_gap_mm": 0.12
+   },
+   "units": {
+    "pad_gap_mm": "mm"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "geometry",
+     "process"
+    ],
+    "geometry": [
+     "parse"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "检查刮刀速度50mm/s并核查脱模": {
+   "action": "plan",
+   "goals": [
+    "printing"
+   ],
+   "params": {
+    "separation": 50.0
+   },
+   "units": {
+    "separation": "mm/s"
+   },
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  },
+  "别检查板框，只核查引用": {
+   "action": "plan",
+   "goals": [
+    "evidence",
+    "outline"
+   ],
+   "params": {},
+   "units": {},
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "evidence",
+     "geometry"
+    ],
+    "evidence": [
+     "parse"
+    ],
+    "geometry": [
+     "parse"
+    ]
+   },
+   "release": false
+  },
+  "不需要SPI体积，只核对SPI面积": {
+   "action": "plan",
+   "goals": [
+    "spi_area",
+    "spi_volume"
+   ],
+   "params": {},
+   "units": {},
+   "missing": [],
+   "questions": [],
+   "requires": {
+    "parse": [],
+    "calculate": [
+     "parse"
+    ],
+    "retrieve": [
+     "parse"
+    ],
+    "cite": [
+     "calculate",
+     "retrieve"
+    ],
+    "report": [
+     "cite",
+     "process"
+    ],
+    "process": [
+     "calculate"
+    ]
+   },
+   "release": false
+  }
+ },
+ "oxygen": {
+  "100": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 349,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "OUTSIDE",
+     "reason": "target response only, verify by trial",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -51
+    }
+   ],
+   "thermal": null,
+   "complete": true,
+   "release": false
+  },
+  "800": {
+   "checked": [
+    {
+     "metric": "oxygen",
+     "unit": "ppm",
+     "before": 400,
+     "after": 349,
+     "uncertainty": 1,
+     "source": [
+      "fixture sensor",
+      "DEMO-M1",
+      "DEMO-E1"
+     ],
+     "state": "OUTSIDE",
+     "reason": "target response only, verify by trial",
+     "release": false,
+     "band": [
+      1,
+      349
+     ],
+     "delta": -51
+    }
+   ],
+   "thermal": null,
+   "complete": true,
+   "release": false
+  }
+ },
+ "policy": "R8 mfg/model.py accepts arbitrary HTTPS; no network test",
+ "missing": [
+  "providers",
+  "vision",
+  "carriers",
+  "stencil"
+ ]
+}

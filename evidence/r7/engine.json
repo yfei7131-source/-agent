@@ -1,0 +1,16 @@
+[
+  [
+    "llama.bin",
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13598/llama-b13598-bin-win-cpu-x64.zip",
+    27749401,
+    "570a05048497678f732a779620721096a44110b7f1ee064cb8388e02fa875577",
+    "MIT"
+  ],
+  [
+    "qwen.gguf",
+    "https://modelscope.cn/models/Qwen/Qwen3-1.7B-GGUF/resolve/master/Qwen3-1.7B-Q8_0.gguf",
+    1834426016,
+    "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "Apache-2.0"
+  ]
+]

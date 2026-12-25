@@ -1,0 +1,18 @@
+{
+  "id": "demo/U1",
+  "rule": "demo",
+  "object": "U1",
+  "value": 1,
+  "op": ">=",
+  "limit": 1,
+  "unit": "mm",
+  "tolerance": 0,
+  "status": "REVIEW",
+  "xy": null,
+  "source": [
+    "synthetic"
+  ],
+  "note": "simulation only",
+  "raw": null,
+  "version": "demo-v1"
+}

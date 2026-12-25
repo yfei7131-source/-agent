@@ -1,0 +1,47 @@
+[
+ {
+  "mode": "local",
+  "health": 200,
+  "desktop": 1440,
+  "mobile": 390,
+  "external_browser_requests": 0,
+  "stop": "abnormal, port free",
+  "account": "none",
+  "cost_ui": [
+   "deepseek",
+   "qwen"
+  ],
+  "cost_gate": "BLOCKED",
+  "seconds": 7.031999999991967
+ },
+ {
+  "mode": "cloud",
+  "health": 200,
+  "desktop": 1440,
+  "mobile": 390,
+  "external_browser_requests": 0,
+  "stop": "abnormal, port free",
+  "account": "none",
+  "cost_ui": [
+   "deepseek",
+   "qwen"
+  ],
+  "cost_gate": "BLOCKED",
+  "seconds": 5.8439999999973224
+ },
+ {
+  "mode": "hybrid",
+  "health": 200,
+  "desktop": 1440,
+  "mobile": 390,
+  "external_browser_requests": 0,
+  "stop": "abnormal, port free",
+  "account": "none",
+  "cost_ui": [
+   "deepseek",
+   "qwen"
+  ],
+  "cost_gate": "BLOCKED",
+  "seconds": 5.860000000000582
+ }
+]

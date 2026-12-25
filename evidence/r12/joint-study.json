@@ -1,0 +1,1504 @@
+{
+  "command": "python -B scripts/study8.py",
+  "date": "2026-12-25T18:56:11+0800",
+  "results": {
+    "GEOS": {
+      "exit": 0,
+      "observed": {
+        "reflow": {
+          "analytic": {
+            "drift_mm": 0.08752239713353377,
+            "min_mm": 1.9124776028664663,
+            "pin_reserve_mm": 0.21247760286646628
+          },
+          "gate": "HOLD",
+          "geos": {
+            "contours": 13,
+            "min_mm": 1.9124776028664663
+          },
+          "release": false,
+          "sha256": "0fcb795851be8a2c5037b450d58d34129cf13e6e76ea9a793cb280dc2dc27d11"
+        },
+        "reflow-invalid": {
+          "rejected": "collision or loading interference"
+        },
+        "stencil": {
+          "analytic": {
+            "min_mm": 0.3999999999999999,
+            "ratio_volume": [
+              [
+                1.2,
+                0.024
+              ],
+              [
+                1.2,
+                0.024
+              ]
+            ]
+          },
+          "gate": "HOLD",
+          "geos": {
+            "contours": 3,
+            "min_mm": 0.3999999999999999
+          },
+          "release": false,
+          "sha256": "455a6b7bc070d73935a1e9df68d7cd05b00cc81bf84f9f4a6daddd350b9d63c8"
+        },
+        "stencil-invalid": {
+          "rejected": "bridge"
+        },
+        "wave": {
+          "analytic": {
+            "drift_mm": 0.08752239713353377,
+            "min_mm": 1.9124776028664663,
+            "pin_reserve_mm": 0.21247760286646628
+          },
+          "gate": "HOLD",
+          "geos": {
+            "contours": 14,
+            "min_mm": 1.9124776028664663
+          },
+          "release": false,
+          "sha256": "9232110522196885333c2ec7e9b1617ddc657296528487913f34151bf85f2e42"
+        },
+        "wave-invalid": {
+          "rejected": "solder window"
+        }
+      },
+      "python_peak_bytes": 41022,
+      "seconds": 0.019892800017260015
+    },
+    "analytic": {
+      "exit": 0,
+      "observed": {
+        "reflow": {
+          "drift_mm": 0.08752239713353377,
+          "min_mm": 1.9124776028664663,
+          "pin_reserve_mm": 0.21247760286646628
+        },
+        "reflow-invalid": {
+          "rejected": "collision or loading interference"
+        },
+        "stencil": {
+          "min_mm": 0.3999999999999999,
+          "ratio_volume": [
+            [
+              1.2,
+              0.024
+            ],
+            [
+              1.2,
+              0.024
+            ]
+          ]
+        },
+        "stencil-invalid": {
+          "rejected": "bridge"
+        },
+        "wave": {
+          "drift_mm": 0.08752239713353377,
+          "min_mm": 1.9124776028664663,
+          "pin_reserve_mm": 0.21247760286646628
+        },
+        "wave-invalid": {
+          "rejected": "solder window"
+        }
+      },
+      "python_peak_bytes": 14055,
+      "seconds": 0.006288299977313727
+    },
+    "dual": {
+      "exit": 0,
+      "observed": {
+        "checks": [
+          449,
+          446
+        ],
+        "field": false,
+        "reversed": false
+      },
+      "python_peak_bytes": 1357874,
+      "seconds": 0.5392452999949455
+    },
+    "enumerate": {
+      "exit": 0,
+      "observed": {
+        "candidates": 39,
+        "records": [
+          [
+            "ratio",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "ratio",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "ratio",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "ratio",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "volume",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "volume",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "volume",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "volume",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "bridge",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "bridge",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "bridge",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "bridge",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "speed",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "speed",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "speed",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "speed",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "line_force",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "line_force",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "line_force",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "line_force",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "separation",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "separation",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "separation",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "separation",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "peak",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "peak",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "peak",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "peak",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "tal",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "tal",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "tal",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "tal",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "ramp",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "ramp",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "ramp",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "ramp",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "oxygen",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "oxygen",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "oxygen",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "oxygen",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_volume",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "spi_volume",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "spi_volume",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "spi_volume",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_area",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "spi_area",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "spi_area",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "spi_area",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_height",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "spi_height",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "spi_height",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "spi_height",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ]
+        ],
+        "wrong": 0
+      },
+      "python_peak_bytes": 5352,
+      "seconds": 0.0014113999786786735
+    },
+    "integration": {
+      "exit": 0,
+      "observed": {
+        "checks": {
+          "checked": [
+            {
+              "after": 10,
+              "band": [
+                8.001,
+                13.999
+              ],
+              "before": 10,
+              "delta": 0,
+              "metric": "speed",
+              "reason": "target response only, verify by trial",
+              "release": false,
+              "source": [
+                "fixture sensor",
+                "DEMO-M1",
+                "DEMO-E1"
+              ],
+              "state": "INSIDE",
+              "uncertainty": 0.001,
+              "unit": "mm/s"
+            },
+            {
+              "after": 0.4,
+              "band": [
+                0.201,
+                0.499
+              ],
+              "before": 0.4,
+              "delta": 0.0,
+              "metric": "line_force",
+              "reason": "target response only, verify by trial",
+              "release": false,
+              "source": [
+                "fixture sensor",
+                "DEMO-M1",
+                "DEMO-E1"
+              ],
+              "state": "INSIDE",
+              "uncertainty": 0.001,
+              "unit": "N/mm"
+            },
+            {
+              "after": 2,
+              "band": [
+                1.001,
+                3.999
+              ],
+              "before": 2,
+              "delta": 0,
+              "metric": "separation",
+              "reason": "target response only, verify by trial",
+              "release": false,
+              "source": [
+                "fixture sensor",
+                "DEMO-M1",
+                "DEMO-E1"
+              ],
+              "state": "INSIDE",
+              "uncertainty": 0.001,
+              "unit": "mm/s"
+            },
+            {
+              "after": 0.6666666666666669,
+              "band": [
+                0.651,
+                0.749
+              ],
+              "before": 0.6666666666666669,
+              "delta": 0.0,
+              "metric": "ratio",
+              "reason": "target response only, verify by trial",
+              "release": false,
+              "source": [
+                "fixture foil-1",
+                "DEMO-M1",
+                "DEMO-E1"
+              ],
+              "state": "INSIDE",
+              "uncertainty": 0.001,
+              "unit": "1"
+            },
+            {
+              "after": 0.008,
+              "band": [
+                0.008,
+                0.008
+              ],
+              "before": 0.008000000000000002,
+              "delta": -1.734723475976807e-18,
+              "metric": "volume",
+              "reason": "target response only, verify by trial",
+              "release": false,
+              "source": [
+                "fixture foil-1",
+                "DEMO-M1",
+                "DEMO-E1"
+              ],
+              "state": "OUTSIDE",
+              "uncertainty": 0.001,
+              "unit": "mm³"
+            },
+            {
+              "after": 0.101,
+              "band": [
+                0.101,
+                0.299
+              ],
+              "before": 0.09999999999999998,
+              "delta": 0.0010000000000000286,
+              "metric": "bridge",
+              "reason": "target response only, verify by trial",
+              "release": false,
+              "source": [
+                "fixture foil-1",
+                "DEMO-M1",
+                "DEMO-E1"
+              ],
+              "state": "OUTSIDE",
+              "uncertainty": 0.001,
+              "unit": "mm"
+            }
+          ],
+          "complete": true,
+          "release": false,
+          "thermal": null
+        },
+        "formats": {
+          "csv": 30,
+          "docx": 30,
+          "md": 30,
+          "xlsx": 30
+        },
+        "ledger": {
+          "BLOCKED": 3,
+          "FAIL": 3,
+          "PASS": 16,
+          "UNKNOWN": 8
+        },
+        "plan": {
+          "action": "plan",
+          "bindings": [],
+          "excluded": [],
+          "goals": [
+            "aperture",
+            "evidence",
+            "printing",
+            "test"
+          ],
+          "missing": [],
+          "nominal_limits": [],
+          "params": {},
+          "predicates": [],
+          "questions": [],
+          "release": false,
+          "requires": {
+            "calculate": [
+              "parse"
+            ],
+            "cite": [
+              "calculate",
+              "retrieve"
+            ],
+            "evidence": [
+              "parse"
+            ],
+            "geometry": [
+              "parse"
+            ],
+            "parse": [],
+            "process": [
+              "calculate"
+            ],
+            "report": [
+              "cite",
+              "evidence",
+              "geometry",
+              "process"
+            ],
+            "retrieve": [
+              "parse"
+            ]
+          },
+          "spans": [
+            {
+              "end": 6,
+              "goals": [
+                "aperture"
+              ],
+              "index": 0,
+              "negated": false,
+              "start": 0
+            },
+            {
+              "end": 11,
+              "goals": [
+                "printing"
+              ],
+              "index": 1,
+              "negated": false,
+              "start": 7
+            },
+            {
+              "end": 19,
+              "goals": [
+                "test"
+              ],
+              "index": 2,
+              "negated": false,
+              "start": 12
+            },
+            {
+              "end": 22,
+              "goals": [
+                "evidence"
+              ],
+              "index": 3,
+              "negated": false,
+              "start": 20
+            }
+          ],
+          "speech": "request",
+          "units": {}
+        },
+        "step_order": [
+          "parse",
+          "calculate",
+          "evidence",
+          "geometry",
+          "process",
+          "retrieve",
+          "cite",
+          "report"
+        ]
+      },
+      "python_peak_bytes": 3238705,
+      "seconds": 1.1790568000287749
+    },
+    "projection": {
+      "exit": 0,
+      "observed": {
+        "candidates": 39,
+        "records": [
+          [
+            "ratio",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "ratio",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "ratio",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "ratio",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "volume",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "volume",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "volume",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "volume",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "bridge",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "bridge",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "bridge",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "bridge",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "speed",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "speed",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "speed",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "speed",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "line_force",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "line_force",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "line_force",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "line_force",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "separation",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "separation",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "separation",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "separation",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "peak",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "peak",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "peak",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "peak",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "tal",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "tal",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "tal",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "tal",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "ramp",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "ramp",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "ramp",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "ramp",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "oxygen",
+            10,
+            "PASS",
+            10,
+            10
+          ],
+          [
+            "oxygen",
+            9,
+            "PASS",
+            9,
+            9
+          ],
+          [
+            "oxygen",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "oxygen",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_volume",
+            10,
+            "PASS",
+            10.0,
+            10
+          ],
+          [
+            "spi_volume",
+            9,
+            "PASS",
+            9.0,
+            9
+          ],
+          [
+            "spi_volume",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "spi_volume",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_area",
+            10,
+            "PASS",
+            10.0,
+            10
+          ],
+          [
+            "spi_area",
+            9,
+            "PASS",
+            9.0,
+            9
+          ],
+          [
+            "spi_area",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "spi_area",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_height",
+            10,
+            "PASS",
+            10.0,
+            10
+          ],
+          [
+            "spi_height",
+            9,
+            "PASS",
+            9.0,
+            9
+          ],
+          [
+            "spi_height",
+            13,
+            "FAIL",
+            11,
+            11
+          ],
+          [
+            "spi_height",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ]
+        ],
+        "wrong": 0
+      },
+      "python_peak_bytes": 7000,
+      "seconds": 0.003398300032131374
+    },
+    "r7": {
+      "exit": 0,
+      "observed": {
+        "candidates": 0,
+        "records": [
+          [
+            "ratio",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "ratio",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "ratio",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "ratio",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "volume",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "volume",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "volume",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "volume",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "bridge",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "bridge",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "bridge",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "bridge",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "speed",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "speed",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "speed",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "speed",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "line_force",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "line_force",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "line_force",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "line_force",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "separation",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "separation",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "separation",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "separation",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "peak",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "peak",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "peak",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "peak",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "tal",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "tal",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "tal",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "tal",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "ramp",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "ramp",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "ramp",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "ramp",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "oxygen",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "oxygen",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "oxygen",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "oxygen",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_volume",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "spi_volume",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "spi_volume",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "spi_volume",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_area",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "spi_area",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "spi_area",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "spi_area",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ],
+          [
+            "spi_height",
+            10,
+            "PASS",
+            null,
+            10
+          ],
+          [
+            "spi_height",
+            9,
+            "PASS",
+            null,
+            9
+          ],
+          [
+            "spi_height",
+            13,
+            "FAIL",
+            null,
+            11
+          ],
+          [
+            "spi_height",
+            null,
+            "UNKNOWN",
+            null,
+            null
+          ]
+        ],
+        "wrong": 0
+      },
+      "python_peak_bytes": 4960,
+      "seconds": 0.001165199966635555
+    },
+    "separate": {
+      "exit": 0,
+      "observed": {
+        "checks": [
+          449,
+          446
+        ],
+        "field": "N/A",
+        "reversed": "N/A"
+      },
+      "python_peak_bytes": 1396829,
+      "seconds": 0.3988320999778807
+    }
+  },
+  "source": "synthetic only"
+}
