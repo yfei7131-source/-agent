@@ -1,0 +1,38 @@
+{
+  "archive_baseline": "16dad58d8e21759c29946c4e3d3bbc06e235a3ac",
+  "baseline": "6ab779237162a2234dcb9d96b65c1f8740da245d",
+  "bytes": 40678615,
+  "compression": [
+    "deflate",
+    "lzma"
+  ],
+  "contract": "02976f964973ed65c396f3f9f11210fe9610a72d",
+  "contract_blob": "bbb03d288cad315c5f2803b1f8c7b1338148326e",
+  "encoding": "binary",
+  "engineering": "0ee4978738976c7853248252ed18c664005e9019",
+  "engineering_tree": "689d52b7e5f372070666e3a5b28d655d6669ff2f",
+  "exe": "Omega-MFG-R15-Full.exe",
+  "exe_blob": "69c533112346008355328b17e9b7962e74fba216",
+  "exe_bytes": 36652032,
+  "exe_sha256": "f26e8c81909173cf57ccffc90169e38df62f3f69858d4217e6be7684409ca7de",
+  "members": 732,
+  "norm": "d3e31ef62f8e92485b657484739602d202f6c8ee",
+  "norm_blob": "f185e881b14fe36a1f4a1946603e8e62896df334",
+  "parts": [
+    {
+      "blob": "d4d1033a2ec08ee626a179caf733a21da2cf0db5",
+      "bytes": 40678615,
+      "encoding": "binary",
+      "order": 1,
+      "path": "delivery/r15/MFG_V02_R15_DELIVERY.zip",
+      "sha256": "59f24c5b6e51064433bc0d7f5d3f466ccb476b37833e082382098a0e9c9e43eb"
+    }
+  ],
+  "revision": "R15",
+  "sha256": "59f24c5b6e51064433bc0d7f5d3f466ccb476b37833e082382098a0e9c9e43eb",
+  "source_count": 728,
+  "storage": "8a1a3c4b1d39853606bc52941c954a3bc0321214",
+  "storage_blob": "1ba1c4bf93be33892ab848ddecb3ce39227cd0ea",
+  "task": "MFG-V02-R15",
+  "zip": "MFG_V02_R15_DELIVERY.zip"
+}
