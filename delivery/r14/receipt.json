@@ -1,0 +1,22 @@
+{
+  "task": "MFG-V02-R14",
+  "engineering": "6ab779237162a2234dcb9d96b65c1f8740da245d",
+  "tree": "cc6bffd264991bb5f9964728261708397d433148",
+  "baseline": "6c5f68c2798cb529dd24de39954fc36c2964243d",
+  "status": "SOURCE_CANDIDATE_UNVERIFIED",
+  "release": false,
+  "manufacturing": "HOLD",
+  "test_status": "NOT_RUN",
+  "paid_requests": 0,
+  "path": "delivery/r14/MFG_V02_R14_DELIVERY.zip",
+  "bytes": 4761762,
+  "sha256": "07914a0a7c0d532c1a3b00659ef7251179d3c50e2e6bc5b536592f40d76f5c58",
+  "source_files": 611,
+  "members": 614,
+  "parts": 1,
+  "remote_readback": "NOT_RUN",
+  "registration": "PENDING",
+  "recovery": "NOT_RUN",
+  "cleanup": "NOT_RUN",
+  "blob": "f57faf6b707ab967cd2c4a71c25f6b3d0a840c19"
+}
