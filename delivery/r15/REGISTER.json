@@ -1,0 +1,845 @@
+{
+  "additional_checks": [
+    {
+      "exit": 0,
+      "peak": 97972224,
+      "pid": 7876,
+      "seconds": 2.258,
+      "sha256": "8d035e47b9f2d1ba153d1dd6c167c1c1a615f93646599ecd575bac53de48c363",
+      "start": 1798278945.6280365,
+      "tag": "cam"
+    },
+    {
+      "exit": 0,
+      "peak": 307470336,
+      "pid": 7028,
+      "seconds": 7.247,
+      "sha256": "ac367c300b1c118498b0c657ba172f7302039620e88baae704f67bdcd640f671",
+      "start": 1798278993.949882,
+      "tag": "carrier"
+    },
+    {
+      "exit": 0,
+      "peak": 82481152,
+      "pid": 17980,
+      "seconds": 10.156,
+      "sha256": "8420e4e36ff2a5a58ced5ef618374a7720b3d5f49caf7cdaa4efce0f0fca3248",
+      "start": 1798278977.5006313,
+      "tag": "catalog"
+    },
+    {
+      "exit": 0,
+      "peak": 155459584,
+      "pid": 16652,
+      "seconds": 6.78,
+      "sha256": "cfc85ea53d2788c2e5bc8d9c931c5fb9a5bcae7fd0e567d2db0d5b0cd6ca7034",
+      "start": 1798278929.8079379,
+      "tag": "chain"
+    },
+    {
+      "exit": 0,
+      "peak": 96985088,
+      "pid": 7100,
+      "seconds": 2.903,
+      "sha256": "a03c527d3d5d1774620bdfb1ef8518712a5dda535173f642ea1d0d8669fed0c6",
+      "start": 1798278942.723428,
+      "tag": "dossier"
+    },
+    {
+      "exit": 0,
+      "peak": 102023168,
+      "pid": 14756,
+      "seconds": 2.735,
+      "sha256": "a2edfaecf71dea6266aabf8cc7fa62fe87490890574c3d30cc09efc16a36e716",
+      "start": 1798278965.2865567,
+      "tag": "eda"
+    },
+    {
+      "exit": 0,
+      "peak": 81166336,
+      "pid": 8784,
+      "seconds": 9.478,
+      "sha256": "05b09e80a429c4b5f732171695eb714c36192fab5a973c84b817f8f2fa62fa9f",
+      "start": 1798278968.0211654,
+      "tag": "eye"
+    },
+    {
+      "exit": 0,
+      "peak": 308666368,
+      "pid": 6516,
+      "seconds": 9.953,
+      "sha256": "357cb12f0e6155475b02be6a05f07816e3e2e82c6e93560b95de83206776ebf3",
+      "start": 1798279002.175532,
+      "tag": "fixture"
+    },
+    {
+      "exit": 0,
+      "peak": 309088256,
+      "pid": 20192,
+      "seconds": 11.249,
+      "sha256": "06dbaa931bfe28c476cfe31b9de66dc9a2983f86e699ed488122dd1624e9722c",
+      "start": 1798278950.305833,
+      "tag": "fixture12"
+    },
+    {
+      "exit": 0,
+      "peak": 32104448,
+      "pid": 16872,
+      "seconds": 0.323,
+      "sha256": "309612c1fcee59f158e985e5672d9648495635f7dc957bd0c72a4912047fe2e4",
+      "start": 1798279014.2183805,
+      "tag": "internal"
+    },
+    {
+      "exit": 0,
+      "peak": 54018048,
+      "pid": 8116,
+      "seconds": 3.731,
+      "sha256": "e8948a2cb9b0faff206c95fd8910d1ab480c4dd4f1f2e598e29774f09652216c",
+      "start": 1798278961.5552466,
+      "tag": "native"
+    },
+    {
+      "exit": 0,
+      "peak": 53731328,
+      "pid": 18872,
+      "seconds": 0.977,
+      "sha256": "6d1ae470c1ba2f24fb953adad2d761a827211307afaa8d84faeb2a93a2186ff3",
+      "start": 1798279001.1973433,
+      "tag": "paste"
+    },
+    {
+      "exit": 0,
+      "peak": 84877312,
+      "pid": 8416,
+      "seconds": 2.089,
+      "sha256": "f7f8418eda73ef50c9939bf8773fa668526e1d202496519fe9ae947c9d337f9b",
+      "start": 1798279012.128412,
+      "tag": "process"
+    },
+    {
+      "exit": 0,
+      "peak": 90451968,
+      "pid": 10564,
+      "seconds": 2.419,
+      "sha256": "311b6cda996c4e02d38141ba8290e1a7db2b2b769e7389f66b56f56c5d8cd64a",
+      "start": 1798278947.8860407,
+      "tag": "process12"
+    },
+    {
+      "exit": 0,
+      "peak": 82923520,
+      "pid": 17708,
+      "seconds": 1.282,
+      "sha256": "3121ae9e0e7f848f87c5cd3cf5d9f9fa7d0ef7bc49383259d26b74e84d902482",
+      "start": 1798279017.1024764,
+      "tag": "public"
+    },
+    {
+      "exit": 0,
+      "peak": 106102784,
+      "pid": 21900,
+      "seconds": 3.072,
+      "sha256": "b6a3e38743e9fd18114d001dea88295f3fde7ca115f7d274c33cddda8640f049",
+      "start": 1798278987.6563284,
+      "tag": "qualification"
+    },
+    {
+      "exit": 0,
+      "peak": 116981760,
+      "pid": 17588,
+      "seconds": 6.135,
+      "sha256": "86c1fa4c8964bce955f20cb6c6da5fbf9597042ee9082ea176ac3c093bd5c92d",
+      "start": 1798278936.5883086,
+      "tag": "sem"
+    },
+    {
+      "exit": 0,
+      "peak": 102330368,
+      "pid": 21048,
+      "seconds": 3.22,
+      "sha256": "36f1f8f92da5ac2a98f48b776f49c2b40930641f8fe682cdb3750847ce7a3f8f",
+      "start": 1798278990.7287426,
+      "tag": "study"
+    },
+    {
+      "exit": 0,
+      "peak": 106311680,
+      "pid": 8916,
+      "seconds": 2.561,
+      "sha256": "094a887f096a9c512955fcdc7653c781dd3beead6cb6309699acad36b8458135",
+      "start": 1798279014.541436,
+      "tag": "vector"
+    }
+  ],
+  "approval": "independent central decision pending; never release to manufacturing",
+  "archive": {
+    "commit": "77c8d26d93809962fbc86e4663a01a32e4ee2c3e",
+    "expected": 614,
+    "index_sha256": "cb9f009befb250ecf4a3acabeb0ee59f12421be8af20c7470d8f3bf48f2fb936",
+    "tree": "60c09012ddf8087b0b20d98aef2fab5735741d68",
+    "verified": 614
+  },
+  "billing": {
+    "deepseek": {
+      "attempts": 0,
+      "authorized": 0,
+      "limit": 0,
+      "pending_ceiling": 0,
+      "settled": 0,
+      "success": 0
+    },
+    "prior": "sealed, no budget inherited",
+    "qwen": {
+      "attempts": 0,
+      "authorized": 0,
+      "limit": 0,
+      "pending_ceiling": 0,
+      "settled": 0,
+      "success": 0
+    },
+    "sealed": true,
+    "total_limit": 0,
+    "unit": "micro CNY"
+  },
+  "central": "PENDING independent review",
+  "checks": {
+    "bytes": {
+      "expected": 40678615,
+      "verified": 40678615
+    },
+    "crc": {
+      "expected": 732,
+      "verified": 732
+    },
+    "dimensions": [
+      "recursive relative paths",
+      "mode",
+      "blob",
+      "bytes",
+      "sha256"
+    ],
+    "equal": true,
+    "manifest": {
+      "expected": 730,
+      "verified": 730
+    },
+    "outputs": {
+      "desktop_clean_os": "BLOCKED",
+      "manufacturing": "HOLD",
+      "model": "OFFICIAL_TOOL_USE_BLOCKED",
+      "prearchive_diagnostic_jobs": {
+        "expected": 23,
+        "verified": 23
+      }
+    },
+    "parts": {
+      "expected": 1,
+      "verified": 1
+    },
+    "paths": {
+      "expected": 732,
+      "verified": 732
+    },
+    "receipt": {
+      "expected": 1,
+      "verified": 1
+    },
+    "registration_target": {
+      "parent": "77c8d26d93809962fbc86e4663a01a32e4ee2c3e",
+      "sole_change": "delivery/r15/REGISTER.json",
+      "verify_after_commit": true
+    },
+    "sha256sums": {
+      "expected": 731,
+      "verified": 731
+    },
+    "source_files_in_zip": {
+      "expected": 728,
+      "verified": 728
+    },
+    "standalone_equals_member": {
+      "expected": 1,
+      "verified": 1
+    }
+  },
+  "contract": "02976f964973ed65c396f3f9f11210fe9610a72d",
+  "contract_blob": "bbb03d288cad315c5f2803b1f8c7b1338148326e",
+  "desktop": {
+    "bytes": 36652032,
+    "cleanOS": "BLOCKED",
+    "elapsed": 87.97,
+    "elevated": false,
+    "exe": "f26e8c81909173cf57ccffc90169e38df62f3f69858d4217e6be7684409ca7de",
+    "exit": 0,
+    "headless": true,
+    "host": "Windows x64, isolated profiles on development host",
+    "launcherExit": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "networkModelCalls": 0,
+    "paid": 0,
+    "release": false,
+    "requests": 85,
+    "secondWindowsSID": "BLOCKED",
+    "status": "HOLD",
+    "steps": {
+      "Sofle": {
+        "cam": "REJECT_CAM",
+        "counts": {
+          "holes": 686,
+          "layers": 20,
+          "nets": 59,
+          "outline": 95,
+          "pads": 747,
+          "parts": 87,
+          "paste": 250,
+          "tracks": 1697
+        },
+        "events": 7,
+        "findings": 2615,
+        "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24"
+      },
+      "badCiphertext": "blocked",
+      "browser": {
+        "authorized": true,
+        "headless": "149.0.4022.80",
+        "root": "agent",
+        "workflow": {
+          "cloud": 0,
+          "dft": 58,
+          "errors": [],
+          "headless": true,
+          "project": true,
+          "reload": true,
+          "svg": true,
+          "units": true,
+          "views": 6,
+          "wave": "BLOCKED",
+          "widths": [
+            390,
+            1440
+          ]
+        }
+      },
+      "crashRecovery": {
+        "port": 54146,
+        "privateSession": true,
+        "process": "app-3ac5969ddbf64353",
+        "seconds": 3.64
+      },
+      "denied": [
+        "missing session",
+        "foreign origin",
+        "foreign host",
+        "wrong action header"
+      ],
+      "dpapi": "two random synthetic fixture values; no cloud",
+      "duplicate": true,
+      "exports": {
+        "csv": 20886,
+        "docx": 40279,
+        "md": 36105,
+        "xlsx": 20408
+      },
+      "first": {
+        "port": 50218,
+        "privateSession": true,
+        "process": "app-3ac5969ddbf64353",
+        "seconds": 5.797
+      },
+      "freshProfile": {
+        "port": 62585,
+        "privateSession": true,
+        "process": "app-3ac5969ddbf64353",
+        "seconds": 8.141
+      },
+      "joint": [
+        "board_review",
+        "revision_check",
+        "npi_report"
+      ],
+      "offline": {
+        "answer": "矩形直壁开口，按 100% 填充计算。开口面积 0.15 mm²，侧壁面积 0.16 mm²。面积比 0.9375，短边宽厚比 3。理论体积 0.015 mm³ = 15000000 μm³ = 15 nL。已按微米独立复算，实际转移量需另测。",
+        "steps": [
+          "stencil_rectangle"
+        ]
+      },
+      "prior": {
+        "counts": {
+          "holes": 686,
+          "layers": 20,
+          "nets": 59,
+          "outline": 95,
+          "pads": 747,
+          "parts": 87,
+          "paste": 250,
+          "tracks": 1703
+        },
+        "events": 7,
+        "findings": 2621,
+        "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9"
+      },
+      "reflow": {
+        "files": 4,
+        "release": false,
+        "state": "CANDIDATE"
+      },
+      "repair": {
+        "port": 54113,
+        "privateSession": true,
+        "process": "app-3ac5969ddbf64353",
+        "seconds": 6.25
+      },
+      "restart": [
+        "DPAPI",
+        "PCB",
+        "idempotent turn",
+        "repaired app"
+      ],
+      "revision": {
+        "保留": 3,
+        "延续": 1,
+        "缺证": 28
+      },
+      "stencil": {
+        "files": 4,
+        "release": false,
+        "state": "CANDIDATE"
+      },
+      "upgradeInput": {
+        "port": 50119,
+        "privateSession": true,
+        "process": "app-d3041c31e182857a",
+        "seconds": 5.813
+      },
+      "upgradedFrom": {
+        "retained": [
+          "project",
+          "review",
+          "DPAPI"
+        ],
+        "sha256": "a7ff2b42c0828806e3648368bfb46763b6d464a4cb397e8ae8affb4e6c497211"
+      },
+      "wave": {
+        "files": 4,
+        "release": false,
+        "state": "BLOCKED"
+      }
+    }
+  },
+  "encoding": "binary",
+  "engineering": {
+    "commit": "0ee4978738976c7853248252ed18c664005e9019",
+    "expected": 728,
+    "index_sha256": "8c900e3782b685f3bbdf88c0c0aedb83b9b06212ebfd97272a5e98a2037e1485",
+    "tree": "689d52b7e5f372070666e3a5b28d655d6669ff2f",
+    "verified": 728
+  },
+  "engineering_branch": "rd/mfg-v02-r15",
+  "evidence_sha256": {
+    "evidence/r15/agent14_probe.json": "9499326bab0ee129513a4b493e1beba38609a9fbfe7761a4fe31ebe55a23bc61",
+    "evidence/r15/agent15_probe.json": "b6ae3c28f734ef36cb423986fd20fb59b81e2659cd9e36b3b91b8a862aca205e",
+    "evidence/r15/agent15_regression.json": "5696f208d0c183d6036a961db69a555de3664f7a52ee8ed08590a7e0fb8e105c",
+    "evidence/r15/baseline.json": "96e456402df718b15bdf5638270d2bce52d299eba0d6c7ab2cb45b1b3ab53fb9",
+    "evidence/r15/design-cad.json": "8746d853e7582e88a937a879332b9eabcc3c94747760daa28bf51b8e4511d756",
+    "evidence/r15/design-metrics.json": "63f360e4d05dc01e9a14df146793ee4057ec357f5bd35f512531dc2369d875d1",
+    "evidence/r15/design.json": "87f3cc63aa7d109852e93021f50440435c0d21d14b5280238bc672150d9d5510",
+    "evidence/r15/desktop-probe.json": "7460a0eecb34a0e85950ae861eab10d7883ea63798f7fa0631db4d5cc68569ee",
+    "evidence/r15/desktop.json": "a8c42aa14171f72a382ca0f2c055ec8639f270879c9d743a7246b8e78c429c79",
+    "evidence/r15/exports.json": "71b5babb58f01d7901df2e0e3e640139e4e8e588c0b220c0c0deb20b276cf092",
+    "evidence/r15/exports/Sofle/8D.csv": "92763c441370c2c4cee7c69c26b5a2a9077d48e702b18463f4a0df1ee5c62170",
+    "evidence/r15/exports/Sofle/Control.csv": "19c6a418accd7310a9dd3a524615deeca1e45206ce999cd155aaf1b6f07efae8",
+    "evidence/r15/exports/Sofle/FAI.csv": "1df30f0e880602436ad1dfdb75c0d24f1066c16cc8db9bb1f7c33098181555a2",
+    "evidence/r15/exports/Sofle/PFMEA.csv": "0675f7012df7c1550269f5c9984420e8e23aff825276ab87296b442eb5643ab3",
+    "evidence/r15/exports/Sofle/SOP.csv": "5eb8977d53d258919cd01548b5a1fb99caf948bb0d8d6eecaa271b0751254880",
+    "evidence/r15/exports/Sofle/review.csv": "46123d959b4f7dfa4a24b9762edf39b4acee594e109a9899470c628d7c360e84",
+    "evidence/r15/exports/Sofle/review.md": "e6f95615e6acc23f9cd5eea3bc651b1fc887fb8614ce784d36c77735ccb11f19",
+    "evidence/r15/exports/prior/8D.csv": "5b9e39d9a5c0dbace85a916bc0203063d8c3e8873514deeca54d34ee2be2431d",
+    "evidence/r15/exports/prior/Control.csv": "7dfdffd5855c4585d62ec64a78c0c1c2349ada18cf465873f2596b85190e6330",
+    "evidence/r15/exports/prior/FAI.csv": "cfe2b620d08ab585548f412d5ff1f5b81de0cf9549b0dbcc657bc8b348042ff6",
+    "evidence/r15/exports/prior/PFMEA.csv": "7525ae13aae32060ed270907a0c306a5c20309238c84b1ec31fa74ebf69db4e7",
+    "evidence/r15/exports/prior/SOP.csv": "bc87cb71e96a7a9b3be896bb1dd5a78d662e9940f51a899e559884c5561171d6",
+    "evidence/r15/exports/prior/review.csv": "d37710f105dccf827065b7cad7ca9477cb4c2a6118c91616697f6c85f30ce270",
+    "evidence/r15/exports/prior/review.md": "6915714374213bc35b7a827525c99ac9bfe291265d1cadc07c539b9b700aa384",
+    "evidence/r15/failures.json": "76d66b0a590a92839156b33edf00d3457252253df732b33419c3501798da29da",
+    "evidence/r15/freeze.json": "9ee6d45c0b2cf6f9a525d2d9855956efb3045e22e42f3bd0c638efe9a103e66d",
+    "evidence/r15/handoff.json": "8452c479227ba575653ae77e6ea32d280b62abcf81412116f636efa9791d095d",
+    "evidence/r15/isolation.json": "86466b4679660bad8f6ac8c5b28a93f3b83f24f65f38a67ba18da14ab10b3d23",
+    "evidence/r15/joint-cam.json": "acd2576c47fd731c678d96bb1b2ae424181fa47a1e460c150160fc04101635c5",
+    "evidence/r15/joint-catalog.json": "f6485c2192fc4c4b3cb26b59ac4bf638470f9ee38ea2cf285ced841a2e9495fd",
+    "evidence/r15/joint-chain.json": "8318b51de114974f8ff9576799543a135d26f16a9ecf58f62b5a0729134dc1fb",
+    "evidence/r15/joint-dossier.json": "8a6554924ff227c5fe9bbed28cedab03aad4ec78f9d55dfbc21fbac68b061865",
+    "evidence/r15/joint-eda.json": "83eab60a5030f8e7cd016300adbc967bd6e9f97abe60aed6b81f5127a1fbb87b",
+    "evidence/r15/joint-eye.json": "092e635d8cbd53124f06e5641372de0d7a0b9abcab7911b68f5c5bdba2da8409",
+    "evidence/r15/joint-fixture.json": "92c5c2abc466a0323b0077e796689071b9aa1b9cc04bd9b9024e63ad2037db1d",
+    "evidence/r15/joint-fixture12.json": "894f82de1be2cce791b631d6c67aa395741bdc76c8703d2d9b8012c6f6befeff",
+    "evidence/r15/joint-internal.json": "d01880fe5d16fc103832f0c9f7e8e953d8eaebb88e0583052952767b87a3f1ee",
+    "evidence/r15/joint-lead.json": "8cbac4bba2ffac4384575cee960ccf6bd148a6848fd88489a28be6dac6f8416b",
+    "evidence/r15/joint-live.json": "6e52ba45f427fb7cf44346ee5094b690d0dd11529fd36c366d2300056dfcf17f",
+    "evidence/r15/joint-metrics.json": "ea2508a5681fd144b136de83864cc806c061657b153233dfca74f3ab0c996a01",
+    "evidence/r15/joint-process.json": "c198b3db6a9f22c90fbc8305238371be63cfc29fb83ad2d46a130fd74484fd9a",
+    "evidence/r15/joint-process12.json": "0ab0cd59882658e9e9490c963425e4ee7c8cadfc4f81c1c34d7769a92b342942",
+    "evidence/r15/joint-qualification.json": "388336656484a9e43e32ff5fad70ed7a3766d6093bdcb0767eb9a3c53e2c9b51",
+    "evidence/r15/joint-roi.json": "01036e096384f5d72813ac09d6c28fd48599855dd16b00a6666d3eec927e6b3c",
+    "evidence/r15/joint-sem.json": "2f3cf033e5d3f1872d5b0e30df35827ae39f9e503c550c815d50ba56cd490d54",
+    "evidence/r15/joint-study.json": "a0f45e96ffceeb8217da1f9ac18768a0eb5782e9737bd20126652438f5c6b14d",
+    "evidence/r15/joint-vision.json": "cf753a2c315789075a4e1826fb1af6938cf18d2ed13fa006d1c313e010f085a2",
+    "evidence/r15/linux-checks.json": "7a5375d689316f809f75692f8a8be0dc59eaeb60085f52be01b37cf3819cb024",
+    "evidence/r15/linux.json": "d8af945987210b70b84b18fdcafd68eb1f601dd4ac6d382703871ebd155381ed",
+    "evidence/r15/objects.json": "dfa8653a3864fb48611f535bdde6ce8aa982bcd8fff878a656a679b163c3d19a",
+    "evidence/r15/windows-checks.json": "885ea02436dd17dd975f9d4527f423cf17c8e4df75a6e6e66134bdf36b86421c",
+    "evidence/r15/windows.json": "4bb44f9429f9e12d3d4bce13f1b05c383f97b9d356af75b5981c2a3edd7da0c5"
+  },
+  "exe": {
+    "exe": "Omega-MFG-R15-Full.exe",
+    "exe_blob": "69c533112346008355328b17e9b7962e74fba216",
+    "exe_bytes": 36652032,
+    "exe_sha256": "f26e8c81909173cf57ccffc90169e38df62f3f69858d4217e6be7684409ca7de"
+  },
+  "exits": {
+    "expected": 19,
+    "verified": 19
+  },
+  "failures": [
+    "no fee authorization or verified free path",
+    "no independent 300, citation approval or field vision labels",
+    "CAM mismatch, incomplete ECN and field process records, two wave solder conflicts",
+    "development host only, distinct SID and clean OS pending",
+    "Qwen local planner requests clarification for compound exclusion",
+    "See evidence/r15/failures.json for retained previous failures, docs/R15.md for scope and recovery conditions"
+  ],
+  "independent_offline": {
+    "cam_mismatch_rejected": true,
+    "exit": 0,
+    "fields": 1280,
+    "npi_books": 5,
+    "npi_rows": 160,
+    "pid": 6400,
+    "reports": 256,
+    "reproduced": {
+      "design": {
+        "equal": true,
+        "exit": 0,
+        "measured": "8e1ede7dac340ebce1ea788a56961d9858324dcd5020540784bf88a0c0220700",
+        "reference": "87f3cc63aa7d109852e93021f50440435c0d21d14b5280238bc672150d9d5510"
+      },
+      "design-cad": {
+        "equal": true,
+        "exit": 0,
+        "measured": "a394486bdb6a8b6329cd025e08a7c511daac13520a0da57974219d8b1725b740",
+        "reference": "8746d853e7582e88a937a879332b9eabcc3c94747760daa28bf51b8e4511d756"
+      },
+      "objects": {
+        "equal": true,
+        "exit": 0,
+        "measured": "e0fe4780fd822e81901ca6fb732c519046120d55b06d76c4cb9f43ffdd8e6777",
+        "reference": "dfa8653a3864fb48611f535bdde6ce8aa982bcd8fff878a656a679b163c3d19a"
+      }
+    },
+    "seconds": 17.709485200000927,
+    "solver_oracle_pairs": 79800
+  },
+  "manufacturing": "HOLD",
+  "norm": "d3e31ef62f8e92485b657484739602d202f6c8ee",
+  "norm_blob": "f185e881b14fe36a1f4a1946603e8e62896df334",
+  "offline": {
+    "linux_wsl": {
+      "board_versions": {
+        "expected": 2,
+        "verified": 2
+      },
+      "desktop_and_mobile_modes": {
+        "expected": 6,
+        "verified": 6
+      },
+      "downloads": {
+        "expected": 18,
+        "verified": 18
+      },
+      "exit": 0,
+      "isolated_uninstall": "three dependencies quarantined, database unchanged",
+      "joint_fields": {
+        "expected": 1280,
+        "verified": 1280
+      },
+      "legacy": {
+        "expected": 1317,
+        "verified": 1317
+      },
+      "measurements": {
+        "boot": {
+          "exit": 0,
+          "peak": 136941568,
+          "pid": 18067,
+          "seconds": 3.36,
+          "start": 1798278530.1920805
+        },
+        "chain15": {
+          "exit": 0,
+          "peak": 156786688,
+          "pid": 20301,
+          "seconds": 30.88,
+          "start": 1798278802.610486
+        },
+        "demo": {
+          "exit": 0,
+          "peak": 127389696,
+          "pid": 20558,
+          "seconds": 2.01,
+          "start": 1798278833.7080867
+        },
+        "field": {
+          "exit": 0,
+          "peak": 159354880,
+          "pid": 20576,
+          "seconds": 39.54,
+          "start": 1798278835.9153316
+        },
+        "handoff": {
+          "exit": 0,
+          "peak": 51552256,
+          "pid": 18085,
+          "seconds": 1.17,
+          "start": 1798278533.7892425
+        },
+        "install": {
+          "exit": 0,
+          "peak": 393662464,
+          "pid": 17866,
+          "seconds": 36.8,
+          "start": 1798278493.1715975
+        },
+        "life": {
+          "exit": 0,
+          "peak": 136024064,
+          "pid": 21423,
+          "seconds": 11.57,
+          "start": 1798278901.019645
+        },
+        "modes": {
+          "exit": 0,
+          "peak": 152330240,
+          "pid": 21035,
+          "seconds": 25.18,
+          "start": 1798278875.6886692
+        },
+        "suite": {
+          "exit": 0,
+          "peak": 401743872,
+          "pid": 18089,
+          "seconds": 267.18,
+          "start": 1798278535.157164
+        }
+      },
+      "new": {
+        "expected": 134,
+        "verified": 134
+      },
+      "npi_per_version": {
+        "expected": 160,
+        "verified": 160
+      },
+      "r14_replay": {
+        "expected": 1,
+        "verified": 1
+      },
+      "restart_equal": true,
+      "tests_sha256": "de681e55cfba06569228993a4a3260aa5dbfb6d30ee37aefcf5daddf9934de62",
+      "trace": [
+        "board_review",
+        "revision_check",
+        "npi_report"
+      ]
+    },
+    "windows": {
+      "board_versions": {
+        "expected": 2,
+        "verified": 2
+      },
+      "desktop_and_mobile_modes": {
+        "expected": 6,
+        "verified": 6
+      },
+      "downloads": {
+        "expected": 18,
+        "verified": 18
+      },
+      "exit": 0,
+      "isolated_uninstall": "three dependencies quarantined, database unchanged",
+      "joint_fields": {
+        "expected": 1280,
+        "verified": 1280
+      },
+      "legacy": {
+        "expected": 1317,
+        "verified": 1317
+      },
+      "measurements": {
+        "cad": {
+          "exit": 0,
+          "peak": 30203904,
+          "pid": 4788,
+          "seconds": 0.39,
+          "start": 1798278929.283522,
+          "tag": "cad"
+        },
+        "chain15": {
+          "exit": 0,
+          "peak": 230858752,
+          "pid": 17708,
+          "seconds": 38.98,
+          "start": 1798278802.9866974,
+          "tag": "chain15"
+        },
+        "demo": {
+          "exit": 0,
+          "peak": 98701312,
+          "pid": 15620,
+          "seconds": 2.49,
+          "start": 1798278926.597737,
+          "tag": "demo"
+        },
+        "external": {
+          "exit": 0,
+          "peak": 344653824,
+          "pid": 14704,
+          "seconds": 88.87,
+          "start": 1798278929.6727412,
+          "tag": "external"
+        },
+        "field": {
+          "exit": 0,
+          "peak": 1003397120,
+          "pid": 9156,
+          "seconds": 49.21,
+          "start": 1798278877.3822484,
+          "tag": "field"
+        },
+        "install": {
+          "exit": 0,
+          "peak": 358031360,
+          "pid": 21372,
+          "seconds": 15.75,
+          "start": 1798278481.1867068,
+          "tag": "install"
+        },
+        "life": {
+          "exit": 0,
+          "peak": 221077504,
+          "pid": 17996,
+          "seconds": 14.23,
+          "start": 1798279018.5567517,
+          "tag": "life"
+        },
+        "modes": {
+          "exit": 0,
+          "peak": 871297024,
+          "pid": 17220,
+          "seconds": 35.41,
+          "start": 1798278841.967556,
+          "tag": "modes"
+        },
+        "suite": {
+          "exit": 0,
+          "peak": 1015869440,
+          "pid": 19424,
+          "seconds": 306.05,
+          "start": 1798278496.9380572,
+          "tag": "suite"
+        },
+        "vision": {
+          "exit": 0,
+          "peak": 9461760,
+          "pid": 17972,
+          "seconds": 0.2,
+          "start": 1798278929.0871522,
+          "tag": "vision"
+        }
+      },
+      "new": {
+        "expected": 134,
+        "verified": 134
+      },
+      "npi_per_version": {
+        "expected": 160,
+        "verified": 160
+      },
+      "r14_replay": {
+        "expected": 1,
+        "verified": 1
+      },
+      "restart_equal": true,
+      "tests_sha256": "3e508ce7fc619491053a5eda439bb28a943010564e946ad8aaff72d90c4345d1",
+      "trace": [
+        "board_review",
+        "revision_check",
+        "npi_report"
+      ]
+    }
+  },
+  "offline_finished_utc": "2026-12-26T09:57:12Z",
+  "original_archive_parent": "6ab779237162a2234dcb9d96b65c1f8740da245d",
+  "original_branch": "archive/mfg-v02-r15",
+  "post_commit_check": "Verify parent + sole change + full tree + exact register, results outside registration to prevent self-reference.",
+  "post_registration_steps": [
+    "read complete registration tree, compare parent diff and exact bytes",
+    "fresh remote restore, locked rebuild, rerun desktop and paired board",
+    "V2.1 retain unique, live, private and rollback files"
+  ],
+  "prior_archive": "16dad58d8e21759c29946c4e3d3bbc06e235a3ac",
+  "protocol": "MFG-V02-R15 CODEX_CONTINUITY_V1_1",
+  "receipt_sha256": "c3338a1705af94f27f535383f93d7951f44570993779385f1393edcd98629583",
+  "release": false,
+  "reports": {
+    "fields": {
+      "expected": 1280,
+      "verified": 1280
+    },
+    "npi": {
+      "expected": 5,
+      "verified": 5
+    },
+    "npi_rows": {
+      "expected": 160,
+      "verified": 160
+    },
+    "report_rows": {
+      "expected": 256,
+      "verified": 256
+    }
+  },
+  "repository": "https://github.com/yfei7131-source/-agent.git",
+  "resume": "Use the fixed engineering and original archive commits above. Verify the registration-only child and all blobs. No repack or new billing. Central decision pending.",
+  "revision": "R15",
+  "status": "PARTIAL",
+  "storage": "8a1a3c4b1d39853606bc52941c954a3bc0321214",
+  "storage_blob": "1ba1c4bf93be33892ab848ddecb3ce39227cd0ea",
+  "storage_condition": "Only after independent empty-directory remote recovery and final EXE and key result verification.",
+  "synthetic_handoff": {
+    "both_platforms": true,
+    "ceiling_micro": 10000000,
+    "real_cost": 0
+  },
+  "task": "MFG-V02-R15",
+  "task_status": "PARTIAL / HOLD",
+  "zip": {
+    "bytes": 40678615,
+    "parts": [
+      {
+        "blob": "d4d1033a2ec08ee626a179caf733a21da2cf0db5",
+        "bytes": 40678615,
+        "encoding": "binary",
+        "order": 1,
+        "path": "delivery/r15/MFG_V02_R15_DELIVERY.zip",
+        "sha256": "59f24c5b6e51064433bc0d7f5d3f466ccb476b37833e082382098a0e9c9e43eb"
+      }
+    ],
+    "sha256": "59f24c5b6e51064433bc0d7f5d3f466ccb476b37833e082382098a0e9c9e43eb",
+    "zip": "MFG_V02_R15_DELIVERY.zip"
+  }
+}
