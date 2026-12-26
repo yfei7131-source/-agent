@@ -1,0 +1,115 @@
+{
+  "gates": [
+    {
+      "cause": "Chrome TargetClosed, 74/77. Temporary USERPROFILE interferes with Chrome startup",
+      "first": {
+        "exit": 1,
+        "peak": 444329984,
+        "pid": 7300,
+        "seconds": 50.94,
+        "start": 1798275500.1236107,
+        "tag": "suite"
+      },
+      "fix": "Leave browser profile selection to Playwright. Isolate application paths.",
+      "log_sha256": "219d07310be0e7aaa39b70c0d5e548073bc7bcd06b2e5dea299266d28766cc5d",
+      "retest": {
+        "exit": 0,
+        "peak": 1027633152,
+        "pid": 16316,
+        "seconds": 316.96,
+        "start": 1798276753.7708786,
+        "tag": "suite"
+      },
+      "stage": "win1-suite"
+    },
+    {
+      "cause": "122/124. Explicit selection overwritten and two elements share finding selector",
+      "first": {
+        "exit": 1,
+        "peak": 399687680,
+        "pid": 6187,
+        "seconds": 209.4,
+        "start": 1798275338.2181566
+      },
+      "fix": "Preserve explicit task on first attach, use distinct summary class",
+      "log_sha256": "320ce14009842b7f64e32ffebf12fece44db8ec06022e6b9ce4db9cc2a650558",
+      "retest": {
+        "exit": 0,
+        "peak": 407330816,
+        "pid": 12789,
+        "seconds": 262.03,
+        "start": 1798276831.23056
+      },
+      "stage": "linux1-suite"
+    },
+    {
+      "cause": "Enterprise controls hidden in details, wrong cloud control selected",
+      "first": {
+        "exit": 1,
+        "peak": 821100544,
+        "pid": 16944,
+        "seconds": 18.14,
+        "start": 1798276230.3177698,
+        "tag": "modes"
+      },
+      "fix": "Expand and scope all selectors to enterprise panel, retain assertions",
+      "log_sha256": "3a2b8695c3e08c9a1a6ca020e3c3a6aaca815aa0c94d582a80fb6ecf4315b782",
+      "retest": {
+        "exit": 0,
+        "peak": 862666752,
+        "pid": 1528,
+        "seconds": 34.27,
+        "start": 1798277118.1934278,
+        "tag": "modes"
+      },
+      "stage": "win2-modes"
+    },
+    {
+      "cause": "Dialog lost completed instruction when React effect reset preview on recall",
+      "first": {
+        "exit": 1,
+        "peak": 135589888,
+        "pid": 11773,
+        "seconds": 12.05,
+        "start": 1798276275.4141858
+      },
+      "fix": "Invalidate preview on user edits and project changes, preserve latest recall",
+      "log_sha256": "61015c19c35b6373cd54ea30b9dc3355cd770817d601f483dffb0e5abac8bfe6",
+      "retest": {
+        "exit": 0,
+        "peak": 145260544,
+        "pid": 15340,
+        "seconds": 39.22,
+        "start": 1798277131.8413386
+      },
+      "stage": "linux2-field"
+    }
+  ],
+  "holds": [
+    "no fee authorization or verified free path",
+    "no independent 300, citation approval or field vision labels",
+    "CAM mismatch, incomplete ECN and field process records, two wave solder conflicts",
+    "development host only, distinct SID and clean OS pending"
+  ],
+  "vision": {
+    "first": "MemoryError",
+    "initial": {
+      "exit": 1,
+      "peak": 79364096,
+      "pid": 9852,
+      "seconds": 5.249,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "start": 1798274418.5114539,
+      "tag": "vision"
+    },
+    "retest": {
+      "exit": 0,
+      "peak": 2986102784,
+      "pid": 11792,
+      "seconds": 171.359,
+      "sha256": "9b2bb894660577c7c895db46d5b832ab330456355c400b3983afc114eff6c163",
+      "start": 1798274840.256719,
+      "tag": "vision"
+    }
+  }
+}

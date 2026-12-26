@@ -30,11 +30,11 @@ CACHE = MARKER.with_name(MARKER.name + ".retained")
 PYTHON = ROOT / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
 DEPS = (".venv", "web/node_modules", "web/dist")
 DB = ROOT / "runtime/local.db"
-HOST, PORT = "127.0.0.1", 8765
+HOST, PORT = "127.0.0.1", int(os.environ.get("OMEGA_TEST_PORT",8765))
 SERVER = """
 import threading,sys,uvicorn
 from mfg.api import app
-server=uvicorn.Server(uvicorn.Config(app,host="127.0.0.1",port=8765,
+server=uvicorn.Server(uvicorn.Config(app,host="127.0.0.1",port=int(__import__('os').environ['OMEGA_PORT']),
                        access_log=False,proxy_headers=False,log_level="error"))
 threading.Thread(target=lambda:(sys.stdin.readline(),setattr(server,"should_exit",True)),daemon=True).start()
 server.run()
@@ -132,7 +132,7 @@ def boot(results):
             "LC_ALL",
         }
     }
-    environment.update(PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", MFG_DEPLOY="local")
+    environment.update(OMEGA_PORT=str(PORT),PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", MFG_DEPLOY="local")
     proc = subprocess.Popen(
         [str(PYTHON), "-B", "-c", SERVER],
         cwd=ROOT,

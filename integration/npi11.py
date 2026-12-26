@@ -200,6 +200,17 @@ def workbook(r, kind):
         line(gate, stage, "F0F6F7" if i % 2 else "FFFFFF")
     for col, width in zip("ABC", [22, 16, 68]):
         gate.column_dimensions[col].width = width
+    if idx := r.get("index15"):
+        source = book.create_sheet("齐套与复验")
+        line(source, ["版本 SHA256","对象","状态","技术证据","签审"], "15324C","FFFFFF",True,26)
+        entries = [(k, "待核", str(v)) for k,v in idx["attachments"].items()]
+        entries.append(("CAM",idx["cam"]["state"],str(idx["cam"].get("profile",{}))))
+        entries.extend((x,"UNKNOWN","待补原件与责任复核") for x in idx["missing"])
+        entries.extend((x["id"],x["tag"],str(x["old"])+" → "+x["current"]) for x in r["changes15"]["items"])
+        for obj,status,proof in entries:
+            line(source,[r["sha256"],obj,status,proof,None],"F0F6F7")
+        for col,width in zip("ABCDE",[35,32,18,56,18]):
+            source.column_dimensions[col].width=width
     out = io.BytesIO()
     book.save(out)
     return out.getvalue()

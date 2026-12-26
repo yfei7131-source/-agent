@@ -1,0 +1,579 @@
+{
+  "peak": 2487676928,
+  "rows": [
+    {
+      "additional": null,
+      "at_cancel": null,
+      "baseline": [
+        "gap"
+      ],
+      "board": "prior",
+      "diff": {
+        "closed": 0,
+        "review": {
+          "不可比": 31,
+          "新增": 1
+        },
+        "state": "baseline"
+      },
+      "five_field_rows": {
+        "csv": 32,
+        "docx": 32,
+        "md": 32,
+        "xlsx": 32
+      },
+      "frames": 65,
+      "plan": {
+        "action": "plan",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "gap"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {},
+        "planner": "Qwen3-1.7B-Q8_0",
+        "predicates": [],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "geometry": [
+            "parse"
+          ],
+          "parse": [],
+          "report": [
+            "cite",
+            "geometry"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 4,
+            "goals": [
+              "gap"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "specialists": [
+          "geometry"
+        ],
+        "speech": "request",
+        "units": {}
+      },
+      "release": false,
+      "seconds": 26.25,
+      "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "geometry",
+        "retrieve",
+        "cite",
+        "report"
+      ],
+      "task": "检查走线"
+    },
+    {
+      "additional": null,
+      "at_cancel": null,
+      "baseline": [
+        "gap"
+      ],
+      "board": "Sofle",
+      "diff": {
+        "board_thickness_same": true,
+        "closed": 0,
+        "from": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+        "layer_roles_same": true,
+        "layers_same": false,
+        "net_table_same": true,
+        "objects": {
+          "holes": {
+            "added": 0,
+            "removed": 0,
+            "same": 686
+          },
+          "pads": {
+            "added": 0,
+            "removed": 0,
+            "same": 747
+          },
+          "parts": {
+            "added": 2,
+            "removed": 2,
+            "same": 85
+          },
+          "tracks": {
+            "added": 1,
+            "removed": 7,
+            "same": 1696
+          },
+          "vias": {
+            "added": 0,
+            "removed": 0,
+            "same": 189
+          }
+        },
+        "outline_same": true,
+        "review": {
+          "不可比": 31,
+          "保留": 1
+        },
+        "state": "review"
+      },
+      "five_field_rows": {
+        "csv": 32,
+        "docx": 32,
+        "md": 32,
+        "xlsx": 32
+      },
+      "frames": 65,
+      "plan": {
+        "action": "plan",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "gap"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {},
+        "planner": "Qwen3-1.7B-Q8_0",
+        "predicates": [],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "geometry": [
+            "parse"
+          ],
+          "parse": [],
+          "report": [
+            "cite",
+            "geometry"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 4,
+            "goals": [
+              "gap"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "specialists": [
+          "geometry"
+        ],
+        "speech": "request",
+        "units": {}
+      },
+      "release": false,
+      "seconds": 16.42199999999866,
+      "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "geometry",
+        "retrieve",
+        "cite",
+        "report"
+      ],
+      "task": "检查走线"
+    },
+    {
+      "additional": null,
+      "at_cancel": null,
+      "baseline": [
+        "evidence"
+      ],
+      "board": "Sofle",
+      "diff": {
+        "board_thickness_same": true,
+        "closed": 0,
+        "from": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+        "layer_roles_same": true,
+        "layers_same": false,
+        "net_table_same": true,
+        "objects": {
+          "holes": {
+            "added": 0,
+            "removed": 0,
+            "same": 686
+          },
+          "pads": {
+            "added": 0,
+            "removed": 0,
+            "same": 747
+          },
+          "parts": {
+            "added": 2,
+            "removed": 2,
+            "same": 85
+          },
+          "tracks": {
+            "added": 1,
+            "removed": 7,
+            "same": 1696
+          },
+          "vias": {
+            "added": 0,
+            "removed": 0,
+            "same": 189
+          }
+        },
+        "outline_same": true,
+        "review": {
+          "不可比": 31,
+          "保留": 1
+        },
+        "state": "review"
+      },
+      "five_field_rows": {
+        "csv": 32,
+        "docx": 32,
+        "md": 32,
+        "xlsx": 32
+      },
+      "frames": 67,
+      "plan": {
+        "action": "plan",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "evidence"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {},
+        "planner": "Qwen3-1.7B-Q8_0",
+        "predicates": [],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "evidence": [
+            "parse"
+          ],
+          "parse": [],
+          "report": [
+            "cite",
+            "evidence"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 4,
+            "goals": [
+              "evidence"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "specialists": [
+          "evidence"
+        ],
+        "speech": "request",
+        "units": {}
+      },
+      "release": false,
+      "seconds": 16.625,
+      "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+      "state": "complete",
+      "steps": [
+        "parse",
+        "evidence",
+        "calculate",
+        "retrieve",
+        "cite",
+        "report"
+      ],
+      "task": "检查引用"
+    },
+    {
+      "additional": null,
+      "at_cancel": null,
+      "baseline": [
+        "oxygen"
+      ],
+      "board": "Sofle",
+      "diff": {
+        "board_thickness_same": true,
+        "closed": 0,
+        "from": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+        "layer_roles_same": true,
+        "layers_same": false,
+        "net_table_same": true,
+        "objects": {
+          "holes": {
+            "added": 0,
+            "removed": 0,
+            "same": 686
+          },
+          "pads": {
+            "added": 0,
+            "removed": 0,
+            "same": 747
+          },
+          "parts": {
+            "added": 2,
+            "removed": 2,
+            "same": 85
+          },
+          "tracks": {
+            "added": 1,
+            "removed": 7,
+            "same": 1696
+          },
+          "vias": {
+            "added": 0,
+            "removed": 0,
+            "same": 189
+          }
+        },
+        "outline_same": true,
+        "review": {
+          "不可比": 31,
+          "保留": 1
+        },
+        "state": "review"
+      },
+      "five_field_rows": {
+        "csv": 32,
+        "docx": 32,
+        "md": 32,
+        "xlsx": 32
+      },
+      "frames": 103,
+      "plan": {
+        "action": "plan",
+        "bindings": [
+          {
+            "negated": false,
+            "object": "atmosphere",
+            "process": "oxygen",
+            "quantity": "oxygen_ppm",
+            "role": "lower",
+            "source": "instruction[0]",
+            "strict": false,
+            "unit": "ppm",
+            "value": 50.0
+          }
+        ],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {
+          "oxygen_ppm": 50.0
+        },
+        "planner": "Qwen3-1.7B-Q8_0",
+        "predicates": [
+          {
+            "complement": false,
+            "quantity": "oxygen_ppm",
+            "source": "instruction[0]",
+            "symbol": "≥",
+            "unit": "ppm",
+            "value": 50.0
+          }
+        ],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "parse": [],
+          "process": [
+            "calculate"
+          ],
+          "report": [
+            "cite",
+            "process"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 9,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "specialists": [
+          "process"
+        ],
+        "speech": "request",
+        "units": {
+          "oxygen_ppm": "ppm"
+        }
+      },
+      "release": false,
+      "seconds": 23.860000000000582,
+      "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ],
+      "task": "残氧至少50ppm"
+    },
+    {
+      "additional": null,
+      "at_cancel": null,
+      "baseline": [
+        "aperture"
+      ],
+      "board": "Sofle",
+      "diff": null,
+      "five_field_rows": null,
+      "frames": 45,
+      "plan": {
+        "action": "clarify",
+        "goals": [],
+        "missing": [
+          "model_conflict"
+        ],
+        "params": {},
+        "questions": [
+          "模型计划与原句证据不一致，请分项说明目标和单位。"
+        ],
+        "release": false,
+        "requires": {},
+        "units": {}
+      },
+      "release": false,
+      "seconds": 7.766000000001441,
+      "sha256": null,
+      "state": "clarify",
+      "steps": [],
+      "task": "不用查走线，仅查钢网"
+    },
+    {
+      "additional": 0,
+      "at_cancel": 1,
+      "baseline": [
+        "gap"
+      ],
+      "board": "Sofle",
+      "diff": null,
+      "five_field_rows": null,
+      "frames": 36,
+      "plan": {
+        "action": "plan",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "gap"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {},
+        "planner": "Qwen3-1.7B-Q8_0",
+        "predicates": [],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "geometry": [
+            "parse"
+          ],
+          "parse": [],
+          "report": [
+            "cite",
+            "geometry"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 4,
+            "goals": [
+              "gap"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "specialists": [
+          "geometry"
+        ],
+        "speech": "request",
+        "units": {}
+      },
+      "release": false,
+      "seconds": 7.343999999999141,
+      "sha256": null,
+      "state": "cancelled",
+      "steps": [
+        "parse"
+      ],
+      "task": "检查走线"
+    }
+  ],
+  "seconds": 98.28199999999924
+}

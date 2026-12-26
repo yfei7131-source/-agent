@@ -1,0 +1,488 @@
+{
+  "status": "HOLD",
+  "release": false,
+  "source": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+  "physical_test": false,
+  "instances": {
+    "reflow": {
+      "probe": {
+        "before_hits": [
+          1,
+          2,
+          3
+        ],
+        "bottom_count": 124,
+        "before_overlaps": [
+          "B:module[57].pad[13]",
+          "B:module[57].pad[14]",
+          "B:module[69].pad[13]",
+          "B:module[69].pad[14]"
+        ],
+        "margin_mm": {
+          "port": 0.1398541634929628,
+          "between_holes": 0.8098334582413694,
+          "support": 0.11212042895255363,
+          "pocket": 0.41212042895255363,
+          "pin_board": 0.2121204289525534,
+          "pin_tool": 0.1713325080099544,
+          "flex": 0.14999999999999997,
+          "loading": 0.7
+        },
+        "seat_margin_mm": 1.126849682205728,
+        "drift_mm": 0.1947044318845163,
+        "rotation_mm": 0.023175139162930056,
+        "joints": 140,
+        "port_rejects": 0,
+        "conflicts": [],
+        "candidates": [
+          {
+            "rise_mm": 0,
+            "reason": "insufficient height or excessive depth"
+          },
+          {
+            "rise_mm": 1,
+            "reason": "insufficient height or excessive depth"
+          },
+          {
+            "rise_mm": 1.2,
+            "x_mm": 115,
+            "reason": "swept interference",
+            "obstacles": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "rise_mm": 1.2,
+            "x_mm": 114,
+            "reason": "swept interference",
+            "obstacles": [
+              1,
+              2
+            ]
+          },
+          {
+            "rise_mm": 1.2,
+            "x_mm": 113,
+            "reason": "swept interference",
+            "obstacles": [
+              1,
+              2
+            ]
+          },
+          {
+            "rise_mm": 1.2,
+            "x_mm": 112
+          }
+        ],
+        "selected": {
+          "rise_mm": 1.2,
+          "depth_mm": 4.2,
+          "bottom_reserve_mm": 0.049999999999999906,
+          "shoe_x_mm": [
+            112,
+            141
+          ],
+          "seats": [
+            {
+              "x_mm": 112,
+              "min_contact_mm2": 1.3658297258753933,
+              "component_planar_gap_mm": 2.8094377680107088,
+              "park_gap_mm": 0.6553132989094808
+            },
+            {
+              "x_mm": 141,
+              "min_contact_mm2": 1.3657565281747353,
+              "component_planar_gap_mm": 2.1553102364013257,
+              "park_gap_mm": 0.6553376981430326
+            }
+          ],
+          "movement": {
+            "nominal": {
+              "checks_per_direction": 32,
+              "hits": [],
+              "affected": []
+            },
+            "worst": {
+              "checks_per_direction": 32,
+              "hits": [],
+              "affected": []
+            }
+          },
+          "locator_xy": [
+            [
+              205.8,
+              100.0
+            ],
+            [
+              205.8,
+              61.8
+            ]
+          ]
+        }
+      },
+      "step": {
+        "reflow-body": {
+          "solids": 1,
+          "valid": true,
+          "volume_mm3": 15469.985802874326,
+          "expected_mm3": 15469.985802874946,
+          "bounds_mm": [
+            82.273851495358,
+            31.325404746142336,
+            0.0,
+            231.4702822545175,
+            152.59491178049,
+            5.0
+          ],
+          "max_error_mm": 4.007461029686965e-12,
+          "section_points": 8,
+          "underside": {
+            "holes": 3,
+            "symmetric_difference_mm2": 2.623192639354573e-09,
+            "contour_delta_mm": 1.224444715065716e-11
+          }
+        },
+        "shoe-a": {
+          "solids": 1,
+          "valid": true,
+          "volume_mm3": 14.549999999999994,
+          "expected_mm3": 14.549999999999995,
+          "bounds_mm": [
+            110.5,
+            34.325405,
+            5.0,
+            113.5,
+            37.975405,
+            6.8
+          ],
+          "max_error_mm": 0.0,
+          "section_points": 2
+        },
+        "shoe-b": {
+          "solids": 1,
+          "valid": true,
+          "volume_mm3": 14.549999999999994,
+          "expected_mm3": 14.549999999999995,
+          "bounds_mm": [
+            139.5,
+            34.325405,
+            5.0,
+            142.5,
+            37.975405,
+            6.8
+          ],
+          "max_error_mm": 0.0,
+          "section_points": 2
+        }
+      }
+    },
+    "wave": {
+      "probe": {
+        "before_hits": [
+          1,
+          2,
+          3
+        ],
+        "bottom_count": 124,
+        "before_overlaps": [
+          "B:module[36].pad[0]",
+          "B:module[36].pad[1]",
+          "B:module[37].pad[0]",
+          "B:module[37].pad[1]",
+          "B:module[38].pad[0]",
+          "B:module[38].pad[1]",
+          "B:module[39].pad[0]",
+          "B:module[39].pad[1]",
+          "B:module[52].pad[13]",
+          "B:module[52].pad[14]",
+          "B:module[52].pad[1]",
+          "B:module[52].pad[2]",
+          "B:module[53].pad[13]",
+          "B:module[53].pad[14]",
+          "B:module[53].pad[1]",
+          "B:module[53].pad[2]",
+          "B:module[54].pad[13]",
+          "B:module[54].pad[14]",
+          "B:module[54].pad[1]",
+          "B:module[54].pad[2]",
+          "B:module[55].pad[13]",
+          "B:module[55].pad[14]",
+          "B:module[55].pad[1]",
+          "B:module[55].pad[2]",
+          "B:module[56].pad[13]",
+          "B:module[56].pad[14]",
+          "B:module[56].pad[1]",
+          "B:module[56].pad[2]",
+          "B:module[57].pad[13]",
+          "B:module[57].pad[14]",
+          "B:module[57].pad[1]",
+          "B:module[57].pad[2]",
+          "B:module[58].pad[13]",
+          "B:module[58].pad[14]",
+          "B:module[58].pad[1]",
+          "B:module[58].pad[2]",
+          "B:module[59].pad[13]",
+          "B:module[59].pad[14]",
+          "B:module[59].pad[1]",
+          "B:module[59].pad[2]",
+          "B:module[60].pad[13]",
+          "B:module[60].pad[14]",
+          "B:module[60].pad[1]",
+          "B:module[60].pad[2]",
+          "B:module[61].pad[13]",
+          "B:module[61].pad[14]",
+          "B:module[61].pad[1]",
+          "B:module[61].pad[2]",
+          "B:module[62].pad[13]",
+          "B:module[62].pad[14]",
+          "B:module[62].pad[1]",
+          "B:module[62].pad[2]",
+          "B:module[63].pad[13]",
+          "B:module[63].pad[14]",
+          "B:module[63].pad[1]",
+          "B:module[63].pad[2]",
+          "B:module[64].pad[13]",
+          "B:module[64].pad[14]",
+          "B:module[64].pad[1]",
+          "B:module[64].pad[2]",
+          "B:module[65].pad[13]",
+          "B:module[65].pad[14]",
+          "B:module[65].pad[1]",
+          "B:module[65].pad[2]",
+          "B:module[66].pad[13]",
+          "B:module[66].pad[14]",
+          "B:module[66].pad[1]",
+          "B:module[66].pad[2]",
+          "B:module[67].pad[13]",
+          "B:module[67].pad[14]",
+          "B:module[67].pad[1]",
+          "B:module[67].pad[2]",
+          "B:module[68].pad[13]",
+          "B:module[68].pad[14]",
+          "B:module[68].pad[1]",
+          "B:module[68].pad[2]",
+          "B:module[69].pad[13]",
+          "B:module[69].pad[14]",
+          "B:module[69].pad[1]",
+          "B:module[69].pad[2]",
+          "B:module[70].pad[13]",
+          "B:module[70].pad[14]",
+          "B:module[70].pad[1]",
+          "B:module[70].pad[2]",
+          "B:module[71].pad[13]",
+          "B:module[71].pad[14]",
+          "B:module[71].pad[1]",
+          "B:module[71].pad[2]",
+          "B:module[72].pad[13]",
+          "B:module[72].pad[14]",
+          "B:module[72].pad[1]",
+          "B:module[72].pad[2]",
+          "B:module[73].pad[13]",
+          "B:module[73].pad[14]",
+          "B:module[73].pad[1]",
+          "B:module[73].pad[2]",
+          "B:module[74].pad[13]",
+          "B:module[74].pad[14]",
+          "B:module[74].pad[1]",
+          "B:module[74].pad[2]",
+          "B:module[75].pad[13]",
+          "B:module[75].pad[14]",
+          "B:module[75].pad[1]",
+          "B:module[75].pad[2]",
+          "B:module[76].pad[13]",
+          "B:module[76].pad[14]",
+          "B:module[76].pad[1]",
+          "B:module[76].pad[2]",
+          "B:module[77].pad[13]",
+          "B:module[77].pad[14]",
+          "B:module[77].pad[1]",
+          "B:module[77].pad[2]",
+          "B:module[78].pad[13]",
+          "B:module[78].pad[14]",
+          "B:module[78].pad[1]",
+          "B:module[78].pad[2]",
+          "B:module[79].pad[13]",
+          "B:module[79].pad[14]",
+          "B:module[79].pad[1]",
+          "B:module[79].pad[2]",
+          "B:module[80].pad[13]",
+          "B:module[80].pad[14]",
+          "B:module[80].pad[1]",
+          "B:module[80].pad[2]"
+        ],
+        "margin_mm": {
+          "port": 0.010926377816649228,
+          "between_holes": 0.21,
+          "support": 0.23525671687556443,
+          "pocket": 0.5352567168755645,
+          "pin_board": 0.3352567168755642,
+          "pin_tool": 0.1713325080099544,
+          "flex": 0.14999999999999997,
+          "loading": 0.7,
+          "bottom_cover": 0.02585671992892985
+        },
+        "seat_margin_mm": 1.2499859701287388,
+        "drift_mm": 0.07156814396150543,
+        "rotation_mm": 0.023175139162930056,
+        "joints": 140,
+        "port_rejects": 0,
+        "conflicts": [],
+        "candidates": [
+          {
+            "rise_mm": 0,
+            "reason": "insufficient height or excessive depth"
+          },
+          {
+            "rise_mm": 1,
+            "reason": "insufficient height or excessive depth"
+          },
+          {
+            "rise_mm": 1.2,
+            "x_mm": 115,
+            "reason": "swept interference",
+            "obstacles": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "rise_mm": 1.2,
+            "x_mm": 114,
+            "reason": "swept interference",
+            "obstacles": [
+              1,
+              2
+            ]
+          },
+          {
+            "rise_mm": 1.2,
+            "x_mm": 113,
+            "reason": "swept interference",
+            "obstacles": [
+              1,
+              2
+            ]
+          },
+          {
+            "rise_mm": 1.2,
+            "x_mm": 112
+          }
+        ],
+        "selected": {
+          "rise_mm": 1.2,
+          "depth_mm": 4.2,
+          "bottom_reserve_mm": 0.049999999999999906,
+          "shoe_x_mm": [
+            112,
+            141
+          ],
+          "seats": [
+            {
+              "x_mm": 112,
+              "min_contact_mm2": 1.7352385896445526,
+              "component_planar_gap_mm": 2.9325740559337197,
+              "park_gap_mm": 0.778449586832492
+            },
+            {
+              "x_mm": 141,
+              "min_contact_mm2": 1.7351653919438945,
+              "component_planar_gap_mm": 2.2784465243243366,
+              "park_gap_mm": 0.7784739860660438
+            }
+          ],
+          "movement": {
+            "nominal": {
+              "checks_per_direction": 32,
+              "hits": [],
+              "affected": []
+            },
+            "worst": {
+              "checks_per_direction": 32,
+              "hits": [],
+              "affected": []
+            }
+          },
+          "locator_xy": [
+            [
+              205.8,
+              100.0
+            ],
+            [
+              205.8,
+              61.8
+            ]
+          ]
+        },
+        "projected_conflicts_mm": {
+          "B:module[57].pad[13]": -0.43974328312443545,
+          "B:module[69].pad[13]": -0.43974328312443545
+        },
+        "nominal_projection_witnesses": [
+          "B:module[57].pad[13]",
+          "B:module[69].pad[13]"
+        ],
+        "seal_verified": false
+      },
+      "step": {
+        "wave-body": {
+          "solids": 1,
+          "valid": true,
+          "volume_mm3": 52080.455805557576,
+          "expected_mm3": 52080.45580556358,
+          "bounds_mm": [
+            82.273851495358,
+            31.325404746142336,
+            0.0,
+            231.4702822545175,
+            152.59491178049,
+            5.0
+          ],
+          "max_error_mm": 4.007461029686965e-12,
+          "section_points": 99,
+          "underside": {
+            "holes": 94,
+            "symmetric_difference_mm2": 1.2656433689690529e-09,
+            "contour_delta_mm": 1.1862344455517527e-11
+          }
+        },
+        "shoe-a": {
+          "solids": 1,
+          "valid": true,
+          "volume_mm3": 14.549999999999994,
+          "expected_mm3": 14.549999999999995,
+          "bounds_mm": [
+            110.5,
+            34.325405,
+            5.0,
+            113.5,
+            37.975405,
+            6.8
+          ],
+          "max_error_mm": 0.0,
+          "section_points": 2
+        },
+        "shoe-b": {
+          "solids": 1,
+          "valid": true,
+          "volume_mm3": 14.549999999999994,
+          "expected_mm3": 14.549999999999995,
+          "bounds_mm": [
+            139.5,
+            34.325405,
+            5.0,
+            142.5,
+            37.975405,
+            6.8
+          ],
+          "max_error_mm": 0.0,
+          "section_points": 2
+        }
+      }
+    }
+  },
+  "unique_files": 4,
+  "seconds": 6.365998999999647
+}

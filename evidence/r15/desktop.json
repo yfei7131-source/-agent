@@ -1,0 +1,198 @@
+{
+  "build": {
+    "bytes": 36652032,
+    "compiler": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+    "expandedBytes": 124971907,
+    "files": 2174,
+    "payloadSha256": "3ac5969ddbf64353adb594646b0b3613c7d10b0a7cb6d1241d4ad42ff46cd097",
+    "seconds": 14.08,
+    "sha256": "f26e8c81909173cf57ccffc90169e38df62f3f69858d4217e6be7684409ca7de",
+    "sources": 280
+  },
+  "metrics": [
+    {
+      "exit": 0,
+      "hash": "199c4c9e597dc38000c9c62f27523ee968c99a940d5261b3683e10f056692851",
+      "peak": 198197248,
+      "pid": 12748,
+      "seconds": 14.31,
+      "start": 1798276813.0629995
+    },
+    {
+      "exit": 0,
+      "hash": "d097ac59a7fa5f660c0a13df5ba0e96a4e186118ce43342f1eeb089db57ca8cc",
+      "peak": 1041182720,
+      "pid": 20968,
+      "seconds": 88.278,
+      "start": 1798276827.464575
+    }
+  ],
+  "product": {
+    "bytes": 36652032,
+    "cleanOS": "BLOCKED",
+    "elapsed": 87.97,
+    "elevated": false,
+    "exe": "f26e8c81909173cf57ccffc90169e38df62f3f69858d4217e6be7684409ca7de",
+    "exit": 0,
+    "headless": true,
+    "host": "Windows x64, isolated profiles on development host",
+    "launcherExit": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "networkModelCalls": 0,
+    "paid": 0,
+    "release": false,
+    "requests": 85,
+    "secondWindowsSID": "BLOCKED",
+    "status": "HOLD",
+    "steps": {
+      "Sofle": {
+        "cam": "REJECT_CAM",
+        "counts": {
+          "holes": 686,
+          "layers": 20,
+          "nets": 59,
+          "outline": 95,
+          "pads": 747,
+          "parts": 87,
+          "paste": 250,
+          "tracks": 1697
+        },
+        "events": 7,
+        "findings": 2615,
+        "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24"
+      },
+      "badCiphertext": "blocked",
+      "browser": {
+        "authorized": true,
+        "headless": "149.0.4022.80",
+        "root": "agent",
+        "workflow": {
+          "cloud": 0,
+          "dft": 58,
+          "errors": [],
+          "headless": true,
+          "project": true,
+          "reload": true,
+          "svg": true,
+          "units": true,
+          "views": 6,
+          "wave": "BLOCKED",
+          "widths": [
+            390,
+            1440
+          ]
+        }
+      },
+      "crashRecovery": {
+        "port": 54146,
+        "privateSession": true,
+        "process": "app-3ac5969ddbf64353",
+        "seconds": 3.64
+      },
+      "denied": [
+        "missing session",
+        "foreign origin",
+        "foreign host",
+        "wrong action header"
+      ],
+      "dpapi": "two random synthetic fixture values; no cloud",
+      "duplicate": true,
+      "exports": {
+        "csv": 20886,
+        "docx": 40279,
+        "md": 36105,
+        "xlsx": 20408
+      },
+      "first": {
+        "port": 50218,
+        "privateSession": true,
+        "process": "app-3ac5969ddbf64353",
+        "seconds": 5.797
+      },
+      "freshProfile": {
+        "port": 62585,
+        "privateSession": true,
+        "process": "app-3ac5969ddbf64353",
+        "seconds": 8.141
+      },
+      "joint": [
+        "board_review",
+        "revision_check",
+        "npi_report"
+      ],
+      "offline": {
+        "answer": "矩形直壁开口，按 100% 填充计算。开口面积 0.15 mm²，侧壁面积 0.16 mm²。面积比 0.9375，短边宽厚比 3。理论体积 0.015 mm³ = 15000000 μm³ = 15 nL。已按微米独立复算，实际转移量需另测。",
+        "steps": [
+          "stencil_rectangle"
+        ]
+      },
+      "prior": {
+        "counts": {
+          "holes": 686,
+          "layers": 20,
+          "nets": 59,
+          "outline": 95,
+          "pads": 747,
+          "parts": 87,
+          "paste": 250,
+          "tracks": 1703
+        },
+        "events": 7,
+        "findings": 2621,
+        "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9"
+      },
+      "reflow": {
+        "files": 4,
+        "release": false,
+        "state": "CANDIDATE"
+      },
+      "repair": {
+        "port": 54113,
+        "privateSession": true,
+        "process": "app-3ac5969ddbf64353",
+        "seconds": 6.25
+      },
+      "restart": [
+        "DPAPI",
+        "PCB",
+        "idempotent turn",
+        "repaired app"
+      ],
+      "revision": {
+        "保留": 3,
+        "延续": 1,
+        "缺证": 28
+      },
+      "stencil": {
+        "files": 4,
+        "release": false,
+        "state": "CANDIDATE"
+      },
+      "upgradeInput": {
+        "port": 50119,
+        "privateSession": true,
+        "process": "app-d3041c31e182857a",
+        "seconds": 5.813
+      },
+      "upgradedFrom": {
+        "retained": [
+          "project",
+          "review",
+          "DPAPI"
+        ],
+        "sha256": "a7ff2b42c0828806e3648368bfb46763b6d464a4cb397e8ae8affb4e6c497211"
+      },
+      "wave": {
+        "files": 4,
+        "release": false,
+        "state": "BLOCKED"
+      }
+    }
+  },
+  "signature": "NotSigned"
+}

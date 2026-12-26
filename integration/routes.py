@@ -1,6 +1,7 @@
 """Protected by the R2 origin, size and local-header middleware."""
 
 import asyncio
+import csv
 import hashlib
 import json
 from typing import Literal
@@ -107,6 +108,9 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
         file: UploadFile,
         use_model: bool = False,
         fixture: bool = Form(False),
+        detailed: bool = Form(False),
+        published_cam: bool = Form(False),
+        attachments: list[UploadFile] | None = None,
         adaptive: bool = Form(False),
         expected_digest: str = Form("", max_length=64),
         instruction: str = Form("", max_length=240),
@@ -121,6 +125,13 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
             raise HTTPException(422, "只接受登记的 KiCad 原件")
         if expected_digest and hashlib.sha256(source).hexdigest() != expected_digest:
             raise HTTPException(409, "计划与文件不符，请重新选择原件")
+        files15 = {}
+        for item in attachments or []:
+            if not detailed or not item.filename or item.filename in files15 or len(files15) >= 7:
+                raise HTTPException(422, "文件清单重复或超限")
+            files15[item.filename] = await item.read()
+        if detailed and not instruction:
+            raise HTTPException(422, "请指定联合评审范围")
         engine = Local.configured() if use_model else None
         if use_model and not engine:
             raise HTTPException(409, "未启用获准本机端点，请选离线")
@@ -187,9 +198,21 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
                                 session.result["priorKey"] = prior["id"]
                             if decisions:
                                 session.result["scheduling"] = decisions
-                            event["id"] = store.put(p, "r6", session.result)
+                            if detailed:
+                                from integration import board15, memory15
+                                idx = await asyncio.to_thread(board15.inspect, session.board, files15, published_cam)
+                                idx["anchors"] = session.board["parts"]
+                                session.result["index15"] = idx
+                                peers = [x for x in summaries(p) if x["meta"][::2] == session.meta[::2]][:8]
+                                session.result["changes15"] = dict(
+                                    memory15.history(session.result, [load(p,x["id"]) for x in peers]),
+                                    prior=[x["id"] for x in peers])
+                            if not stop.is_set():
+                                event["id"] = store.put(p, "r6", session.result)
+                            else:
+                                event["state"]="cancelled"
                         yield json.dumps(event) + "\n"
-            except HTTPException:
+            except (HTTPException, ValueError, KeyError, OSError, csv.Error):
                 yield json.dumps({"state": "failed", "release": False}) + "\n"
             finally:
                 stop.set()

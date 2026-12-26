@@ -1,0 +1,342 @@
+{
+  "chain15": {
+    "fields": 1280,
+    "isolation": true,
+    "recall_revoke": true,
+    "release": false,
+    "seconds": 43.484,
+    "versions": [
+      {
+        "cam": "UNKNOWN",
+        "changes": {
+          "新增": 1,
+          "无可比证据": 3,
+          "缺证": 28
+        },
+        "closed": 0,
+        "counts": {
+          "holes": 686,
+          "layers": 20,
+          "nets": 59,
+          "outline": 95,
+          "pads": 747,
+          "parts": 87,
+          "paste": 250,
+          "tracks": 1703
+        },
+        "diff": "baseline",
+        "local_trace": [
+          "board_review"
+        ],
+        "npi": {
+          "8D": 32,
+          "Control": 32,
+          "FAI": 32,
+          "PFMEA": 32,
+          "SOP": 32
+        },
+        "objects": 2621,
+        "reports": {
+          "csv": 32,
+          "docx": 32,
+          "md": 32,
+          "xlsx": 32
+        },
+        "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+        "states": {
+          "PASS": 1703,
+          "REVIEW": 4,
+          "UNKNOWN": 914
+        },
+        "steps": [
+          "tool",
+          "tool",
+          "tool",
+          "tool",
+          "tool",
+          "tool",
+          "complete"
+        ],
+        "version": "prior"
+      },
+      {
+        "cam": "REJECT_CAM",
+        "changes": {
+          "保留": 3,
+          "延续": 1,
+          "缺证": 28
+        },
+        "closed": 0,
+        "counts": {
+          "holes": 686,
+          "layers": 20,
+          "nets": 59,
+          "outline": 95,
+          "pads": 747,
+          "parts": 87,
+          "paste": 250,
+          "tracks": 1697
+        },
+        "diff": "review",
+        "local_trace": [
+          "board_review",
+          "revision_check",
+          "npi_report"
+        ],
+        "npi": {
+          "8D": 32,
+          "Control": 32,
+          "FAI": 32,
+          "PFMEA": 32,
+          "SOP": 32
+        },
+        "objects": 2615,
+        "reports": {
+          "csv": 32,
+          "docx": 32,
+          "md": 32,
+          "xlsx": 32
+        },
+        "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+        "states": {
+          "FAIL": 610,
+          "PASS": 1773,
+          "REVIEW": 4,
+          "UNKNOWN": 228
+        },
+        "steps": [
+          "tool",
+          "tool",
+          "tool",
+          "tool",
+          "tool",
+          "tool",
+          "complete"
+        ],
+        "version": "Sofle"
+      }
+    ],
+    "withdrawal": true
+  },
+  "field": {
+    "date": "2026-12-26T17:26:41+0800",
+    "mode": "offline",
+    "platform": "win32",
+    "port_released": true,
+    "projects": "ephemeral, no private snapshot",
+    "tests": [
+      {
+        "download_bytes": {
+          "8D": 12302,
+          "CSV": 20889,
+          "Control": 10932,
+          "DOCX": 40092,
+          "FAI": 10814,
+          "MD": 35439,
+          "PFMEA": 10789,
+          "SOP": 11012,
+          "XLSX": 20190
+        },
+        "fact_stopped": true,
+        "inspections": 32,
+        "net_conflicts": 83,
+        "note": "persisted, no approval",
+        "position": "segment pair, 2D/3D linked ID and XY",
+        "previous_note_pending": false,
+        "seconds": 19.26599999999962,
+        "tracks": 1703,
+        "upper_ppm": 100,
+        "version": "prior",
+        "width": 1440
+      },
+      {
+        "download_bytes": {
+          "8D": 12357,
+          "CSV": 21009,
+          "Control": 10979,
+          "DOCX": 40355,
+          "FAI": 10869,
+          "MD": 36351,
+          "PFMEA": 10839,
+          "SOP": 11122,
+          "XLSX": 20603
+        },
+        "fact_stopped": true,
+        "inspections": 32,
+        "net_conflicts": 83,
+        "note": "persisted, no approval",
+        "position": "segment pair, 2D/3D linked ID and XY",
+        "previous_note_pending": true,
+        "seconds": 17.40599999999904,
+        "tracks": 1697,
+        "upper_ppm": 100,
+        "version": "Sofle",
+        "width": 390
+      }
+    ]
+  },
+  "life": {
+    "boots": [
+      {
+        "elapsed_s": 9.469,
+        "exit": 0,
+        "pid": 4552,
+        "port_free": true
+      },
+      {
+        "elapsed_s": 3.25,
+        "exit": 0,
+        "pid": 21328,
+        "port_free": true
+      }
+    ],
+    "control": "2e833b281c1ceb70023e8c4544641d773cf0e5c0559776d58afa93bab4e71ce3",
+    "db_after": "aef47115d3022f0c8a6cad33ef5d6e20af4ab4ea3121ae154aca2c38d5b7ec81",
+    "db_before": "aef47115d3022f0c8a6cad33ef5d6e20af4ab4ea3121ae154aca2c38d5b7ec81",
+    "end_epoch": 1798277217.3935819,
+    "model": "Qwen3-1.7B-Q8_0",
+    "oxygen_ppm": 99.0,
+    "platform": "win32",
+    "quarantined": [
+      ".venv",
+      "web/node_modules",
+      "web/dist"
+    ],
+    "release": false,
+    "restart_equal": true,
+    "start_epoch": 1798277203.630448,
+    "synthetic": true,
+    "workbooks": {
+      "8D": {
+        "bytes": 12023,
+        "rows": 41,
+        "sha256": "6104d072cc6b40f8cf448e9f4dc3ce2880d9bcedf86da209d17b7c8bd298a7b0"
+      },
+      "Control": {
+        "bytes": 10713,
+        "rows": 41,
+        "sha256": "3abca8f0d612812944976f6d08be4fd2e89c5fedafac5b6056bc531da3047316"
+      },
+      "FAI": {
+        "bytes": 10745,
+        "rows": 41,
+        "sha256": "a3649813a27c04b8a35ac2ff9fb978392740cbc3a9306ccbbb0d1566f92ef051"
+      },
+      "PFMEA": {
+        "bytes": 10581,
+        "rows": 41,
+        "sha256": "769fe7d0598e27c25181962e769010e3b0ff79f817f5678980a4673383039866"
+      },
+      "SOP": {
+        "bytes": 10794,
+        "rows": 41,
+        "sha256": "77379de8e5982d0ed6aacfbf59f4a6bda22cbebd3052b0183b6da7a643fa5443"
+      }
+    }
+  },
+  "metrics": [
+    {
+      "exit": 0,
+      "peak": 233394176,
+      "pid": 13000,
+      "seconds": 47.46,
+      "start": 1798277070.729107,
+      "tag": "chain15"
+    },
+    {
+      "exit": 0,
+      "peak": 101408768,
+      "pid": 14048,
+      "seconds": 2.09,
+      "start": 1798277201.4189098,
+      "tag": "demo"
+    },
+    {
+      "exit": 0,
+      "peak": 1006415872,
+      "pid": 9388,
+      "seconds": 48.96,
+      "start": 1798277152.460892,
+      "tag": "field"
+    },
+    {
+      "exit": 0,
+      "peak": 346857472,
+      "pid": 3948,
+      "seconds": 15.04,
+      "start": 1798276738.7313359,
+      "tag": "install"
+    },
+    {
+      "exit": 0,
+      "peak": 213803008,
+      "pid": 10176,
+      "seconds": 13.97,
+      "start": 1798277203.5267708,
+      "tag": "life"
+    },
+    {
+      "exit": 0,
+      "peak": 862666752,
+      "pid": 1528,
+      "seconds": 34.27,
+      "start": 1798277118.1934278,
+      "tag": "modes"
+    },
+    {
+      "exit": 0,
+      "peak": 1027633152,
+      "pid": 16316,
+      "seconds": 316.96,
+      "start": 1798276753.7708786,
+      "tag": "suite"
+    }
+  ],
+  "modes": [
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "local",
+      "seconds": 8.828999999999724,
+      "stop": "abnormal, port free"
+    },
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "cloud",
+      "seconds": 8.5,
+      "stop": "abnormal, port free"
+    },
+    {
+      "account": "none",
+      "cost_gate": "BLOCKED",
+      "cost_ui": [
+        "deepseek",
+        "qwen"
+      ],
+      "desktop": 1440,
+      "external_browser_requests": 0,
+      "health": 200,
+      "mobile": 390,
+      "mode": "hybrid",
+      "seconds": 7.75,
+      "stop": "abnormal, port free"
+    }
+  ]
+}

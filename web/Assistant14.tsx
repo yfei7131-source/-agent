@@ -131,6 +131,7 @@ export function Assistant14(props: Props) {
     } finally {active.current = null; wait(false);}
   }
   return <section className="assistant14" aria-label="工程助手">
+    <a href="/deepseek" target="_blank" rel="noreferrer">DeepSeek 对话与钢网工具 ↗</a>
     <div className="a14-head"><MessageCircle/><strong>工程助手</strong>
       <span>本机工程 · HOLD</span>
       <button disabled={busy} onClick={clear} aria-label="清除工程对话"><RotateCcw/>清空</button>
@@ -140,7 +141,7 @@ export function Assistant14(props: Props) {
         <button key={k} aria-pressed={k===mode}
           disabled={busy || (k==="deepseek" && !cloud) || (k==="report" && !report)}
           onClick={()=>{choose(k);write("");inform("");}}>
-          {names[k]}{k==="deepseek" && !cloud ? " · 未启用" : ""}
+          {names[k]}{k==="deepseek" && !cloud ? " · 请配置" : ""}
         </button>)}
     </div>
     {turns.length>0 && <div ref={feed} className="a14-feed" role="log" aria-live="polite">

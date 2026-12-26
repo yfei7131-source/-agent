@@ -1,0 +1,9 @@
+{
+  "approval": "independent pending",
+  "baseline": "6ab779237162a2234dcb9d96b65c1f8740da245d",
+  "contract": "02976f964973ed65c396f3f9f11210fe9610a72d",
+  "norm": "d3e31ef62f8e92485b657484739602d202f6c8ee",
+  "release": false,
+  "storage": "8a1a3c4b1d39853606bc52941c954a3bc0321214",
+  "test_tree": "2cc29c7e4842e971a802cab5d7e2ccd4178535e4"
+}

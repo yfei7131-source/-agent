@@ -184,6 +184,16 @@ def main():
         json.loads(reference12.read_bytes())["r12"]
     ):
         raise ValueError("R12 identity")
+    r13 = cases("r13", ["tests/r13"])
+    refs = ROOT / "evidence/r13"
+    for baseline in (
+        json.loads((refs / "linux-checks.json").read_bytes())["r13Names"],
+        json.loads((refs / "regression.json").read_bytes())["windows"]["r13"]["names"],
+    ):
+        assert len(r13) == 80 and r13 == {x.replace("::", ".", 1) for x in baseline}
+    run("desktop14", py + ["check14.py"], "offline mocked R14 replay")
+    new = cases("r15", ["tests/r15"])
+    assert new and new.isdisjoint(r13)
     (OUT / "regression.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8", newline="\n"
     )

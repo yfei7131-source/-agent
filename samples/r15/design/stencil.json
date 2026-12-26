@@ -1,0 +1,42 @@
+{
+  "source": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+  "assumption": "Synthetic limits on MIT Sofle geometry. HOLD. Not material or equipment rules.",
+  "foils_mm": [
+    0.1,
+    0.11,
+    0.115,
+    0.12,
+    0.125,
+    0.13
+  ],
+  "packages": {
+    "SofleKeyboard-footprint:jumper_data": {
+      "min_area_ratio": 1.57,
+      "dose_mm3": [
+        0.06,
+        0.074
+      ]
+    },
+    "SofleKeyboard-footprint:Jumper": {
+      "min_area_ratio": 1.57,
+      "dose_mm3": [
+        0.06,
+        0.074
+      ]
+    },
+    "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap": {
+      "min_area_ratio": 3.5,
+      "dose_mm3": [
+        0.34,
+        0.84
+      ]
+    },
+    "SofleKeyboard-footprint:CherryMX_KailhLowProfile_Hotswap_1.5": {
+      "min_area_ratio": 3.5,
+      "dose_mm3": [
+        0.34,
+        0.84
+      ]
+    }
+  }
+}

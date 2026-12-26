@@ -41,7 +41,7 @@ def test_launch_failure_releases_port(tmp_path_factory):
             next(test_browser.service.__wrapped__(tmp_path_factory))
         assert owned and all(p.poll() is not None for p in owned)
         with socket.socket() as sock:
-            assert sock.connect_ex(("127.0.0.1", 8765)) != 0
+            assert sock.connect_ex(("127.0.0.1", test_browser.PORT)) != 0
     finally:
         for p in owned:
             if p.poll() is None:

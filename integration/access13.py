@@ -35,7 +35,7 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 
 ROUND = "MFG-V02-R13"
-ORIGIN = "http://127.0.0.1:8765"
+ORIGIN = "http://127.0.0.1:" + str(int(os.environ.get("OMEGA_PORT", "8765")))
 PRICE_TABLE = "2026-12-26.R13"
 CHAT_URL = "https://api.deepseek.com/chat/completions"
 MODELS_URL = "https://api.deepseek.com/models"
@@ -1125,7 +1125,7 @@ def register(app, access: UserAccess | None = None):
     app.state.access13 = access
 
     def allowed_get(request: Request) -> bool:
-        return request.headers.get("origin") in (None, ORIGIN) and request.headers.get("host") == "127.0.0.1:8765"
+        return request.headers.get("origin") in (None, ORIGIN) and request.headers.get("host") == ORIGIN[7:]
 
     @app.get("/api/r9/user")
     async def user_view(request: Request):

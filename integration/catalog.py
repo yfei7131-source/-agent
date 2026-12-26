@@ -83,6 +83,7 @@ class Catalog:
             result = subprocess.run(
                 cmd,
                 cwd=DATA,
+                creationflags=0x08000000 if os.name=="nt" else 0,
                 capture_output=True,
                 check=True,
                 timeout=15,

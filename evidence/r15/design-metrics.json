@@ -1,0 +1,50 @@
+{
+  "actions": [
+    {
+      "test": "pytest",
+      "expected_exit": 0,
+      "exit": 0,
+      "sampled_rss_bytes": 88424448,
+      "seconds": 7.733830699999089,
+      "result": "20 passed in 6.57s"
+    },
+    {
+      "test": "design15.py --boards <authorized>",
+      "expected_exit": 0,
+      "exit": 0,
+      "sampled_rss_bytes": 91230208,
+      "seconds": 3.79101460000129
+    },
+    {
+      "test": "design15_cad.py",
+      "expected_exit": 0,
+      "exit": 0,
+      "sampled_rss_bytes": 306995200,
+      "seconds": 7.237230099999579
+    }
+  ],
+  "sample_period_s": 0.05,
+  "network_calls": 0,
+  "cost_CNY": 0,
+  "pending_CNY": 0,
+  "release": false,
+  "manufacturing": "HOLD",
+  "red": [
+    {
+      "id": "late_exit",
+      "first_expected": "OUTSIDE",
+      "actual": "BLOCKED",
+      "reason": "For 12 sections a 38 mm first zone and 9.1 mm/s nominal speed can put exit after the 40 s measurement. Keep as a blocked case. Isolate dwell violation separately at 28 mm and 3 s upper bound."
+    },
+    {
+      "id": "conveyor_conflict",
+      "baseline": "R12 audit unchanged when dwell band replaced by [8,9] s",
+      "actual": "INFEASIBLE"
+    },
+    {
+      "id": "bottom",
+      "baseline": "R12 positive projected copper margins under defined geometry, no populated envelope check",
+      "actual": "2 projected interference witnesses with assumed 0.45 mm extra lateral envelope. HOLD."
+    }
+  ]
+}

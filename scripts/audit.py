@@ -6,8 +6,26 @@ import sys
 import zipfile
 
 
-def check(name, data):
-    assert not re.search(
+def check(name, data, *, exe_sha=None):
+    # The archive verifier supplies an independently bound EXE digest. No other executable is allowed.
+    if name == "Omega-MFG-R15-Full.exe":
+        if (
+            not exe_sha
+            or not data.startswith(b"MZ")
+            or hashlib.sha256(data).hexdigest() != exe_sha
+        ):
+            raise ValueError(name)
+        return
+    if name.endswith(".exe"):
+        raise ValueError(name)
+    build_files = {
+        "full/Launcher15.cs",
+        "full/build15.py",
+        "full/runtime15.lock",
+        "full/wheels15.lock",
+        "full/web15.txt",
+    }
+    assert name == "full/runtime15.lock" or not re.search(
         r"(^|/)(?:\.env(?!\.example$)|node_modules|\.venv|uploads|runtime|__pycache__|\.git/|dist/)|\.(zip|pem|db|sqlite|log|pyc)$",
         name,
         re.IGNORECASE,
@@ -26,6 +44,7 @@ def check(name, data):
                 "docs/",
             )
         )
+        or name in build_files
         or "/" not in name
     ), name
     if name.endswith((".xlsx", ".docx")):
@@ -39,6 +58,7 @@ def check(name, data):
             )
     # Only six reviewed, byte-pinned synthetic captures. Never trust a suffix alone.
     captures = {
+        "evidence/r13/e2e.png": "e28200d2095635a810558cf0ced1eedb76d2f90471b7eb0e62784112c272d2c0",
         "samples/r9/vision/drawing-positive.png": "0c933675832405ef25ed6d3fd52bdd3446fa524dee2686ba25fbb82916e46528",
         "samples/r9/vision/drawing-negative.png": "d5928e945134ef14a96c3f8f8bbf94b811675782bda69f7dc99a66d7175e7c7c",
         "samples/r9/vision/pcb-positive.png": "927676e277b29c099436ac66e3b680033555d34f3964958009d2a83eed133848",
@@ -52,6 +72,13 @@ def check(name, data):
         s = data.decode("latin1")
     else:
         s = data.decode("utf8")
+    # These two immutable R13 fixtures test key scrubbing with the same dummy input.
+    old = {
+        "tests/r13/test_access13.py": "41e6bf17ce769fbcfecd2ccd906e96d7b8a42e675010c8e4479239ae7d8edad3",
+        "tests/r13/test_integration13.py": "939c91b0f4026684c5c8241ad525eb8715ef16536c2ad49ef89ea2bac0ca0f96",
+    }
+    if name in old and hashlib.sha256(data).hexdigest() == old[name]:
+        s = re.sub(r'^KEY = "sk-[A-Za-z0-9_-]{24}"$', 'KEY = "<mock>"', s, flags=re.M)
     if re.search(
         r"gh[pousr]_[a-zA-Z0-9]{24}|github_pat_\w{25}|sk-[A-Za-z0-9_-]{24}|-----BEGIN \w+ PRIVATE KEY|(?i:[a-z]:[\\/]Users[\\/]|MFG_API_KEY=[^\s#]{6})",
         s,

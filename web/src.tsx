@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import "./style.css";
 import { Models } from "./Models";
+import { Studio15 } from "./Studio15";
 import { R6 } from "./R6";
 type Obj = Record<string, any>;
 const rules: Record<string, string> = {
@@ -207,7 +208,13 @@ function Workbench({
   config: Obj;
 }) {
   const [data, set] = state<Obj>({ chats: [], reviews: [], docs: [] });
-  const [tab, tabTo] = state(location.hash === "#assistant" ? "原板复验" : "板级评审"),
+  const [tab, tabTo] = state(
+      location.hash === "#agent"
+        ? "自主工程"
+        : location.hash === "#assistant"
+          ? "原板复验"
+          : "板级评审",
+    ),
     [right, rightTo] = state(innerWidth > 1060),
     [left, leftTo] = state(false),
     [r, result] = state<Obj>(),
@@ -280,6 +287,11 @@ function Workbench({
     return () => abort.current?.abort();
   }, []);
   function go(t: string) {
+    history.replaceState(
+      null,
+      "",
+      t === "自主工程" ? "#agent" : t === "原板复验" ? "#assistant" : "#board",
+    );
     tabTo(t);
     leftTo(false);
   }
@@ -387,7 +399,14 @@ function Workbench({
     document.body.classList.toggle("dark");
     localStorage.dark = document.body.classList.contains("dark") ? "1" : "0";
   };
-  const texts = ["板级评审", "原板复验", "NPI 试产", "知识库", "对话"];
+  const texts = [
+    "自主工程",
+    "板级评审",
+    "原板复验",
+    "NPI 试产",
+    "知识库",
+    "对话",
+  ];
   return (
     <div className="layout">
       {(left || right) && (
@@ -435,8 +454,9 @@ function Workbench({
             <Plus />
           </button>
         </div>
-        <button className="outlineBtn" onClick={() => go("原板复验")}>
-          <MessageCircle />工程助手
+        <button className="outlineBtn" onClick={() => go("自主工程")}>
+          <MessageCircle />
+          工程助手
         </button>
         <button className="primary" onClick={() => task("新建", newChat)}>
           <MessageCircle />
@@ -482,6 +502,10 @@ function Workbench({
               </button>
             ))}
         </div>
+        <a href="/deepseek">
+          <MessageCircle />
+          DeepSeek
+        </a>
         <a href="/legacy" target="_blank">
           <History />
           离线停机分析
@@ -512,13 +536,23 @@ function Workbench({
               {t}
             </button>
           ))}
-          <button
-            className="ml-auto"
-            aria-label="证据栏"
-            onClick={() => rightTo(!right)}
-          >
-            <PanelRight />
-          </button>
+          {tab === "自主工程" ? (
+            <button
+              className="ml-auto"
+              onClick={() => go("原板复验")}
+              aria-label="查看完整评审"
+            >
+              <PanelRight />
+            </button>
+          ) : (
+            <button
+              className="ml-auto"
+              aria-label="证据栏"
+              onClick={() => rightTo(!right)}
+            >
+              <PanelRight />
+            </button>
+          )}
         </header>
         {busy && <div className="status">{busy}…</div>}
         {error && (
@@ -527,6 +561,7 @@ function Workbench({
           </div>
         )}
         <article>
+          {tab === "自主工程" && <Studio15 p={p} go={go} />}
           {tab === "原板复验" && <R6 p={p} key={p} />}
           {tab === "板级评审" && (
             <>
@@ -897,7 +932,7 @@ function Workbench({
           </div>
         </footer>
       </main>
-      {right && (
+      {right && tab !== "自主工程" && (
         <aside className="right">
           <div className="row justify-between">
             <b className="row">
@@ -968,7 +1003,7 @@ async function init() {
     );
     return;
   }
-  const personal = await fetch("/api/r9/user", {cache:"no-store"});
+  const personal = await fetch("/api/r9/user", { cache: "no-store" });
   if (personal.ok && (await personal.json()).mode === "cloud") {
     location.replace("#models");
     location.reload();

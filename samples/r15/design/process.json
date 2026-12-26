@@ -1,0 +1,547 @@
+{
+  "scope": [
+    "demo",
+    "DEMO-R6",
+    "control",
+    "synthetic"
+  ],
+  "type": "fixture",
+  "source": "R15 synthetic study. No field records, HOLD.",
+  "profile": {
+    "zones": 10,
+    "samples": [
+      [
+        0,
+        100
+      ],
+      [
+        10,
+        200
+      ],
+      [
+        20,
+        220
+      ],
+      [
+        40,
+        180
+      ]
+    ],
+    "channel": "TC-board",
+    "liquidus": 200,
+    "source": "fixture curve",
+    "tc_error_C": 1,
+    "units": [
+      "s",
+      "°C"
+    ],
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "board"
+    ],
+    "sensor": "TC-1",
+    "others": [
+      {
+        "zones": 10,
+        "samples": [
+          [
+            0,
+            100
+          ],
+          [
+            10,
+            200
+          ],
+          [
+            20,
+            222
+          ],
+          [
+            40,
+            180
+          ]
+        ],
+        "channel": "TC-board",
+        "liquidus": 200,
+        "source": "fixture curve 2",
+        "tc_error_C": 1,
+        "units": [
+          "s",
+          "°C"
+        ],
+        "run": [
+          "demo-lot",
+          "demo-cycle",
+          "board"
+        ],
+        "sensor": "TC-2"
+      }
+    ],
+    "chain": {
+      "source": "demo conveyor",
+      "units": [
+        "mm",
+        "mm/s",
+        "s"
+      ],
+      "speed": 10,
+      "error": 0.1,
+      "limits": [
+        [
+          "demo part",
+          8,
+          12
+        ],
+        [
+          "demo conveyor",
+          9,
+          11
+        ]
+      ],
+      "entry_s": 0,
+      "run": [
+        "demo-lot",
+        "demo-cycle",
+        "board"
+      ],
+      "sections": [
+        {
+          "length": 28,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 27,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 30,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 29,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 28,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 31,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 30,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 30,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 32,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        },
+        {
+          "length": 30,
+          "error": 0.2,
+          "dwell": [
+            2,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "foil": {
+    "unit": "mm",
+    "thickness": 0.1,
+    "vertices": [
+      [
+        0,
+        0
+      ],
+      [
+        0.4,
+        0
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0,
+        0.2
+      ]
+    ],
+    "neighbors": [
+      [
+        [
+          0.5,
+          0
+        ],
+        [
+          0.9,
+          0
+        ],
+        [
+          0.9,
+          0.2
+        ],
+        [
+          0.5,
+          0.2
+        ]
+      ]
+    ],
+    "source": "fixture foil-1",
+    "thickness_error_mm": 0.002,
+    "position_error_mm": 0.005,
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "AP-01"
+    ]
+  },
+  "limits": {
+    "speed": [
+      [
+        "DEMO-M1",
+        8,
+        14
+      ],
+      [
+        "DEMO-E1",
+        8,
+        14
+      ]
+    ],
+    "line_force": [
+      [
+        "DEMO-M1",
+        0.2,
+        0.5
+      ],
+      [
+        "DEMO-E1",
+        0.2,
+        0.5
+      ]
+    ],
+    "separation": [
+      [
+        "DEMO-M1",
+        1,
+        4
+      ],
+      [
+        "DEMO-E1",
+        1,
+        4
+      ]
+    ],
+    "oxygen": [
+      [
+        "DEMO-M1",
+        0,
+        350
+      ],
+      [
+        "DEMO-E1",
+        0,
+        350
+      ]
+    ],
+    "spi_volume": [
+      [
+        "DEMO-M1",
+        95,
+        105
+      ],
+      [
+        "DEMO-E1",
+        95,
+        105
+      ]
+    ],
+    "spi_area": [
+      [
+        "DEMO-M1",
+        95,
+        105
+      ],
+      [
+        "DEMO-E1",
+        95,
+        105
+      ]
+    ],
+    "spi_height": [
+      [
+        "DEMO-M1",
+        95,
+        105
+      ],
+      [
+        "DEMO-E1",
+        95,
+        105
+      ]
+    ],
+    "peak": [
+      [
+        "DEMO-M1",
+        210,
+        230
+      ],
+      [
+        "DEMO-E1",
+        210,
+        230
+      ]
+    ],
+    "tal": [
+      [
+        "DEMO-M1",
+        15,
+        25
+      ],
+      [
+        "DEMO-E1",
+        15,
+        25
+      ]
+    ],
+    "ramp": [
+      [
+        "DEMO-M1",
+        0,
+        12
+      ],
+      [
+        "DEMO-E1",
+        0,
+        12
+      ]
+    ],
+    "ratio": [
+      [
+        "DEMO-M1",
+        0.65,
+        0.75
+      ],
+      [
+        "DEMO-E1",
+        0.65,
+        0.75
+      ]
+    ],
+    "volume": [
+      [
+        "DEMO-M1",
+        0.007,
+        0.009
+      ],
+      [
+        "DEMO-E1",
+        0.007,
+        0.009
+      ]
+    ],
+    "bridge": [
+      [
+        "DEMO-M1",
+        0.08,
+        0.3
+      ],
+      [
+        "DEMO-E1",
+        0.08,
+        0.3
+      ]
+    ],
+    "impulse": [
+      [
+        "trial-M",
+        0.02,
+        0.05
+      ],
+      [
+        "trial-E",
+        0.025,
+        0.06
+      ]
+    ],
+    "transfer_pct": [
+      [
+        "trial-M",
+        85,
+        110
+      ],
+      [
+        "trial-E",
+        90,
+        115
+      ]
+    ],
+    "tc_spread": [
+      [
+        "trial-M",
+        0,
+        12
+      ],
+      [
+        "trial-E",
+        0,
+        15
+      ]
+    ]
+  },
+  "speed": {
+    "value": 10,
+    "unit": "mm/s",
+    "source": "fixture sensor",
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "board"
+    ]
+  },
+  "line_force": {
+    "value": 0.4,
+    "unit": "N/mm",
+    "source": "fixture sensor",
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "board"
+    ]
+  },
+  "separation": {
+    "value": 2,
+    "unit": "mm/s",
+    "source": "fixture sensor",
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "board"
+    ]
+  },
+  "oxygen": {
+    "value": 90,
+    "unit": "ppm",
+    "source": "fixture sensor",
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "board"
+    ],
+    "units": [
+      "s",
+      "ppm"
+    ],
+    "channel": "O2-analyzer",
+    "samples": [
+      [
+        0,
+        90
+      ],
+      [
+        20,
+        110
+      ],
+      [
+        40,
+        90
+      ]
+    ],
+    "at_s": 0
+  },
+  "spi_volume": {
+    "value": 0.008,
+    "unit": "mm³",
+    "source": "fixture sensor",
+    "target": 0.008,
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "AP-01"
+    ]
+  },
+  "spi_area": {
+    "value": 0.08,
+    "unit": "mm²",
+    "source": "fixture sensor",
+    "target": 0.08,
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "AP-01"
+    ]
+  },
+  "spi_height": {
+    "value": 0.1,
+    "unit": "mm",
+    "source": "fixture sensor",
+    "target": 0.1,
+    "run": [
+      "demo-lot",
+      "demo-cycle",
+      "AP-01"
+    ],
+    "basis": "area-weighted-mean"
+  },
+  "uncertainty": {
+    "speed": 0.25,
+    "line_force": 0.01,
+    "separation": 0.05,
+    "oxygen": 1
+  },
+  "raw_uncertainty": {
+    "spi_volume": 1e-05,
+    "spi_area": 1e-05,
+    "spi_height": 1e-05
+  },
+  "target_uncertainty": {
+    "spi_volume": 0,
+    "spi_area": 0,
+    "spi_height": 0
+  },
+  "sha256": "2e833b281c1ceb70023e8c4544641d773cf0e5c0559776d58afa93bab4e71ce3"
+}

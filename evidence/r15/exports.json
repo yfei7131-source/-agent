@@ -1,0 +1,246 @@
+{
+  "captureFirst": {
+    "exit": 1,
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "peak": 107151360,
+    "pid": 8360,
+    "seconds": 2.678,
+    "start": 1798277289.4171386
+  },
+  "firstError": "Noncanonical temp profile rejected, resolved local path accepted.",
+  "metrics": {
+    "exit": 0,
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "peak": 227749888,
+    "pid": 6096,
+    "seconds": 31.928,
+    "start": 1798277339.4098358
+  },
+  "notes": "CSV first worksheet snapshots with LF and BOM. Actual OOXML downloads retained locally. Regeneration via project UI, compare fields because OOXML metadata can vary.",
+  "release": false,
+  "sourceFiles": {
+    "Sofle/8D.csv": {
+      "bytes": 15573,
+      "sha256": "92763c441370c2c4cee7c69c26b5a2a9077d48e702b18463f4a0df1ee5c62170"
+    },
+    "Sofle/8D.xlsx": {
+      "bytes": 14502,
+      "sha256": "1fe77e9c4b942f27fc813138af9263638f4bc7dd1725e9f0044baf872dccb59a"
+    },
+    "Sofle/Control.csv": {
+      "bytes": 12057,
+      "sha256": "19c6a418accd7310a9dd3a524615deeca1e45206ce999cd155aaf1b6f07efae8"
+    },
+    "Sofle/Control.xlsx": {
+      "bytes": 13136,
+      "sha256": "6041f9622568c1ad3b903e685e8dfc3bcdb4a3b30f9b6d396f77880c1fea1303"
+    },
+    "Sofle/FAI.csv": {
+      "bytes": 9336,
+      "sha256": "1df30f0e880602436ad1dfdb75c0d24f1066c16cc8db9bb1f7c33098181555a2"
+    },
+    "Sofle/FAI.xlsx": {
+      "bytes": 13020,
+      "sha256": "49f2d7c8d73d056535f75582efc3ea5d5455909a74275c96f86b41b61c548b45"
+    },
+    "Sofle/PFMEA.csv": {
+      "bytes": 10024,
+      "sha256": "0675f7012df7c1550269f5c9984420e8e23aff825276ab87296b442eb5643ab3"
+    },
+    "Sofle/PFMEA.xlsx": {
+      "bytes": 12991,
+      "sha256": "00d108467f1e70ac07e18835976b1920c057a6eec44111f25d2e3726d5984fe3"
+    },
+    "Sofle/SOP.csv": {
+      "bytes": 13059,
+      "sha256": "5eb8977d53d258919cd01548b5a1fb99caf948bb0d8d6eecaa271b0751254880"
+    },
+    "Sofle/SOP.xlsx": {
+      "bytes": 13215,
+      "sha256": "43bc7033aef409b7c435ef2ca557e0759f1332e1d485e7831b8b8711034b0254"
+    },
+    "Sofle/review.csv": {
+      "bytes": 20886,
+      "sha256": "2938b7acff6b65706c671a1175175bf409664f89b87182c2cd5c3f96beca0258"
+    },
+    "Sofle/review.docx": {
+      "bytes": 40279,
+      "sha256": "5b1577f0b63f557659fea87f96c4037b12e081edce265e36f74e23954fede184"
+    },
+    "Sofle/review.md": {
+      "bytes": 36105,
+      "sha256": "ea8987bed73be36f867daea1844534fb3ee5bc8c6080db8d27456c9fe3d1e209"
+    },
+    "Sofle/review.xlsx": {
+      "bytes": 20410,
+      "sha256": "7e60decbddf6dd2a3a82fd9e9b634e999bdaab934bfefa04fbc5cc321b1325d3"
+    },
+    "prior/8D.csv": {
+      "bytes": 15573,
+      "sha256": "5b9e39d9a5c0dbace85a916bc0203063d8c3e8873514deeca54d34ee2be2431d"
+    },
+    "prior/8D.xlsx": {
+      "bytes": 14458,
+      "sha256": "3a68da6699fb9c03ccc434cf8761610b1b98601c44555962b3b82246da8417d2"
+    },
+    "prior/Control.csv": {
+      "bytes": 12057,
+      "sha256": "7dfdffd5855c4585d62ec64a78c0c1c2349ada18cf465873f2596b85190e6330"
+    },
+    "prior/Control.xlsx": {
+      "bytes": 13087,
+      "sha256": "9db927d347a517478b25e12ceccfa8cca60a3d7e67d30c57ae2ea7b311fc3d49"
+    },
+    "prior/FAI.csv": {
+      "bytes": 9336,
+      "sha256": "cfe2b620d08ab585548f412d5ff1f5b81de0cf9549b0dbcc657bc8b348042ff6"
+    },
+    "prior/FAI.xlsx": {
+      "bytes": 12972,
+      "sha256": "29c60c597b360481614441c0ba2092d4661c182e32dfab364474ead6c49516c9"
+    },
+    "prior/PFMEA.csv": {
+      "bytes": 10024,
+      "sha256": "7525ae13aae32060ed270907a0c306a5c20309238c84b1ec31fa74ebf69db4e7"
+    },
+    "prior/PFMEA.xlsx": {
+      "bytes": 12948,
+      "sha256": "84abdfec4fff356f77252f2cb21d51bfaaeaf2a75b6c8732fd6c49e29150742b"
+    },
+    "prior/SOP.csv": {
+      "bytes": 13059,
+      "sha256": "bc87cb71e96a7a9b3be896bb1dd5a78d662e9940f51a899e559884c5561171d6"
+    },
+    "prior/SOP.xlsx": {
+      "bytes": 13167,
+      "sha256": "d214e7658bd85720ea673e7acd0d650f8704a2dc7c3a0cf46f1d35011b29d7a9"
+    },
+    "prior/review.csv": {
+      "bytes": 20886,
+      "sha256": "80af4ba0c0c0b6173be2b151a5445e91ef624bb9f6e72683dee74f9e4e3f2d90"
+    },
+    "prior/review.docx": {
+      "bytes": 40085,
+      "sha256": "9f43cea5297214e23bda99a1c774cc0d4f10357ced712f9015f4d539ba7f5ac8"
+    },
+    "prior/review.md": {
+      "bytes": 35433,
+      "sha256": "0e4c8f18c3c68c6c12dcb44ba4ea0b47c2dbadf6f49d962a5a4ab29a036bf136"
+    },
+    "prior/review.xlsx": {
+      "bytes": 20175,
+      "sha256": "a507f3a21c725a738f2307a6e111122abb309084845d53b316be7657dbd09ec9"
+    }
+  },
+  "versions": [
+    {
+      "cam": "UNKNOWN",
+      "changes": {
+        "新增": 1,
+        "无可比证据": 3,
+        "缺证": 28
+      },
+      "closed": 0,
+      "counts": {
+        "holes": 686,
+        "layers": 20,
+        "nets": 59,
+        "outline": 95,
+        "pads": 747,
+        "parts": 87,
+        "paste": 250,
+        "tracks": 1703
+      },
+      "diff": "baseline",
+      "local_trace": [
+        "board_review"
+      ],
+      "npi": {
+        "8D": 32,
+        "Control": 32,
+        "FAI": 32,
+        "PFMEA": 32,
+        "SOP": 32
+      },
+      "objects": 2621,
+      "reports": {
+        "csv": 32,
+        "docx": 32,
+        "md": 32,
+        "xlsx": 32
+      },
+      "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+      "states": {
+        "PASS": 1703,
+        "REVIEW": 4,
+        "UNKNOWN": 914
+      },
+      "steps": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "complete"
+      ],
+      "version": "prior"
+    },
+    {
+      "cam": "REJECT_CAM",
+      "changes": {
+        "保留": 3,
+        "延续": 1,
+        "缺证": 28
+      },
+      "closed": 0,
+      "counts": {
+        "holes": 686,
+        "layers": 20,
+        "nets": 59,
+        "outline": 95,
+        "pads": 747,
+        "parts": 87,
+        "paste": 250,
+        "tracks": 1697
+      },
+      "diff": "review",
+      "local_trace": [
+        "board_review",
+        "revision_check",
+        "npi_report"
+      ],
+      "npi": {
+        "8D": 32,
+        "Control": 32,
+        "FAI": 32,
+        "PFMEA": 32,
+        "SOP": 32
+      },
+      "objects": 2615,
+      "reports": {
+        "csv": 32,
+        "docx": 32,
+        "md": 32,
+        "xlsx": 32
+      },
+      "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+      "states": {
+        "FAIL": 610,
+        "PASS": 1773,
+        "REVIEW": 4,
+        "UNKNOWN": 228
+      },
+      "steps": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "complete"
+      ],
+      "version": "Sofle"
+    }
+  ]
+}

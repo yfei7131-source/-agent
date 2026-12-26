@@ -1,0 +1,262 @@
+{
+  "cancel": {
+    "additional": 0,
+    "at_cancel": 1,
+    "frames": 7,
+    "mode": "model",
+    "new_requests_after_cancel": 0,
+    "release": false,
+    "state": "cancelled",
+    "steps": [
+      "parse"
+    ]
+  },
+  "citations": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 37,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "evidence",
+      "calculate",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "compound": {
+    "five_field_rows": {
+      "csv": 33,
+      "docx": 33,
+      "md": 33,
+      "xlsx": 33
+    },
+    "frames": 43,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "evidence",
+      "retrieve",
+      "geometry",
+      "calculate",
+      "cite",
+      "report"
+    ]
+  },
+  "disconnect": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 37,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "evidence",
+      "calculate",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "foil": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 36,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "calculate",
+      "process",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "offline": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 0,
+    "mode": "offline",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "calculate",
+      "evidence",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "oxygen": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 36,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "calculate",
+      "process",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "prior": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 36,
+    "mode": "model",
+    "release": false,
+    "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "calculate",
+      "geometry",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "process": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 36,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "calculate",
+      "process",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "requests": 65,
+  "revision": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 36,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "calculate",
+      "geometry",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "seconds": 165.89099999999962,
+  "spi": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 36,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "calculate",
+      "process",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  },
+  "timeout": {
+    "frames": 0,
+    "mode": "model",
+    "release": false,
+    "state": "timeout",
+    "steps": []
+  },
+  "unavailable": {
+    "frames": 0,
+    "mode": "model",
+    "release": false,
+    "state": "failed",
+    "steps": []
+  },
+  "zones": {
+    "five_field_rows": {
+      "csv": 32,
+      "docx": 32,
+      "md": 32,
+      "xlsx": 32
+    },
+    "frames": 36,
+    "mode": "model",
+    "release": false,
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "state": "complete",
+    "steps": [
+      "parse",
+      "calculate",
+      "process",
+      "retrieve",
+      "cite",
+      "report"
+    ]
+  }
+}

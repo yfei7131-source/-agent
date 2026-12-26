@@ -1,0 +1,92 @@
+[
+  {
+    "id": "K15-SMT-155",
+    "domain": "SMT",
+    "rule": "paste",
+    "condition": "焊膏层偏移按焊盘、封装、全局层级核实，缺值时逐级核查。",
+    "version": "28032ed940afc8b813c83a852f60482268c4d853",
+    "source_sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+    "span_sha256": "e4027bcc70ef6013144a22029125d195a9f2153bfbbb374df3aeb660d0b37c1b",
+    "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L155-L169",
+    "lines": [
+      155,
+      169
+    ],
+    "approved": false
+  },
+  {
+    "id": "K15-SMT-191",
+    "domain": "SMT",
+    "rule": "volume",
+    "condition": "名义开口需核对固定偏移与按盘尺寸计的比例偏移，不代替转移率。",
+    "version": "28032ed940afc8b813c83a852f60482268c4d853",
+    "source_sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+    "span_sha256": "4ae5fcebe6c52f3160f24fc18a5ebdeaab0e55049225b7863e6bd7d3830af7f9",
+    "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L191-L195",
+    "lines": [
+      191,
+      195
+    ],
+    "approved": false
+  },
+  {
+    "id": "K15-DFM-219",
+    "domain": "DFM",
+    "rule": "profile",
+    "condition": "绝对原点与辅助原点可导致钻孔坐标不同，禁止直接平移拼接。",
+    "version": "28032ed940afc8b813c83a852f60482268c4d853",
+    "source_sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+    "span_sha256": "a168f0da31c99faf91919c101b0cc0eadd7def9d668d6e7a7dff16157df3e814",
+    "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L219-L225",
+    "lines": [
+      219,
+      225
+    ],
+    "approved": false
+  },
+  {
+    "id": "K15-DFM-200",
+    "domain": "DFM",
+    "rule": "drill",
+    "condition": "钻孔数据和可选的钻孔图、汇总报告应分开核验。",
+    "version": "28032ed940afc8b813c83a852f60482268c4d853",
+    "source_sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+    "span_sha256": "2da88c60d6cfae284dfc52154ef02f3cfcc9cf849a494b80f380d08c807f3c26",
+    "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L200-L208",
+    "lines": [
+      200,
+      208
+    ],
+    "approved": false
+  },
+  {
+    "id": "K15-NPI-235",
+    "domain": "NPI",
+    "rule": "placement",
+    "condition": "贴装输出受器件插装属性及所在面影响，坐标表缺项不能推定为漏装。",
+    "version": "28032ed940afc8b813c83a852f60482268c4d853",
+    "source_sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+    "span_sha256": "8c2e32ae6d828672f216088d76f33c3364d7c7cb962b6b2e53d056dfd8b338d4",
+    "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L235-L242",
+    "lines": [
+      235,
+      242
+    ],
+    "approved": false
+  },
+  {
+    "id": "K15-NPI-227",
+    "domain": "NPI",
+    "rule": "files",
+    "condition": "使用底层丝印做装配文档前检查镜像方向。",
+    "version": "28032ed940afc8b813c83a852f60482268c4d853",
+    "source_sha256": "9ef6cb4f088ed14216935fea779663d085129b305285c189cb622ce0d5b34f45",
+    "span_sha256": "60fdc0199384e0a48a9496500b8af9581d781219d8c71e4c306ef014b2dd28ca",
+    "url": "https://github.com/KiCad/kicad-doc/blob/28032ed940afc8b813c83a852f60482268c4d853/src/pcbnew/pcbnew_fabrication_files.adoc#L227-L233",
+    "lines": [
+      227,
+      233
+    ],
+    "approved": false
+  }
+]

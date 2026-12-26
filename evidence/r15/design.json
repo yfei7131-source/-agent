@@ -1,0 +1,4387 @@
+{
+  "geometric_study": {
+    "foil": {
+      "before": {
+        "foil_mm": 0.12,
+        "failed": 18,
+        "examples": [
+          "F:module[34].pad[0]",
+          "F:module[34].pad[1]",
+          "F:module[40].pad[0]"
+        ]
+      },
+      "trials": [
+        {
+          "foil_mm": 0.1,
+          "failed": 134,
+          "examples": [
+            "F:module[34].pad[0]",
+            "F:module[34].pad[1]",
+            "F:module[40].pad[0]"
+          ]
+        },
+        {
+          "foil_mm": 0.11,
+          "failed": 29,
+          "examples": [
+            "F:module[52].pad[16]",
+            "F:module[53].pad[16]",
+            "F:module[54].pad[16]"
+          ]
+        },
+        {
+          "foil_mm": 0.115,
+          "failed": 0,
+          "examples": []
+        },
+        {
+          "foil_mm": 0.12,
+          "failed": 18,
+          "examples": [
+            "F:module[34].pad[0]",
+            "F:module[34].pad[1]",
+            "F:module[40].pad[0]"
+          ]
+        },
+        {
+          "foil_mm": 0.125,
+          "failed": 134,
+          "examples": [
+            "F:module[34].pad[0]",
+            "F:module[34].pad[1]",
+            "F:module[40].pad[0]"
+          ]
+        },
+        {
+          "foil_mm": 0.13,
+          "failed": 192,
+          "examples": [
+            "F:module[34].pad[0]",
+            "F:module[34].pad[1]",
+            "F:module[40].pad[0]"
+          ]
+        }
+      ],
+      "openings": 250,
+      "custom": 116,
+      "counts": {
+        "F": 126,
+        "B": 124
+      },
+      "min_bridge_mm": 0.40891000000000166,
+      "min_margin_mm": 0.001461350434886599,
+      "foil_mm": 0.115,
+      "thickness_error_mm": 0.002,
+      "min_area_ratio": 1.587499999999999,
+      "volume_mm3": 135.35810483864958,
+      "volume_delta_mm3": -5.885134992984753
+    },
+    "sides": {
+      "F": {
+        "side": "F",
+        "count": 126,
+        "pairs": 7875,
+        "bridge_mm": 0.40891000000000166,
+        "volume_mm3": 67.42605825482998
+      },
+      "B": {
+        "side": "B",
+        "count": 124,
+        "pairs": 7626,
+        "bridge_mm": 0.40891000000000166,
+        "volume_mm3": 67.93204658381958
+      }
+    },
+    "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+    "negative": {
+      "reflow": [
+        {
+          "rise_mm": 0,
+          "reason": "insufficient height or excessive depth"
+        },
+        {
+          "rise_mm": 1,
+          "reason": "insufficient height or excessive depth"
+        },
+        {
+          "rise_mm": 1.2,
+          "reason": "insufficient height or excessive depth"
+        },
+        {
+          "rise_mm": 1.5,
+          "reason": "insufficient height or excessive depth"
+        }
+      ],
+      "wave": [
+        {
+          "rise_mm": 0,
+          "reason": "insufficient height or excessive depth"
+        },
+        {
+          "rise_mm": 1,
+          "reason": "insufficient height or excessive depth"
+        },
+        {
+          "rise_mm": 1.2,
+          "reason": "insufficient height or excessive depth"
+        },
+        {
+          "rise_mm": 1.5,
+          "reason": "insufficient height or excessive depth"
+        }
+      ]
+    }
+  },
+  "synthetic": {
+    "8": {
+      "cases": {
+        "feasible": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "7efc761033a25d6cc8b7b72a36a718696624aca17f9a7ee92750f5fd94d94372"
+        },
+        "line_force_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "db5ea0a852331d398cf6e085e6fae3adcb1cf4da1bea9639d45ba4667902f947"
+        },
+        "line_force_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "52b9b227c5d8ad0c86aa93c0a68a32144e3f8f9253744ee63adfa4b48f70a20b"
+        },
+        "oxygen_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "ec11e1e4d257c15361a32f8150470e5116f1c1def32d2181d4d0c263e26e7480"
+        },
+        "oxygen_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "e285e5b517f63100895d0e1f868901ce991480fd59ea67aa819b067371f219ec"
+        },
+        "spi_area_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "529e8ee337015a38ee0751d5023dd0c76fca8b6ba5a7c5a54826f3e6b4be6e91"
+        },
+        "spi_area_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "cf26c27b1fccb9488a9519377329ca03654dfd99cf50b8bb2b09ff784342494f"
+        },
+        "conveyor_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INFEASIBLE",
+          "red": true,
+          "observations_sha256": "8494fb0b2afeb824d40f672c7feec4763b911882f00ae1f3b08935c592dc202a"
+        },
+        "conveyor_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "a67979f5554fa27aedb33390706a78bfd13545df18aab377d2cc35b8c45cbaa6"
+        },
+        "conveyor_closed_lower": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "a6947b1553988b32ee2804605facc0f3065d849a6debc4b5845e791ad23fceab"
+        },
+        "impulse_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "fdf713cd9ae2dc741492176c9375311d206a6512ee7791570a75b93e5e54da8c"
+        },
+        "oxygen_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "7cc04af7bd803e5bbff672a6fcf178f8b48d15cd4144c1efcc48739cce2b4e75"
+        },
+        "spi_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "d97f13b7b01f3545bc41499fe8500e34aa53bd601b5125d3deae3783252d9cc2"
+        },
+        "tc_disagreement": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "f6bd3bbd80eaf9e32e997e95dbdbdf0e037feebcc05a028fee34bf1136678956"
+        },
+        "spi_conservation": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "a949e50d3fa1bd7b2605fb32a320cbe0bfef30f9da790a555a03ae19daf9aaa0"
+        },
+        "oxygen_pulse": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "ef401d4abeb8fe4245518b3d4ecc8f69e62a86ba17a697cbc6506af019b2d6e7"
+        },
+        "mixed_lot": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "7fa95240d6e2c31c83eea5d9126b0f880ed204395dfcd72186efe0b3252e388b"
+        },
+        "late_exit": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "OUTSIDE",
+          "red": false,
+          "observations_sha256": "fbd846b1a43bd775d62c7009eaace304852d976faba9839bac53507893d48e89"
+        },
+        "dwell_violation": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "OUTSIDE",
+          "red": false,
+          "observations_sha256": "5dabd9536f7bdf607bacd56e3b783a7fe02acb03166c2bc3a3f940a7bb233d9b"
+        }
+      },
+      "reference": {
+        "status": "HOLD",
+        "release": false,
+        "rows": [
+          {
+            "metric": "speed",
+            "unit": "mm/s",
+            "before": 10.0,
+            "interval": [
+              9.75,
+              10.25
+            ],
+            "window": [
+              8.0,
+              14.0
+            ],
+            "feasible": [
+              8.25,
+              13.75
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm/s",
+            "margin": 1.75
+          },
+          {
+            "metric": "line_force",
+            "unit": "N/mm",
+            "before": 0.4,
+            "interval": [
+              0.39,
+              0.41
+            ],
+            "window": [
+              0.2,
+              0.5
+            ],
+            "feasible": [
+              0.21,
+              0.49
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "N/mm",
+            "margin": 0.09
+          },
+          {
+            "metric": "separation",
+            "unit": "mm/s",
+            "before": 2.0,
+            "interval": [
+              1.95,
+              2.05
+            ],
+            "window": [
+              1.0,
+              4.0
+            ],
+            "feasible": [
+              1.05,
+              3.95
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm/s",
+            "margin": 0.95
+          },
+          {
+            "metric": "oxygen",
+            "unit": "ppm",
+            "before": 90.0,
+            "interval": [
+              89.0,
+              91.0
+            ],
+            "window": [
+              0.0,
+              350.0
+            ],
+            "feasible": [
+              1.0,
+              349.0
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "ppm",
+            "margin": 89.0
+          },
+          {
+            "metric": "spi_volume",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.875,
+              100.125
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.00761,
+              0.00839
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm³",
+            "margin": 4.875
+          },
+          {
+            "metric": "spi_area",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.9875,
+              100.0125
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.07601,
+              0.08399
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm²",
+            "margin": 4.9875
+          },
+          {
+            "metric": "spi_height",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.99,
+              100.01
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.09501,
+              0.10499
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm",
+            "margin": 4.99
+          },
+          {
+            "metric": "peak",
+            "unit": "°C",
+            "before": 220.0,
+            "interval": [
+              219.0,
+              221.0
+            ],
+            "window": [
+              210.0,
+              230.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 9.0
+          },
+          {
+            "metric": "tal",
+            "unit": "s",
+            "before": 20.0,
+            "interval": [
+              19.0,
+              20.6
+            ],
+            "window": [
+              15.0,
+              25.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 4.0
+          },
+          {
+            "metric": "ramp",
+            "unit": "°C/s",
+            "before": 10.0,
+            "interval": [
+              9.8,
+              10.2
+            ],
+            "window": [
+              0.0,
+              12.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 1.8
+          },
+          {
+            "metric": "ratio",
+            "unit": "1",
+            "before": 0.6666666666666666,
+            "interval": [
+              0.6535947712418301,
+              0.6802721088435374
+            ],
+            "window": [
+              0.65,
+              0.75
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.003594771241830065
+          },
+          {
+            "metric": "volume",
+            "unit": "mm³",
+            "before": 0.008,
+            "interval": [
+              0.00784,
+              0.00816
+            ],
+            "window": [
+              0.007,
+              0.009
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.00084
+          },
+          {
+            "metric": "bridge",
+            "unit": "mm",
+            "before": 0.1,
+            "interval": [
+              0.09,
+              0.11
+            ],
+            "window": [
+              0.08,
+              0.3
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.01
+          }
+        ],
+        "zones": 8,
+        "scope": [
+          "demo",
+          "DEMO-R6",
+          "control",
+          "synthetic"
+        ],
+        "sha256": "2e833b281c1ceb70023e8c4544641d773cf0e5c0559776d58afa93bab4e71ce3",
+        "identity_matched": true,
+        "coupled": [
+          {
+            "metric": "impulse",
+            "unit": "N·s/mm²",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 0.04,
+            "interval": [
+              0.03804878048780488,
+              0.04205128205128205
+            ],
+            "window": [
+              0.025,
+              0.05
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture sensor",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "margin": 0.007948717948717949
+          },
+          {
+            "metric": "oxygen_trace",
+            "unit": "ppm",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 100.0,
+            "interval": [
+              89.0,
+              111.0
+            ],
+            "window": [
+              0.0,
+              350.0
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "time_mean_ppm": 100.0,
+            "duration_s": 40.0,
+            "sample_count": 3,
+            "peak_ppm": 110.0,
+            "minimum_ppm": 90.0,
+            "margin": 89.0
+          },
+          {
+            "metric": "tc_spread",
+            "unit": "°C",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 2.0,
+            "interval": [
+              0.0,
+              4.0
+            ],
+            "window": [
+              0.0,
+              12.0
+            ],
+            "source": [
+              "fixture curve",
+              "fixture curve 2",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "sensors": [
+              "TC-1",
+              "TC-2"
+            ],
+            "zones": 8,
+            "responses": {
+              "peak": {
+                "unit": "°C",
+                "minimum_nominal": 220.0,
+                "maximum_nominal": 222.0,
+                "interval": [
+                  219.0,
+                  223.0
+                ],
+                "window": [
+                  210.0,
+                  230.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              },
+              "tal": {
+                "unit": "s",
+                "minimum_nominal": 20.0,
+                "maximum_nominal": 20.476190476190474,
+                "interval": [
+                  19.0,
+                  21.052380952380954
+                ],
+                "window": [
+                  15.0,
+                  25.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              },
+              "ramp": {
+                "unit": "°C/s",
+                "minimum_nominal": 10.0,
+                "maximum_nominal": 10.0,
+                "interval": [
+                  9.8,
+                  10.2
+                ],
+                "window": [
+                  0.0,
+                  12.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              }
+            },
+            "margin": 0.0
+          },
+          {
+            "metric": "spi_balance",
+            "unit": "mm³",
+            "object": "AP-01",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "before": 0.0,
+            "interval": [
+              -1.18001e-05,
+              1.17999e-05
+            ],
+            "window": [
+              0,
+              0
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture sensor",
+              "fixture sensor"
+            ],
+            "state": "COMPATIBLE",
+            "reason": "volume conservation possible, not a quality approval",
+            "release": false
+          },
+          {
+            "metric": "transfer_pct",
+            "unit": "%",
+            "object": "AP-01",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "before": 100.0,
+            "interval": [
+              97.91666666666667,
+              102.16836734693878
+            ],
+            "window": [
+              90.0,
+              110.0
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture foil-1",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "margin": 7.831632653061225
+          }
+        ],
+        "authority": "HOLD",
+        "observations": {
+          "speed": {
+            "value": 10,
+            "unit": "mm/s",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "line_force": {
+            "value": 0.4,
+            "unit": "N/mm",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "separation": {
+            "value": 2,
+            "unit": "mm/s",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "oxygen": {
+            "value": 90,
+            "unit": "ppm",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "units": [
+              "s",
+              "ppm"
+            ],
+            "channel": "O2-analyzer",
+            "samples": [
+              [
+                0,
+                90
+              ],
+              [
+                20,
+                110
+              ],
+              [
+                40,
+                90
+              ]
+            ],
+            "at_s": 0
+          },
+          "spi_volume": {
+            "value": 0.008,
+            "unit": "mm³",
+            "source": "fixture sensor",
+            "target": 0.008,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "spi_area": {
+            "value": 0.08,
+            "unit": "mm²",
+            "source": "fixture sensor",
+            "target": 0.08,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "spi_height": {
+            "value": 0.1,
+            "unit": "mm",
+            "source": "fixture sensor",
+            "target": 0.1,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "basis": "area-weighted-mean"
+          },
+          "foil": {
+            "unit": "mm",
+            "thickness": 0.1,
+            "vertices": [
+              [
+                0,
+                0
+              ],
+              [
+                0.4,
+                0
+              ],
+              [
+                0.4,
+                0.2
+              ],
+              [
+                0,
+                0.2
+              ]
+            ],
+            "neighbors": [
+              [
+                [
+                  0.5,
+                  0
+                ],
+                [
+                  0.9,
+                  0
+                ],
+                [
+                  0.9,
+                  0.2
+                ],
+                [
+                  0.5,
+                  0.2
+                ]
+              ]
+            ],
+            "source": "fixture foil-1",
+            "thickness_error_mm": 0.002,
+            "position_error_mm": 0.005,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "profile": {
+            "zones": 8,
+            "samples": [
+              [
+                0,
+                100
+              ],
+              [
+                10,
+                200
+              ],
+              [
+                20,
+                220
+              ],
+              [
+                40,
+                180
+              ]
+            ],
+            "channel": "TC-board",
+            "liquidus": 200,
+            "source": "fixture curve",
+            "tc_error_C": 1,
+            "units": [
+              "s",
+              "°C"
+            ],
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "sensor": "TC-1",
+            "others": [
+              {
+                "zones": 8,
+                "samples": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    10,
+                    200
+                  ],
+                  [
+                    20,
+                    222
+                  ],
+                  [
+                    40,
+                    180
+                  ]
+                ],
+                "channel": "TC-board",
+                "liquidus": 200,
+                "source": "fixture curve 2",
+                "tc_error_C": 1,
+                "units": [
+                  "s",
+                  "°C"
+                ],
+                "run": [
+                  "demo-lot",
+                  "demo-cycle",
+                  "board"
+                ],
+                "sensor": "TC-2"
+              }
+            ],
+            "chain": {
+              "source": "demo conveyor",
+              "units": [
+                "mm",
+                "mm/s",
+                "s"
+              ],
+              "speed": 10,
+              "error": 0.1,
+              "limits": [
+                [
+                  "demo part",
+                  8,
+                  12
+                ],
+                [
+                  "demo conveyor",
+                  9,
+                  11
+                ]
+              ],
+              "entry_s": 0,
+              "run": [
+                "demo-lot",
+                "demo-cycle",
+                "board"
+              ],
+              "sections": [
+                {
+                  "length": 28,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 27,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 29,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 28,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 31,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                }
+              ]
+            }
+          },
+          "uncertainty": {
+            "speed": 0.25,
+            "line_force": 0.01,
+            "separation": 0.05,
+            "oxygen": 1
+          },
+          "raw_uncertainty": {
+            "spi_volume": 1e-05,
+            "spi_area": 1e-05,
+            "spi_height": 1e-05
+          },
+          "target_uncertainty": {
+            "spi_volume": 0,
+            "spi_area": 0,
+            "spi_height": 0
+          },
+          "limits": {
+            "speed": [
+              [
+                "DEMO-M1",
+                8,
+                14
+              ],
+              [
+                "DEMO-E1",
+                8,
+                14
+              ]
+            ],
+            "line_force": [
+              [
+                "DEMO-M1",
+                0.2,
+                0.5
+              ],
+              [
+                "DEMO-E1",
+                0.2,
+                0.5
+              ]
+            ],
+            "separation": [
+              [
+                "DEMO-M1",
+                1,
+                4
+              ],
+              [
+                "DEMO-E1",
+                1,
+                4
+              ]
+            ],
+            "oxygen": [
+              [
+                "DEMO-M1",
+                0,
+                350
+              ],
+              [
+                "DEMO-E1",
+                0,
+                350
+              ]
+            ],
+            "spi_volume": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "spi_area": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "spi_height": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "peak": [
+              [
+                "DEMO-M1",
+                210,
+                230
+              ],
+              [
+                "DEMO-E1",
+                210,
+                230
+              ]
+            ],
+            "tal": [
+              [
+                "DEMO-M1",
+                15,
+                25
+              ],
+              [
+                "DEMO-E1",
+                15,
+                25
+              ]
+            ],
+            "ramp": [
+              [
+                "DEMO-M1",
+                0,
+                12
+              ],
+              [
+                "DEMO-E1",
+                0,
+                12
+              ]
+            ],
+            "ratio": [
+              [
+                "DEMO-M1",
+                0.65,
+                0.75
+              ],
+              [
+                "DEMO-E1",
+                0.65,
+                0.75
+              ]
+            ],
+            "volume": [
+              [
+                "DEMO-M1",
+                0.007,
+                0.009
+              ],
+              [
+                "DEMO-E1",
+                0.007,
+                0.009
+              ]
+            ],
+            "bridge": [
+              [
+                "DEMO-M1",
+                0.08,
+                0.3
+              ],
+              [
+                "DEMO-E1",
+                0.08,
+                0.3
+              ]
+            ],
+            "impulse": [
+              [
+                "trial-M",
+                0.02,
+                0.05
+              ],
+              [
+                "trial-E",
+                0.025,
+                0.06
+              ]
+            ],
+            "transfer_pct": [
+              [
+                "trial-M",
+                85,
+                110
+              ],
+              [
+                "trial-E",
+                90,
+                115
+              ]
+            ],
+            "tc_spread": [
+              [
+                "trial-M",
+                0,
+                12
+              ],
+              [
+                "trial-E",
+                0,
+                15
+              ]
+            ]
+          }
+        },
+        "force_N_mm_at_observed_speed": [
+          0.26625,
+          0.4775
+        ],
+        "chain": {
+          "metric": "chain",
+          "zones": [
+            {
+              "zone": 1,
+              "dwell_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "speed_mm_s": [
+                7.15,
+                13.8
+              ],
+              "exit_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "inside": true
+            },
+            {
+              "zone": 2,
+              "dwell_s": [
+                2.6534653465346536,
+                2.7474747474747474
+              ],
+              "speed_mm_s": [
+                6.9,
+                13.3
+              ],
+              "exit_s": [
+                5.405940594059406,
+                5.595959595959596
+              ],
+              "inside": true
+            },
+            {
+              "zone": 3,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                8.356435643564357,
+                8.646464646464647
+              ],
+              "inside": true
+            },
+            {
+              "zone": 4,
+              "dwell_s": [
+                2.8514851485148514,
+                2.9494949494949494
+              ],
+              "speed_mm_s": [
+                7.4,
+                14.3
+              ],
+              "exit_s": [
+                11.207920792079207,
+                11.595959595959595
+              ],
+              "inside": true
+            },
+            {
+              "zone": 5,
+              "dwell_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "speed_mm_s": [
+                7.15,
+                13.8
+              ],
+              "exit_s": [
+                13.96039603960396,
+                14.444444444444445
+              ],
+              "inside": true
+            },
+            {
+              "zone": 6,
+              "dwell_s": [
+                3.0495049504950495,
+                3.1515151515151514
+              ],
+              "speed_mm_s": [
+                7.9,
+                15.3
+              ],
+              "exit_s": [
+                17.00990099009901,
+                17.595959595959595
+              ],
+              "inside": true
+            },
+            {
+              "zone": 7,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                19.96039603960396,
+                20.646464646464647
+              ],
+              "inside": true
+            },
+            {
+              "zone": 8,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                22.91089108910891,
+                23.696969696969695
+              ],
+              "inside": true
+            }
+          ],
+          "source": [
+            "demo conveyor",
+            "demo part",
+            "demo conveyor"
+          ],
+          "raw_mm_s": 10.0,
+          "error_mm_s": 0.1,
+          "feasible_mm_s": [
+            9.1,
+            10.9
+          ],
+          "state": "INSIDE",
+          "reason": "bounded dwell at measured speed only",
+          "release": false
+        },
+        "state": "INSIDE",
+        "synthetic": true
+      }
+    },
+    "10": {
+      "cases": {
+        "feasible": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "f134baae4c6067b8ac090952235915a27ef1ed288a0aae1ecda604e10e0666d0"
+        },
+        "line_force_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "a578a9aab67cca1f4ac5c42ec773582e851e86951c5476311a262a8bbe3948d5"
+        },
+        "line_force_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "a0ae54df5e7290a44999eb508ec711153def7f98446edcdb2d6b60262a21370e"
+        },
+        "oxygen_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "59a8911be50fbfb0929d6c4c8a124a786f3a56565f92bd323b539d2a003235a2"
+        },
+        "oxygen_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "ae5eda147fb36c870340f96f2ee36a6183e4fdfdc0239df8d2423e647e23aa36"
+        },
+        "spi_area_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "1c10a231ceeb229b786035705fff4c06ac1d32d476e84b93acb98e7241340728"
+        },
+        "spi_area_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "d0cd488bb2ad704258d2fc0acbe01488fcf51dbfdf619e4fde301212810f516a"
+        },
+        "conveyor_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INFEASIBLE",
+          "red": true,
+          "observations_sha256": "b383a358a55246ad83b151e8a4479e1c60217c8a56e071b1bc15068383da3d9b"
+        },
+        "conveyor_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "67199ae086bfaf8a4e0e978e495a7450f0c6234f7edd322f75c876e1424c01e9"
+        },
+        "conveyor_closed_lower": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "b0f5ef81a5821507ebab81209f31eda4c5cf08c09fa648ef2c45d9fee588c365"
+        },
+        "impulse_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "91654341020aa8f982e0548839e0c6d3f8809b4c281b979bec3afda6c88385cf"
+        },
+        "oxygen_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "b336e38dc19fb54b412fac4f4e985261aa34da4ec2c0b2db697a569eeb553854"
+        },
+        "spi_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "089bd060ed1e9fddd9999fcd154f3563332c6a781d7a33790c5a07afdcfd9d13"
+        },
+        "tc_disagreement": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "4737f793611a4ad55237883f312135319169549f53c9253966b0f8ee97b6d8e9"
+        },
+        "spi_conservation": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "b100459c32e460312b3ed5c1c0805ca615cac42ea17438bb7fd3aa3922840f37"
+        },
+        "oxygen_pulse": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "51514d846f830330dbc5e692228c551d8a68def01b9706f02c03d3ff1ce3e4ad"
+        },
+        "mixed_lot": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "6b2f52fe2d400969554749702895686667bbe751e563a8544bf0ab56e5824fec"
+        },
+        "late_exit": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "OUTSIDE",
+          "red": false,
+          "observations_sha256": "724000caeb64d27eb12eb4ee43fd5c7f7ec1b2d75226fe7f68d7cd5c18757743"
+        },
+        "dwell_violation": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "OUTSIDE",
+          "red": false,
+          "observations_sha256": "f672ac047b9041057e951abc7d289a7501d63714a9fd2efcfc02e6b47d1638e2"
+        }
+      },
+      "reference": {
+        "status": "HOLD",
+        "release": false,
+        "rows": [
+          {
+            "metric": "speed",
+            "unit": "mm/s",
+            "before": 10.0,
+            "interval": [
+              9.75,
+              10.25
+            ],
+            "window": [
+              8.0,
+              14.0
+            ],
+            "feasible": [
+              8.25,
+              13.75
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm/s",
+            "margin": 1.75
+          },
+          {
+            "metric": "line_force",
+            "unit": "N/mm",
+            "before": 0.4,
+            "interval": [
+              0.39,
+              0.41
+            ],
+            "window": [
+              0.2,
+              0.5
+            ],
+            "feasible": [
+              0.21,
+              0.49
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "N/mm",
+            "margin": 0.09
+          },
+          {
+            "metric": "separation",
+            "unit": "mm/s",
+            "before": 2.0,
+            "interval": [
+              1.95,
+              2.05
+            ],
+            "window": [
+              1.0,
+              4.0
+            ],
+            "feasible": [
+              1.05,
+              3.95
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm/s",
+            "margin": 0.95
+          },
+          {
+            "metric": "oxygen",
+            "unit": "ppm",
+            "before": 90.0,
+            "interval": [
+              89.0,
+              91.0
+            ],
+            "window": [
+              0.0,
+              350.0
+            ],
+            "feasible": [
+              1.0,
+              349.0
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "ppm",
+            "margin": 89.0
+          },
+          {
+            "metric": "spi_volume",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.875,
+              100.125
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.00761,
+              0.00839
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm³",
+            "margin": 4.875
+          },
+          {
+            "metric": "spi_area",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.9875,
+              100.0125
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.07601,
+              0.08399
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm²",
+            "margin": 4.9875
+          },
+          {
+            "metric": "spi_height",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.99,
+              100.01
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.09501,
+              0.10499
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm",
+            "margin": 4.99
+          },
+          {
+            "metric": "peak",
+            "unit": "°C",
+            "before": 220.0,
+            "interval": [
+              219.0,
+              221.0
+            ],
+            "window": [
+              210.0,
+              230.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 9.0
+          },
+          {
+            "metric": "tal",
+            "unit": "s",
+            "before": 20.0,
+            "interval": [
+              19.0,
+              20.6
+            ],
+            "window": [
+              15.0,
+              25.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 4.0
+          },
+          {
+            "metric": "ramp",
+            "unit": "°C/s",
+            "before": 10.0,
+            "interval": [
+              9.8,
+              10.2
+            ],
+            "window": [
+              0.0,
+              12.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 1.8
+          },
+          {
+            "metric": "ratio",
+            "unit": "1",
+            "before": 0.6666666666666666,
+            "interval": [
+              0.6535947712418301,
+              0.6802721088435374
+            ],
+            "window": [
+              0.65,
+              0.75
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.003594771241830065
+          },
+          {
+            "metric": "volume",
+            "unit": "mm³",
+            "before": 0.008,
+            "interval": [
+              0.00784,
+              0.00816
+            ],
+            "window": [
+              0.007,
+              0.009
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.00084
+          },
+          {
+            "metric": "bridge",
+            "unit": "mm",
+            "before": 0.1,
+            "interval": [
+              0.09,
+              0.11
+            ],
+            "window": [
+              0.08,
+              0.3
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.01
+          }
+        ],
+        "zones": 10,
+        "scope": [
+          "demo",
+          "DEMO-R6",
+          "control",
+          "synthetic"
+        ],
+        "sha256": "2e833b281c1ceb70023e8c4544641d773cf0e5c0559776d58afa93bab4e71ce3",
+        "identity_matched": true,
+        "coupled": [
+          {
+            "metric": "impulse",
+            "unit": "N·s/mm²",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 0.04,
+            "interval": [
+              0.03804878048780488,
+              0.04205128205128205
+            ],
+            "window": [
+              0.025,
+              0.05
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture sensor",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "margin": 0.007948717948717949
+          },
+          {
+            "metric": "oxygen_trace",
+            "unit": "ppm",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 100.0,
+            "interval": [
+              89.0,
+              111.0
+            ],
+            "window": [
+              0.0,
+              350.0
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "time_mean_ppm": 100.0,
+            "duration_s": 40.0,
+            "sample_count": 3,
+            "peak_ppm": 110.0,
+            "minimum_ppm": 90.0,
+            "margin": 89.0
+          },
+          {
+            "metric": "tc_spread",
+            "unit": "°C",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 2.0,
+            "interval": [
+              0.0,
+              4.0
+            ],
+            "window": [
+              0.0,
+              12.0
+            ],
+            "source": [
+              "fixture curve",
+              "fixture curve 2",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "sensors": [
+              "TC-1",
+              "TC-2"
+            ],
+            "zones": 10,
+            "responses": {
+              "peak": {
+                "unit": "°C",
+                "minimum_nominal": 220.0,
+                "maximum_nominal": 222.0,
+                "interval": [
+                  219.0,
+                  223.0
+                ],
+                "window": [
+                  210.0,
+                  230.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              },
+              "tal": {
+                "unit": "s",
+                "minimum_nominal": 20.0,
+                "maximum_nominal": 20.476190476190474,
+                "interval": [
+                  19.0,
+                  21.052380952380954
+                ],
+                "window": [
+                  15.0,
+                  25.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              },
+              "ramp": {
+                "unit": "°C/s",
+                "minimum_nominal": 10.0,
+                "maximum_nominal": 10.0,
+                "interval": [
+                  9.8,
+                  10.2
+                ],
+                "window": [
+                  0.0,
+                  12.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              }
+            },
+            "margin": 0.0
+          },
+          {
+            "metric": "spi_balance",
+            "unit": "mm³",
+            "object": "AP-01",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "before": 0.0,
+            "interval": [
+              -1.18001e-05,
+              1.17999e-05
+            ],
+            "window": [
+              0,
+              0
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture sensor",
+              "fixture sensor"
+            ],
+            "state": "COMPATIBLE",
+            "reason": "volume conservation possible, not a quality approval",
+            "release": false
+          },
+          {
+            "metric": "transfer_pct",
+            "unit": "%",
+            "object": "AP-01",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "before": 100.0,
+            "interval": [
+              97.91666666666667,
+              102.16836734693878
+            ],
+            "window": [
+              90.0,
+              110.0
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture foil-1",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "margin": 7.831632653061225
+          }
+        ],
+        "authority": "HOLD",
+        "observations": {
+          "speed": {
+            "value": 10,
+            "unit": "mm/s",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "line_force": {
+            "value": 0.4,
+            "unit": "N/mm",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "separation": {
+            "value": 2,
+            "unit": "mm/s",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "oxygen": {
+            "value": 90,
+            "unit": "ppm",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "units": [
+              "s",
+              "ppm"
+            ],
+            "channel": "O2-analyzer",
+            "samples": [
+              [
+                0,
+                90
+              ],
+              [
+                20,
+                110
+              ],
+              [
+                40,
+                90
+              ]
+            ],
+            "at_s": 0
+          },
+          "spi_volume": {
+            "value": 0.008,
+            "unit": "mm³",
+            "source": "fixture sensor",
+            "target": 0.008,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "spi_area": {
+            "value": 0.08,
+            "unit": "mm²",
+            "source": "fixture sensor",
+            "target": 0.08,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "spi_height": {
+            "value": 0.1,
+            "unit": "mm",
+            "source": "fixture sensor",
+            "target": 0.1,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "basis": "area-weighted-mean"
+          },
+          "foil": {
+            "unit": "mm",
+            "thickness": 0.1,
+            "vertices": [
+              [
+                0,
+                0
+              ],
+              [
+                0.4,
+                0
+              ],
+              [
+                0.4,
+                0.2
+              ],
+              [
+                0,
+                0.2
+              ]
+            ],
+            "neighbors": [
+              [
+                [
+                  0.5,
+                  0
+                ],
+                [
+                  0.9,
+                  0
+                ],
+                [
+                  0.9,
+                  0.2
+                ],
+                [
+                  0.5,
+                  0.2
+                ]
+              ]
+            ],
+            "source": "fixture foil-1",
+            "thickness_error_mm": 0.002,
+            "position_error_mm": 0.005,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "profile": {
+            "zones": 10,
+            "samples": [
+              [
+                0,
+                100
+              ],
+              [
+                10,
+                200
+              ],
+              [
+                20,
+                220
+              ],
+              [
+                40,
+                180
+              ]
+            ],
+            "channel": "TC-board",
+            "liquidus": 200,
+            "source": "fixture curve",
+            "tc_error_C": 1,
+            "units": [
+              "s",
+              "°C"
+            ],
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "sensor": "TC-1",
+            "others": [
+              {
+                "zones": 10,
+                "samples": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    10,
+                    200
+                  ],
+                  [
+                    20,
+                    222
+                  ],
+                  [
+                    40,
+                    180
+                  ]
+                ],
+                "channel": "TC-board",
+                "liquidus": 200,
+                "source": "fixture curve 2",
+                "tc_error_C": 1,
+                "units": [
+                  "s",
+                  "°C"
+                ],
+                "run": [
+                  "demo-lot",
+                  "demo-cycle",
+                  "board"
+                ],
+                "sensor": "TC-2"
+              }
+            ],
+            "chain": {
+              "source": "demo conveyor",
+              "units": [
+                "mm",
+                "mm/s",
+                "s"
+              ],
+              "speed": 10,
+              "error": 0.1,
+              "limits": [
+                [
+                  "demo part",
+                  8,
+                  12
+                ],
+                [
+                  "demo conveyor",
+                  9,
+                  11
+                ]
+              ],
+              "entry_s": 0,
+              "run": [
+                "demo-lot",
+                "demo-cycle",
+                "board"
+              ],
+              "sections": [
+                {
+                  "length": 28,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 27,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 29,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 28,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 31,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 32,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                }
+              ]
+            }
+          },
+          "uncertainty": {
+            "speed": 0.25,
+            "line_force": 0.01,
+            "separation": 0.05,
+            "oxygen": 1
+          },
+          "raw_uncertainty": {
+            "spi_volume": 1e-05,
+            "spi_area": 1e-05,
+            "spi_height": 1e-05
+          },
+          "target_uncertainty": {
+            "spi_volume": 0,
+            "spi_area": 0,
+            "spi_height": 0
+          },
+          "limits": {
+            "speed": [
+              [
+                "DEMO-M1",
+                8,
+                14
+              ],
+              [
+                "DEMO-E1",
+                8,
+                14
+              ]
+            ],
+            "line_force": [
+              [
+                "DEMO-M1",
+                0.2,
+                0.5
+              ],
+              [
+                "DEMO-E1",
+                0.2,
+                0.5
+              ]
+            ],
+            "separation": [
+              [
+                "DEMO-M1",
+                1,
+                4
+              ],
+              [
+                "DEMO-E1",
+                1,
+                4
+              ]
+            ],
+            "oxygen": [
+              [
+                "DEMO-M1",
+                0,
+                350
+              ],
+              [
+                "DEMO-E1",
+                0,
+                350
+              ]
+            ],
+            "spi_volume": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "spi_area": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "spi_height": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "peak": [
+              [
+                "DEMO-M1",
+                210,
+                230
+              ],
+              [
+                "DEMO-E1",
+                210,
+                230
+              ]
+            ],
+            "tal": [
+              [
+                "DEMO-M1",
+                15,
+                25
+              ],
+              [
+                "DEMO-E1",
+                15,
+                25
+              ]
+            ],
+            "ramp": [
+              [
+                "DEMO-M1",
+                0,
+                12
+              ],
+              [
+                "DEMO-E1",
+                0,
+                12
+              ]
+            ],
+            "ratio": [
+              [
+                "DEMO-M1",
+                0.65,
+                0.75
+              ],
+              [
+                "DEMO-E1",
+                0.65,
+                0.75
+              ]
+            ],
+            "volume": [
+              [
+                "DEMO-M1",
+                0.007,
+                0.009
+              ],
+              [
+                "DEMO-E1",
+                0.007,
+                0.009
+              ]
+            ],
+            "bridge": [
+              [
+                "DEMO-M1",
+                0.08,
+                0.3
+              ],
+              [
+                "DEMO-E1",
+                0.08,
+                0.3
+              ]
+            ],
+            "impulse": [
+              [
+                "trial-M",
+                0.02,
+                0.05
+              ],
+              [
+                "trial-E",
+                0.025,
+                0.06
+              ]
+            ],
+            "transfer_pct": [
+              [
+                "trial-M",
+                85,
+                110
+              ],
+              [
+                "trial-E",
+                90,
+                115
+              ]
+            ],
+            "tc_spread": [
+              [
+                "trial-M",
+                0,
+                12
+              ],
+              [
+                "trial-E",
+                0,
+                15
+              ]
+            ]
+          }
+        },
+        "force_N_mm_at_observed_speed": [
+          0.26625,
+          0.4775
+        ],
+        "chain": {
+          "metric": "chain",
+          "zones": [
+            {
+              "zone": 1,
+              "dwell_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "speed_mm_s": [
+                7.15,
+                13.8
+              ],
+              "exit_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "inside": true
+            },
+            {
+              "zone": 2,
+              "dwell_s": [
+                2.6534653465346536,
+                2.7474747474747474
+              ],
+              "speed_mm_s": [
+                6.9,
+                13.3
+              ],
+              "exit_s": [
+                5.405940594059406,
+                5.595959595959596
+              ],
+              "inside": true
+            },
+            {
+              "zone": 3,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                8.356435643564357,
+                8.646464646464647
+              ],
+              "inside": true
+            },
+            {
+              "zone": 4,
+              "dwell_s": [
+                2.8514851485148514,
+                2.9494949494949494
+              ],
+              "speed_mm_s": [
+                7.4,
+                14.3
+              ],
+              "exit_s": [
+                11.207920792079207,
+                11.595959595959595
+              ],
+              "inside": true
+            },
+            {
+              "zone": 5,
+              "dwell_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "speed_mm_s": [
+                7.15,
+                13.8
+              ],
+              "exit_s": [
+                13.96039603960396,
+                14.444444444444445
+              ],
+              "inside": true
+            },
+            {
+              "zone": 6,
+              "dwell_s": [
+                3.0495049504950495,
+                3.1515151515151514
+              ],
+              "speed_mm_s": [
+                7.9,
+                15.3
+              ],
+              "exit_s": [
+                17.00990099009901,
+                17.595959595959595
+              ],
+              "inside": true
+            },
+            {
+              "zone": 7,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                19.96039603960396,
+                20.646464646464647
+              ],
+              "inside": true
+            },
+            {
+              "zone": 8,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                22.91089108910891,
+                23.696969696969695
+              ],
+              "inside": true
+            },
+            {
+              "zone": 9,
+              "dwell_s": [
+                3.1485148514851486,
+                3.2525252525252526
+              ],
+              "speed_mm_s": [
+                8.15,
+                15.8
+              ],
+              "exit_s": [
+                26.059405940594058,
+                26.949494949494948
+              ],
+              "inside": true
+            },
+            {
+              "zone": 10,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                29.00990099009901,
+                30.0
+              ],
+              "inside": true
+            }
+          ],
+          "source": [
+            "demo conveyor",
+            "demo part",
+            "demo conveyor"
+          ],
+          "raw_mm_s": 10.0,
+          "error_mm_s": 0.1,
+          "feasible_mm_s": [
+            9.1,
+            10.9
+          ],
+          "state": "INSIDE",
+          "reason": "bounded dwell at measured speed only",
+          "release": false
+        },
+        "state": "INSIDE",
+        "synthetic": true
+      }
+    },
+    "12": {
+      "cases": {
+        "feasible": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "2c45aab42386631785ac7141a21dd99dddcfefb58ef965a4329fba71a394b305"
+        },
+        "line_force_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "523dbbfcf4b1f89bc05e1ca64dc648ba56d6e4e713281f2e36501b27cb6d432b"
+        },
+        "line_force_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "35d9fc8119bfd7174ed7a50ee11f5b2221a04886bc5ea7672f25b02650867d9a"
+        },
+        "oxygen_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "e0b9f1e18a0ce8d523ba363655245598652225f9b81770c32543025ee90d5e2f"
+        },
+        "oxygen_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "cf7be0763c90a6b24b05b80785a7f50cdf0a76c78dd53d16a1f1c83fba92f75c"
+        },
+        "spi_area_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "c71e451e6349bd2d1a6678ad7be6701876f8e89a59b9615a7f32bb3fe6944ab5"
+        },
+        "spi_area_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "d15dc533e81deecfd83995c94ec9e26432667b519ebc4f58634e33c5b47bb318"
+        },
+        "conveyor_conflict": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INFEASIBLE",
+          "red": true,
+          "observations_sha256": "368fba1a6d9f537a0fab78d7efce4b89a4ecc8ceb8983f8553e0d191189ca4a9"
+        },
+        "conveyor_missing": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "d4dfaa3c67db323a5cbb5bd01264031ebc0f3981d181f64eeeffc79851acd015"
+        },
+        "conveyor_closed_lower": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "3ed366535824786fa681ea50a5e33a825220eee33b686ede3efc143838977cd1"
+        },
+        "impulse_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "ba150ef9d270dd0e8d3b37ba4ed64063f80ce0f54afb97aed4614bf53b69eb4b"
+        },
+        "oxygen_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "31557cb3ba8415f711558cb817fdda02850c667a6290ac324e1408e8a64c83f1"
+        },
+        "spi_closed_upper": {
+          "expected": "INSIDE",
+          "actual": "INSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "d99d7ce05b29973bcf82af14467d335041261e2e8920b473c936d77bd15e2b92"
+        },
+        "tc_disagreement": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "bebcfc91d6f45e7bf364fb0cf16a0cfb8a38336d19fc1df2181c29a5805451e5"
+        },
+        "spi_conservation": {
+          "expected": "INFEASIBLE",
+          "actual": "INFEASIBLE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "967f9bd7394e6f24efbb3fafd021330a68f96b22aebc3c420a291bb99783cdb3"
+        },
+        "oxygen_pulse": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "INSIDE",
+          "red": false,
+          "observations_sha256": "bd2cfa731fcdd211a32d1f2fa09a79fe60efb674f0722d309eb4dab1fbdcdf4a"
+        },
+        "mixed_lot": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "592cfd81677fa990df7687442c626e71adafab5ca56f9f6eb39f3bcd70599332"
+        },
+        "late_exit": {
+          "expected": "BLOCKED",
+          "actual": "BLOCKED",
+          "chain": "BLOCKED",
+          "red": false,
+          "observations_sha256": "0787329cee294bc74ef8a882364552d5189e695cf4eb92a3991b81e1b9a95d3f"
+        },
+        "dwell_violation": {
+          "expected": "OUTSIDE",
+          "actual": "OUTSIDE",
+          "chain": "OUTSIDE",
+          "red": false,
+          "observations_sha256": "a7af6e1d1c60cd1d9486d51fcfaa9e04a2653ec00f8dd988c431a13115a6cae7"
+        }
+      },
+      "reference": {
+        "status": "HOLD",
+        "release": false,
+        "rows": [
+          {
+            "metric": "speed",
+            "unit": "mm/s",
+            "before": 10.0,
+            "interval": [
+              9.75,
+              10.25
+            ],
+            "window": [
+              8.0,
+              14.0
+            ],
+            "feasible": [
+              8.25,
+              13.75
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm/s",
+            "margin": 1.75
+          },
+          {
+            "metric": "line_force",
+            "unit": "N/mm",
+            "before": 0.4,
+            "interval": [
+              0.39,
+              0.41
+            ],
+            "window": [
+              0.2,
+              0.5
+            ],
+            "feasible": [
+              0.21,
+              0.49
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "N/mm",
+            "margin": 0.09
+          },
+          {
+            "metric": "separation",
+            "unit": "mm/s",
+            "before": 2.0,
+            "interval": [
+              1.95,
+              2.05
+            ],
+            "window": [
+              1.0,
+              4.0
+            ],
+            "feasible": [
+              1.05,
+              3.95
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm/s",
+            "margin": 0.95
+          },
+          {
+            "metric": "oxygen",
+            "unit": "ppm",
+            "before": 90.0,
+            "interval": [
+              89.0,
+              91.0
+            ],
+            "window": [
+              0.0,
+              350.0
+            ],
+            "feasible": [
+              1.0,
+              349.0
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "ppm",
+            "margin": 89.0
+          },
+          {
+            "metric": "spi_volume",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.875,
+              100.125
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.00761,
+              0.00839
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm³",
+            "margin": 4.875
+          },
+          {
+            "metric": "spi_area",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.9875,
+              100.0125
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.07601,
+              0.08399
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm²",
+            "margin": 4.9875
+          },
+          {
+            "metric": "spi_height",
+            "unit": "%",
+            "before": 100.0,
+            "interval": [
+              99.99,
+              100.01
+            ],
+            "window": [
+              95.0,
+              105.0
+            ],
+            "feasible": [
+              0.09501,
+              0.10499
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "feasible_unit": "mm",
+            "margin": 4.99
+          },
+          {
+            "metric": "peak",
+            "unit": "°C",
+            "before": 220.0,
+            "interval": [
+              219.0,
+              221.0
+            ],
+            "window": [
+              210.0,
+              230.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 9.0
+          },
+          {
+            "metric": "tal",
+            "unit": "s",
+            "before": 20.0,
+            "interval": [
+              19.0,
+              20.6
+            ],
+            "window": [
+              15.0,
+              25.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 4.0
+          },
+          {
+            "metric": "ramp",
+            "unit": "°C/s",
+            "before": 10.0,
+            "interval": [
+              9.8,
+              10.2
+            ],
+            "window": [
+              0.0,
+              12.0
+            ],
+            "feasible": null,
+            "source": [
+              "fixture curve",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 1.8
+          },
+          {
+            "metric": "ratio",
+            "unit": "1",
+            "before": 0.6666666666666666,
+            "interval": [
+              0.6535947712418301,
+              0.6802721088435374
+            ],
+            "window": [
+              0.65,
+              0.75
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.003594771241830065
+          },
+          {
+            "metric": "volume",
+            "unit": "mm³",
+            "before": 0.008,
+            "interval": [
+              0.00784,
+              0.00816
+            ],
+            "window": [
+              0.007,
+              0.009
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.00084
+          },
+          {
+            "metric": "bridge",
+            "unit": "mm",
+            "before": 0.1,
+            "interval": [
+              0.09,
+              0.11
+            ],
+            "window": [
+              0.08,
+              0.3
+            ],
+            "feasible": null,
+            "source": [
+              "fixture foil-1",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "reason": "bounded response inside supplied limits",
+            "state": "INSIDE",
+            "release": false,
+            "margin": 0.01
+          }
+        ],
+        "zones": 12,
+        "scope": [
+          "demo",
+          "DEMO-R6",
+          "control",
+          "synthetic"
+        ],
+        "sha256": "2e833b281c1ceb70023e8c4544641d773cf0e5c0559776d58afa93bab4e71ce3",
+        "identity_matched": true,
+        "coupled": [
+          {
+            "metric": "impulse",
+            "unit": "N·s/mm²",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 0.04,
+            "interval": [
+              0.03804878048780488,
+              0.04205128205128205
+            ],
+            "window": [
+              0.025,
+              0.05
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture sensor",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "margin": 0.007948717948717949
+          },
+          {
+            "metric": "oxygen_trace",
+            "unit": "ppm",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 100.0,
+            "interval": [
+              89.0,
+              111.0
+            ],
+            "window": [
+              0.0,
+              350.0
+            ],
+            "source": [
+              "fixture sensor",
+              "DEMO-M1",
+              "DEMO-E1"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "time_mean_ppm": 100.0,
+            "duration_s": 40.0,
+            "sample_count": 3,
+            "peak_ppm": 110.0,
+            "minimum_ppm": 90.0,
+            "margin": 89.0
+          },
+          {
+            "metric": "tc_spread",
+            "unit": "°C",
+            "object": "board",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "before": 2.0,
+            "interval": [
+              0.0,
+              4.0
+            ],
+            "window": [
+              0.0,
+              12.0
+            ],
+            "source": [
+              "fixture curve",
+              "fixture curve 2",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "sensors": [
+              "TC-1",
+              "TC-2"
+            ],
+            "zones": 12,
+            "responses": {
+              "peak": {
+                "unit": "°C",
+                "minimum_nominal": 220.0,
+                "maximum_nominal": 222.0,
+                "interval": [
+                  219.0,
+                  223.0
+                ],
+                "window": [
+                  210.0,
+                  230.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              },
+              "tal": {
+                "unit": "s",
+                "minimum_nominal": 20.0,
+                "maximum_nominal": 20.476190476190474,
+                "interval": [
+                  19.0,
+                  21.052380952380954
+                ],
+                "window": [
+                  15.0,
+                  25.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              },
+              "ramp": {
+                "unit": "°C/s",
+                "minimum_nominal": 10.0,
+                "maximum_nominal": 10.0,
+                "interval": [
+                  9.8,
+                  10.2
+                ],
+                "window": [
+                  0.0,
+                  12.0
+                ],
+                "definite_excursion": false,
+                "bounded": true
+              }
+            },
+            "margin": 0.0
+          },
+          {
+            "metric": "spi_balance",
+            "unit": "mm³",
+            "object": "AP-01",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "before": 0.0,
+            "interval": [
+              -1.18001e-05,
+              1.17999e-05
+            ],
+            "window": [
+              0,
+              0
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture sensor",
+              "fixture sensor"
+            ],
+            "state": "COMPATIBLE",
+            "reason": "volume conservation possible, not a quality approval",
+            "release": false
+          },
+          {
+            "metric": "transfer_pct",
+            "unit": "%",
+            "object": "AP-01",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "before": 100.0,
+            "interval": [
+              97.91666666666667,
+              102.16836734693878
+            ],
+            "window": [
+              90.0,
+              110.0
+            ],
+            "source": [
+              "fixture sensor",
+              "fixture foil-1",
+              "trial-M",
+              "trial-E"
+            ],
+            "state": "INSIDE",
+            "reason": "bounded response within supplied limits",
+            "release": false,
+            "margin": 7.831632653061225
+          }
+        ],
+        "authority": "HOLD",
+        "observations": {
+          "speed": {
+            "value": 10,
+            "unit": "mm/s",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "line_force": {
+            "value": 0.4,
+            "unit": "N/mm",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "separation": {
+            "value": 2,
+            "unit": "mm/s",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ]
+          },
+          "oxygen": {
+            "value": 90,
+            "unit": "ppm",
+            "source": "fixture sensor",
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "units": [
+              "s",
+              "ppm"
+            ],
+            "channel": "O2-analyzer",
+            "samples": [
+              [
+                0,
+                90
+              ],
+              [
+                20,
+                110
+              ],
+              [
+                40,
+                90
+              ]
+            ],
+            "at_s": 0
+          },
+          "spi_volume": {
+            "value": 0.008,
+            "unit": "mm³",
+            "source": "fixture sensor",
+            "target": 0.008,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "spi_area": {
+            "value": 0.08,
+            "unit": "mm²",
+            "source": "fixture sensor",
+            "target": 0.08,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "spi_height": {
+            "value": 0.1,
+            "unit": "mm",
+            "source": "fixture sensor",
+            "target": 0.1,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ],
+            "basis": "area-weighted-mean"
+          },
+          "foil": {
+            "unit": "mm",
+            "thickness": 0.1,
+            "vertices": [
+              [
+                0,
+                0
+              ],
+              [
+                0.4,
+                0
+              ],
+              [
+                0.4,
+                0.2
+              ],
+              [
+                0,
+                0.2
+              ]
+            ],
+            "neighbors": [
+              [
+                [
+                  0.5,
+                  0
+                ],
+                [
+                  0.9,
+                  0
+                ],
+                [
+                  0.9,
+                  0.2
+                ],
+                [
+                  0.5,
+                  0.2
+                ]
+              ]
+            ],
+            "source": "fixture foil-1",
+            "thickness_error_mm": 0.002,
+            "position_error_mm": 0.005,
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "AP-01"
+            ]
+          },
+          "profile": {
+            "zones": 12,
+            "samples": [
+              [
+                0,
+                100
+              ],
+              [
+                10,
+                200
+              ],
+              [
+                20,
+                220
+              ],
+              [
+                40,
+                180
+              ]
+            ],
+            "channel": "TC-board",
+            "liquidus": 200,
+            "source": "fixture curve",
+            "tc_error_C": 1,
+            "units": [
+              "s",
+              "°C"
+            ],
+            "run": [
+              "demo-lot",
+              "demo-cycle",
+              "board"
+            ],
+            "sensor": "TC-1",
+            "others": [
+              {
+                "zones": 12,
+                "samples": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    10,
+                    200
+                  ],
+                  [
+                    20,
+                    222
+                  ],
+                  [
+                    40,
+                    180
+                  ]
+                ],
+                "channel": "TC-board",
+                "liquidus": 200,
+                "source": "fixture curve 2",
+                "tc_error_C": 1,
+                "units": [
+                  "s",
+                  "°C"
+                ],
+                "run": [
+                  "demo-lot",
+                  "demo-cycle",
+                  "board"
+                ],
+                "sensor": "TC-2"
+              }
+            ],
+            "chain": {
+              "source": "demo conveyor",
+              "units": [
+                "mm",
+                "mm/s",
+                "s"
+              ],
+              "speed": 10,
+              "error": 0.1,
+              "limits": [
+                [
+                  "demo part",
+                  8,
+                  12
+                ],
+                [
+                  "demo conveyor",
+                  9,
+                  11
+                ]
+              ],
+              "entry_s": 0,
+              "run": [
+                "demo-lot",
+                "demo-cycle",
+                "board"
+              ],
+              "sections": [
+                {
+                  "length": 28,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 27,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 29,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 28,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 31,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 32,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 30,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 28,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "length": 27,
+                  "error": 0.2,
+                  "dwell": [
+                    2,
+                    4
+                  ]
+                }
+              ]
+            }
+          },
+          "uncertainty": {
+            "speed": 0.25,
+            "line_force": 0.01,
+            "separation": 0.05,
+            "oxygen": 1
+          },
+          "raw_uncertainty": {
+            "spi_volume": 1e-05,
+            "spi_area": 1e-05,
+            "spi_height": 1e-05
+          },
+          "target_uncertainty": {
+            "spi_volume": 0,
+            "spi_area": 0,
+            "spi_height": 0
+          },
+          "limits": {
+            "speed": [
+              [
+                "DEMO-M1",
+                8,
+                14
+              ],
+              [
+                "DEMO-E1",
+                8,
+                14
+              ]
+            ],
+            "line_force": [
+              [
+                "DEMO-M1",
+                0.2,
+                0.5
+              ],
+              [
+                "DEMO-E1",
+                0.2,
+                0.5
+              ]
+            ],
+            "separation": [
+              [
+                "DEMO-M1",
+                1,
+                4
+              ],
+              [
+                "DEMO-E1",
+                1,
+                4
+              ]
+            ],
+            "oxygen": [
+              [
+                "DEMO-M1",
+                0,
+                350
+              ],
+              [
+                "DEMO-E1",
+                0,
+                350
+              ]
+            ],
+            "spi_volume": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "spi_area": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "spi_height": [
+              [
+                "DEMO-M1",
+                95,
+                105
+              ],
+              [
+                "DEMO-E1",
+                95,
+                105
+              ]
+            ],
+            "peak": [
+              [
+                "DEMO-M1",
+                210,
+                230
+              ],
+              [
+                "DEMO-E1",
+                210,
+                230
+              ]
+            ],
+            "tal": [
+              [
+                "DEMO-M1",
+                15,
+                25
+              ],
+              [
+                "DEMO-E1",
+                15,
+                25
+              ]
+            ],
+            "ramp": [
+              [
+                "DEMO-M1",
+                0,
+                12
+              ],
+              [
+                "DEMO-E1",
+                0,
+                12
+              ]
+            ],
+            "ratio": [
+              [
+                "DEMO-M1",
+                0.65,
+                0.75
+              ],
+              [
+                "DEMO-E1",
+                0.65,
+                0.75
+              ]
+            ],
+            "volume": [
+              [
+                "DEMO-M1",
+                0.007,
+                0.009
+              ],
+              [
+                "DEMO-E1",
+                0.007,
+                0.009
+              ]
+            ],
+            "bridge": [
+              [
+                "DEMO-M1",
+                0.08,
+                0.3
+              ],
+              [
+                "DEMO-E1",
+                0.08,
+                0.3
+              ]
+            ],
+            "impulse": [
+              [
+                "trial-M",
+                0.02,
+                0.05
+              ],
+              [
+                "trial-E",
+                0.025,
+                0.06
+              ]
+            ],
+            "transfer_pct": [
+              [
+                "trial-M",
+                85,
+                110
+              ],
+              [
+                "trial-E",
+                90,
+                115
+              ]
+            ],
+            "tc_spread": [
+              [
+                "trial-M",
+                0,
+                12
+              ],
+              [
+                "trial-E",
+                0,
+                15
+              ]
+            ]
+          }
+        },
+        "force_N_mm_at_observed_speed": [
+          0.26625,
+          0.4775
+        ],
+        "chain": {
+          "metric": "chain",
+          "zones": [
+            {
+              "zone": 1,
+              "dwell_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "speed_mm_s": [
+                7.15,
+                13.8
+              ],
+              "exit_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "inside": true
+            },
+            {
+              "zone": 2,
+              "dwell_s": [
+                2.6534653465346536,
+                2.7474747474747474
+              ],
+              "speed_mm_s": [
+                6.9,
+                13.3
+              ],
+              "exit_s": [
+                5.405940594059406,
+                5.595959595959596
+              ],
+              "inside": true
+            },
+            {
+              "zone": 3,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                8.356435643564357,
+                8.646464646464647
+              ],
+              "inside": true
+            },
+            {
+              "zone": 4,
+              "dwell_s": [
+                2.8514851485148514,
+                2.9494949494949494
+              ],
+              "speed_mm_s": [
+                7.4,
+                14.3
+              ],
+              "exit_s": [
+                11.207920792079207,
+                11.595959595959595
+              ],
+              "inside": true
+            },
+            {
+              "zone": 5,
+              "dwell_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "speed_mm_s": [
+                7.15,
+                13.8
+              ],
+              "exit_s": [
+                13.96039603960396,
+                14.444444444444445
+              ],
+              "inside": true
+            },
+            {
+              "zone": 6,
+              "dwell_s": [
+                3.0495049504950495,
+                3.1515151515151514
+              ],
+              "speed_mm_s": [
+                7.9,
+                15.3
+              ],
+              "exit_s": [
+                17.00990099009901,
+                17.595959595959595
+              ],
+              "inside": true
+            },
+            {
+              "zone": 7,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                19.96039603960396,
+                20.646464646464647
+              ],
+              "inside": true
+            },
+            {
+              "zone": 8,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                22.91089108910891,
+                23.696969696969695
+              ],
+              "inside": true
+            },
+            {
+              "zone": 9,
+              "dwell_s": [
+                3.1485148514851486,
+                3.2525252525252526
+              ],
+              "speed_mm_s": [
+                8.15,
+                15.8
+              ],
+              "exit_s": [
+                26.059405940594058,
+                26.949494949494948
+              ],
+              "inside": true
+            },
+            {
+              "zone": 10,
+              "dwell_s": [
+                2.9504950495049505,
+                3.0505050505050506
+              ],
+              "speed_mm_s": [
+                7.65,
+                14.8
+              ],
+              "exit_s": [
+                29.00990099009901,
+                30.0
+              ],
+              "inside": true
+            },
+            {
+              "zone": 11,
+              "dwell_s": [
+                2.7524752475247523,
+                2.8484848484848486
+              ],
+              "speed_mm_s": [
+                7.15,
+                13.8
+              ],
+              "exit_s": [
+                31.762376237623762,
+                32.84848484848485
+              ],
+              "inside": true
+            },
+            {
+              "zone": 12,
+              "dwell_s": [
+                2.6534653465346536,
+                2.7474747474747474
+              ],
+              "speed_mm_s": [
+                6.9,
+                13.3
+              ],
+              "exit_s": [
+                34.415841584158414,
+                35.5959595959596
+              ],
+              "inside": true
+            }
+          ],
+          "source": [
+            "demo conveyor",
+            "demo part",
+            "demo conveyor"
+          ],
+          "raw_mm_s": 10.0,
+          "error_mm_s": 0.1,
+          "feasible_mm_s": [
+            9.1,
+            10.9
+          ],
+          "state": "INSIDE",
+          "reason": "bounded dwell at measured speed only",
+          "release": false
+        },
+        "state": "INSIDE",
+        "synthetic": true
+      }
+    }
+  },
+  "paired": {
+    "tested": true,
+    "boards": {
+      "prior": {
+        "digest": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+        "equal_fields": [
+          "unit",
+          "thickness",
+          "edges",
+          "pads",
+          "mounts",
+          "joint_dims",
+          "joint_xy"
+        ],
+        "pads": 250,
+        "joints": 140,
+        "same_revision": false
+      },
+      "Sofle": {
+        "digest": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+        "equal_fields": [
+          "unit",
+          "thickness",
+          "edges",
+          "pads",
+          "mounts",
+          "joint_dims",
+          "joint_xy"
+        ],
+        "pads": 250,
+        "joints": 140,
+        "same_revision": true
+      }
+    }
+  },
+  "release": false,
+  "status": "HOLD",
+  "seconds": 2.869672700000592
+}

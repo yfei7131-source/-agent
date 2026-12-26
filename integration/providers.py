@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse
 
 from integration.attestation import unique
 
-ORIGIN = "http://127.0.0.1:8765"
+ORIGIN = "http://127.0.0.1:" + str(int(os.environ.get("OMEGA_PORT", "8765")))
 LOCAL = "Qwen3-1.7B-Q8_0"
 MODES = ("local", "cloud", "hybrid")
 MODELS = MappingProxyType(

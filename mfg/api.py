@@ -27,9 +27,9 @@ from .model import Keyword, OpenAI, Query, context, run, settings
 from .review import ROOT, digest, load
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-DB = ROOT / "runtime" / "local.db"
+DB = Path(os.environ.get("OMEGA_DATA", ROOT / "runtime")) / "local.db"
 MAX = 12 * 1024**2
-origin = "http://127.0.0.1:8765"
+origin = "http://127.0.0.1:" + str(int(os.environ.get("OMEGA_PORT", "8765")))
 
 
 class Guard:
@@ -41,7 +41,7 @@ class Guard:
             return await self.app(scope, receive, send)
         h = dict(scope["headers"])
         if (
-            h.get(b"host") != b"127.0.0.1:8765"
+            h.get(b"host") != origin[7:].encode()
             or h.get(b"origin", origin.encode()) != origin.encode()
             or h.get(b"sec-fetch-site", b"same-origin") not in (b"none", b"same-origin")
         ):
@@ -161,6 +161,7 @@ async def worker(op, args, timeout=60):
             sys.executable,
             "-m",
             "mfg.worker",
+            creationflags=0x08000000 if os.name=="nt" else 0,
             cwd=ROOT,
             env={k: v for k, v in os.environ.items() if not k.startswith("MFG_")},
             stdin=-1,
@@ -492,6 +493,13 @@ def legacy():
 
 
 register(app, store, project, worker, review_lock)
+
+from integration.panel14 import mount_panel
+mount_panel(app)
+from integration import project15
+project15.mount(app, store, project)
+from integration import agent15
+agent15.mount(app, project)
 
 if (ROOT / "web/dist").exists():
     app.mount("/", StaticFiles(directory=ROOT / "web/dist", html=True))

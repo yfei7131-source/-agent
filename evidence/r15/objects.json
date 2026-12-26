@@ -1,0 +1,113 @@
+{
+  "status": "HOLD",
+  "release": false,
+  "reference": "KiCad object geometry, PCB trace_min and fixed CAM only. No factory quality labels.",
+  "real": {
+    "prior": {
+      "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+      "KiCad": "9.0.9-9.0.9~ubuntu24.04.1",
+      "width_nm": 200000,
+      "width": {
+        "n": 1703,
+        "TP": 0,
+        "TN": 1703,
+        "FP": 0,
+        "FN": 0,
+        "discordant": []
+      },
+      "drill_geometry_count": 686,
+      "max_axis_or_diameter_error_nm": 0,
+      "registration": {
+        "status": "UNKNOWN",
+        "unscored": 686
+      },
+      "DFT_unlabeled": 58,
+      "DFA_unlabeled": 174,
+      "states": {
+        "PASS": 1703,
+        "UNKNOWN": 914,
+        "REVIEW": 4
+      },
+      "reference_sha256": "5060f93d7ecf60e5d6776e1482f606d331ec35ea4aac050587c2d17b1b06a38d"
+    },
+    "Sofle": {
+      "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+      "KiCad": "9.0.9-9.0.9~ubuntu24.04.1",
+      "width_nm": 200000,
+      "width": {
+        "n": 1697,
+        "TP": 0,
+        "TN": 1697,
+        "FP": 0,
+        "FN": 0,
+        "discordant": []
+      },
+      "drill_geometry_count": 686,
+      "max_axis_or_diameter_error_nm": 0,
+      "registration": {
+        "n": 686,
+        "TP": 610,
+        "TN": 76,
+        "FP": 0,
+        "FN": 0,
+        "discordant": [],
+        "independent_matches": 76,
+        "extra": 399,
+        "cam_holes": 475,
+        "verdict": "REJECT_CAM"
+      },
+      "DFT_unlabeled": 58,
+      "DFA_unlabeled": 174,
+      "states": {
+        "PASS": 1773,
+        "FAIL": 610,
+        "REVIEW": 4,
+        "UNKNOWN": 228
+      },
+      "reference_sha256": "bd04e6e7ffcb08877d832b6c6e75b32f10a36a1f11c857f94700e91e28db4705"
+    }
+  },
+  "board15_sha256": "3bf0c017ed267ed59795644449bf2800f510f6925e2bef88b36dffd8ef01ef38",
+  "interpretation": "Positive indicates a rule failure. No positive width examples on either actual board. DFA, DFT and factory defect rates unscored. Matching uses integer nm and a 500 nm per-axis and diameter CAM limit.",
+  "synthetic": {
+    "rejected": [
+      "cross_revision_CAM",
+      "foreign_BOM",
+      "foreign_positions",
+      "partial_CAM"
+    ],
+    "DFA": {
+      "bom": {
+        "n": 85,
+        "TP": 1,
+        "TN": 84,
+        "FP": 0,
+        "FN": 0,
+        "discordant": []
+      },
+      "positions": {
+        "n": 85,
+        "TP": 3,
+        "TN": 82,
+        "FP": 0,
+        "FN": 0,
+        "discordant": []
+      }
+    },
+    "dfm_below_and_exact": [
+      "FAIL",
+      "PASS"
+    ],
+    "DFT": {
+      "networks": 58,
+      "single_mask_candidate": 1,
+      "unqualified_passes": 0,
+      "probe_access_labels": null
+    }
+  },
+  "seconds": 3.3536227000004146,
+  "rss_end_bytes": 89772032,
+  "peak_windows_bytes": 110997504,
+  "exit": 0,
+  "paid_requests": 0
+}

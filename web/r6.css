@@ -180,13 +180,13 @@
   font-size: 13px;
   line-height: 1.8;
 }
-.r7-action {
+.r15-summary, .r7-action {
   border-left: 3px solid #388679;
   padding: 4px 12px;
   margin: 12px 0;
   font-size: 14px;
 }
-.r7-action p {
+.r15-summary p, .r7-action p {
   margin-bottom: 0;
 }
 .r7-demonstration {

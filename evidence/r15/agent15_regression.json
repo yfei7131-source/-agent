@@ -1,0 +1,476 @@
+{
+  "kind": "isolated candidate, Windows amd64. Synthetic model and project fixtures. No live API credentials or requests.",
+  "args": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/r15/test_agent15.py",
+    "tests/r13",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=.tmp/agent.xml"
+  ],
+  "elapsed_seconds": 32.665,
+  "peak_process_tree_RSS_bytes_sampled_50ms": 120659968,
+  "process_tree_cpu_seconds_sampled_50ms": 16.375,
+  "exit": 0,
+  "expected": {
+    "r13": 80,
+    "r15_agent": 88,
+    "failures": 0,
+    "skipped": 0
+  },
+  "actual": {
+    "r13": 80,
+    "r15_agent": 88,
+    "failures": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u94a2\\u7f51\\u539a\\u5ea60.1mm\\uff0c\\u77e9\\u5f62\\u5f00\\u53e3\\u957f\\u5ea60.5mm\\uff0c\\u5bbd\\u5ea60.3mm\\u3002\\u8bf7\\u8ba1\\u7b97\\u9762\\u79ef\\u6bd4\\u3001\\u5bbd\\u539a\\u6bd4\\u53ca\\u7406\\u8bba\\u4f53\\u79ef\\u3002-dimensions0]",
+      "seconds": 0.213,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u8bf7\\u7b97\\u4e00\\u4e0b0.1mm\\u94a2\\u7f51\\uff0c\\u5f00\\u53e30.5x0.3mm\\u7684\\u4f53\\u79ef-dimensions1]",
+      "seconds": 0.138,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u8bf7\\u8ba1\\u7b97\\u9762\\u79ef\\u6bd4\\uff1a100\\u5fae\\u7c73\\u539a\\u7684\\u94a2\\u7f51\\uff0c\\u5f00\\u53e3500\\xd7300\\u03bcm-dimensions2]",
+      "seconds": 0.141,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u8bf7\\u8ba1\\u7b97\\u94a2\\u7f51\\u5f00\\u53e3 0.5\\xd70.3\\xd70.1 mm\\uff0c\\u9762\\u79ef\\u6bd4\\u548c\\u4f53\\u79ef\\u3002-dimensions3]",
+      "seconds": 0.141,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u94a2\\u7f51\\u5f00\\u53e3 500 \\u03bcm \\xd7 300 \\u03bcm\\uff0c\\u539a\\u5ea6 100 \\u03bcm\\uff0c\\u6c42\\u51fa\\u7406\\u8bba\\u4f53\\u79ef\\u3002-dimensions4]",
+      "seconds": 0.138,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u6c42\\u94a2\\u7f51\\u5bbd0.08\\u5398\\u7c73\\u3001\\u539a80\\u5fae\\u7c73\\u3001\\u957f\\u5ea61\\u6beb\\u7c73\\u7684\\u9762\\u79ef\\u6bd4-dimensions5]",
+      "seconds": 0.137,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u94a2\\u7f51\\u539a\\u5ea65mil\\uff0c\\u5f00\\u53e3\\u957f10mil\\uff0c\\u5bbd\\u5ea615\\u5bc6\\u8033\\uff0c\\u8ba1\\u7b97\\u7406\\u8bba\\u4f53\\u79ef-dimensions6]",
+      "seconds": 0.142,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u94a2\\u7f51\\u539a\\u5ea60.1mm\\uff0c\\u5f00\\u53e3 0.5x0.3mm\\uff0c\\u8ba1\\u7b97\\u5bbd\\u539a\\u6bd4\\uff08100%\\u586b\\u5145\\uff09-dimensions7]",
+      "seconds": 0.141,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u8bf7\\u8ba1\\u7b97\\u94a2\\u7f51\\u539a0.05mm\\uff0c\\u5bbd.1mm\\uff0c\\u957f0.4mm \\u7684\\u4f53\\u79ef\\u662f\\u591a\\u5c11 mm\\xb3-dimensions8]",
+      "seconds": 0.141,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u8bf7\\u8ba1\\u7b97\\u94a2\\u7f51\\u957f\\u5ea6 0.000001mm\\uff0c\\u539a\\u5ea60.000001mm\\uff0c\\u5bbd\\u5ea60.000001mm-dimensions9]",
+      "seconds": 0.142,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_public_geometry[\\u8bf7\\u8ba1\\u7b97\\u77e9\\u5f62\\u94a2\\u7f51\\u5f00\\u53e3 1000\\xd71000\\xd71000 mm-dimensions10]",
+      "seconds": 0.138,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u94a2\\u7f51\\u539a\\u5ea60.1mm\\uff0c\\u77e9\\u5f62\\u5f00\\u53e3\\u957f\\u5ea60.5mm\\uff0c\\u5bbd\\u5ea60.3mm\\u3002]",
+      "seconds": 0.184,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u94a2\\u7f51\\u539a0.1mm\\uff0c\\u5f00\\u53e3\\u957f0.5mm\\u5bbd0.3mm\\uff0c\\u4e0d\\u8981\\u8ba1\\u7b97\\u9762\\u79ef\\u6bd4\\u3002]",
+      "seconds": 0.195,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u5148\\u522b\\u8bc4\\u5ba1\\u5f53\\u524d PCB]",
+      "seconds": 0.194,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u52ff\\u751f\\u6210\\u62a5\\u544a]",
+      "seconds": 0.184,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u4e0d\\u505a\\u5de5\\u827a\\u5206\\u6790\\uff0c\\u68c0\\u67e5\\u522b\\u7684\\u9879\\u76ee]",
+      "seconds": 0.197,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u5df2\\u5b8c\\u6210PCB\\u68c0\\u67e5]",
+      "seconds": 0.192,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6211\\u68c0\\u67e5\\u8fc7PCB]",
+      "seconds": 0.191,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[PCB\\u68c0\\u67e5\\u7ed3\\u679c\\u5408\\u683c]",
+      "seconds": 0.187,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6211\\u5728\\u68c0\\u67e5PCB]",
+      "seconds": 0.189,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u68c0\\u9a8c\\u62a5\\u544a\\u5408\\u683c]",
+      "seconds": 0.193,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8fd9\\u4e2a\\u9879\\u76ee\\u7684NPI\\u5206\\u6790\\u62a5\\u544a]",
+      "seconds": 0.198,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8fd9\\u5757PCB\\u8bc4\\u5ba1\\u8bb0\\u5f55]",
+      "seconds": 0.187,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u5206\\u6790\\u4e0a\\u4e00\\u4e2a\\u5de5\\u7a0b]",
+      "seconds": 0.195,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u539a\\u5ea6\\u5df2\\u7ecf\\u6539\\u4e3a0.2mm]",
+      "seconds": 0.194,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u68c0\\u67e5\\u4e86\\u677f\\u6846]",
+      "seconds": 0.183,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u4e0a\\u6b21\\u8bc4\\u5ba1\\u4e86 PCB]",
+      "seconds": 0.222,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u5ba2\\u6237\\u8bf4\\u8981\\u5206\\u6790\\u5de5\\u827a]",
+      "seconds": 0.185,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6b8b\\u6c27\\u5b9e\\u6d4b100ppm]",
+      "seconds": 0.19,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u5982\\u679c\\u8981\\u68c0\\u67e5 PCB \\u5c31\\u751f\\u6210\\u62a5\\u544a]",
+      "seconds": 0.189,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u5148\\u770b\\u8d70\\u7ebf\\uff0c\\u522b\\u68c0\\u67e5\\u88c5\\u914d]",
+      "seconds": 0.204,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8bf7\\u91cf\\u4ea7\\u653e\\u884c]",
+      "seconds": 0.204,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8bf7\\u4e0b\\u53d1\\u94a2\\u7f51\\u52a0\\u5de5]",
+      "seconds": 0.204,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8bf7\\u8ba1\\u7b97\\u5f02\\u5f62\\u94a2\\u7f51\\u5f00\\u53e3\\uff0c\\u957f0.5mm \\u5bbd0.3mm \\u539a0.1mm]",
+      "seconds": 0.201,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u957f\\u5ea61mm\\u5bbd\\u5ea62mm\\u539a\\u5ea60mm]",
+      "seconds": 0.2,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u957f\\u5ea61mm\\u5bbd\\u5ea62mm\\u539a\\u5ea6-1mm]",
+      "seconds": 0.205,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u957f1\\u5bbd2\\u539a0.1mm]",
+      "seconds": 0.133,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u957f1mm \\u5bbd2mm \\u539a3ppm]",
+      "seconds": 0.153,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u957f1mm \\u5bbd2mm \\u539a3mm/s]",
+      "seconds": 0.19,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u957f1mm\\u5bbd2mm\\u539a3mm\\u539a0.1mm]",
+      "seconds": 0.198,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u539a\\u5ea60.2mm\\u3001\\u77e9\\u5f62\\u957f1mm\\u5bbd0.3mm\\uff0c\\u630980%\\u586b\\u5145]",
+      "seconds": 0.19,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u957f\\u5ea61mm \\u5bbd\\u5ea62mm \\u539a\\u5ea60.0000009mm]",
+      "seconds": 0.181,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u957f\\u5ea61mm \\u5bbd\\u5ea62mm \\u539a\\u5ea61000.1mm]",
+      "seconds": 0.197,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u5f00\\u53e3100\\xd7200\\u03bcm\\xd70.2mm]",
+      "seconds": 0.193,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u6c42\\u94a2\\u7f51\\u5f00\\u53e30.5\\xd70.3mm\\u539a0.1mm\\xb10.01mm]",
+      "seconds": 0.199,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u5b9e\\u6d4b80ppm]",
+      "seconds": 0.193,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u5927\\u4e8e100ppm\\uff0c\\u6b8b\\u6c27\\u5c0f\\u4e8e100ppm]",
+      "seconds": 0.173,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u4e0d\\u8d85\\u8fc7100]",
+      "seconds": 0.204,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_dispatch_for_facts_negation_and_invalid_units[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u5b9e\\u6d4b100ppm\\uff0cSPI\\u9762\\u79ef\\u5fc5\\u987b\\u5c0f\\u4e8e105%]",
+      "seconds": 0.193,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_strict_roles[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u5b9e\\u6d4b100ppm\\uff0c\\u6b8b\\u6c27\\u4e0d\\u5f97\\u8d85\\u8fc7100ppm-\\u2264-100-100-WITHIN]",
+      "seconds": 0.147,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_strict_roles[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u5b9e\\u6d4b100ppm\\uff0c\\u6b8b\\u6c27\\u5fc5\\u987b\\u5c0f\\u4e8e100ppm-<-100-100-OUTSIDE]",
+      "seconds": 0.133,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_strict_roles[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u5b9e\\u6d4b100ppm\\uff0c\\u6b8b\\u6c27\\u4e0d\\u5f97\\u4f4e\\u4e8e0.01%-\\u2265-100-100-WITHIN]",
+      "seconds": 0.142,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_strict_roles[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u76ee\\u680790ppm\\uff0c\\u5b9e\\u6d4b100ppm-=-90-100-OUTSIDE]",
+      "seconds": 0.146,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_strict_roles[\\u8bf7\\u68c0\\u67e5\\u6b8b\\u6c27\\u4e0b\\u965080ppm-\\u2265-80-None-NO_OBSERVATION]",
+      "seconds": 0.136,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_independent_check_catches_factor_1000",
+      "seconds": 0.127,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_model_auto_and_no_math_override",
+      "seconds": 0.527,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_plan_repair_and_private_project_results",
+      "seconds": 0.659,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_corrected_dimensions_and_multi_call",
+      "seconds": 0.468,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe0]",
+      "seconds": 0.294,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe1]",
+      "seconds": 0.283,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe2]",
+      "seconds": 0.281,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe3]",
+      "seconds": 0.303,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe4]",
+      "seconds": 0.311,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe5]",
+      "seconds": 0.31,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe6]",
+      "seconds": 0.295,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe7]",
+      "seconds": 0.297,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe8]",
+      "seconds": 0.289,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe9]",
+      "seconds": 0.284,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe10]",
+      "seconds": 0.285,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe11]",
+      "seconds": 0.293,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_batch_permissions[unsafe12]",
+      "seconds": 0.285,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_confidential_input_and_forged_origin",
+      "seconds": 0.197,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_chat_history_is_local_and_scoped",
+      "seconds": 0.605,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_partial_clarification_restart_and_correction",
+      "seconds": 0.294,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_mid_job_revision_change",
+      "seconds": 0.139,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_budget_and_invalidation",
+      "seconds": 0.589,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_disconnect_resume_after_reconciliation",
+      "seconds": 0.71,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_cancel_in_flight_and_before_enqueue",
+      "seconds": 0.319,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_timeout_and_stale_job_restart",
+      "seconds": 0.373,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_same_open_intent_allows_distinct_model_plans[chosen0]",
+      "seconds": 0.634,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_same_open_intent_allows_distinct_model_plans[chosen1]",
+      "seconds": 0.606,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_multiple_intents_explicit_exclusion",
+      "seconds": 0.144,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_recovery_of_public_partial_dimensions",
+      "seconds": 0.401,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_legacy_without_dimensions_cannot_claim_tool_result",
+      "seconds": 0.169,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_unknown_request_after_abnormal_shutdown_blocks_reuse",
+      "seconds": 0.42,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_unavailable_tools_do_not_get_certified",
+      "seconds": 0.389,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_no_more_requests_after_second_round_budget_insufficient",
+      "seconds": 0.361,
+      "exit": 0
+    },
+    {
+      "case": "tests.r15.test_agent15.test_user_ledger_isolation",
+      "seconds": 0.248,
+      "exit": 0
+    }
+  ],
+  "realCNY": 0,
+  "realPending": 0
+}

@@ -11,7 +11,8 @@ from playwright.sync_api import sync_playwright, expect
 import pytest
 from mfg.review import ROOT
 
-BASE = "http://127.0.0.1:8765"
+PORT = int(os.environ.get("OMEGA_TEST_PORT", 8765))
+BASE = f"http://127.0.0.1:{PORT}"
 
 
 @pytest.fixture(scope="module")
@@ -21,8 +22,8 @@ def service(tmp_path_factory):
 
     def launch():
         with socket.socket() as sock:
-            assert sock.connect_ex(("127.0.0.1", 8765)) != 0, "port occupied"
-        code = "import uvicorn,sys,threading;from mfg import api;api.DB=api.Path(sys.argv[1]);server=uvicorn.Server(uvicorn.Config(api.app,host='127.0.0.1',port=8765,access_log=False,proxy_headers=False));threading.Thread(target=lambda:(sys.stdin.readline(),setattr(server,'should_exit',True)),daemon=True).start();server.run()"
+            assert sock.connect_ex(("127.0.0.1", PORT)) != 0, "port occupied"
+        code = "import os,uvicorn,sys,threading;os.environ['OMEGA_PORT']=os.environ.get('OMEGA_TEST_PORT','8765');from mfg import api;api.DB=api.Path(sys.argv[1]);server=uvicorn.Server(uvicorn.Config(api.app,host='127.0.0.1',port=int(__import__('os').environ['OMEGA_PORT']),access_log=False,proxy_headers=False));threading.Thread(target=lambda:(sys.stdin.readline(),setattr(server,'should_exit',True)),daemon=True).start();server.run()"
         proc = subprocess.Popen(
             [sys.executable, "-c", code, str(db)],
             cwd=ROOT,

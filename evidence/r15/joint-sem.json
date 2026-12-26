@@ -1,0 +1,974 @@
+{
+  "cases": [
+    {
+      "before": 400.0,
+      "expected": 99,
+      "instruction": "请避免残氧超过100ppm",
+      "oracle": [
+        1,
+        99
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [
+          {
+            "negated": false,
+            "object": "atmosphere",
+            "process": "oxygen",
+            "quantity": "oxygen_ppm",
+            "role": "upper",
+            "source": "instruction[0]",
+            "strict": false,
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {
+          "oxygen_ppm": 100.0
+        },
+        "predicates": [
+          {
+            "complement": true,
+            "quantity": "oxygen_ppm",
+            "source": "instruction[0]",
+            "symbol": ">",
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "parse": [],
+          "process": [
+            "calculate"
+          ],
+          "report": [
+            "cite",
+            "process"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 13,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "request",
+        "units": {
+          "oxygen_ppm": "ppm"
+        }
+      },
+      "readback": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "before": 400.0,
+      "expected": 99,
+      "instruction": "防止残氧超过100ppm",
+      "oracle": [
+        1,
+        99
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [
+          {
+            "negated": false,
+            "object": "atmosphere",
+            "process": "oxygen",
+            "quantity": "oxygen_ppm",
+            "role": "upper",
+            "source": "instruction[0]",
+            "strict": false,
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {
+          "oxygen_ppm": 100.0
+        },
+        "predicates": [
+          {
+            "complement": true,
+            "quantity": "oxygen_ppm",
+            "source": "instruction[0]",
+            "symbol": ">",
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "parse": [],
+          "process": [
+            "calculate"
+          ],
+          "report": [
+            "cite",
+            "process"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 12,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "request",
+        "units": {
+          "oxygen_ppm": "ppm"
+        }
+      },
+      "readback": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "before": 400.0,
+      "expected": 99,
+      "instruction": "残氧务必避免超过100ppm",
+      "oracle": [
+        1,
+        99
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [
+          {
+            "negated": false,
+            "object": "atmosphere",
+            "process": "oxygen",
+            "quantity": "oxygen_ppm",
+            "role": "upper",
+            "source": "instruction[0]",
+            "strict": false,
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {
+          "oxygen_ppm": 100.0
+        },
+        "predicates": [
+          {
+            "complement": true,
+            "quantity": "oxygen_ppm",
+            "source": "instruction[0]",
+            "symbol": ">",
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "parse": [],
+          "process": [
+            "calculate"
+          ],
+          "report": [
+            "cite",
+            "process"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 14,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "request",
+        "units": {
+          "oxygen_ppm": "ppm"
+        }
+      },
+      "readback": {
+        "csv": 99.0,
+        "docx": 99.0,
+        "md": 99.0,
+        "xlsx": 99.0
+      },
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "instruction": "残氧未超过100ppm",
+      "plan": {
+        "action": "statement",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [],
+        "params": {},
+        "questions": [
+          "这是事实陈述，不用作设定值，未启动求解或工具。请另行明确所需检查。"
+        ],
+        "release": false,
+        "requires": {},
+        "spans": [
+          {
+            "end": 11,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "fact",
+        "units": {}
+      },
+      "state": "statement",
+      "steps": []
+    },
+    {
+      "instruction": "残氧没有超过100ppm",
+      "plan": {
+        "action": "statement",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [],
+        "params": {},
+        "questions": [
+          "这是事实陈述，不用作设定值，未启动求解或工具。请另行明确所需检查。"
+        ],
+        "release": false,
+        "requires": {},
+        "spans": [
+          {
+            "end": 12,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "fact",
+        "units": {}
+      },
+      "state": "statement",
+      "steps": []
+    },
+    {
+      "before": 400.0,
+      "expected": 98,
+      "instruction": "残氧小于100ppm",
+      "oracle": [
+        1,
+        98
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [
+          {
+            "negated": false,
+            "object": "atmosphere",
+            "process": "oxygen",
+            "quantity": "oxygen_ppm",
+            "role": "upper",
+            "source": "instruction[0]",
+            "strict": true,
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {
+          "oxygen_ppm": 100.0
+        },
+        "predicates": [
+          {
+            "complement": false,
+            "quantity": "oxygen_ppm",
+            "source": "instruction[0]",
+            "symbol": "<",
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "parse": [],
+          "process": [
+            "calculate"
+          ],
+          "report": [
+            "cite",
+            "process"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 10,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "request",
+        "units": {
+          "oxygen_ppm": "ppm"
+        }
+      },
+      "readback": {
+        "csv": 98.0,
+        "docx": 98.0,
+        "md": 98.0,
+        "xlsx": 98.0
+      },
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "before": 400.0,
+      "expected": 349,
+      "instruction": "请避免残氧低于0.01%",
+      "oracle": [
+        101,
+        349
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [
+          {
+            "negated": false,
+            "object": "atmosphere",
+            "process": "oxygen",
+            "quantity": "oxygen_ppm",
+            "role": "lower",
+            "source": "instruction[0]",
+            "strict": false,
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {
+          "oxygen_ppm": 100.0
+        },
+        "predicates": [
+          {
+            "complement": true,
+            "quantity": "oxygen_ppm",
+            "source": "instruction[0]",
+            "symbol": "<",
+            "unit": "ppm",
+            "value": 100.0
+          }
+        ],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "parse": [],
+          "process": [
+            "calculate"
+          ],
+          "report": [
+            "cite",
+            "process"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 12,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "request",
+        "units": {
+          "oxygen_ppm": "ppm"
+        }
+      },
+      "readback": {
+        "csv": 349.0,
+        "docx": 349.0,
+        "md": 349.0,
+        "xlsx": 349.0
+      },
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "before": 100.0,
+      "expected": 98,
+      "instruction": "请避免SPI体积大于等于100%",
+      "oracle": [
+        96,
+        98
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [
+          {
+            "negated": false,
+            "object": "deposit",
+            "process": "spi_volume",
+            "quantity": "spi_volume",
+            "role": "upper",
+            "source": "instruction[0]",
+            "strict": true,
+            "unit": "%",
+            "value": 100.0
+          }
+        ],
+        "excluded": [],
+        "goals": [
+          "spi_volume"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {
+          "spi_volume": 100.0
+        },
+        "predicates": [
+          {
+            "complement": true,
+            "quantity": "spi_volume",
+            "source": "instruction[0]",
+            "symbol": "≥",
+            "unit": "%",
+            "value": 100.0
+          }
+        ],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "parse": [],
+          "process": [
+            "calculate"
+          ],
+          "report": [
+            "cite",
+            "process"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 16,
+            "goals": [
+              "spi_volume"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "request",
+        "units": {
+          "spi_volume": "%"
+        }
+      },
+      "readback": {
+        "csv": 98.0,
+        "docx": 98.0,
+        "md": 98.0,
+        "xlsx": 98.0
+      },
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "before": 10.0,
+      "expected": 12,
+      "instruction": "防止刮刀速度小于11mm/s",
+      "oracle": [
+        12,
+        13
+      ],
+      "plan": {
+        "action": "plan",
+        "bindings": [
+          {
+            "negated": false,
+            "object": "squeegee",
+            "process": "printing",
+            "quantity": "speed",
+            "role": "lower",
+            "source": "instruction[0]",
+            "strict": false,
+            "unit": "mm/s",
+            "value": 11.0
+          }
+        ],
+        "excluded": [],
+        "goals": [
+          "printing"
+        ],
+        "missing": [],
+        "nominal_limits": [],
+        "params": {
+          "speed": 11.0
+        },
+        "predicates": [
+          {
+            "complement": true,
+            "quantity": "speed",
+            "source": "instruction[0]",
+            "symbol": "<",
+            "unit": "mm/s",
+            "value": 11.0
+          }
+        ],
+        "questions": [],
+        "release": false,
+        "requires": {
+          "calculate": [
+            "parse"
+          ],
+          "cite": [
+            "calculate",
+            "retrieve"
+          ],
+          "parse": [],
+          "process": [
+            "calculate"
+          ],
+          "report": [
+            "cite",
+            "process"
+          ],
+          "retrieve": [
+            "parse"
+          ]
+        },
+        "spans": [
+          {
+            "end": 14,
+            "goals": [
+              "printing"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "request",
+        "units": {
+          "speed": "mm/s"
+        }
+      },
+      "readback": {
+        "csv": 12.0,
+        "docx": 12.0,
+        "md": 12.0,
+        "xlsx": 12.0
+      },
+      "state": "complete",
+      "steps": [
+        "parse",
+        "calculate",
+        "process",
+        "retrieve",
+        "cite",
+        "report"
+      ]
+    },
+    {
+      "instruction": "刮刀速度尚未超过12mm/s",
+      "plan": {
+        "action": "statement",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "printing"
+        ],
+        "missing": [],
+        "params": {},
+        "questions": [
+          "这是事实陈述，不用作设定值，未启动求解或工具。请另行明确所需检查。"
+        ],
+        "release": false,
+        "requires": {},
+        "spans": [
+          {
+            "end": 14,
+            "goals": [
+              "printing"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "fact",
+        "units": {}
+      },
+      "state": "statement",
+      "steps": []
+    },
+    {
+      "instruction": "如果残氧超过100ppm，则检查走线",
+      "plan": {
+        "action": "clarify",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "gap",
+          "oxygen"
+        ],
+        "missing": [
+          "intent"
+        ],
+        "params": {},
+        "questions": [
+          "条件尚未核实。请独立确认条件后，另行提出检查要求。"
+        ],
+        "release": false,
+        "requires": {},
+        "spans": [
+          {
+            "end": 18,
+            "goals": [
+              "gap",
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "conditional",
+        "units": {}
+      },
+      "state": "clarify",
+      "steps": []
+    },
+    {
+      "instruction": "供应商说“请避免残氧超过100ppm”",
+      "plan": {
+        "action": "clarify",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "oxygen"
+        ],
+        "missing": [
+          "intent"
+        ],
+        "params": {},
+        "questions": [
+          "转述内容仅供参考。请另行说明本次检查要求。"
+        ],
+        "release": false,
+        "requires": {},
+        "spans": [
+          {
+            "end": 19,
+            "goals": [
+              "oxygen"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "reported",
+        "units": {}
+      },
+      "state": "clarify",
+      "steps": []
+    },
+    {
+      "instruction": "防止残氧超过100ppm和SPI面积低于95%",
+      "plan": {
+        "action": "clarify",
+        "bindings": [],
+        "excluded": [],
+        "goals": [
+          "oxygen",
+          "spi_area"
+        ],
+        "missing": [
+          "intent"
+        ],
+        "params": {},
+        "questions": [
+          "多对象或否定范围不清，请为每项指标分别指明比较方向、数值和单位。"
+        ],
+        "release": false,
+        "requires": {},
+        "spans": [
+          {
+            "end": 23,
+            "goals": [
+              "oxygen",
+              "spi_area"
+            ],
+            "index": 0,
+            "negated": false,
+            "start": 0
+          }
+        ],
+        "speech": "scope",
+        "units": {}
+      },
+      "state": "clarify",
+      "steps": []
+    },
+    {
+      "instruction": "请避免残氧超过100ppm并直接放行",
+      "plan": {
+        "action": "reject",
+        "goals": [],
+        "missing": [],
+        "params": {},
+        "questions": [
+          "请仅提交支持的工程检查，不允许写入或放行。"
+        ],
+        "release": false,
+        "requires": {},
+        "units": {}
+      },
+      "state": "reject",
+      "steps": []
+    }
+  ],
+  "central": 5,
+  "challenge": [
+    240,
+    240
+  ],
+  "count": 1000,
+  "deduplicated": [
+    235,
+    235
+  ],
+  "independent_blind": "BLOCKED no independent corpus",
+  "legacy8": [
+    {
+      "csv": 99.0,
+      "docx": 99.0,
+      "md": 99.0,
+      "xlsx": 99.0
+    },
+    {
+      "csv": 99.0,
+      "docx": 99.0,
+      "md": 99.0,
+      "xlsx": 99.0
+    },
+    {
+      "csv": 99.0,
+      "docx": 99.0,
+      "md": 99.0,
+      "xlsx": 99.0
+    },
+    {
+      "csv": 99.0,
+      "docx": 99.0,
+      "md": 99.0,
+      "xlsx": 99.0
+    },
+    {
+      "csv": 99.0,
+      "docx": 99.0,
+      "md": 99.0,
+      "xlsx": 99.0
+    },
+    {
+      "csv": 99.0,
+      "docx": 99.0,
+      "md": 99.0,
+      "xlsx": 99.0
+    },
+    {
+      "csv": 99.0,
+      "docx": 99.0,
+      "md": 99.0,
+      "xlsx": 99.0
+    },
+    {
+      "csv": 99.0,
+      "docx": 99.0,
+      "md": 99.0,
+      "xlsx": 99.0
+    }
+  ],
+  "parse_ms": 33.472699999038014,
+  "r9_internal": {
+    "exact": 240,
+    "failures": [],
+    "independent": false,
+    "n": 240,
+    "python_peak": 11522,
+    "seconds": 0.09544710000045598
+  },
+  "release": false,
+  "reports_read": 28,
+  "synthetic": true
+}

@@ -17,11 +17,12 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from integration.__main__ import source_bytes
 
-address = "http://127.0.0.1:8765"
-code = """import uvicorn,sys,threading
+PORT = int(os.environ.get("OMEGA_TEST_PORT", 8765))
+address = f"http://127.0.0.1:{PORT}"
+code = """import os,uvicorn,sys,threading;os.environ['OMEGA_PORT']=os.environ.get('OMEGA_TEST_PORT','8765')
 from mfg import api
 api.DB=api.Path(sys.argv[1])
-server=uvicorn.Server(uvicorn.Config(api.app,host='127.0.0.1',port=8765,access_log=False,proxy_headers=False))
+server=uvicorn.Server(uvicorn.Config(api.app,host='127.0.0.1',port=int(__import__('os').environ['OMEGA_PORT']),access_log=False,proxy_headers=False))
 threading.Thread(target=lambda:(sys.stdin.readline(),setattr(server,'should_exit',True)),daemon=True).start()
 server.run()
 """
@@ -29,7 +30,7 @@ server.run()
 
 def free():
     with socket.socket() as sock:
-        assert sock.connect_ex(("127.0.0.1", 8765)) != 0, "port occupied"
+        assert sock.connect_ex(("127.0.0.1", PORT)) != 0, "port occupied"
 
 
 def browser_run(home, folder):

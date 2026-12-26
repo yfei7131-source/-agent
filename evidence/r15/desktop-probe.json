@@ -1,0 +1,194 @@
+{
+  "status": "engineering probes only, not final delivery verification",
+  "oldSource": {
+    "launcher": "0fcf1fa39accb284cd7dd21d9d10fac982293842311f1f303e944fbe79d15fad",
+    "desktop": "884f45e66393fa1e60947d1456521af6ef484b2b9bb31e0c71a761da63f1768f",
+    "portWinError": 10048,
+    "fixedPort": true,
+    "stampOnly": true,
+    "expected": "boot on occupied default; verify all expanded files before reuse",
+    "exit": 1,
+    "kind": "inspection and exclusive bind probe only, R14 build not executed"
+  },
+  "selection": [
+    "R14 fixed 8765 and unchecked installation marker",
+    "clean 3.12.16 locked build + .NET bootstrap + owned socket and verified files"
+  ],
+  "failure": [
+    {
+      "stage": "first mixed-source probe",
+      "detail": "mfg.api imported project15 before the isolated source snapshot had this dependency",
+      "exit": 2,
+      "remedy": "rebuild from joint snapshot and run public HTTP checks"
+    },
+    {
+      "stage": "headless probe",
+      "detail": "Playwright wait_for_function blocked by CSP unsafe-eval",
+      "exit": 1,
+      "remedy": "read rendered DOM through locator with CSP unchanged"
+    }
+  ],
+  "rebuild": {
+    "run": "isolated candidate",
+    "signed": false,
+    "compiler": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+    "first": "a7ff2b42c0828806e3648368bfb46763b6d464a4cb397e8ae8affb4e6c497211",
+    "offline": "91c21b6bc513f6e84f848692035029d144f61db9e8b22c9201aadee76ede1583",
+    "commonPayload": "d3041c31e182857ad0e2e77c5a2eade3ebfc0a316b940a528e375f34bc7ceca1",
+    "bytes": 36633600,
+    "differingBytes": 18,
+    "cause": "compiler timestamp and module GUID",
+    "exit": 0
+  },
+  "upgradeProbe": {
+    "exe": "9e5f078a431f61081e43902d8a8697c08e4bacc1c64dfa8f140b96517a8185f7",
+    "bytes": 36645376,
+    "host": "Windows x64, isolated profiles on development host",
+    "headless": true,
+    "elevated": false,
+    "cleanOS": "BLOCKED",
+    "secondWindowsSID": "BLOCKED",
+    "networkModelCalls": 0,
+    "paid": 0,
+    "status": "HOLD",
+    "release": false,
+    "steps": {
+      "upgradeInput": {
+        "seconds": 9.093,
+        "privateSession": true,
+        "port": 63703,
+        "process": "app-d3041c31e182857a"
+      },
+      "first": {
+        "seconds": 8.766,
+        "privateSession": true,
+        "port": 63748,
+        "process": "app-d7b5bd02270195cd"
+      },
+      "upgradedFrom": {
+        "sha256": "a7ff2b42c0828806e3648368bfb46763b6d464a4cb397e8ae8affb4e6c497211",
+        "retained": [
+          "project",
+          "review",
+          "DPAPI"
+        ]
+      },
+      "duplicate": true,
+      "denied": [
+        "missing session",
+        "foreign origin",
+        "foreign host",
+        "wrong action header"
+      ],
+      "browser": {
+        "headless": "149.0.4022.80",
+        "root": "agent",
+        "authorized": true
+      },
+      "dpapi": "two random synthetic fixture values; no cloud",
+      "prior": {
+        "sha256": "adbfd46762e7146adea6075bb39cfa5b7fff77d285e748b2b79e624f51650ae9",
+        "events": 7,
+        "findings": 2621,
+        "counts": {
+          "pads": 747,
+          "parts": 87,
+          "holes": 686,
+          "tracks": 1703,
+          "paste": 250,
+          "nets": 59,
+          "layers": 20,
+          "outline": 95
+        }
+      },
+      "Sofle": {
+        "sha256": "e182fe56e0d8a300908f46d42a3334f43f9d56d20955b949ca31b7518b6f7a24",
+        "events": 7,
+        "findings": 2615,
+        "counts": {
+          "pads": 747,
+          "parts": 87,
+          "holes": 686,
+          "tracks": 1697,
+          "paste": 250,
+          "nets": 59,
+          "layers": 20,
+          "outline": 95
+        },
+        "cam": "REJECT_CAM"
+      },
+      "exports": {
+        "xlsx": 20410,
+        "docx": 40279,
+        "csv": 20886,
+        "md": 36105
+      },
+      "stencil": {
+        "files": 4,
+        "state": "CANDIDATE",
+        "release": false
+      },
+      "reflow": {
+        "files": 4,
+        "state": "CANDIDATE",
+        "release": false
+      },
+      "wave": {
+        "files": 4,
+        "state": "BLOCKED",
+        "release": false
+      },
+      "revision": {
+        "保留": 3,
+        "缺证": 28,
+        "延续": 1
+      },
+      "offline": {
+        "steps": [
+          "stencil_rectangle"
+        ],
+        "answer": "矩形直壁开口，按 100% 填充计算。开口面积 0.15 mm²，侧壁面积 0.16 mm²。面积比 0.9375，短边宽厚比 3。理论体积 0.015 mm³ = 15000000 μm³ = 15 nL。已按微米独立复算，实际转移量需另测。"
+      },
+      "joint": [
+        "board_review",
+        "revision_check",
+        "npi_report"
+      ],
+      "repair": {
+        "seconds": 8.563,
+        "privateSession": true,
+        "port": 57876,
+        "process": "app-d7b5bd02270195cd"
+      },
+      "restart": [
+        "DPAPI",
+        "PCB",
+        "idempotent turn",
+        "repaired app"
+      ],
+      "crashRecovery": {
+        "seconds": 5.688,
+        "privateSession": true,
+        "port": 57927,
+        "process": "app-d7b5bd02270195cd"
+      },
+      "badCiphertext": "blocked",
+      "freshProfile": {
+        "seconds": 9.829,
+        "privateSession": true,
+        "port": 58005,
+        "process": "app-d7b5bd02270195cd"
+      }
+    },
+    "launcherExit": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "requests": 85,
+    "exit": 0,
+    "elapsed": 89.58
+  }
+}

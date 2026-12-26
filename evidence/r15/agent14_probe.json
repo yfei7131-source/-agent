@@ -1,0 +1,52 @@
+{
+  "baseline": "R14 desktop patch",
+  "source": {
+    "integration/access14.py": "a80e9c1e06e843bfeba2000a2d3bc895e6fe0ecd1fb6969367416779ec58192f",
+    "integration/stencil14.py": "b43672514c4ab00389ed20d8a57d3a3875fb40dc5591ec0511b8b4ce6700ae7a",
+    "integration/panel14.py": "c333fbe28d9127197dfcb691feb31027b4c47a673ab6bda56dc13f3836ed1dba"
+  },
+  "kind": "httpx.MockTransport (synthetic adversarial response, no real model)",
+  "text": "钢网厚度0.1mm，矩形开口长度0.5mm，宽度0.3mm。请计算面积比、宽厚比及理论体积。",
+  "expected": {
+    "area_mm2": "0.15",
+    "wall_mm2": "0.16",
+    "area_ratio": "0.9375",
+    "aspect_ratio": "3",
+    "volume_mm3": "0.015",
+    "volume_um3": "15000000",
+    "volume_uL": "0.015",
+    "volume_nL": "15",
+    "release": false
+  },
+  "mockAnswer": "理论体积15,000 μm³",
+  "natural": {
+    "state": "SUCCESS",
+    "content": "理论体积15,000 μm³",
+    "cost": 24,
+    "steps": [],
+    "rounds": 1
+  },
+  "explicit": {
+    "state": "BLOCKED",
+    "reason": "未收到唯一工具调用",
+    "cost": 24,
+    "steps": []
+  },
+  "dispatch": [
+    {
+      "tools": 0,
+      "forced": null
+    },
+    {
+      "tools": 1,
+      "forced": {
+        "type": "function",
+        "function": {
+          "name": "stencil_rectangle"
+        }
+      }
+    }
+  ],
+  "paid": 0,
+  "seconds": 0.212
+}

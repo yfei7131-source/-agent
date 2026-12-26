@@ -1,3 +1,13 @@
+# Ω-Agent Manufacturing V0.2 · R15
+
+**联合工程候选 · HOLD · 中央待验**。请在 Windows x64 核对归档收据并双击 `Omega-MFG-R15-Full.exe`。可直接试用随附的 Sofle 双版工程。主工作台支持项目、资料、工程对话、证据、设计下载及复验。真实 DeepSeek 自主选具、干净系统和制造放行均未获验证。软件无生产授权。
+
+[结果与复现](docs/R15.md) · [桌面与离线构建](docs/DESKTOP15.md) · [本机与模型](docs/AGENT15.md) · [工艺和设计假设](docs/DESIGN15.md) · [最新证据](evidence/r15) · [评审与五表](evidence/r15/exports/Sofle) · [工程制品](samples/r15/design)
+
+R15 的正式入口是交付 EXE。下文保留历史说明，旧入口、额度与验收结论仅适用于各自版本。
+
+---
+
 ## R14 工程助手 · 未验证候选 · HOLD
 
 [使用说明与当前限制](docs/R14_RUN.md) · [启动后的本机入口](http://127.0.0.1:8765/#assistant)

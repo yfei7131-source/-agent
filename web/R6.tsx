@@ -355,6 +355,7 @@ export function R6({ p }: { p: string }) {
   const [adaptive, setAdaptive] = useState(true);
   const [fromAssistant, setFromAssistant] = useState(false);
   const inputRevision = useRef(0);
+  const explicitInput = useRef(false);
   const details = useRef<HTMLElement>(null);
   const sequence = useRef(0);
   const [instruction, setInstruction] =
@@ -394,7 +395,7 @@ export function R6({ p }: { p: string }) {
   useEffect(() => {
     setPreview(undefined);
     setFeedback([]);
-  }, [instruction, p]);
+  }, [p]);
   const [steps, setSteps] = useState<string[]>([]);
   const [filter, setFilter] = useState("全部");
   const [history, historyTo] = useState<RecordId[]>([]);
@@ -450,6 +451,7 @@ export function R6({ p }: { p: string }) {
   }, [p]);
   async function attach(source?: File, sample = false) {
     const version = ++sequence.current;
+    inputRevision.current++;
     selectFile(undefined);
     setDigest("");
     setFixture(false);
@@ -458,7 +460,7 @@ export function R6({ p }: { p: string }) {
     setSteps([]);
     setFeedback([]);
     setPreview(undefined);
-    if (digest || key) manual("分析走线间距，完成联合评审与改版复验");
+    if (fromAssistant || (!explicitInput.current && (digest || key))) manual("分析走线间距，完成联合评审与改版复验");
     fail("");
     if (!source && !sample) return;
     working(true);
@@ -488,11 +490,14 @@ export function R6({ p }: { p: string }) {
   }
   function manual(text:string) {
     inputRevision.current++;
+    setPreview(undefined); setFeedback([]);
+    explicitInput.current = !!text;
     setFromAssistant(false);
     setInstruction(text);
   }
   async function run() {
     if (!file || busy || cancel.current) return;
+    explicitInput.current = false;
     const controller = new AbortController();
     cancel.current = controller;
     const data = new FormData();
@@ -574,7 +579,7 @@ export function R6({ p }: { p: string }) {
     <div className="r6">
       <h1>原板复验</h1>
       <p>Sofle v1 两版原件与合成标尺 · 工程辅助 · 禁止制造放行</p>
-      {r && <div className="r7-action">
+      {r && <div className="r15-summary">
         <strong>{r.meta[0]} · {r.meta[1].slice(0,12)} · {r.meta[2]==="synthetic" ? "合成样板" : "登记原板"}</strong>
         <p>共 {r.rows.length} 项，{r.rows.filter(x=>x.status==="FAIL").length} 项异常，
           {r.rows.filter(x=>!["PASS","FAIL"].includes(x.status)).length} 项待核或阻断。
@@ -584,7 +589,7 @@ export function R6({ p }: { p: string }) {
         project={p} locked={busy} digest={r?.sha256 || ""} report={key}
         board={digest} selected={row?.id || ""} rows={r?.rows || []}
         stages={stage} labels={label} onLocate={locate}
-        onPlan={text=>{inputRevision.current++;setFromAssistant(!!text);setInstruction(text);}}
+        onPlan={text=>{inputRevision.current++;setPreview(undefined);setFeedback([]);setFromAssistant(!!text);setInstruction(text);}}
       />
       <div className="r7-intent">
         <label htmlFor="r7-task">评审指令</label>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ω 制造工程助手 · DeepSeek</title>
+<style>
+body{background:#eef4f3;color:#193a39;font:15px/1.65 system-ui;margin:22px auto;width:min(94%,920px)}section{background:white;border-radius:16px;padding:18px;margin:12px 0}div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input,button,textarea{color:inherit;font:inherit;background:white;border:1px solid #c5d6d4;border-radius:8px;padding:8px}input{width:76px}button{cursor:pointer}button:hover{border-color:teal}.go{background:#096256;color:white}button:disabled{opacity:.5}#key{flex:1;min-width:140px}small{color:#476965}textarea{width:100%;box-sizing:border-box;margin:10px 0}p{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}#log{max-height:43vh;overflow:auto}.tool{background:#e2f5ec;padding:14px;border-left:4px solid teal}.me{text-align:right;color:#366f6c}h2{margin:0}#state{color:#97520e}
+</style>
+<style>a{display:inline-block;text-decoration:none;color:#086862;padding:7px 10px;background:#edf6f3;border-radius:7px}a:hover{background:#d7eee7}summary{cursor:pointer;font-weight:600}pre{max-height:300px;overflow:auto;white-space:pre-wrap}#log:empty{display:none!important}</style>
+<div><h2>Ω　制造工程工作台　/　R15</h2><button id="exit" style="margin-left:auto">退出软件</button></div>
+<section><div><a href="/#agent">自主工程</a><a href="/quick.html">KiCad 线宽 · CSV 定位</a><a href="/">板级评审 · DFM / 钢网</a><a href="/#assistant">原板复验 · SMT / NPI / 报告</a><a href="/desktop-file/control.kicad_pcb">下载控制样板</a></div>
+<details><summary>工艺复算　/　印刷、炉温、残氧、SPI、开口</summary>
+<small>输入仅在本机处理。示例为合成数据，修改参数后复算，不能用于放行。</small>
+<textarea id="packet" rows="9"></textarea><button id="example">载入示例</button> <button id="audit" class="go">本机复算</button><pre id="output"></pre></details>
+<details><summary>候选设计与 NPI 样例　/　仅供评审</summary><a href="/desktop-file/paste-F.svg">paste-F.svg</a> <a href="/desktop-file/paste-B.svg">paste-B.svg</a> <a href="/desktop-file/reflow-body.step">reflow-body.step</a> <a href="/desktop-file/wave-body.step">wave-body.step</a> <a href="/desktop-file/reflow-body.brep">reflow-body.brep</a> <a href="/desktop-file/wave-body.brep">wave-body.brep</a> <a href="/desktop-file/PFMEA.xlsx">PFMEA.xlsx</a> <a href="/desktop-file/Control.xlsx">Control.xlsx</a> <a href="/desktop-file/FAI.xlsx">FAI.xlsx</a> <a href="/desktop-file/SOP.xlsx">SOP.xlsx</a> <a href="/desktop-file/8D.xlsx">8D.xlsx</a></details></section><h2>DeepSeek 对话</h2><small>本机工程工具 / DeepSeek Flash　 ·　 HOLD</small>
+<section><div><input id="key" type="password" placeholder="首次输入 DeepSeek Key" autocomplete="off"><label>累计上限 ¥ <input id="cap" value="0" type="number" step=".01" min="0" max="1"></label><button id="apply" class="go">启用混合模式</button><button id="off">清除 Key</button></div>
+<small>Key 由 Windows 当前账户加密保存，可随时清除。额度由你设置，按软件估算累计，非厂商硬限额。只在点击发送并确认时调用。</small><p id="state"></p></section>
+<section><div><button id="demo">载入钢网测试</button><button id="new">新对话</button><label><input id="tool" type="checkbox">调用矩形钢网工具</label></div>
+<div id="dims"><label>长 mm <input id="l" value="0.5"></label><label>宽 mm <input id="w" value="0.3"></label><label>厚 mm <input id="t" value="0.1"></label><button id="local">仅本机复算</button></div>
+<div id="log" style="display:block" aria-live="polite"></div>
+<textarea id="q" rows="3" placeholder="输入公开问题，请勿发送私有工程资料"></textarea>
+<div><button id="send" class="go">发送给 DeepSeek</button><button id="stop">停止续轮</button><small id="info">勾选工具时以尺寸栏为准。取消勾选可自由对话。</small></div></section>
+<small>模型回答仅供参考。计算值按矩形直壁和 100% 填充，实际转移率需现场实测。禁止制造放行。</small>
+<script src="/deepseek.js"></script></html>

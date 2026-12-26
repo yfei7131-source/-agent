@@ -100,7 +100,7 @@ def register_assistant(app, project, load):
                 raise HTTPException(403, "未确认发送本条公开问题")
             result = await app.state.access13.conversation(text)
             if result["state"] != "SUCCESS":
-                raise HTTPException(409, "云端问答未获授权、不可用或未完成，未自动重试")
+                raise HTTPException(409, result.get("reason","请求未完成"))
             return {"answer": result["content"], "micro": result["cost"], "release": False}
         engine = Local.configured()
         if not engine:

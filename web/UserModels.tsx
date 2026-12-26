@@ -70,7 +70,7 @@ type UserView = {
 
 const modeText: Record<string, string> = {
   local: "本地（默认，不发出云端请求）",
-  hybrid: "混合（工程在本机，仅显式合成任务可出网）",
+  hybrid: "混合（工程留在本机，可确认提交问题）",
   cloud: "云端（仅云端合成任务，工程接口关闭）",
 };
 const stateText: Record<string, string> = {
@@ -165,7 +165,7 @@ export function UserModels() {
     >
       <h2>国产大模型 · {v.round}</h2>
       <p>
-        工程对话在工作台的「工程助手」。本页保留模型设置与合成任务，企业审核在页面底部。
+        工程对话在工作台的「工程助手」。本页可配置模型，个人费用上限默认 0 元，企业审核在页面底部。
       </p>
 
       <fieldset style={{ minWidth: 0, display: "grid", gap: 8 }}>
@@ -205,11 +205,11 @@ export function UserModels() {
       </fieldset>
 
       <fieldset disabled={!v.caps.authorized.deepseek || v.sealed} style={{ minWidth: 0, display: "grid", gap: 8 }}>
-        <legend>2 · API Key（仅本页服务内存，不落盘）</legend>
+        <legend>2 · API Key（Windows 当前账户加密保存）</legend>
         <p>
           {v.key.configured
-            ? `已配置 ${v.key.tail}，剩余 ${v.key.ttl} 秒；服务重启或到期后需重新填写。`
-            : "未配置。密钥只保存在本机进程内存，不写入磁盘、不进日志、不在页面回显。"}
+            ? `已配置 ${v.key.tail}，剩余 ${v.key.ttl} 秒；重启自动读取。`
+            : "未配置。密钥由 Windows 加密保存、不进日志、不在页面回显。"}
         </p>
         <input
           style={{ width: "100%" }}

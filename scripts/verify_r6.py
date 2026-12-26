@@ -103,7 +103,7 @@ def read(path: Path, receipt: dict | None = None) -> dict[str, bytes]:
             "receipt version",
         )
     for p, b in files.items():
-        check(p, b)
+        check(p, b, exe_sha=(receipt or manifest).get("exe_sha256"))
     return files
 
 
