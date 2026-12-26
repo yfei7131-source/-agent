@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { FileUp, Download, Crosshair } from "lucide-react";
+import { Assistant14 } from "./Assistant14";
 import "./r6.css";
 
 type Point = [number, number];
@@ -43,6 +44,7 @@ type Plan = {
   requires: Record<string, string[]>;
 };
 type Report = {
+  scheduling?: {order:string[]; reference:string[]; candidates:number; positionsSaved:number}[];
   reading?: {id:string; rule:string; condition:string; version:string; lines:number[]}[];
   thickness?: number;
   plan?: Plan;
@@ -349,11 +351,30 @@ function Outline({
 export function R6({ p }: { p: string }) {
   const path = "/api/" + p + "/r6";
   const [fixture, setFixture] = useState(false);
+  const [digest, setDigest] = useState("");
+  const [adaptive, setAdaptive] = useState(true);
+  const [fromAssistant, setFromAssistant] = useState(false);
+  const inputRevision = useRef(0);
+  const details = useRef<HTMLElement>(null);
+  const sequence = useRef(0);
   const [instruction, setInstruction] =
     useState("分析走线间距，完成联合评审与改版复验");
   const [preview, setPreview] = useState<Plan>();
   const [feedback, setFeedback] = useState<string[]>([]);
+  async function directPlan(text: string, signal?: AbortSignal) {
+    const rev = ++inputRevision.current;
+    const res = await fetch("/api/" + p + "/r8/plan", {
+      method: "POST", signal,
+      headers: {"X-MFG": "local", "Content-Type":"application/json"},
+      body:JSON.stringify({instruction:text}),
+    });
+    if (!res.ok) throw Error("无法核对计划");
+    const data: Plan = await res.json();
+    if (!signal?.aborted && rev === inputRevision.current) setPreview(data);
+    return data;
+  }
   async function inspect(signal?: AbortSignal) {
+    const rev = ++inputRevision.current;
     const res = await fetch("/api/" + p + "/r11/dialog", {
       method: "POST",
       signal,
@@ -363,6 +384,10 @@ export function R6({ p }: { p: string }) {
     if (!res.ok) throw Error("无法核对指令");
     const answer: Plan = await res.json();
     if(signal?.aborted) throw Error("已停止");
+    if (rev !== inputRevision.current) return answer;
+    if (answer.memory === "recalled" && answer.instruction && !signal) {
+      setFromAssistant(true); setInstruction(answer.instruction);
+    }
     setPreview(answer);
     return answer;
   }
@@ -402,29 +427,80 @@ export function R6({ p }: { p: string }) {
     return res.json();
   }
   async function open(id: string, i = 0) {
+    const version = ++sequence.current;
     const data: Report = await request("/" + id);
+    if (sequence.current !== version) return;
+    if (!data.rows[i]) throw Error("报告行不存在");
     setReport(data);
     setKey(id);
     focus(i);
     edit(data.rows[i].review || "");
   }
-  async function load() {
+  async function load(exact?: string) {
+    const version = sequence.current;
     const list: RecordId[] = await request("");
+    if (version !== sequence.current) return;
     historyTo(list);
-    if (list.length) await open(list[0].id);
+    if (exact) await open(exact);
+    else if (list.length) await open(list[0].id);
   }
   useEffect(() => {
     load().catch(problem);
     return () => cancel.current?.abort();
   }, [p]);
+  async function attach(source?: File, sample = false) {
+    const version = ++sequence.current;
+    selectFile(undefined);
+    setDigest("");
+    setFixture(false);
+    setReport(undefined);
+    setKey("");
+    setSteps([]);
+    setFeedback([]);
+    setPreview(undefined);
+    if (digest || key) manual("分析走线间距，完成联合评审与改版复验");
+    fail("");
+    if (!source && !sample) return;
+    working(true);
+    try {
+      if (sample) {
+        const res = await fetch("/api/"+p+"/r14/control");
+        if (!res.ok) throw Error("请切回本地或混合模式后再打开标尺");
+        source = new File([await res.blob()], "control.kicad_pcb");
+      }
+      if (!source || source.size > 8000000) throw Error("原件最大 8 MB");
+      const hash = await crypto.subtle.digest("SHA-256", await source.arrayBuffer());
+      if (sequence.current !== version) return;
+      setDigest(Array.from(new Uint8Array(hash), n=>n.toString(16).padStart(2,"0")).join(""));
+      selectFile(source);
+      setFixture(sample);
+      show(sample ? "合成标尺已载入，不代表现场制造数据" : "文件已选择，开始评审时核对原件");
+    } catch(e) { problem(e); }
+    finally { working(false); }
+  }
+  function locate(id:string) {
+    const n = r?.rows.findIndex(x=>x.id === id) ?? -1;
+    if (!r || n < 0) return;
+    setFilter("全部");
+    focus(n);
+    edit(r.rows[n].review || "");
+    requestAnimationFrame(()=>details.current?.scrollIntoView({block:"center"}));
+  }
+  function manual(text:string) {
+    inputRevision.current++;
+    setFromAssistant(false);
+    setInstruction(text);
+  }
   async function run() {
-    if (!file || busy) return;
+    if (!file || busy || cancel.current) return;
     const controller = new AbortController();
     cancel.current = controller;
     const data = new FormData();
     data.set("file", file);
     data.set("instruction", instruction.trim());
     data.set("fixture", String(fixture));
+    data.set("adaptive", String(adaptive && !model));
+    data.set("expected_digest", digest);
     setSteps([]);
     setFilter("全部");
     fail("");
@@ -432,7 +508,9 @@ export function R6({ p }: { p: string }) {
     show("正在核对文件摘要");
     try {
       setFeedback([]);
-      const result = await inspect(controller.signal);
+      const result = fromAssistant
+        ? await directPlan(instruction, controller.signal)
+        : await inspect(controller.signal);
       if (result.action !== "plan") {
         show(result.questions.join(" / "));
         return;
@@ -467,7 +545,7 @@ export function R6({ p }: { p: string }) {
           } else if (ev.state === "stream")
             show("模型响应中 · 第 " + ev.turn + " 轮");
           else if (ev.state === "complete" && ev.id) {
-            await load();
+            await load(ev.id);
             finished = true;
             show("已完成 · " + ev.calls + " 步 · 禁止制造放行");
           } else if (ev.state !== "recovering")
@@ -496,6 +574,18 @@ export function R6({ p }: { p: string }) {
     <div className="r6">
       <h1>原板复验</h1>
       <p>Sofle v1 两版原件与合成标尺 · 工程辅助 · 禁止制造放行</p>
+      {r && <div className="r7-action">
+        <strong>{r.meta[0]} · {r.meta[1].slice(0,12)} · {r.meta[2]==="synthetic" ? "合成样板" : "登记原板"}</strong>
+        <p>共 {r.rows.length} 项，{r.rows.filter(x=>x.status==="FAIL").length} 项异常，
+          {r.rows.filter(x=>!["PASS","FAIL"].includes(x.status)).length} 项待核或阻断。
+          有效引用 {r.effective} 项。可在「报告追问」中定位问题。</p>
+      </div>}
+      <Assistant14 key={p+":"+digest+":"+key}
+        project={p} locked={busy} digest={r?.sha256 || ""} report={key}
+        board={digest} selected={row?.id || ""} rows={r?.rows || []}
+        stages={stage} labels={label} onLocate={locate}
+        onPlan={text=>{inputRevision.current++;setFromAssistant(!!text);setInstruction(text);}}
+      />
       <div className="r7-intent">
         <label htmlFor="r7-task">评审指令</label>
         <input
@@ -503,23 +593,23 @@ export function R6({ p }: { p: string }) {
           maxLength={240}
           disabled={busy}
           value={instruction}
-          onChange={(e) => setInstruction(e.target.value)}
+          onChange={(e) => manual(e.target.value)}
         />
         <button
           disabled={busy}
-          onClick={() => setInstruction("检查走线间距和铜层分布")}
+          onClick={() => manual("检查走线间距和铜层分布")}
         >
           几何专项
         </button>
         <button
           disabled={busy}
-          onClick={() => setInstruction("核查引用来源与撤回记录")}
+          onClick={() => manual("核查引用来源与撤回记录")}
         >
           引用专项
         </button>
         <button
           disabled={busy || !instruction.trim()}
-          onClick={() => inspect().catch(problem)}
+          onClick={() => (fromAssistant ? directPlan(instruction) : inspect()).catch(problem)}
         >
           核对计划
         </button>
@@ -533,7 +623,7 @@ export function R6({ p }: { p: string }) {
           try {
             const response=await fetch("/api/"+p+"/r11/dialog/clear",{method:"POST",headers:{"X-MFG":"local","Content-Type":"application/json"},body:"{}"});
             if(!response.ok) throw Error("清除失败");
-            setPreview(undefined);setInstruction("");show("已清除本项目临时记忆");
+            setPreview(undefined);manual("");show("已清除本项目临时记忆");
           }catch(e){problem(e)}
         }}>清除临时记忆</button>
       </div>
@@ -548,12 +638,18 @@ export function R6({ p }: { p: string }) {
             accept=".kicad_pcb"
             disabled={busy}
             onChange={(e) => {
-              selectFile(e.target.files?.[0]);
-              setFixture(false);
+              const chosen = e.target.files?.[0];
+              e.target.value = "";
+              if (chosen) void attach(chosen);
             }}
           />
         </label>
-        <span>{file?.name || "KiCad 20171130"}</span>
+        <button disabled={busy} className="outlineBtn" onClick={()=>attach(undefined,true)}>使用合成样板</button>
+        {!r && history.length>0 && <button disabled={busy} onClick={()=>{
+          selectFile(undefined);setDigest("");setFixture(false);manual("");
+          open(history[0].id).catch(problem);
+        }}>返回历史报告</button>}
+        <span>{file ? file.name+" · "+digest.slice(0,10) : "KiCad 20171130"}</span>
         <select
           aria-label="评审模式"
           disabled={busy}
@@ -581,6 +677,10 @@ export function R6({ p }: { p: string }) {
           </button>
         )}
       </div>
+      {!model && <label className="r7-demonstration">
+        <input type="checkbox" style={{width:"auto"}} checked={adaptive} disabled={busy} onChange={e=>setAdaptive(e.target.checked)} />
+        优先执行专项检查，保留全部必需步骤
+      </label>}
       <label className="r7-demonstration">
         <input
           type="checkbox"
@@ -622,7 +722,11 @@ export function R6({ p }: { p: string }) {
                 setSteps([]);
                 setPreview(undefined);
                 setFeedback([]);
-                open(e.target.value).catch(problem);
+                if (key !== e.target.value) {
+                  selectFile(undefined); setDigest(""); setFixture(false);
+                  if (fromAssistant) manual("");
+                  open(e.target.value).catch(problem);
+                }
               }}
               disabled={busy}
             >
@@ -639,6 +743,12 @@ export function R6({ p }: { p: string }) {
               </a>
             ))}
           </div>
+          {r.scheduling?.length ? <details>
+            <summary>离线调度 · 初始 {r.scheduling[0].candidates} 种合法顺序</summary>
+            <p>原序 {r.scheduling[0].reference.map(k=>stage[k]).join(" → ")}</p>
+            <p>实际 {r.scheduling.map(step=>stage[step.order[0]]).join(" → ")}</p>
+            <small>只比较专项出现的先后，不代表精度或耗时提升。</small>
+          </details> : null}
           {r.extras?.design && <section className="r12-review">
             <strong>网表拒合 · 设计坐标已独立核对</strong>
             <p>PCB 共 {r.extras.design.modules} 个封装，网表共 {r.extras.design.symbols} 个元件。{r.extras.design.comparisons.package_conflict} 个同名位号封装标识不一致。禁止将模块原点作为机器贴装中心。</p>
@@ -749,7 +859,7 @@ export function R6({ p }: { p: string }) {
                   ),
               )}
             </div>
-            <section>
+            <section ref={details}>
               <h2>
                 {label[row.rule] || row.rule} ·{" "}
                 {row.value == null

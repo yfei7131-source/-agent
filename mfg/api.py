@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from integration.access13 import register as access_routes
+from integration.access14 import PersonalAccess
 from integration.billing import HOME, Book
 from integration.billing import Controller as FeeController
 from integration.providers import register as settings_routes
@@ -88,7 +89,7 @@ class Guard:
 
 app.add_middleware(Guard)
 settings_routes(app, FeeController(Book(HOME)))
-access_routes(app)
+access_routes(app, PersonalAccess())
 
 
 class Store:

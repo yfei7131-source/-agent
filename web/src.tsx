@@ -207,7 +207,7 @@ function Workbench({
   config: Obj;
 }) {
   const [data, set] = state<Obj>({ chats: [], reviews: [], docs: [] });
-  const [tab, tabTo] = state("板级评审"),
+  const [tab, tabTo] = state(location.hash === "#assistant" ? "原板复验" : "板级评审"),
     [right, rightTo] = state(innerWidth > 1060),
     [left, leftTo] = state(false),
     [r, result] = state<Obj>(),
@@ -435,6 +435,9 @@ function Workbench({
             <Plus />
           </button>
         </div>
+        <button className="outlineBtn" onClick={() => go("原板复验")}>
+          <MessageCircle />工程助手
+        </button>
         <button className="primary" onClick={() => task("新建", newChat)}>
           <MessageCircle />
           新建对话
@@ -963,6 +966,12 @@ async function init() {
         <Models />
       </div>,
     );
+    return;
+  }
+  const personal = await fetch("/api/r9/user", {cache:"no-store"});
+  if (personal.ok && (await personal.json()).mode === "cloud") {
+    location.replace("#models");
+    location.reload();
     return;
   }
   let info = await api("projects");

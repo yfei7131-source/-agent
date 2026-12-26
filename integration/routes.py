@@ -10,6 +10,9 @@ from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from integration.agent import Controller, Local, intent_plan, plan
+from integration.assistant14 import register_assistant
+from integration.strategy14 import propose
+from integration.experience14 import prior_attention
 from integration.dialog11 import ProjectDialog
 from integration.joint import Joint
 from integration.observations import bound
@@ -52,6 +55,8 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
                 (json.dumps(result, ensure_ascii=False), p, key),
             )
         return result
+
+    register_assistant(app, project, load)
 
     @app.post("/api/{p}/r11/dialog")
     async def follow_up(p: str, body: PlanRequest):
@@ -102,6 +107,8 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
         file: UploadFile,
         use_model: bool = False,
         fixture: bool = Form(False),
+        adaptive: bool = Form(False),
+        expected_digest: str = Form("", max_length=64),
         instruction: str = Form("", max_length=240),
     ):
         project(p)
@@ -112,6 +119,8 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
             ".kicad_pcb"
         ):
             raise HTTPException(422, "只接受登记的 KiCad 原件")
+        if expected_digest and hashlib.sha256(source).hexdigest() != expected_digest:
+            raise HTTPException(409, "计划与文件不符，请重新选择原件")
         engine = Local.configured() if use_model else None
         if use_model and not engine:
             raise HTTPException(409, "未启用获准本机端点，请选离线")
@@ -149,11 +158,18 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
                         None,
                     )
                     if prior:
-                        session.previous = store.get(p, "r6", prior["id"])
+                        session.previous = load(p, prior["id"])
+                    decisions = []
+                    def choose(plan, history):
+                        snapshot = propose(plan, history)
+                        decisions.append(snapshot)
+                        return snapshot["order"][0]
+
                     ctl = Controller(
                         p,
                         session.step,
                         structured=bool(instruction),
+                        schedule=choose if adaptive and instruction and not engine else None,
                         semantic_sink=lambda plan: setattr(session, "plan", plan),
                     )
                     stream = (
@@ -163,6 +179,14 @@ def register(app: FastAPI, store, project, worker, lock: asyncio.Lock):
                     )
                     async for event in stream:
                         if event["state"] == "complete" and not stop.is_set():
+                            if instruction and prior:
+                                prior_result = load(p, prior["id"])
+                                session.result["priorAttention"] = prior_attention(
+                                    session.result, prior_result
+                                )
+                                session.result["priorKey"] = prior["id"]
+                            if decisions:
+                                session.result["scheduling"] = decisions
                             event["id"] = store.put(p, "r6", session.result)
                         yield json.dumps(event) + "\n"
             except HTTPException:

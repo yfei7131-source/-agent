@@ -1,3 +1,9 @@
+## R14 工程助手 · 未验证候选 · HOLD
+
+[使用说明与当前限制](docs/R14_RUN.md) · [启动后的本机入口](http://127.0.0.1:8765/#assistant)
+
+下方各轮记录保留历史口径。R13 的云端额度和测试结果不适用于 R14。
+
 # Ω-Agent Manufacturing · R12
 
 **PARTIAL / HOLD**。中央独立验收待办，禁止生产部署、加工及制造放行。Windows 先运行 `install.cmd`，再运行 `start.cmd`。Ubuntu 24.04 使用 `sh install.sh`、`sh start.sh`。打开 [本机工作台](http://127.0.0.1:8765/)。

@@ -163,13 +163,15 @@ export function UserModels() {
       data-testid="user-models13"
       style={{ maxWidth: 660, display: "grid", gap: 14, padding: "16px 0", overflowWrap: "anywhere" }}
     >
-      <h2>国产大模型 · 普通用户模式（R13）</h2>
+      <h2>国产大模型 · {v.round}</h2>
       <p>
-        选模型 → 填 API Key（仅存内存）→ 设费用上限 → 测试连接 → 用 AI 对话。免双公钥、免人工签审；企业审核在页面底部作为可选高级模式保留。
+        工程对话在工作台的「工程助手」。本页保留模型设置与合成任务，企业审核在页面底部。
       </p>
 
       <fieldset style={{ minWidth: 0, display: "grid", gap: 8 }}>
         <legend>1 · 运行模式与模型</legend>
+        {!v.caps.authorized.deepseek && <strong>本轮云端预算为 0 元，不需要填写密钥。可使用本机工具和本地模型。</strong>}
+        {v.mode !== "cloud" && <a href="/#assistant" onClick={e=>{e.preventDefault();location.hash="assistant";location.reload()}}>打开工程助手</a>}
         <div role="group" aria-label="运行模式" className="row flex-wrap">
           {v.modes.map((m) => (
             <button
@@ -186,7 +188,7 @@ export function UserModels() {
         <select
           aria-label="选择模型"
           value={v.selected.model}
-          disabled={v.sealed}
+          disabled={v.sealed || !v.caps.authorized.deepseek}
           onChange={(e) => void call("select", { model: e.target.value })}
         >
           {v.models.map((m) => (
@@ -202,7 +204,7 @@ export function UserModels() {
         )}
       </fieldset>
 
-      <fieldset style={{ minWidth: 0, display: "grid", gap: 8 }}>
+      <fieldset disabled={!v.caps.authorized.deepseek || v.sealed} style={{ minWidth: 0, display: "grid", gap: 8 }}>
         <legend>2 · API Key（仅本页服务内存，不落盘）</legend>
         <p>
           {v.key.configured
@@ -239,7 +241,7 @@ export function UserModels() {
       </fieldset>
 
       <fieldset style={{ minWidth: 0, display: "grid", gap: 8 }}>
-        <legend>3 · 费用上限（本轮授权：DeepSeek ≤ 1.00 元，通义千问 0 元）</legend>
+        <legend>3 · 费用上限（DeepSeek ≤ {yuan(v.caps.authorized.deepseek)} 元，通义千问 ≤ {yuan(v.caps.authorized.qwen)} 元）</legend>
         <b>
           DeepSeek 上限 {yuan(v.caps.deepseek)} 元 · 已结 {yuan(v.cost.settled)} 元 · 预留{" "}
           {yuan(v.cost.reserved)} 元 · 可用 {yuan(v.cost.available)} 元
@@ -261,7 +263,7 @@ export function UserModels() {
             onClick={() => {
               const micro = Math.round(Number(limitInput) * 1000000);
               if (micro > v.caps.authorized.deepseek) {
-                setMsg("不能超过本轮授权上限 1.00 元");
+                setMsg("不能超过本轮授权上限 " + yuan(v.caps.authorized.deepseek) + " 元");
                 return;
               }
               void call("limit", { provider: "deepseek", micro }).then(() =>
@@ -280,8 +282,8 @@ export function UserModels() {
         </div>
       </fieldset>
 
-      <fieldset style={{ minWidth: 0, display: "grid", gap: 8 }}>
-        <legend>4 · 测试连接与 AI 对话（仅服务端预置合成任务）</legend>
+      <fieldset disabled={!v.caps.authorized.deepseek || v.sealed} style={{ minWidth: 0, display: "grid", gap: 8 }}>
+        <legend>4 · 接口自检（仅服务端预置合成任务）</legend>
         <p role="status">
           状态：{stateText[v.state] || v.state}
           {v.busy ? ` · 运行中：${v.busy}` : ""}

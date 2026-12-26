@@ -54,6 +54,7 @@ class Controller:
     execute: Callable[[str], Awaitable[object]]
     structured: bool = False
     semantic_sink: Callable | None = None
+    schedule: Callable | None = None
 
 
 class Local:
@@ -124,6 +125,9 @@ class Local:
                     "json_schema": {"name": "action", "strict": True, "schema": schema},
                 },
             )
+        if not tools and allowed is None and proposal_schema is None:
+            payload.pop("tools")
+            payload.update(max_tokens=512, chat_template_kwargs={"enable_thinking": False})
         if proposal_schema is not None:
             payload.pop("tools", None)
             payload.update(
@@ -625,6 +629,8 @@ async def intent_plan(
                             if k in available
                         )
                     )
+                if not provider and workflow and controller.schedule:
+                    name = controller.schedule(workflow, history)
                 if stop.is_set():
                     raise Stopped
                 if name not in available or name in done:

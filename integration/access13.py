@@ -152,13 +152,14 @@ class Blocked(Exception):
 class Ledger:
     """Independent R13 ledger (never touches the sealed R12 ledger)."""
 
-    def __init__(self, home: Path, caps: dict | None = None):
+    def __init__(self, home: Path, caps: dict | None = None, *, round_id=ROUND):
         self.home = Path(home).resolve()
         self.db = self.home / "round.sqlite"
         self.home.mkdir(parents=True, exist_ok=True)
         caps = dict(AUTH) if caps is None else dict(caps)
         if any(type(v) is not int or v < 0 for v in caps.values()):
             raise ValueError("caps")
+        self.round_id = round_id
         self._init(caps)
 
     def _connect(self) -> sqlite3.Connection:
@@ -190,7 +191,7 @@ class Ledger:
                 """
             )
             defaults = {
-                "round": ROUND, "price_table": PRICE_TABLE,
+                "round": self.round_id, "price_table": PRICE_TABLE,
                 "cap_deepseek": str(caps.get("deepseek", 0)),
                 "cap_qwen": str(caps.get("qwen", 0)),
                 "mode": "local", "model": "deepseek-flash",
@@ -198,6 +199,8 @@ class Ledger:
             }
             for k, v in defaults.items():
                 conn.execute("INSERT OR IGNORE INTO meta(k,v) VALUES(?,?)", (k, v))
+            if conn.execute("SELECT v FROM meta WHERE k='round'").fetchone()[0] != self.round_id:
+                raise ValueError("wrong ledger round")
             row = conn.execute("SELECT v FROM meta WHERE k='events_head'").fetchone()
             if row is None:
                 conn.execute("INSERT INTO meta(k,v) VALUES('events_head','')")
@@ -529,6 +532,9 @@ def _read_system_proxy() -> dict:
 class UserAccess:
     """Ordinary-user controller for model choice, key, cap, test and chat."""
 
+    authorization = AUTH
+    round_id = ROUND
+
     def __init__(
         self, home: Path | None = None, *, transport=None, caps: dict | None = None,
         ttl: int = 1800, diag=None,
@@ -541,7 +547,7 @@ class UserAccess:
                 )
             )
         self.home = Path(home)
-        self.ledger = Ledger(self.home, caps=caps)
+        self.ledger = Ledger(self.home, caps=self.authorization if caps is None else caps, round_id=self.round_id)
         self.vault = KeyVault(ttl)
         self.transport = transport  # httpx.MockTransport for tests; None = real network
         self._diag = diag
@@ -573,14 +579,14 @@ class UserAccess:
         m = self.model()
         s = self.ledger.summary()
         return {
-            "round": ROUND,
+            "round": self.round_id,
             "priceTable": PRICE_TABLE,
             "models": [x.view() for x in CATALOG.values()],
             "selected": {"provider": m.provider, "model": m.id},
             "mode": self.ledger.meta("mode", "local"),
             "modes": list(MODES),
             "key": self.vault.state(),
-            "caps": {**self.ledger.caps(), "authorized": dict(AUTH)},
+            "caps": {**self.ledger.caps(), "authorized": dict(self.authorization)},
             "cost": s,
             "proxy": self.ledger.meta("proxy", ""),
             "sealed": self.ledger.sealed(),
@@ -593,7 +599,7 @@ class UserAccess:
     # ---- settings ops ------------------------------------------------------
     def select_model(self, model_id: str) -> None:
         m = CATALOG.get(model_id)
-        if m is None or not m.enabled or AUTH.get(m.provider, 0) <= 0:
+        if m is None or not m.enabled or self.authorization.get(m.provider, 0) <= 0:
             raise ValueError("model")
         self.ledger.set_meta("model", m.id)
         self.ledger.event("select_model", m.id)
@@ -615,7 +621,7 @@ class UserAccess:
     def limit(self, provider: str, micro: int) -> None:
         if provider not in ("deepseek", "qwen") or type(micro) is not int:
             raise ValueError("limit")
-        if micro < 0 or micro > AUTH[provider]:
+        if micro < 0 or micro > self.authorization[provider]:
             raise ValueError("limit")
         if self.ledger.sealed():
             raise ValueError("sealed")
@@ -696,7 +702,7 @@ class UserAccess:
             raise Blocked("cost_unbounded") from exc
         if bound + max_tokens > m.context:
             raise Blocked("context")
-        if worst < 1 or worst > AUTH.get(m.provider, 0):
+        if worst < 1 or worst > self.authorization.get(m.provider, 0):
             raise Blocked("cost_unbounded")
         return bound, worst
 
@@ -835,7 +841,7 @@ class UserAccess:
             "finish": parsed["finish"],
             "frames": parsed["frames"],
             "id": parsed["id"],
-            "content": parsed["content"][:200],
+            "content": parsed["content"][:4096 if op == "conversation" else 200],
             "seconds": round(time.monotonic() - started, 3),
             "phase": phase,
             "priceTable": PRICE_TABLE,
