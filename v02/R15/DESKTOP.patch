@@ -1,0 +1,878 @@
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,6 @@
++# R14 个人本地接入版
++
++请先阅读 先读我.txt。Windows 双击 START_R14.cmd。以下为历史说明。
++
+ ## R14 工程助手 · 未验证候选 · HOLD
+ 
+--- /dev/null
++++ b/START_R14.cmd
+@@ -0,0 +1,29 @@
++@echo off
++setlocal
++cd /d "%~dp0"
++set PYTHONUTF8=1
++if exist .venv\Scripts\python.exe goto ready
++where py >nul 2>nul
++if errorlevel 1 goto plain
++py -3 -m venv .venv
++if errorlevel 1 goto plain
++goto ready
++:plain
++python -m venv .venv
++if errorlevel 1 goto fail
++:ready
++set "PY=.venv\Scripts\python.exe"
++"%PY%" -c "import sys; assert sys.version_info >= (3,11)"
++if errorlevel 1 goto fail
++"%PY%" -B -c "import fastapi,httpx,uvicorn,pydantic; assert int(pydantic.__version__.split('.')[0])>=2" >nul 2>nul
++if not errorlevel 1 goto launch
++"%PY%" -m pip install --no-cache-dir "fastapi>=0.115,<1" "pydantic>=2,<3" "httpx>=0.27,<1" "uvicorn>=0.30,<1"
++if errorlevel 1 goto fail
++:launch
++"%PY%" -B launch14.py
++if errorlevel 1 goto fail
++exit /b 0
++:fail
++echo Please check Python 3.11+ and your network. Use a clean folder.
++pause
++exit /b 1
+--- /dev/null
++++ b/check14.py
+@@ -0,0 +1,41 @@
++import json,tempfile,httpx
++from pathlib import Path
++from fastapi.testclient import TestClient
++from run14 import app_for, PersonalAccess, ORIGIN
++
++dim=dict(length_mm=0.5,width_mm=0.3,thickness_mm=0.1)
++calls=[]
++def mock(req):
++    p=json.loads(req.content)
++    calls.append(p)
++    msg={"role":"assistant","content":"OK"}
++    finish="stop"
++    if len(calls)==1:
++        finish="tool_calls"
++        msg.update(content=None,tool_calls=[dict(id="a",type="function",function=dict(name="stencil_rectangle",arguments=json.dumps(dim)))])
++    else:
++        assert p["messages"][-1]["role"]=="tool"
++        assert json.loads(p["messages"][-1]["content"])["volume_um3"]=="15000000"
++    return httpx.Response(200,json={"model":p["model"],"id":"mock","choices":[{"message":msg,"finish_reason":finish}],"usage":{"prompt_tokens":20,"completion_tokens":5,"total_tokens":25}})
++
++with tempfile.TemporaryDirectory() as home:
++    a=PersonalAccess(home=Path(home),transport=httpx.MockTransport(mock))
++    with TestClient(app_for(a),base_url=ORIGIN,headers={"Origin":ORIGIN,"X-MFG":"local"}) as c:
++        assert c.get("/deepseek").status_code==200
++        route="/api/r14/question"
++        q=dict(question="stencil",dimensions=dim,confirm=True)
++        assert c.post(route,json=q).json()["state"]=="BLOCKED" and not calls
++        for d in [dict(op="mode",mode="hybrid"),dict(op="limit",provider="deepseek",micro=100000),dict(op="key",credential="mockcredential")]:
++            assert c.post("/api/r9/user",json=d).status_code==200
++        r=c.post(route,json=q).json()
++        print(r)
++        assert r["state"]=="SUCCESS" and len(calls)==2
++        x=r["steps"][0]["output"]
++        assert [x[k] for k in ("area_ratio","aspect_ratio","volume_mm3","volume_um3","volume_nL")]==["0.9375","3","0.015","15000000","15"]
++        assert a.ledger.summary()["reserved"]==0
++        from integration.stencil14 import execute
++        for k,v in [("other",dim),("stencil_rectangle",{**dim,"width_mm":0.4})]:
++            try: execute(dict(id="a",name=k,arguments=json.dumps(v)),dim)
++            except ValueError: pass
++            else: raise AssertionError()
++        print("OFFLINE PASS")
+--- /dev/null
++++ b/desktop.py
+@@ -0,0 +1,69 @@
++import os,sys,ctypes,json,secrets
++from pathlib import Path
++from fastapi import Request,Response,HTTPException
++from fastapi.responses import FileResponse
++import uvicorn
++from mfg.api import app,origin
++from integration.process11 import audit
++from integration.access14 import PersonalAccess
++root=Path(__file__).parent
++def protect(b,save):
++    class Blob(ctypes.Structure):
++        _fields_=[("size",ctypes.c_uint32),("p",ctypes.c_void_p)]
++    buf=ctypes.create_string_buffer(b)
++    src=Blob(len(b),ctypes.addressof(buf))
++    out=Blob()
++    fun=ctypes.windll.crypt32.CryptProtectData if save else ctypes.windll.crypt32.CryptUnprotectData
++    if not fun(ctypes.byref(src),None,None,None,None,1,ctypes.byref(out)): raise ValueError("Windows DPAPI")
++    try:return ctypes.string_at(out.p,out.size)
++    finally:ctypes.windll.kernel32.LocalFree(ctypes.c_void_p(out.p))
++def configure():
++    f=Path(os.environ['LOCALAPPDATA'])/'ZYD'/'OmegaR14'/'deepseek.dpapi'
++    a=app.state.access13
++    a.vault.ttl=31536000
++    if f.exists():
++        try:a.vault.set(protect(f.read_bytes(),False).decode('ascii'))
++        except Exception:a.vault.clear()
++    original=a.set_key
++    def update(key):
++        original(key)
++        try:
++            if key:
++                tmp=f.with_suffix('.'+secrets.token_hex(8))
++                tmp.write_bytes(protect(key.encode('ascii'),True))
++                tmp.replace(f)
++            else:f.unlink(missing_ok=True)
++        except Exception:
++            a.vault.clear()
++            raise ValueError('Key storage')
++    a.set_key=update
++if sys.platform=='win32':configure()
++static=app.router.routes.pop()
++stamp=os.environ.pop("OMEGA_START","test")
++@app.get('/desktop-health')
++def health():return Response(stamp)
++@app.post('/desktop-exit')
++async def stop(request:Request):
++    if request.headers.get('origin')!=origin or request.headers.get('x-mfg')!='local':raise HTTPException(403)
++    if app.state.access13.view()['busy']:raise HTTPException(409)
++    server.should_exit=True
++    return {'ok':True}
++@app.get('/desktop-example')
++def example():return json.loads((root/'samples/r11/process.json').read_bytes())
++@app.post('/desktop-process')
++async def run(request:Request):
++    if request.headers.get('origin')!=origin or request.headers.get('x-mfg')!='local':raise HTTPException(403)
++    try:
++        raw=await request.body()
++        if len(raw)>50000:raise ValueError()
++        return audit(json.loads(raw))
++    except Exception:return Response('{"reason":"请按样例核对数据"}',400,media_type='application/json')
++files={p.name:p for name in ('r10/design','r12/design','r11/npi','r6') for p in (root/'samples'/name).glob('*') if p.suffix in ('.kicad_pcb','.step','.brep','.svg','.xlsx')}
++@app.get('/desktop-file/{name}')
++def sample(name:str):
++    if name not in files:raise HTTPException(404)
++    return FileResponse(files[name],filename=name)
++app.router.routes.append(static)
++if __name__=='__main__':
++    server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=8765,access_log=False,proxy_headers=False,log_config=None,ws='none'))
++    server.run()
+--- /dev/null
++++ b/full/launcher/build.sh
+@@ -0,0 +1 @@
++GOOS=windows GOARCH=amd64 go build -buildvcs=false -trimpath -ldflags="-s -w -H=windowsgui" -o /mnt/data/Omega-MFG-R14-Full.exe .
+--- /dev/null
++++ b/full/launcher/go.mod
+@@ -0,0 +1,3 @@
++module omega/desktop
++
++go 1.24.4
+--- /dev/null
++++ b/full/launcher/main_windows.go
+@@ -0,0 +1,163 @@
++package main
++
++import (
++	"archive/zip"
++	"bytes"
++	"crypto/rand"
++	"crypto/sha256"
++	_ "embed"
++	"fmt"
++	"io"
++	"net"
++	"net/http"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"syscall"
++	"time"
++	"unsafe"
++)
++
++//go:embed app.zip
++var data []byte
++
++const base = "http://127.0.0.1:8765"
++
++func alert(s string) {
++	t, _ := syscall.UTF16PtrFromString(s)
++	h, _ := syscall.UTF16PtrFromString("Ω 制造工程工作台 R14")
++	syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(t)), uintptr(unsafe.Pointer(h)), 16)
++}
++func open() {
++	for _, v := range []string{"ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"} {
++		if os.Getenv(v) == "" {
++			continue
++		}
++		path := filepath.Join(os.Getenv(v), "Microsoft", "Edge", "Application", "msedge.exe")
++		if exec.Command(path, "--app="+base+"/deepseek", "--window-size=1240,920").Start() == nil {
++			return
++		}
++	}
++	if exec.Command(filepath.Join(os.Getenv("SystemRoot"), "explorer.exe"), base+"/deepseek").Start() != nil {
++		alert("请在浏览器打开 " + base + "/deepseek")
++	}
++}
++func unpack(root, dir string) error {
++	if _, e := os.Stat(filepath.Join(dir, ".installed")); e == nil {
++		return nil
++	}
++	tmp, e := os.MkdirTemp(root, "setup-")
++	if e != nil {
++		return e
++	}
++	defer os.RemoveAll(tmp)
++	z, e := zip.NewReader(bytes.NewReader(data), int64(len(data)))
++	if e != nil {
++		return e
++	}
++	for _, f := range z.File {
++		if !filepath.IsLocal(f.Name) {
++			return fmt.Errorf("invalid path")
++		}
++		p := filepath.Join(tmp, f.Name)
++		if e = os.MkdirAll(filepath.Dir(p), 0700); e != nil {
++			return e
++		}
++		r, e := f.Open()
++		if e != nil {
++			return e
++		}
++		w, e := os.OpenFile(p, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
++		if e != nil {
++			r.Close()
++			return e
++		}
++		_, e = io.Copy(w, r)
++		r.Close()
++		ec := w.Close()
++		if e != nil {
++			return e
++		}
++		if ec != nil {
++			return ec
++		}
++	}
++	if e = os.WriteFile(filepath.Join(tmp, ".installed"), []byte("R14"), 0600); e != nil {
++		return e
++	}
++	return os.Rename(tmp, dir)
++}
++func ready(id string) bool {
++	if len(id) != 48 {
++		return false
++	}
++	c := http.Client{Timeout: time.Second, Transport: &http.Transport{DisableKeepAlives: true}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
++	r, e := c.Get(base + "/desktop-health")
++	if e != nil {
++		return false
++	}
++	defer r.Body.Close()
++	b, _ := io.ReadAll(io.LimitReader(r.Body, 60))
++	return string(b) == id
++}
++func main() {
++	local := os.Getenv("LOCALAPPDATA")
++	if local == "" {
++		alert("找不到本机用户目录")
++		return
++	}
++	root := filepath.Join(local, "ZYD", "OmegaR14")
++	dir := filepath.Join(root, fmt.Sprintf("full-%x", sha256.Sum256(data))[:17])
++	stamp := filepath.Join(dir, ".session")
++	l, e := net.Listen("tcp4", "127.0.0.1:8765")
++	if e != nil {
++		b, _ := os.ReadFile(stamp)
++		if ready(string(b)) {
++			open()
++		} else {
++			alert("端口 8765 被占用，请先关闭旧版服务。")
++		}
++		return
++	}
++	l.Close()
++	if os.MkdirAll(root, 0700) != nil || unpack(root, dir) != nil {
++		alert("无法展开应用，请检查磁盘空间和用户目录写入权限。")
++		return
++	}
++	id := fmt.Sprintf("%x", random())
++	log, e := os.Create(filepath.Join(root, "startup.log"))
++	if e != nil {
++		alert("无法创建启动日志")
++		return
++	}
++	defer log.Close()
++	cmd := exec.Command(filepath.Join(dir, "python.exe"), "-B", "-X", "utf8", "desktop.py")
++	cmd.Dir = dir
++	cmd.Env = append(os.Environ(), "OMEGA_START="+id)
++	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000}
++	cmd.Stderr = log
++	if cmd.Start() != nil {
++		alert("无法启动内置 Python")
++		return
++	}
++	done := make(chan error, 1)
++	go func() { done <- cmd.Wait() }()
++	for i := 0; i < 240; i++ {
++		select {
++		case <-done:
++			alert("启动失败，请查看 " + log.Name())
++			return
++		case <-time.After(250 * time.Millisecond):
++		}
++		if ready(id) {
++			os.WriteFile(stamp, []byte(id), 0600)
++			open()
++			<-done
++			os.Remove(stamp)
++			return
++		}
++	}
++	cmd.Process.Kill()
++	alert("启动超时，请查看 " + log.Name())
++}
++func random() []byte { b := make([]byte, 24); rand.Read(b); return b }
+--- /dev/null
++++ b/full/pack.py
+@@ -0,0 +1,9 @@
++from pathlib import Path
++from zipfile import ZipFile,ZIP_DEFLATED
++import hashlib
++r=Path('runtime')
++with ZipFile('launcher/app.zip','w',ZIP_DEFLATED,compresslevel=5) as z:
++ for p in sorted(r.rglob('*')):
++  if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ['.pyc','.sqlite','.db'] and p.parts[1]!='runtime':
++   z.write(p,p.relative_to(r))
++with ZipFile('launcher/app.zip') as z:print(len(z.namelist()),z.testzip())
+--- a/integration/access14.py
++++ b/integration/access14.py
+@@ -1,4 +1,6 @@
+ """R14 has no authority to spend R13's balance or operate on its ledger."""
+ from pathlib import Path
++import json
++from integration.stencil14 import TOOL, execute, rectangle
+ 
+ from integration.access13 import Blocked, UserAccess, worst_cost
+@@ -6,11 +8,12 @@
+ 
+ class PersonalAccess(UserAccess):
+-    authorization = {"deepseek": 0, "qwen": 0}
+-    round_id = "MFG-V02-R14"
++    authorization = {"deepseek": 1_000_000, "qwen": 0}
++    round_id = "MFG-V02-R14-LOCAL-DS"
+     # Independent from the software spending caps. Not settable by HTTP clients.
+-    public_questions_allowed = False
++    public_questions_allowed = True
+ 
+-    def __init__(self):
+-        super().__init__(home=Path.home() / ".omega-manufacturing" / self.round_id)
++    def __init__(self, *, home=None, transport=None):
++        super().__init__(home=home or Path.home() / ".omega-manufacturing" / self.round_id,
++                         caps={"deepseek":0,"qwen":0},transport=transport,ttl=900)
+ 
+     def state(self):
+@@ -41,34 +44,56 @@
+         return bound, ceiling
+ 
+-    async def conversation(self, question):
+-        # Single plain-text question. Never accept a board, transcript, retrieved
+-        # document, endpoint, tool schema or project identifier from the caller.
+-        if not self.public_questions_allowed or not self.authorization["deepseek"]:
+-            return self._blocked("NO_AUTHORIZATION")
+-        if self.state() != "READY" or self.engine_mode() != "hybrid":
+-            return self._blocked("NOT_READY")
++    async def conversation(self, question, dimensions=None, history=()):
++        if self.state()!="READY" or self.engine_mode()!="hybrid":
++            return self._blocked("BLOCKED", "请配置 Key、混合模式和非零个人限额，检查是否已封账")
+         if self._busy:
+-            return self._blocked("BUSY")
+-        model = self.model()
+-        if model.provider != "deepseek":
+-            return self._blocked("PROVIDER")
+-        self._busy = "conversation"
++            return self._blocked("BLOCKED", "已有请求运行中")
++        if dimensions is not None:
++            rectangle(dimensions)
++        key=self.vault.get()
++        model=self.model()
++        self._busy="conversation"
+         self._cancel.clear()
++        cost=0
++        steps=[]
++        def fail(reason):
++            return {"state":"BLOCKED","reason":reason,"cost":cost,"steps":steps}
+         try:
+-            payload = {
+-                "model": model.id, "max_tokens": 512, "thinking": {"type": "disabled"},
+-                "messages": [
+-                    {"role": "system", "content": "只解释通用概念。无工程数据，无工具权限，不能批准生产。"},
+-                    {"role": "user", "content": question},
+-                ],
+-            }
+-            result = await self._request("conversation", 1, payload, False)
+-            if self._cancel.is_set():
+-                return self._blocked("CANCELLED")
+-            if (result.get("state") != "SUCCESS" or result.get("overrun")
+-                    or result.get("finish") != "stop" or result.get("tool_calls")):
+-                return self._blocked("INCOMPLETE")
+-            return {"state": "SUCCESS", "content": result["content"], "cost": result["cost_micro"]}
++            messages=[{"role":"system","content":"你是制造业工程助手。只提供建议，不得批准制造。若有钢网工具，必须按用户指定的三个毫米数调用一次，收到结果后只解释假设与风险，不再复述或换算数字。没有工具时不要声称调用成功。"}]
++            messages.extend(history)
++            if dimensions is not None:
++                question+="\n本次确认的参数优先："+json.dumps(dimensions)
++            messages.append({"role":"user","content":question})
++            for turn in (1,2):
++                if (self._cancel.is_set() or self.vault.get()!=key or self.model()!=model
++                        or self.state()!="READY" or self.engine_mode()!="hybrid"):
++                    return fail("已停止或配置改变")
++                payload={"model":model.id,"max_tokens":768,"thinking":{"type":"disabled"},"messages":messages}
++                if dimensions is not None and turn==1:
++                    payload.update(tools=[TOOL],tool_choice={"type":"function","function":{"name":"stencil_rectangle"}})
++                r=await self._request("conversation",turn,payload,False)
++                cost+=r.get("cost_micro",0)
++                if self._cancel.is_set():
++                    return fail("已停止")
++                if r.get("state")!="SUCCESS" or r.get("overrun"):
++                    return fail("请求被阻止或未完成 "+str(r.get("http_status",r["state"])))
++                calls=r.get("tool_calls",[])
++                if dimensions is not None and turn==1:
++                    if r["finish"]!="tool_calls" or len(calls)!=1:
++                        return fail("未收到唯一工具调用")
++                    call=calls[0]
++                    try:
++                        data=execute(call,dimensions)
++                    except (TypeError,ValueError,KeyError,ArithmeticError):
++                        return fail("工具名或尺寸不符，已拦截")
++                    steps.append({"name":call["name"],"input":dimensions,"output":data})
++                    messages.extend([{"role":"assistant","content":None,"tool_calls":[
++                        {"id":call["id"],"type":"function","function":{"name":call["name"],"arguments":call["arguments"]}}]},
++                        {"role":"tool","tool_call_id":call["id"],"content":json.dumps(data)}])
++                    continue
++                if calls or r["finish"]!="stop" or not r["content"].strip():
++                    return fail("模型回复不完整")
++                return {"state":"SUCCESS","content":r["content"],"cost":cost,"steps":steps,"rounds":turn}
+         finally:
+-            self._busy = None
++            self._busy=None
+             self._cancel.clear()
+--- a/integration/assistant14.py
++++ b/integration/assistant14.py
+@@ -101,5 +101,5 @@
+             result = await app.state.access13.conversation(text)
+             if result["state"] != "SUCCESS":
+-                raise HTTPException(409, "云端问答未获授权、不可用或未完成，未自动重试")
++                raise HTTPException(409, result.get("reason","请求未完成"))
+             return {"answer": result["content"], "micro": result["cost"], "release": False}
+         engine = Local.configured()
+--- a/integration/catalog.py
++++ b/integration/catalog.py
+@@ -84,4 +84,5 @@
+                 cmd,
+                 cwd=DATA,
++                creationflags=0x08000000 if os.name=="nt" else 0,
+                 capture_output=True,
+                 check=True,
+--- /dev/null
++++ b/integration/panel14.py
+@@ -0,0 +1,48 @@
++import re
++from pathlib import Path
++from fastapi import Request
++from fastapi.responses import HTMLResponse, JSONResponse
++from integration.access13 import ORIGIN
++from integration.stencil14 import rectangle
++
++
++def mount_panel(app):
++    @app.get("/deepseek")
++    async def page():
++        return HTMLResponse((Path(__file__).parent.parent/"web"/"deepseek.html").read_text(encoding="utf8"),
++            headers={"Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"})
++
++    @app.get("/deepseek.js")
++    async def script():
++        from fastapi.responses import Response
++        return Response((Path(__file__).parent.parent/"web"/"deepseek.js").read_bytes(),media_type="application/javascript")
++
++    @app.post("/api/r14/question")
++    async def ask(request: Request):
++        h=request.headers
++        if h.get("origin")!=ORIGIN or h.get("x-mfg")!="local":
++            return JSONResponse({},403)
++        try:
++            raw=await request.body()
++            if len(raw)>32000:
++                raise ValueError()
++            import json
++            q=json.loads(raw)
++            dim=q.get("dimensions")
++            if q.get("offline") is True:
++                return {"state":"OFFLINE","steps":[{"name":"stencil_rectangle","input":dim,"output":rectangle(dim)}]}
++            text=q["question"]
++            prior=q.get("history",[])
++            if q.get("confirm") is not True or not isinstance(text,str) or not 0<len(text.strip())<=1500:
++                raise ValueError()
++            if not isinstance(prior,list) or len(prior)>8 or len(prior)%2:
++                raise ValueError()
++            for i,m in enumerate(prior):
++                if (set(m)!={"role","content"} or m["role"]!=("assistant" if i%2 else "user")
++                    or not isinstance(m["content"],str) or len(m["content"])>3000):
++                    raise ValueError()
++            if re.search(r"sk-[a-z0-9_-]{8,}|bearer\s|密码[:：]",raw.decode(),re.I):
++                raise ValueError()
++            return await app.state.access13.conversation(text,dim,prior)
++        except (ValueError,KeyError,TypeError,AttributeError,ArithmeticError):
++            return JSONResponse({"reason":"请检查输入、尺寸和密钥泄露风险"},400)
+--- /dev/null
++++ b/integration/stencil14.py
+@@ -0,0 +1,44 @@
++"""Read-only rectangular opening. mm in, exact decimal volume conversions out."""
++import json
++from decimal import Decimal as D
++
++FIELDS = ("length_mm", "width_mm", "thickness_mm")
++TOOL = {"type":"function","function":{"name":"stencil_rectangle",
++    "description":"矩形直壁钢网开口，长、宽、厚度全部以毫米输入。计算面积比、短边宽厚比及理论体积。",
++    "parameters":{"type":"object","properties":{k:{"type":"number"} for k in FIELDS},
++                  "required":list(FIELDS),"additionalProperties":False}}}
++
++
++def unique(pairs):
++    if len(pairs)!=len(dict(pairs)):
++        raise ValueError("duplicate")
++    return dict(pairs)
++
++
++def rectangle(values):
++    if not isinstance(values,dict) or set(values)!=set(FIELDS):
++        raise ValueError("fields")
++    if any(type(v) not in (int,float,D) for v in values.values()):
++        raise ValueError("number")
++    l,w,t=(D(str(values[k])) for k in FIELDS)
++    if not all(x.is_finite() and D("0.000001")<=x<=1000 and x.as_tuple().exponent>=-6 for x in (l,w,t)):
++        raise ValueError("range")
++    area=l*w
++    wall=2*(l+w)*t
++    volume=area*t
++    def fmt(x):
++        return format(x.normalize(),"f")
++    return {"area_mm2":fmt(area),"wall_mm2":fmt(wall),"area_ratio":fmt(area/wall),
++            "aspect_ratio":fmt(min(l,w)/t),"volume_mm3":fmt(volume),
++            "volume_um3":fmt(volume*10**9),"volume_uL":fmt(volume),
++            "volume_nL":fmt(volume*1000),"release":False}
++
++
++def execute(call,expected):
++    if (not call.get("id") or call.get("name")!="stencil_rectangle"
++            or not isinstance(call.get("arguments"),str) or len(call["arguments"])>300):
++        raise ValueError("tool")
++    values=json.loads(call["arguments"],object_pairs_hook=unique,parse_float=D)
++    if set(values)!=set(FIELDS) or any(D(str(expected[k]))!=values[k] for k in FIELDS):
++        raise ValueError("dimensions")
++    return rectangle(values)
+--- /dev/null
++++ b/launch14.py
+@@ -0,0 +1,27 @@
++import socket,subprocess,sys,webbrowser,time
++from pathlib import Path
++from http.client import HTTPConnection
++
++if __name__=="__main__":
++    with socket.socket() as s:
++        try: s.bind(("127.0.0.1",8765))
++        except OSError: sys.exit("8765 正被占用，请先关闭旧工作台。")
++    cmd=[sys.executable,"-B","run14.py"]
++    if Path("web/dist/index.html").is_file():
++        cmd.append("--full")
++    child=subprocess.Popen(cmd)
++    try:
++        for i in range(120):
++            if child.poll() is not None:sys.exit(child.returncode)
++            c=HTTPConnection("127.0.0.1",8765,timeout=1)
++            try:
++                c.request("GET","/deepseek")
++                if c.getresponse().status==200:
++                    webbrowser.open("http://127.0.0.1:8765/deepseek")
++                    break
++            except OSError: pass
++            finally:c.close()
++            time.sleep(.25)
++        sys.exit(child.wait())
++    except KeyboardInterrupt:
++        if child.poll() is None:child.terminate()
+--- a/mfg/api.py
++++ b/mfg/api.py
+@@ -162,4 +162,5 @@
+             "-m",
+             "mfg.worker",
++            creationflags=0x08000000 if os.name=="nt" else 0,
+             cwd=ROOT,
+             env={k: v for k, v in os.environ.items() if not k.startswith("MFG_")},
+@@ -494,4 +495,7 @@
+ register(app, store, project, worker, review_lock)
+ 
++from integration.panel14 import mount_panel
++mount_panel(app)
++
+ if (ROOT / "web/dist").exists():
+     app.mount("/", StaticFiles(directory=ROOT / "web/dist", html=True))
+--- /dev/null
++++ b/run14.py
+@@ -0,0 +1,39 @@
++"""R14 on loopback. Minimal mode loads the same personal routes as mfg.api."""
++import sys
++from fastapi import FastAPI, Request
++from fastapi.responses import Response, RedirectResponse
++from integration.access13 import ORIGIN, register
++from integration.access14 import PersonalAccess
++from integration.panel14 import mount_panel
++
++
++def app_for(access):
++    app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
++
++    @app.middleware("http")
++    async def guard(req:Request,call_next):
++        h=req.headers
++        if (h.get("host")!="127.0.0.1:8765" or h.get("origin",ORIGIN)!=ORIGIN
++                or h.get("sec-fetch-site","none") not in ("same-origin","none")
++                or (req.method!="GET" and (h.get("origin")!=ORIGIN or h.get("x-mfg")!="local"
++                    or not h.get("content-length","").isdigit() or int(h["content-length"])>32000
++                    or "transfer-encoding" in h))):
++            return Response(status_code=403)
++        return await call_next(req)
++
++    @app.get("/")
++    def home():
++        return RedirectResponse("/deepseek")
++    register(app,access)
++    mount_panel(app)
++    return app
++
++
++if __name__=="__main__":
++    import uvicorn
++    if "--full" in sys.argv:
++        from mfg.api import app
++    else:
++        app=app_for(PersonalAccess())
++    print(ORIGIN+"/deepseek")
++    uvicorn.run(app,host="127.0.0.1",port=8765,access_log=False,proxy_headers=False)
+--- a/web/Assistant14.tsx
++++ b/web/Assistant14.tsx
+@@ -132,4 +132,5 @@
+   }
+   return <section className="assistant14" aria-label="工程助手">
++    <a href="/deepseek" target="_blank" rel="noreferrer">DeepSeek 对话与钢网工具 ↗</a>
+     <div className="a14-head"><MessageCircle/><strong>工程助手</strong>
+       <span>本机工程 · HOLD</span>
+@@ -141,5 +142,5 @@
+           disabled={busy || (k==="deepseek" && !cloud) || (k==="report" && !report)}
+           onClick={()=>{choose(k);write("");inform("");}}>
+-          {names[k]}{k==="deepseek" && !cloud ? " · 未启用" : ""}
++          {names[k]}{k==="deepseek" && !cloud ? " · 请配置" : ""}
+         </button>)}
+     </div>
+--- a/web/UserModels.tsx
++++ b/web/UserModels.tsx
+@@ -71,5 +71,5 @@
+ const modeText: Record<string, string> = {
+   local: "本地（默认，不发出云端请求）",
+-  hybrid: "混合（工程在本机，仅显式合成任务可出网）",
++  hybrid: "混合（工程留在本机，可确认提交问题）",
+   cloud: "云端（仅云端合成任务，工程接口关闭）",
+ };
+@@ -166,5 +166,5 @@
+       <h2>国产大模型 · {v.round}</h2>
+       <p>
+-        工程对话在工作台的「工程助手」。本页保留模型设置与合成任务，企业审核在页面底部。
++        工程对话在工作台的「工程助手」。本页可配置模型，个人费用上限默认 0 元，企业审核在页面底部。
+       </p>
+ 
+@@ -206,9 +206,9 @@
+ 
+       <fieldset disabled={!v.caps.authorized.deepseek || v.sealed} style={{ minWidth: 0, display: "grid", gap: 8 }}>
+-        <legend>2 · API Key（仅本页服务内存，不落盘）</legend>
++        <legend>2 · API Key（Windows 当前账户加密保存）</legend>
+         <p>
+           {v.key.configured
+-            ? `已配置 ${v.key.tail}，剩余 ${v.key.ttl} 秒；服务重启或到期后需重新填写。`
+-            : "未配置。密钥只保存在本机进程内存，不写入磁盘、不进日志、不在页面回显。"}
++            ? `已配置 ${v.key.tail}，剩余 ${v.key.ttl} 秒；重启自动读取。`
++            : "未配置。密钥由 Windows 加密保存、不进日志、不在页面回显。"}
+         </p>
+         <input
+--- /dev/null
++++ b/web/deepseek.html
+@@ -0,0 +1,20 @@
++<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ω 制造工程助手 · DeepSeek</title>
++<style>
++body{background:#eef4f3;color:#193a39;font:15px/1.65 system-ui;margin:22px auto;width:min(94%,920px)}section{background:white;border-radius:16px;padding:18px;margin:12px 0}div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input,button,textarea{color:inherit;font:inherit;background:white;border:1px solid #c5d6d4;border-radius:8px;padding:8px}input{width:76px}button{cursor:pointer}button:hover{border-color:teal}.go{background:#096256;color:white}button:disabled{opacity:.5}#key{flex:1;min-width:140px}small{color:#476965}textarea{width:100%;box-sizing:border-box;margin:10px 0}p{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}#log{max-height:43vh;overflow:auto}.tool{background:#e2f5ec;padding:14px;border-left:4px solid teal}.me{text-align:right;color:#366f6c}h2{margin:0}#state{color:#97520e}
++</style>
++<style>a{display:inline-block;text-decoration:none;color:#086862;padding:7px 10px;background:#edf6f3;border-radius:7px}a:hover{background:#d7eee7}summary{cursor:pointer;font-weight:600}pre{max-height:300px;overflow:auto;white-space:pre-wrap}#log:empty{display:none!important}</style>
++<div><h2>Ω　制造工程工作台　/　R14</h2><button id="exit" style="margin-left:auto">退出软件</button></div>
++<section><div><a href="/quick.html">KiCad 线宽 · CSV 定位</a><a href="/">板级评审 · DFM / 钢网</a><a href="/#assistant">原板复验 · SMT / NPI / 报告</a><a href="/desktop-file/control.kicad_pcb">下载控制样板</a></div>
++<details><summary>工艺复算　/　印刷、炉温、残氧、SPI、开口</summary>
++<small>输入仅在本机处理。示例为合成数据，修改参数后复算，不能用于放行。</small>
++<textarea id="packet" rows="9"></textarea><button id="example">载入示例</button> <button id="audit" class="go">本机复算</button><pre id="output"></pre></details>
++<details><summary>候选设计与 NPI 样例　/　仅供评审</summary><a href="/desktop-file/paste-F.svg">paste-F.svg</a> <a href="/desktop-file/paste-B.svg">paste-B.svg</a> <a href="/desktop-file/reflow-body.step">reflow-body.step</a> <a href="/desktop-file/wave-body.step">wave-body.step</a> <a href="/desktop-file/reflow-body.brep">reflow-body.brep</a> <a href="/desktop-file/wave-body.brep">wave-body.brep</a> <a href="/desktop-file/PFMEA.xlsx">PFMEA.xlsx</a> <a href="/desktop-file/Control.xlsx">Control.xlsx</a> <a href="/desktop-file/FAI.xlsx">FAI.xlsx</a> <a href="/desktop-file/SOP.xlsx">SOP.xlsx</a> <a href="/desktop-file/8D.xlsx">8D.xlsx</a></details></section><h2>DeepSeek 对话</h2><small>本机工程工具 / DeepSeek Flash　 ·　 HOLD</small>
++<section><div><input id="key" type="password" placeholder="首次输入 DeepSeek Key" autocomplete="off"><label>累计上限 ¥ <input id="cap" value="0" type="number" step=".01" min="0" max="1"></label><button id="apply" class="go">启用混合模式</button><button id="off">清除 Key</button></div>
++<small>Key 由 Windows 当前账户加密保存，可随时清除。额度由你设置，按软件估算累计，非厂商硬限额。只在点击发送并确认时调用。</small><p id="state"></p></section>
++<section><div><button id="demo">载入钢网测试</button><button id="new">新对话</button><label><input id="tool" type="checkbox">调用矩形钢网工具</label></div>
++<div id="dims"><label>长 mm <input id="l" value="0.5"></label><label>宽 mm <input id="w" value="0.3"></label><label>厚 mm <input id="t" value="0.1"></label><button id="local">仅本机复算</button></div>
++<div id="log" style="display:block" aria-live="polite"></div>
++<textarea id="q" rows="3" placeholder="输入公开问题，请勿发送私有工程资料"></textarea>
++<div><button id="send" class="go">发送给 DeepSeek</button><button id="stop">停止续轮</button><small id="info">勾选工具时以尺寸栏为准。取消勾选可自由对话。</small></div></section>
++<small>模型回答仅供参考。计算值按矩形直壁和 100% 填充，实际转移率需现场实测。禁止制造放行。</small>
++<script src="/deepseek.js"></script></html>
+--- /dev/null
++++ b/web/deepseek.js
+@@ -0,0 +1,47 @@
++const $=id=>document.getElementById(id),url='/api/r9/user';
++let turns=[],busy=false;
++async function req(data,path=url){
++ const r=await fetch(path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json','X-MFG':'local'},body:data?JSON.stringify(data):undefined});
++ const v=await r.json();if(!r.ok)throw Error(v.reason||'操作被拦截，请检查模式和额度');return v
++}
++async function state(){
++ const v=await req();$('key').placeholder=v.key.configured?'已保存 '+v.key.tail+' · 留空沿用':'请输入新 Key';$('cap').value=v.caps.deepseek/1e6;$('state').textContent=v.state+' · '+v.selected.model+' · 已估算 ¥'+(v.cost.settled/1e6).toFixed(6)+' · 预留 ¥'+v.cost.reserved/1e6+' · 余额度 ¥'+v.cost.available/1e6
++}
++function line(s,c=''){const el=document.createElement('p');el.textContent=s;el.className=c;$('log').append(el);$('log').scrollTop=$('log').scrollHeight}
++function reset(){turns=[];$('log').replaceChildren();$('q').value=''}
++function demo(){reset();$('tool').checked=true;$('dims').style.display='flex';$('l').value='.5';$('w').value='.3';$('t').value='.1';$('q').value='钢网厚度0.1mm，开口长度0.5mm，宽度0.3mm。请调用工具计算面积比、宽厚比和理论锡膏体积，并分析脱模风险。'}
++function err(e){$('info').textContent=e.message}
++$('tool').onchange=()=>{$('dims').style.display=$('tool').checked?'flex':'none'};
++$('demo').onclick=demo;$('new').onclick=()=>{reset();$('tool').checked=false;$('tool').onchange()};
++$('apply').onclick=async()=>{try{
++ const micro=Math.round(Number($('cap').value)*1e6),credential=$('key').value.trim();
++ if(credential&&!/^sk-[A-Za-z0-9_-]{12,180}$/.test(credential)||!(micro>0&&micro<=1e6))throw Error('请检查 Key 并设置大于 0、至多 1 元的个人上限');
++ $('key').value='';turns=[];$('log').replaceChildren();
++ for(const d of [{op:'select',model:'deepseek-flash'},{op:'limit',provider:'deepseek',micro},{op:'mode',mode:'hybrid'},...(credential?[{op:'key',credential}]:[])])await req(d);
++ await state();$('info').textContent='已配置。READY 仅表示本机就绪，发送后才确认接通。'
++}catch(e){err(e)}};
++$('off').onclick=async()=>{try{await req({op:'cancel'});await req({op:'key',credential:''});reset();$('key').value='';await state()}catch(e){err(e)}};
++$('stop').onclick=()=>req({op:'cancel'}).then(()=>{$('info').textContent='停止后续调用，已发请求可能计费'}).catch(err);
++async function run(offline){
++ if(busy)return;
++ const question=$('q').value.trim(),dimensions=offline||$('tool').checked?{length_mm:+$('l').value,width_mm:+$('w').value,thickness_mm:+$('t').value}:null;
++ if(!offline&&(!question||/sk-[a-z0-9_-]{8,}/i.test(question)))return err(Error('请检查问题，不要输入 Key'));
++ if(!offline&&!confirm('将向 DeepSeek 发送本条问题、最近四轮公开对话'+(dimensions?'、尺寸和计算结果，最多两次计费请求':'，一次计费请求')+'。确认不含私密资料并继续？'))return;
++ busy=true;for(const id of ['demo','apply','local','send','new','tool'])$(id).disabled=true;
++ try{
++ $('info').textContent='处理中…';if(!offline)line(question,'me');
++ const d=await req(offline?{offline,dimensions}:{question,dimensions,history:turns,confirm:true},'/api/r14/question');
++ for(const x of d.steps||[]){
++ const a=x.output;line((offline?'离线复算':'DeepSeek → Python')+' · '+x.name+'\n长 × 宽 × 厚  '+Object.values(x.input).join(' × ')+' mm\n面积比 '+a.area_ratio+'　宽厚比 '+a.aspect_ratio+'\n理论体积 '+a.volume_mm3+' mm³ = '+a.volume_um3+' μm³ = '+a.volume_nL+' nL','tool')}
++ if(d.state==='SUCCESS'){line('DeepSeek · '+d.rounds+' 次请求\n'+d.content);
++ turns=[...turns,{role:'user',content:question+(dimensions?JSON.stringify(dimensions):'')},{role:'assistant',content:d.content.slice(0,3000)}].slice(-8);$('q').value=''}
++ $('info').textContent=d.reason|| (offline?'离线完成，没有调用模型':'已收到模型回复 · 本问估算 ¥'+d.cost/1e6);
++ await state()
++ }catch(e){err(e)}finally{busy=false;for(const id of ['demo','apply','local','send','new','tool'])$(id).disabled=false}
++}
++$('send').onclick=()=>run(false);$('local').onclick=()=>run(true);$('tool').onchange();state().catch(err);
++
++$('example').onclick=async()=>{$('packet').value=JSON.stringify(await req(null,'/desktop-example'),null,2)};
++$('audit').onclick=async()=>{try{let r=await req(JSON.parse($('packet').value),'/desktop-process');$('output').textContent='HOLD · '+r.rows.length+' 项复算 · 禁止放行\n'+JSON.stringify(r.rows,null,2)}catch(e){$('output').textContent=e.message}};
++$('exit').onclick=async()=>{if(!busy&&confirm('关闭本机服务？请先保存其他窗口的工作。')){try{await req({},'/desktop-exit');document.body.textContent='服务已停止，可以关闭窗口。';window.close()}catch{err(Error('仍有请求或服务已停止'))}}};
++$('q').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')run(false)};
+--- /dev/null
++++ b/web/dist/quick.html
+@@ -0,0 +1,16 @@
++<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ω-Agent · 制造工程工作台</title>
++<style>
++*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#162c35;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}header,nav,.row,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102930;color:white;padding:16px 5%}header b{font-size:18px}header i{font: bold 24px Georgia;color:#65dfbb}header span{margin-left:auto;color:#9ee2cf}main{max-width:1290px;width:92%;margin:30px auto}h1{margin:0;font-size:26px}small{color:#627780;font-size:13px}button,label.pick,input,select{font:inherit;padding:9px 14px;border:1px solid #d8e1e4;border-radius:8px;background:white;color:inherit;cursor:pointer}button:hover,label.pick:hover{border-color:#079174}.primary{background:#046858!important;color:white!important;border-color:transparent!important}form{margin:22px 0 10px;padding:9px 10px;background:white;border-radius:14px;border:1px solid #c6d7d8}form input{border:0;flex:1;min-width:100px;cursor:text}nav button{border:0;background:#e5ecee;padding:5px 12px;font-size:13px}.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:18px;margin-top:22px}section{background:white;border-radius:15px;border:1px solid #dfe6e9;padding:20px;min-width:0}.scroll{max-height:505px;overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}th,td{padding:11px 8px;border-bottom:1px solid #ecf0f1}th{background:white;position:sticky;top:0;color:#677d87}tbody tr{cursor:pointer}tbody tr:hover,.active{background:#e8f6f2}.bad{color:#ba4e23}.ok{color:#08745c}canvas{width:100%;display:block;background:#0c3035;border-radius:10px;cursor:crosshair;margin:14px 0}h2{font-size:17px;margin:0}#info{white-space:pre-wrap;overflow-wrap:anywhere}#answer{color:#066957;margin:16px 0 0}dialog{border:0;border-radius:14px;padding:26px;max-width:94%}#box input{width:85px}dialog::backdrop{background:#10293080}footer{margin:20px 0;color:#657780}.spacer{flex:1}@media(max-width:830px){.grid{grid-template-columns:1fr}.scroll{max-height:310px}section{padding:12px}header span{font-size:12px}.row,nav{gap:6px}main{margin-top:18px}}
++</style>
++<header><i>Ω</i><b>Ω-Agent Manufacturing</b><span>●　Windows 本机版　/　HOLD</span></header>
++<main><div class="row"><div><h1>制造工程助手</h1><small id="fileName">P40 · B 版 / 合成评审样板</small></div><div class="spacer"></div><button id="demo">打开样板</button><label class="pick primary">＋ 导入评审 CSV<input type=file hidden id="file" accept=".csv"></label></div>
++<a href="/deepseek">← 返回制造工作台</a>
++<h2>本地工程报告</h2><form id="ask"><input id="query" placeholder="查报告，例如「钢网有哪些异常」或输入位号 R2" autocomplete="off" maxlength=180><button class="primary">查询 ↗</button></form>
++<nav><button>全部异常</button><button>钢网有哪些异常</button><button>走线间距</button><button>查看全部</button><button id="calc">▦　钢网计算器</button></nav>
++<div id="answer" role="status"></div>
++<div class="grid"><section><div class="row"><h2>检查明细</h2><div class="spacer"></div><select id="status"><option value="FAIL">异常</option><option value="PASS">符合</option><option value="">全部状态</option></select><button id="save">导出筛选结果</button></div>
++<div class="scroll"><table><thead><tr><th>检查项</th><th>对象</th><th>结果值</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div></section>
++<section><div class="row"><h2>问题定位</h2><div class="spacer"></div><small id="maplabel"></small></div><canvas width=800 height=540 id="map"></canvas><div id="info"></div></section></div>
++<footer>浏览器内规则查询 · 文件仅在当前页面处理 · DeepSeek Flash · 仅供工程复核，禁止制造放行</footer></main>
++<dialog id="box"><h2>矩形钢网开口</h2><p>输入长、宽和钢网厚度，单位 mm</p><div class="row"><input aria-label="长" value="0.5" type=number step=any> × <input aria-label="宽" value="0.3" type=number step=any> × <input aria-label="厚" value="0.1" type=number step=any></div><p id="result"></p><p>面积比按开口面积除以孔壁面积计算。<br>理论体积未考虑转移效率。</p><button id="closeBox">关闭</button></dialog>
++<script src="/quick.js"></script></html>
+--- /dev/null
++++ b/web/dist/quick.js
+@@ -0,0 +1,69 @@
++const $=id=>document.getElementById(id),names={mask:'阻焊桥',spacing:'走线间距',bridge:'钢网桥宽',copper:'铜层',maskExpose:'阻焊露铜',edge:'板边间距',fid:'基准点',bom:'物料清单',pos:'贴片坐标',pasteMissing:'锡膏层缺失',extra:'多余开口',missing:'缺失开口',shift:'开口偏移',areaRatio:'面积比',aspect:'宽厚比',volume:'开口体积',coverage:'覆盖率',part:'物料',package:'封装',dnp:'不贴装',side:'面别',angle:'角度',position:'位置',assembly:'装配间距',qty:'数量',holeMatch:'孔位匹配',width:'线宽',drill:'钻孔',ring:'孔环'};
++let all=[],shown=[],demoBoard='',sample=false,points=[],term='',serial=0;
++function parse(raw){
++ let data=[],row=[],s='',q=false;
++ for(let i=0;i<=raw.length;i++){let c=raw[i]??'\n';if(c==='"'){if(q&&raw[i+1]==='"'){s+='"';i++}else q=!q}
++ else if(!q&&(c===','||c==='\n')){row.push(s.trim());s='';if(row.length>150)throw Error();if(c==='\n'){if(row.some(Boolean))data.push(row);row=[];if(data.length>20001)throw Error()}}else s+=c}
++ let h=data.shift();if(q||!data.length||!['rule','object','value','status'].every(k=>h.includes(k)))throw Error();
++ return data.map(a=>{let r=Object.fromEntries(h.map((k,i)=>[k,a[i]||'']));try{let xy=JSON.parse(r.xy);if(Array.isArray(xy)&&xy.length===2&&xy.every(Number.isFinite))r.pt=xy}catch{}return r})
++}
++function render(){
++ const filter=$('status').value;
++ shown=all.filter(r=>(!filter||r.status===filter)&&(!term||(term==='钢网'?['bridge','areaRatio','aspect','shift','coverage','volume','extra','missing','pasteMissing'].includes(r.rule):[names[r.rule],r.rule,r.object,r.id].join(' ').toLowerCase().includes(term))));
++ $('answer').textContent='共 '+all.length+' 项检查，'+all.filter(x=>x.status==='FAIL').length+' 项异常。当前匹配 '+shown.length+' 项。'+(!shown.length?'请调整关键词或状态。':'');
++ $('rows').replaceChildren();shown.forEach((r,i)=>{let tr=$('rows').insertRow();for(let v of [names[r.rule]||r.rule,r.object,r.value+' '+(r.unit||''),r.status])tr.insertCell().textContent=v;tr.lastChild.className=r.status==='FAIL'?'bad':r.status==='PASS'?'ok':'';tr.onclick=()=>select(i);tr.tabIndex=0;tr.onkeydown=e=>{if(e.key==='Enter')select(i)}});select(0);$('save').disabled=!shown.length
++}
++function select(i){
++ const r=shown[i],table=$('rows');table.querySelector('.active')?.classList.remove('active');table.rows[i]?.classList.add('active');
++ $('info').textContent=r?[(names[r.rule]||r.rule)+'   /   '+r.object,'报告值  '+r.value+' '+(r.unit||'')+'     判据  '+(r.op||'').replace(/^'/,'')+' '+(r.limit||'—'),'坐标  '+(r.pt?r.pt.join(', ')+' mm':'未提供'),'来源  '+(r.source||r.id||'—'),r.note].filter(Boolean).join('\n'):'无匹配项';
++ const c=$('map').getContext('2d');c.clearRect(0,0,800,540);c.strokeStyle='#20474b';for(let a=0;a<800;a+=30){c.strokeRect(a,0,0,540);c.strokeRect(0,a,800,0)}
++ let pts=all.map(x=>x.pt).filter(Boolean),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=sample?0:Math.min(0,...xs),y0=sample?0:Math.min(0,...ys),w=sample?40:Math.max(1,...xs)-x0,h=sample?30:Math.max(1,...ys)-y0,k=Math.min(710/w,460/h),X=x=>400+(x-x0-w/2)*k,Y=y=>270+(y-y0-h/2)*k;
++ $('maplabel').textContent=sample?'P40 · 双面投影 / mm':'报告坐标分布 / mm';
++ if(sample){c.fillStyle='#14594f';c.fillRect(X(0),Y(0),40*k,30*k);c.strokeStyle='#6cad92';c.lineWidth=2;c.strokeRect(X(0),Y(0),40*k,30*k);
++ for(let m of demoBoard.matchAll(/\(segment \(start ([\d.]+) ([\d.]+)\) \(end ([\d.]+) ([\d.]+)\) \(width ([\d.]+)/g)){c.strokeStyle='#ccb673';c.lineWidth=+m[5]*k;c.beginPath();c.moveTo(X(+m[1]),Y(+m[2]));c.lineTo(X(+m[3]),Y(+m[4]));c.stroke()}
++ for(let m of demoBoard.matchAll(/\(footprint [^\n]*?\(at ([\d.]+) ([\d.]+).*?Reference" "([^"]+)"/gs)){let x=X(+m[1]),y=Y(+m[2]);c.fillStyle='#acc9b8';c.font='15px monospace';c.fillText(m[3],x-9,y-14);c.fillStyle='#b3a674';c.fillRect(x-9,y-5,18,10)}
++ }
++ points=[];shown.forEach((a,j)=>{if(!a.pt)return;let x=X(a.pt[0]),y=Y(a.pt[1]);points.push({x,y,j});c.fillStyle=a.status==='FAIL'?'#ff9b60':'#74dbc4';c.beginPath();c.arc(x,y,7,0,7);c.fill()});
++ if(r?.pt){let x=X(r.pt[0]),y=Y(r.pt[1]);c.strokeStyle='white';c.lineWidth=3;c.beginPath();c.arc(x,y,15,0,7);c.stroke()}
++}
++$('map').onclick=e=>{let a=points.find(p=>Math.hypot(p.x-e.offsetX*800/e.target.clientWidth,p.y-e.offsetY*540/e.target.clientHeight)<16);if(a){select(a.j);$('rows').rows[a.j].scrollIntoView({block:'nearest'})}};
++function ask(t){$('query').value=t;$('status').value=/异常|风险|问题/.test(t)?'FAIL':'';term=t.toLowerCase().replace(/有哪些|查看|所有|全部|异常|问题|风险|[？?\s]/g,'');render()}
++$('ask').onsubmit=e=>{e.preventDefault();ask($('query').value)};document.querySelectorAll('nav button:not(#calc)').forEach(b=>b.onclick=()=>ask(b.textContent));$('status').onchange=render;
++async function openReport(f){let n=++serial;try{if(f?.size>8000000)throw Error();let list=parse(f?await f.text():await (await fetch('sample.csv')).text());if(!f)demoBoard=await(await fetch('demo.txt')).text();if(n!==serial)return;all=list;sample=!f;window.reportChanged?.();$('fileName').textContent=f?f.name:'P40 · B 版 / 合成评审样板';ask('全部异常');$('query').value=''}catch{$('answer').textContent='导入失败，保留原报告。请选择含 rule、object、value、status 列的 UTF-8 CSV，限 8 MB、2 万行。'}}
++$('file').onchange=e=>{if(e.target.files.length)openReport(e.target.files[0]);e.target.value=''};$('demo').onclick=()=>openReport();openReport();
++$('save').onclick=()=>{let keys=['id','rule','object','value','op','limit','unit','status','xy','source','note'];let csv=[keys,...shown.map(r=>keys.map(k=>r[k]||''))].map(a=>a.map(v=>'"'+v.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
++function calc(){let [a,b,t]=Array.from(document.querySelectorAll('#box input'),v=>Number(v.value));$('result').textContent=[a,b,t].every(v=>v>0&&Number.isFinite(v))?'面积比 '+(a*b/(2*t*(a+b))).toFixed(3)+' · 理论体积 '+(a*b*t).toFixed(5)+' mm³':'请填写正数'}
++$('box').oninput=calc;$('calc').onclick=()=>{calc();$('box').showModal()};
++;
++(()=>{
++const picker=document.createElement('input');picker.type='file';picker.accept='.kicad_pcb';picker.hidden=true;
++const label=document.createElement('label');label.className='pick';label.textContent='导入 KiCad 原板';label.append(picker);$('demo').after(label);
++picker.onchange=async()=>{
++ const f=picker.files[0];picker.value='';if(!f)return;
++ const n=++serial;
++ try{
++ if(f.size>8000000)throw Error();
++ const raw=await f.text();if(!/^\s*\(kicad_pcb\b/.test(raw))throw Error();
++ const input=prompt('输入最小允许线宽（mm），仅检查直线铜段。留空取消。');
++ if(!input?.trim()||n!==serial)return;
++ const min=Number(input);if(!Number.isFinite(min)||min<=0||min>100)throw Error();
++ const list=[];let depth=0,start=-1;
++ for(const m of raw.matchAll(/"(?:[^"\\]|\\.)*"|;[^\n]*|[()]/g)){
++ if(m[0]==='('){if(depth===1&&/^\(segment\s/.test(raw.slice(m.index,m.index+12)))start=m.index;depth++}
++ if(m[0]===')'){
++ depth--;if(depth<0)throw Error();
++ if(depth===1&&start>=0){
++ const block=raw.slice(start,m.index+1);start=-1;
++ const read=name=>block.split('('+name+' ')[1]?.split(')')[0].trim().split(/\s+/).map(Number);
++ const a=read('start'),b=read('end'),w=read('width')?.[0];
++ if(a?.length!==2||b?.length!==2||![...a,...b,w].every(Number.isFinite)||w<=0||list.length>=20000)throw Error();
++ const id='T'+(list.length+1);
++ list.push({id:'width/'+id,rule:'width',object:id,value:String(w),op:'>=',limit:String(min),unit:'mm',status:w>=min?'PASS':'FAIL',pt:a,xy:JSON.stringify(a),source:'KiCad segment '+id,note:'终点 '+b.join(', ')+' mm，仅按输入阈值检查直线段宽度'})
++ }
++ }
++ }
++ if(depth!==0||!list.length)throw Error();
++ sample=false;all=list;window.reportChanged?.();$('fileName').textContent=f.name+' · 仅直线段线宽 / 用户限值 '+min+' mm';ask('全部异常')
++ }catch{$('answer').textContent='无法解析或限值无效。仅支持标准 KiCad 直线段，8 MB、2 万段以内。'}
++};
++})();
+--- /dev/null
++++ b/先读我.txt
+@@ -0,0 +1,8 @@
++Ω-Agent Manufacturing R14 · 个人本地接入版 / HOLD
++Windows 解压到独立目录，双击 START_R14.cmd。需要 Python 3.11 以上，建议 3.12。首次联网安装依赖，包内无 Key、无虚拟环境。不要覆盖 R13 或原 R14。
++如果已有服务占用 8765，先关闭旧服务。入口 http://127.0.0.1:8765/deepseek
++快速启动只装主工程问答与工具链需要的模块，不需要 Node。全功能原工作台另运行 install.cmd（Python 3.12、Node 和 npm），成功后再启动 START_R14.cmd，主界面 http://127.0.0.1:8765/#assistant 。两种模式共用同一后端模块与个人账本。
++先点“仅本机复算”，不调用 API。输入新 Key、自定累计上限（默认零，最高 1 元），点击启用混合模式。个人账本在用户目录 .omega-manufacturing/MFG-V02-R14-LOCAL-DS，重启不重置已用额度，不继承或使用旧轮授权。
++点“载入钢网测试”再发送。确认后向 DeepSeek 发本次问题、确认尺寸和最多四轮本页历史，收到工具指令后本机计算，再把数字发回模型供解释。仅用于可外发数据。工具参数与输入不一致时不会继续。工具模式只支持矩形，使用毫米，尺寸栏优先。新对话默认自由问答。
++仅“DeepSeek → Python · stencil_rectangle”加模型完成两次请求表示本次工具闭环成功。离线复算或模型口算均不算。失败可能已扣费，不自动重试。费用按内置价格估算，不保证账户硬停。关闭时点击清除 Key、关闭服务窗口。关闭网页本身不清除服务进程内的 Key，最长 15 分钟。
++本版本未实测 Windows 全量安装、真实付费接口、历史全回归。check14.py 用模拟官方响应串接实际 API 路由与计算，无付费。历史文档中禁用 DeepSeek 的说明适用于原 R14，个人版本以本页为准。禁止制造放行。
